@@ -66,6 +66,9 @@ It fights with a front bite, line stomps, a three-slam ground tail, a rear tail 
 
 The Ancient Remnant is the boss of the **Cursed Pyramid** (`cataclysm:cursed_pyramid`), a `cataclysm:cursed_pyramid`-type structure that generates on the surface of the **desert** biome (`#cataclysm:has_structure/cursed_pyramid_biomes` contains only `minecraft:desert`), at spacing **80**, separation **50**, salt **9167234589**.
 
+> [!warning] Correction — 2026-12-23 — the pack ships its own structure file
+> The 0.0.53.3 instance also has `kubejs/data/cataclysm/worldgen/structure/cursed_pyramid.json`, a KubeJS datapack override of the jar's `data/cataclysm/worldgen/structure/cursed_pyramid.json` quoted below. The override changes three fields: `step` is `underground_structures` instead of `surface_structures`, `start_height` is `{"absolute": -300}` instead of `{"absolute": -3}`, and `project_start_to_heightmap` is lower-case `world_surface_wg`. A `kubejs/data` file loads over the mod's jar file, so the override is what the pack reads (**My inference** from how KubeJS data packs layer; not tested in game). With `project_start_to_heightmap` still set, which of the two heights the game actually uses was not checked.
+
 - **Locating it:** the **Eye of Desert** (`cataclysm:desert_eye`) is the mod's dungeon eye for the pyramid. Right-click it and it searches for the `cataclysm:eye_of_desert_located` structure tag (only `cataclysm:cursed_pyramid`) within 100 chunks and throws an eye toward it; the item then has a 60-tick (3-second) cooldown.
 - **Eye of Desert recipe** (`data/cataclysm/recipes/desert_eye.json`), shaped:
 

@@ -54,11 +54,14 @@ Notes still marked `pack_version: 0.0.53.2` were verified against that release. 
 | [[Flowline]] | Knozyy's pipes — [[Item Pipe]], [[Fluid Pipe]], [[Energy Pipe]], [[Chemical Pipe]] and [[Universal Pipe]] — and which upgrades each takes |
 | [[Tips]] | Short practical answers, starting with the apothecary's water supply |
 | [[Sanguine Neural Networks]] | The one-block Blood Magic × HNN machine: a data model and FE in, LP into a linked altar out |
+| [[Hostile Neural Networks]] | The kill simulator: its two blocks, prediction items, and every mob that loads a data model with its prediction and fabricator drops |
+| [[LP per interval]] | Every mob with a Sanguine blood recipe, ranked least to most LP per sacrificer interval, with its HNN model data |
 | [[Mutant Monsters]] | Mutant Creeper drops, the Creeper Minion Egg, minions and the tracker |
 | [[Mystical Agriculture]] | The crop mod — where the Mystical Flower crop can be planted |
 | [[NPCs]] | Mobs, split into [[Hostile mobs]] and [[Neutral mobs]] — notes for [[Ancient Remnant]] and [[Enderman]] |
 | [[Mob spawners]] | Quick mob spawners and drop farms: Apotheosis spawner upgrades, Insane AE2 Addons' digital Mob Farm, and the no-mob simulators |
 | [[Gateways]] | Every Gateways to Eternity gate — the mob spawns of each gate wave by wave, with modifiers, timers and rewards; 43 registered gates plus 4 that do not load |
+| [[Bosses]] | Every boss-bar fight, grouped by world: how to spawn or awaken each boss and its reward — 30 bosses, the Cataclysm locator eyes, the Void Lords weapon chain and a mini-boss table |
 | [[Apotheosis]] | The Apotheosis overhaul for enchanting: [[Enchanting progression]] (the five stats, the shelf ladder to level 100, Infusion Enchanting, utility blocks) and [[Enchantment Library]] |
 | [[Experience farms]] | Where XP comes from and how to farm it: mob-farm collection, Insane AE2 Addons and Woot shards, the Mystical Agriculture Experience crop and Essenceforge, bottles, storage and sinks |
 | [[Actually Additions]] | Actually Subtractions (Actually Additions backport): [[Getting Started]], [[In-game Manual]], [[Crystals and Lenses]], [[Empowerer]], [[Power Generation and Oil]], [[Machines and Automation]], [[Laser Relays]], [[Phantomfaces]], [[Tools and Gear]], [[Crops and Food]], [[Project Infinity Changes]] |
@@ -169,6 +172,7 @@ NPCs/
 ├── NPCs.md
 ├── Mob spawners.md
 ├── Gateways.md
+├── Bosses.md
 ├── Hostile mobs/
 │   ├── Hostile mobs.md
 │   └── Ancient Remnant.md
@@ -202,13 +206,15 @@ Editing rules.md
 Experience farms.md
 Foods.md
 Honeycomb.md
+Hostile Neural Networks.md
+LP per interval.md
 Mystical Agriculture.md
 Mutant Monsters.md
 Sanguine Neural Networks.md
 Tips.md
 ```
 
-`Sanguine Neural Networks.md`, `Crafting Core.md`, `Mutant Monsters.md` and `Mystical Agriculture.md` have no folder: one is a single block and a single item, one is the Crafting Core block from Extended Crafting, one is a mob-and-item mod and the last is a mod page started with one system, so none earns a tree. `Armor and weapon upgrades.md` is a cross-mod reference and has no folder either. `Honeycomb.md` is a single-item guide and has no folder either.
+`Sanguine Neural Networks.md`, `Crafting Core.md`, `Mutant Monsters.md` and `Mystical Agriculture.md` have no folder: one is a single block and a single item, one is the Crafting Core block from Extended Crafting, one is a mob-and-item mod and the last is a mod page started with one system, so none earns a tree. `Armor and weapon upgrades.md` is a cross-mod reference and has no folder either. `Honeycomb.md` is a single-item guide and has no folder either. `Hostile Neural Networks.md` and `LP per interval.md` are cross-mod mob references and have no folder either.
 
 Each block gets its own note, filed in the world folder where you get it.
 
@@ -250,11 +256,14 @@ Each block gets its own note, filed in the world folder where you get it.
 | Flowline | 1 index, 5 pipe notes | Written |
 | Tips | 1 page | Started |
 | Sanguine Neural Networks | 1 block, 1 item, 2 recipe types | Written |
+| Hostile Neural Networks | 1 reference, 65 loaded data models (13 not loaded) | Written |
+| LP per interval | 1 reference, 63 ranked mobs | Written |
 | Mutant Monsters | 1 mod page | Written |
 | Mystical Agriculture | 1 mod page | Started |
 | NPCs | 2 sub-sections, 2 mobs | Started |
 | Mob spawners | 1 guide | Written |
 | Gateways | 1 reference, 43 registered gates + 4 unloaded | Written |
+| Bosses | 1 reference, 30 boss-bar fights + 17 mini-boss rows | Written |
 | Honeycomb | 1 reference | Written |
 | Apotheosis (enchanting) | 1 mod page, 1 guide, 1 block | Started |
 | Experience farms | 1 guide | Written |

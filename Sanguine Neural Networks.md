@@ -159,6 +159,8 @@ When `extrahnn` is installed and `extra_hnn_models_enabled` is on (both true her
 
 ## Related
 
+- [[Hostile Neural Networks]] — the mod whose Data Models feed the Virtual Sacrificer
+- [[LP per interval]] — every mob with a blood recipe, ranked least to most LP per operation
 - [[Blood Magic]] — the altar the machine fills
 - [[Generating blood]] — the other LP sources, for comparison
 - [[Soul network]] — where the LP ends up
