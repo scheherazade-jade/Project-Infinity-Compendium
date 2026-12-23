@@ -5,7 +5,7 @@ mod: Apotheosis
 mod_version: 1.20.1-7.4.8
 pack: Project Infinity 0.1
 pack_version: 0.0.53.3
-verified: 2026-12-22
+verified: 2026-12-23
 tags:
   - mod/apotheosis
   - enchanting
@@ -32,6 +32,13 @@ The **base power** is the level you spend enchanting; the **final power** is the
 
 > [!info] Sourced — stats, base values and formulas
 > Jar guide entries under `assets/apotheosis/patchouli_books/apoth_chronicle/en_us/entries/enchanting/table/`: `stats.json` (Eterna +2 levels per point; Quanta range `1 − Quanta` to `1 + Quanta`; Arcana 25% / 75% guarantees; Min Power `1 − (1 − R) × Quanta`; Clues), `power.json` (base power → final power), `infusion.json`, `info.json`, `seed.json`. Source: [`EnchantingStatRegistry.java`](https://github.com/Shadows-of-Fire/Apotheosis/blob/1.20/src/main/java/dev/shadowsoffire/apotheosis/ench/table/EnchantingStatRegistry.java) (`1F of Eterna = 2 Levels`, `1F == 1%` of Quanta and Arcana, `maxEterna` is the highest Eterna a block type may contribute, absolute max Eterna 50), [`ApothEnchantmentMenu.java`](https://github.com/Shadows-of-Fire/Apotheosis/blob/1.20/src/main/java/dev/shadowsoffire/apotheosis/ench/table/ApothEnchantmentMenu.java) (`TableStats.Builder`: base Quanta +15, base Arcana = enchantability / 2, base clue 1; Eterna caps are applied smallest cap first, each type adding until `min(cap, total + type contribution)`), and [`RealEnchantmentHelper.java`](https://github.com/Shadows-of-Fire/Apotheosis/blob/1.20/src/main/java/dev/shadowsoffire/apotheosis/ench/table/RealEnchantmentHelper.java) (table level = `round(eterna × 2)`; guaranteed 2nd / 3rd enchantment at Arcana ≥25 / ≥75).
+
+## Lapis cost
+
+Enchanting at the Apotheosis Enchantment Table requires **lapis lazuli** in the table's lapis slot, on top of the experience cost: **1 lapis for the first slot, 2 for the second and 3 for the third** (`slot + 1`). **Infusion Enchanting** uses only the third slot, so every infusion costs **3 lapis**. The lapis slot accepts the `forge:enchanting_fuels` tag. In creative mode the lapis is not consumed.
+
+> [!info] Sourced — lapis cost
+> [`ApothEnchantmentMenu.java`](https://github.com/Shadows-of-Fire/Apotheosis/blob/1.20/src/main/java/dev/shadowsoffire/apotheosis/ench/table/ApothEnchantmentMenu.java): `int cost = slot + 1;`; `clickMenuButton` refuses the enchantment unless the lapis slot holds at least `cost` lapis (`(lapis.isEmpty() || lapis.getCount() < cost) && !player.getAbilities().instabuild`) and shrinks the stack by `cost` after a successful enchant, skipped in creative; the lapis slot's `mayPlace` checks `Tags.Items.ENCHANTING_FUELS`. Infusion runs through the same handler on the third slot (`slot = 2`), so it costs 3 lapis.
 
 ## The shelf ladder
 
