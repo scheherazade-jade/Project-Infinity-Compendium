@@ -25,6 +25,7 @@ Each mob gets its own note in the matching folder, with its stats and drops and 
 | Mob | Sub-section | Note |
 |---|---|---|
 | **Enderman** | Neutral | [[Enderman]] |
+| **Ancient Remnant** | Hostile | [[Ancient Remnant]] |
 
 ## Related
 

@@ -46,6 +46,7 @@ Notes still marked `pack_version: 0.0.53.2` were verified against that release. 
 | [[Mechanical Apothecary]] | The automated apothecary: water, a seed, 16 ingredient slots, no mana |
 | [[Masterful Machinery]] | Multiblock machines, their [[Structures]], and the [[Methods]] they run |
 | [[Ancient Factory]] | L_Ender's Cataclysm's underground factory: its six room pieces, the bell-and-minecart puzzle, and the hidden loot room the puzzle opens |
+| [[Ancient Remnant]] | L_Ender's Cataclysm's boss of the Cursed Pyramid: stats, the Necklace of the Desert, its attacks and strats |
 | [[Crafting Core]] | Extended Crafting's Combination Crafting: the Core, pedestals, FE and pack uses |
 | [[Mekanism]] | The Electric Pump and the pack's infinite-water setup |
 | [[Porcelain Crucible]] | Ex Deorum's lava crucible: the nine heat sources in this pack, heat values and melting times |
@@ -55,7 +56,7 @@ Notes still marked `pack_version: 0.0.53.2` were verified against that release. 
 | [[Sanguine Neural Networks]] | The one-block Blood Magic × HNN machine: a data model and FE in, LP into a linked altar out |
 | [[Mutant Monsters]] | Mutant Creeper drops, the Creeper Minion Egg, minions and the tracker |
 | [[Mystical Agriculture]] | The crop mod — where the Mystical Flower crop can be planted |
-| [[NPCs]] | Mobs, split into [[Hostile mobs]] and [[Neutral mobs]] — starting with [[Enderman]] |
+| [[NPCs]] | Mobs, split into [[Hostile mobs]] and [[Neutral mobs]] — notes for [[Ancient Remnant]] and [[Enderman]] |
 | [[Mob spawners]] | Quick mob spawners and drop farms: Apotheosis spawner upgrades, Insane AE2 Addons' digital Mob Farm, and the no-mob simulators |
 | [[Gateways]] | Every Gateways to Eternity gate — the mob spawns of each gate wave by wave, with modifiers, timers and rewards; 43 registered gates plus 4 that do not load |
 | [[Apotheosis]] | The Apotheosis overhaul for enchanting: [[Enchanting progression]] (the five stats, the shelf ladder to level 100, Infusion Enchanting, utility blocks) and [[Enchantment Library]] |
@@ -169,7 +170,8 @@ NPCs/
 ├── Mob spawners.md
 ├── Gateways.md
 ├── Hostile mobs/
-│   └── Hostile mobs.md
+│   ├── Hostile mobs.md
+│   └── Ancient Remnant.md
 └── Neutral mobs/
     ├── Neutral mobs.md
     └── Enderman.md
@@ -250,7 +252,7 @@ Each block gets its own note, filed in the world folder where you get it.
 | Sanguine Neural Networks | 1 block, 1 item, 2 recipe types | Written |
 | Mutant Monsters | 1 mod page | Written |
 | Mystical Agriculture | 1 mod page | Started |
-| NPCs | 2 sub-sections, 1 mob | Started |
+| NPCs | 2 sub-sections, 2 mobs | Started |
 | Mob spawners | 1 guide | Written |
 | Gateways | 1 reference, 43 registered gates + 4 unloaded | Written |
 | Honeycomb | 1 reference | Written |
@@ -263,4 +265,5 @@ Each block gets its own note, filed in the world folder where you get it.
 | Actually Additions (Actually Subtractions) | 1 mod page, 1 guide, 10 reference notes | Written |
 | Armor and weapon upgrades | 1 reference | Written |
 | Ancient Factory (L_Ender's Cataclysm) | 1 structure | Written |
+| Ancient Remnant (L_Ender's Cataclysm) | 1 boss | Written |
 | Everything else | 0 | Not started |

@@ -13,7 +13,11 @@ tags:
 
 Mobs that attack you on sight, without being provoked. This is one half of [[NPCs]]; the other is [[Neutral mobs]].
 
-No hostile mob has its own note yet. Mutant versions of the vanilla mobs are covered on [[Mutant Monsters]] until they get entries here.
+| Mob | Threat | Note |
+|---|---|---|
+| **Ancient Remnant** | L_Ender's Cataclysm boss in the Cursed Pyramid; sleeps until awakened with a Necklace of the Desert | [[Ancient Remnant]] |
+
+Mutant versions of the vanilla mobs are covered on [[Mutant Monsters]] until they get entries here.
 
 ## Related
 
