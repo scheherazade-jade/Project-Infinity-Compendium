@@ -1,0 +1,35 @@
+---
+type: index
+title: NPCs
+pack: Project Infinity 0.1
+pack_version: 0.0.53.3
+verified: 2026-12-17
+tags:
+  - mobs
+  - index
+---
+
+# NPCs
+
+Mobs in Project Infinity 0.1, filed by how they treat you when you first meet them:
+
+| Sub-section | What goes here |
+|---|---|
+| [[Hostile mobs]] | Mobs that attack on sight |
+| [[Neutral mobs]] | Mobs that ignore you until provoked |
+
+Each mob gets its own note in the matching folder, with its stats and drops and a **Strats** section — the concrete ways to stop, trap or kill it. Pack-specific routes to its drops (Botania, Blood Magic, Hostile Neural Networks and the rest) live in the mob's note.
+
+## Entries
+
+| Mob | Sub-section | Note |
+|---|---|---|
+| **Enderman** | Neutral | [[Enderman]] |
+
+## Related
+
+- [[Mob spawners]] — how to build fast mob spawners and no-mob drop routes
+- [[Home]] — the vault index and house style
+- [[Sources]] — where the claims in these notes come from
+
+Back to [[Home]].

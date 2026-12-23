@@ -1,0 +1,8 @@
+# Obsidian's per-vault settings and cache
+.obsidian/
+.trash/
+
+# OS and editor leftovers
+.DS_Store
+Thumbs.db
+*.tmp

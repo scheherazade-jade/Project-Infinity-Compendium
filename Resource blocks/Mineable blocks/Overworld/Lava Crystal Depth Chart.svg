@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="600" viewBox="0 0 980 600">
+  <defs>
+    <style>
+      .title { font-family: "Segoe UI", Arial, sans-serif; font-size: 20px; font-weight: 700; fill: #202020; }
+      .sub   { font-family: "Segoe UI", Arial, sans-serif; font-size: 12px; fill: #666666; }
+      .axis  { font-family: "Segoe UI", Arial, sans-serif; font-size: 12px; fill: #444444; }
+      .bar   { font-family: "Segoe UI", Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #ffffff; }
+      .small { font-family: "Segoe UI", Arial, sans-serif; font-size: 12px; fill: #f4f4f4; }
+      .note  { font-family: "Segoe UI", Arial, sans-serif; font-size: 12px; fill: #555555; }
+      .warn  { font-family: "Segoe UI", Arial, sans-serif; font-size: 11px; fill: #b03a2e; }
+      .grid  { stroke: #e9e9e9; stroke-width: 1; }
+      .tick  { stroke: #999999; stroke-width: 1; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="980" height="600" rx="12" fill="#fcfcfc" stroke="#d0d0d0"/>
+
+  <text class="title" x="24" y="36">Lava Crystal Ore — where it generates</text>
+  <text class="sub" x="24" y="58">Project Infinity 0.1 · ArmorPlus 1.20.1-20.2.3 · Overworld and Mining Dimension use the same bands</text>
+
+  <!-- chart frame -->
+  <rect x="170" y="100" width="620" height="400" fill="#ffffff" stroke="#dddddd"/>
+
+  <!-- horizontal grid + y labels -->
+  <line class="grid" x1="170" y1="100"  x2="790" y2="100"/>
+  <line class="grid" x1="170" y1="183.3" x2="790" y2="183.3"/>
+  <line class="grid" x1="170" y1="266.7" x2="790" y2="266.7"/>
+  <line class="grid" x1="170" y1="308.3" x2="790" y2="308.3"/>
+  <line class="grid" x1="170" y1="350"   x2="790" y2="350"/>
+  <line class="grid" x1="170" y1="433.3" x2="790" y2="433.3"/>
+  <line class="grid" x1="170" y1="500"   x2="790" y2="500"/>
+
+  <line class="tick" x1="164" y1="100"  x2="170" y2="100"/>
+  <line class="tick" x1="164" y1="308.3" x2="170" y2="308.3"/>
+  <line class="tick" x1="164" y1="433.3" x2="170" y2="433.3"/>
+  <line class="tick" x1="164" y1="500"  x2="170" y2="500"/>
+
+  <text class="axis" x="156" y="104"  text-anchor="end">Y 320</text>
+  <text class="axis" x="156" y="312"  text-anchor="end">Y 120</text>
+  <text class="axis" x="156" y="437"  text-anchor="end">Y 0</text>
+  <text class="axis" x="156" y="504"  text-anchor="end">Y −64</text>
+
+  <!-- bars -->
+  <rect x="200" y="100" width="120" height="400" rx="4" fill="#e07b39"/>
+  <rect x="420" y="308.3" width="120" height="191.7" rx="4" fill="#8d949b"/>
+  <rect x="640" y="100" width="120" height="400" rx="4" fill="#5e4b8b"/>
+
+  <text class="bar" x="260" y="128" text-anchor="middle">Base</text>
+  <text class="small" x="260" y="146" text-anchor="middle">15 / chunk</text>
+  <text class="small" x="260" y="164" text-anchor="middle">full column</text>
+
+  <text class="bar" x="480" y="336" text-anchor="middle">Stone</text>
+  <text class="small" x="480" y="354" text-anchor="middle">25 / chunk</text>
+  <text class="small" x="480" y="372" text-anchor="middle">Y −64 to 120</text>
+
+  <text class="bar" x="700" y="128" text-anchor="middle">Obsidian</text>
+  <text class="small" x="700" y="146" text-anchor="middle">20 / chunk</text>
+  <text class="small" x="700" y="164" text-anchor="middle">full column</text>
+
+  <!-- stale guide band -->
+  <rect x="190" y="412.5" width="590" height="20.8" fill="#c0392b" fill-opacity="0.08" stroke="#b03a2e" stroke-dasharray="6 4"/>
+  <text class="warn" x="796" y="415">In-game guide:</text>
+  <text class="warn" x="796" y="430">Y 0–4 / 6–10 / 12–20</text>
+  <text class="warn" x="796" y="445">(stale — does not match</text>
+  <text class="warn" x="796" y="459">the worldgen files)</text>
+
+  <!-- notes -->
+  <text class="note" x="24" y="532">Base and Obsidian cover the whole column. Stone stops at Y 120; above that, only Base and Obsidian appear.</text>
+  <text class="note" x="24" y="550">Counts are placement attempts per chunk before air discard: Base 15, Stone 25, Obsidian 20.</text>
+  <text class="note" x="24" y="568">Sources: ArmorPlus worldgen placed-feature JSON; pack config/jamd/mining.json; JAMD dimension height (−64, 384).</text>
+  <text class="note" x="24" y="586">The “Base” variant is the one the mod’s guide calls “Compressed” (my inference from the ids).</text>
+</svg>
