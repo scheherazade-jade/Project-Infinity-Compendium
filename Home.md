@@ -78,6 +78,7 @@ Resource blocks/
     ├── The End/
     ├── Hunting Dimension/
     ├── Mining Dimension/
+    ├── The Other/
     ├── Twilight Forest/
     └── The Outer End/
 

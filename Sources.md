@@ -918,8 +918,23 @@ Specific files read for **[[Hostile Neural Networks]]** and **[[LP per interval]
 - Pack: `kubejs/data/hostilenetworks/data_models/**` (40 files), including the 10 `twilightforest` overrides carrying an `artifacts` condition; `kubejs/server_scripts/mods_recipes/sanguine_networks/add_blood.js` (four tiers, 63 entities); `kubejs/server_scripts/kubejs_materials.js` (Chaos Guardian prediction → `kubejs:chaos_guardian_prediction`); `config/hostilenetworks.cfg`; `config/sanguine_networks-common.toml`.
 - 0.0.53.3 instance: `mods/` directory and `logs/latest.log` mod list, plus its 23 Dec 2026 12:55:04 log lines `Registered 65 data_models.` and `Registered 5 model_tiers.` (which confirms the condition-based 65 count); 1.20.1 client `en_us.json` and installed mod jars' `assets/*/lang/en_us.json` for mob and item display names.
 
+## Allthemodium — The Other
+
+| Source | Link | Supports | Trust |
+|---|---|---|---|
+| `allthemodium-1.20.1-47.1.25-2.5.8.jar` (local 0.0.53.3 Prism instance) | Local Prism instance | `META-INF/mods.toml` (mod id `allthemodium`, version 2.5.8); `assets/allthemodium/patchouli_books/allthemodium_book/en_us/entries/dimensions/{otherdim,teleport_pad,miningdim}.json`; `assets/allthemodium/lang/en_us.json` (`teleport.pad`, `how.to.teleport`); `com/thevortex/allthemodium/blocks/TeleportPad.class` and `com/thevortex/allthemodium/reference/TweakProxy.class` (decompiled with `javap`); `data/allthemodium/dimension/the_other.json` and `dimension_type/the_other.json`; `data/allthemodium/recipes/{teleport_pad,allthemodium_nugget_from_ingot}.json`; `data/allthemodium/loot_tables/blocks/{allthemodium_ore,other_vibranium_ore}.json`; `data/allthemodium/forge/biome_modifier/allthemodium/{allthemodium,dim_ores/ore_allthemodium,the_other/{allthemodium,vibranium}}.json`; `data/allthemodium/tags/worldgen/biome/{other_biomes,mining_features/other_features}.json` | Primary mod jar, read directly 23 Dec 2026. |
+| Local 0.0.53.3 Prism instance: pack files | Local Prism instance | `kubejs/server_scripts/recipe_change/remove_recipes.js` (line 241, `removeRecipebyOutput` entry `allthemodium:teleport_pad`); `kubejs/server_scripts/mods_recipes/allthemodium/allthemodium_and_alloys.js` (lines 14–24, KubeJS 3×3 Teleport Pad recipe); `kubejs/server_scripts/functions.js` (`create3x3`); `config/ftbquests/quests/chapters/allthemodium.snbt` (quest `4E22DBF17286B3F4` Teleport Pad task and quest `1C014E4F1DE73C03` rewards); `kubejs/assets/ftbquestlocalizer/lang/en_us.json` (`ftbquests.chapter.allthemodium.quest25.description1–3`); `mods/` folder (no `allthetweaks` jar) | Primary pack files, read directly 23 Dec 2026. |
+| `L_Enders_Cataclysm-3.31.jar` and `Cyclic-1.20.1-1.13.7.jar` (local 0.0.53.3 Prism instance) | Local Prism instance | `data/cataclysm/recipes/abyss_eye.json` (Eye of Abyss recipe); `data/cyclic/recipes/netherite_pressure_plate.json` (Netherite Pressure Plate recipe); `assets/cyclic/lang/en_us.json` item names | Primary mod jars, read directly 23 Dec 2026. |
+
+Specific files read for **[[The Other]]**:
+
+- Allthemodium jar: the files listed in the first row; `TeleportPad` and `TweakProxy` bytecode read with `javap -p -c`.
+- Pack: the files listed in the second row; `kubejs/data/cataclysm/recipes/` contains only a stonecutting recipe (no `abyss_eye` override).
+- Cataclysm and Cyclic jars: the two recipe JSONs listed in the third row.
+
 ## Not yet checked
 
+- The Other in a running world — the Teleport Pad destination switch, the auto-placed arrival pad and the 20-tick cooldown come from decompiled Allthemodium bytecode, and the pad recipe from KubeJS files; no pad was crafted or used in game.
 - The CurseForge project page itself (blocked by Cloudflare during this session).
 - Anything read from a running copy of the pack — none of these figures were verified in game yet.
 - The Mechanical Apothecary in a running world — tank, GUI, timing and the AE2 water note come from code and pack files, not measurements.
