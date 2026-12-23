@@ -55,6 +55,7 @@ Notes still marked `pack_version: 0.0.53.2` were verified against that release. 
 | [[Mystical Agriculture]] | The crop mod — where the Mystical Flower crop can be planted |
 | [[NPCs]] | Mobs, split into [[Hostile mobs]] and [[Neutral mobs]] — starting with [[Enderman]] |
 | [[Mob spawners]] | Quick mob spawners and drop farms: Apotheosis spawner upgrades, Insane AE2 Addons' digital Mob Farm, and the no-mob simulators |
+| [[Gateways]] | Every Gateways to Eternity gate — the mob spawns of each gate wave by wave, with modifiers, timers and rewards; 43 registered gates plus 4 that do not load |
 | [[Apotheosis]] | The Apotheosis overhaul for enchanting: [[Enchanting progression]] (the five stats, the shelf ladder to level 100, Infusion Enchanting, utility blocks) and [[Enchantment Library]] |
 | [[Experience farms]] | Where XP comes from and how to farm it: mob-farm collection, Insane AE2 Addons and Woot shards, the Mystical Agriculture Experience crop and Essenceforge, bottles, storage and sinks |
 | [[Actually Additions]] | Actually Subtractions (Actually Additions backport): [[Getting Started]], [[In-game Manual]], [[Crystals and Lenses]], [[Empowerer]], [[Power Generation and Oil]], [[Machines and Automation]], [[Laser Relays]], [[Phantomfaces]], [[Tools and Gear]], [[Crops and Food]], [[Project Infinity Changes]] |
@@ -161,6 +162,7 @@ Light producing blocks/
 NPCs/
 ├── NPCs.md
 ├── Mob spawners.md
+├── Gateways.md
 ├── Hostile mobs/
 │   └── Hostile mobs.md
 └── Neutral mobs/
@@ -244,6 +246,7 @@ Each block gets its own note, filed in the world folder where you get it.
 | Mystical Agriculture | 1 mod page | Started |
 | NPCs | 2 sub-sections, 1 mob | Started |
 | Mob spawners | 1 guide | Written |
+| Gateways | 1 reference, 43 registered gates + 4 unloaded | Written |
 | Apotheosis (enchanting) | 1 mod page, 1 guide, 1 block | Started |
 | Experience farms | 1 guide | Written |
 | Crafting Core (Extended Crafting) | 1 block | Written |

@@ -821,6 +821,18 @@ Specific files read for **[[Apotheosis]]**, **[[Enchanting progression]]** and *
 | Minecraft Wiki — Smithing | <https://minecraft.wiki/w/Smithing> | Smithing upgrades retain enchantments, trims, name, prior-work penalty and durability points lost | Community wiki, accessed 22 Dec 2026 |
 | Vault notes | [[Apotheosis]], [[Enchanting progression]], [[Blood Magic]], [[Rituals]], [[Sentient tools]], [[Tools and Gear]] | Module switches, Infusion Enchanting, Living Armour and Sentient tool mechanics, Actually Additions AIOT and goggles | Internal cross-references |
 
+## Gateways
+
+| Source | Link | Supports | Trust |
+|---|---|---|---|
+| Project Infinity 0.1 0.0.53.3 pack files (local Prism instance) | Local Prism instance | `kubejs/data/gateways/gateways/*.json` (34 gate files); `kubejs/assets/gateways/lang/en_us.json`; `logs/latest.log` line "Registered 43 gateways." | Primary pack files and client log, read directly 23 Dec 2026. |
+| Local 0.0.53.3 Prism instance mods | Local Prism instance | `GatewaysToEternity-1.20.1-4.2.6.jar`: `data/gateways/gateways/*.json` (7), `data/gateways/gear_sets/*.json`, `assets/gateways/lang/en_us.json`, classes `NormalGateway`, `GateRules`, `Wave`, `WaveEntity$StandardWaveEntity`, `WaveModifier$AttributeModifier`, `EndlessGateway`; `gatewaysmg1.20.1-1.1.1.jar` (More Gateways 1.1.1): 6 gate files, lang, `META-INF/mods.toml`; `Placebo-1.20.1-8.6.3.jar`: `DynamicRegistry.class`, `PlaceboCodecs.class`; `mods/` listing for absent mods | Shipped mod jars, read directly 23 Dec 2026. |
+
+Specific files read for **[[Gateways]]**:
+
+- Pack: `kubejs/data/gateways/gateways/*.json` (34 files — all waves, mobs, counts, modifiers, timers, rewards, rules, conditions, top-level `spawn_range`/`completion_xp`); `kubejs/assets/gateways/lang/en_us.json`; `logs/latest.log` (23 Dec 2026 12:55:04 — `Registered 43 gateways.`); `mods/` folder (no `alexsmobs`, `born_in_chaos_v1`, `deeperdarker` or `netherexp`).
+- Jars: `GatewaysToEternity-1.20.1-4.2.6.jar` (`data/gateways/gateways/*.json`, `data/gateways/gear_sets/*.json`, `assets/gateways/lang/en_us.json`, bytecode of `NormalGateway`, `GateRules`, `Wave`, `WaveEntity$StandardWaveEntity`, `WaveModifier$AttributeModifier`, `EndlessGateway`); `gatewaysmg1.20.1-1.1.1.jar` (`data/gateways/gateways/*.json`, `assets/gateways/lang/en_us.json`, `META-INF/mods.toml`); `Placebo-1.20.1-8.6.3.jar` (`DynamicRegistry.class`, `PlaceboCodecs.class`).
+
 ## Not yet checked
 
 - The CurseForge project page itself (blocked by Cloudflare during this session).
@@ -852,3 +864,4 @@ Specific files read for **[[Apotheosis]]**, **[[Enchanting progression]]** and *
 - Apotheosis enchanting in a running world — the stats, shelf caps, infusion requirements and Library point values come from the 7.4.8 jar/source and the 0.0.53.3 pack files, not from in-game measurements; the per-tier shelf counts (15 Hellshelves → 45, 5 extra Deepshelves on top → 70, and so on) are arithmetic on those constants.
 - Armor and weapon upgrades in a running world — the set list, recipe paths, smithing/NBT behaviour, scaling systems and "no upgrade" calls come from the 0.0.53.3 ForgeBase recipe dump, the mod jars/source and pack files, not from in-game testing.
 - Mana spending tools in a running world — the per-use costs, cooldowns, discount and proficiency effects, and the quest-65 Flugel Tiara discrepancy come from the Botania 1.20.1-456 source and the 0.0.53.3 pack files, not from in-game measurements; per-second figures are arithmetic on the tick constants.
+- Gateways in a running world — the 43 registrations, wave spawns, modifiers, timers, rewards and rules come from the gate JSONs, the Gateways to Eternity 4.2.6 and Placebo 8.6.3 jar bytecode and the client log's "Registered 43 gateways." line, not from opening a gate in game; the × multipliers for MULTIPLY_TOTAL values are arithmetic on the JSON deltas.

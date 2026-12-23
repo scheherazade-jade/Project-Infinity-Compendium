@@ -29,6 +29,7 @@ Each mob gets its own note in the matching folder, with its stats and drops and 
 ## Related
 
 - [[Mob spawners]] — how to build fast mob spawners and no-mob drop routes
+- [[Gateways]] — Gateways to Eternity gate waves: every gate's mob spawns, wave modifiers and rewards
 - [[Home]] — the vault index and house style
 - [[Sources]] — where the claims in these notes come from
 
