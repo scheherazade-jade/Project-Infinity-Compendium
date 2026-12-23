@@ -833,6 +833,24 @@ Specific files read for **[[Gateways]]**:
 - Pack: `kubejs/data/gateways/gateways/*.json` (34 files — all waves, mobs, counts, modifiers, timers, rewards, rules, conditions, top-level `spawn_range`/`completion_xp`); `kubejs/assets/gateways/lang/en_us.json`; `logs/latest.log` (23 Dec 2026 12:55:04 — `Registered 43 gateways.`); `mods/` folder (no `alexsmobs`, `born_in_chaos_v1`, `deeperdarker` or `netherexp`).
 - Jars: `GatewaysToEternity-1.20.1-4.2.6.jar` (`data/gateways/gateways/*.json`, `data/gateways/gear_sets/*.json`, `assets/gateways/lang/en_us.json`, bytecode of `NormalGateway`, `GateRules`, `Wave`, `WaveEntity$StandardWaveEntity`, `WaveModifier$AttributeModifier`, `EndlessGateway`); `gatewaysmg1.20.1-1.1.1.jar` (`data/gateways/gateways/*.json`, `assets/gateways/lang/en_us.json`, `META-INF/mods.toml`); `Placebo-1.20.1-8.6.3.jar` (`DynamicRegistry.class`, `PlaceboCodecs.class`).
 
+## Honeycomb
+
+| Source | Link | Supports | Trust |
+|---|---|---|---|
+| Minecraft Wiki — Beehive | <https://minecraft.wiki/w/Beehive> | 3 honeycomb from shears, honey level 0–5 and reset, dispenser harvest, campfire rule, comparator, beehive crafting | Community wiki, read 23 Dec 2026. |
+| Minecraft Wiki — Bee Nest | <https://minecraft.wiki/w/Bee_Nest> | Natural generation and biome chances, sapling post-generation, 3-bee limit, Silk Touch | Community wiki, read 23 Dec 2026. |
+| Minecraft Wiki — Bee | <https://minecraft.wiki/w/Bee> | Nectar conversion (~2 min), honey increments (1, 1% chance 2), 22-block range, breeding cooldown and baby growth | Community wiki, read 23 Dec 2026. |
+| Minecraft Wiki — Candle | <https://minecraft.wiki/w/Candle> | Vanilla candle recipe (String + Honeycomb), used in the Cyclic wax comparison | Community wiki, read 23 Dec 2026. |
+| Vanilla 1.20.1 client jar (`client-1.20.1-20230612.114412-srg.jar`) | Local Prism library | `BeehiveBlock` (shears branch: 3 honeycomb, reset to 0, durability), `BeehiveBlockEntity` (1 / 1% 2 increment, cap 5) | Official Mojang jar, read 23 Dec 2026. |
+| Local 0.0.53.3 Prism instance: pack files | Local instance | `config/mysticalagriculture-common.toml`; `kubejs/server_scripts/mods_recipes/mysticalagriculture/add_seeds_crafts.js`; `kubejs/server_scripts/mods_recipes/masterfull_machinery/essenceforge/essenceforge_recipes_tier4.js`; `config/ftbquests/quests/chapters/mystical_agriculture.snbt`; `config/ftbquests/quests/reward_tables/Tier2_Seed Bag.snbt`; `config/ProjectE/pregenerated_emc.json`, `config/ProjectE/custom_emc.json` | Primary pack files, read 23 Dec 2026. |
+| Local 0.0.53.3 Prism instance: mod jars | Local instance | `MysticalAgriculture-1.20.1-7.0.24.jar`, `Cyclic-1.20.1-1.13.7.jar`, `thermal_expansion-1.20.1-11.0.1.29.jar`, `NuclearCraft-1.20.1-1.2.40.jar`, `BloodMagic-1.18-1.20.1-3.3.8-50.jar`, `BotanyPots-Forge-1.20.1-13.0.0.jar`, `TheOuterEnd-1.0.13.jar` | Shipped mod jars, read directly 23 Dec 2026. |
+
+Specific files read for **[[Honeycomb]]**:
+
+- Pack: `config/mysticalagriculture-common.toml`; `kubejs/server_scripts/mods_recipes/mysticalagriculture/add_seeds_crafts.js`; `kubejs/server_scripts/mods_recipes/masterfull_machinery/essenceforge/essenceforge_recipes_tier4.js`; `config/ftbquests/quests/chapters/mystical_agriculture.snbt`; `config/ftbquests/quests/reward_tables/Tier2_Seed Bag.snbt`; `config/ProjectE/pregenerated_emc.json` and `custom_emc.json`.
+- Jars: `MysticalAgriculture-1.20.1-7.0.24.jar` (`ModCrops.class`, `MysticalCropBlock.class`, recipes `essence/minecraft/honeycomb.json`, `essence/minecraft/honey_bottle.json`, `honey_agglomeratio.json`, `seed/reprocessor/honey.json`); `Cyclic-1.20.1-1.13.7.jar` (`melter/wax_comb.json`, `melter/wax.json`, `melter/melt_candle.json`, `solidifier/honeycomb.json`, `solidifier/solidifier_honeyhive.json`, `crusher/redstone_wax.json`, `data/forge/tags/fluids/wax.json`); `thermal_expansion-1.20.1-11.0.1.29.jar` (`centrifuge_honeycomb.json`, `press_honeycomb_packing.json`, `press_honeycomb_unpacking.json`); `NuclearCraft-1.20.1-1.2.40.jar` (`extractor/thermal_honeycomb.json`); `BloodMagic-1.18-1.20.1-3.3.8-50.jar` (`chests/standard_dungeon/decent_alchemy.json`); `BotanyPots-Forge-1.20.1-13.0.0.jar` (`croparia/seed/honeycomb.json`); `TheOuterEnd-1.0.13.jar` (`azure_beehive.json`).
+- Vanilla jar: `BeehiveBlock`, `BeehiveBlockEntity`.
+
 ## Not yet checked
 
 - The CurseForge project page itself (blocked by Cloudflare during this session).
@@ -865,3 +883,4 @@ Specific files read for **[[Gateways]]**:
 - Armor and weapon upgrades in a running world — the set list, recipe paths, smithing/NBT behaviour, scaling systems and "no upgrade" calls come from the 0.0.53.3 ForgeBase recipe dump, the mod jars/source and pack files, not from in-game testing.
 - Mana spending tools in a running world — the per-use costs, cooldowns, discount and proficiency effects, and the quest-65 Flugel Tiara discrepancy come from the Botania 1.20.1-456 source and the 0.0.53.3 pack files, not from in-game measurements; per-second figures are arithmetic on the tick constants.
 - Gateways in a running world — the 43 registrations, wave spawns, modifiers, timers, rewards and rules come from the gate JSONs, the Gateways to Eternity 4.2.6 and Placebo 8.6.3 jar bytecode and the client log's "Registered 43 gateways." line, not from opening a gate in game; the × multipliers for MULTIPLY_TOTAL values are arithmetic on the JSON deltas.
+- Honeycomb in a running world — the bee nest generation, honey-level timings, sapling rule and recipes come from the Minecraft Wiki, the vanilla jar's bytecode and the pack/mod jars, not from playing; the Cyclic round-trip's in/out totals and RF figures are arithmetic on the recipe values; no bee farm, shearing harvest or Honey crop was run in game.

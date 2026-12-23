@@ -31,6 +31,7 @@ Notes still marked `pack_version: 0.0.53.2` were verified against that release. 
 | [[Mineable blocks]] | Every block you can mine, sorted by the world you find it in |
 | [[Blocks by colour]] | Every colour-named non-station block the pack shows in JEI, grouped into primary, secondary and tertiary colours (plus neutrals), each split into Lighter and Darker by measured texture lightness, by mod |
 | [[Foods]] | Every edible item in the pack, grouped by the hunger points it restores; disabled or removed foods excluded |
+| [[Honeycomb]] | How to get honeycombs in Project Infinity 0.1 — vanilla bees, the Mystical Agriculture Honey crop, ProjectE EMC and chest loot |
 | [[Blood Magic]] | The mod's systems, plus [[Rituals]] — all 32 with functions — [[Soul network]], [[Runes]], [[Generating blood]], [[Routing nodes]], [[Alchemy arrays]], [[Alchemical Reaction Chamber]], [[Divination sigil]], [[Demon Will crystals]], [[Tartaric gems]] and [[Sentient tools]] |
 | [[Inscription tools]] | Blood Magic's five Ritual Stone paints: Blood Altar recipes, the two Diviner crafts, hand-painting and durability |
 | [[Tau Fruit]] | Blood Magic's dungeon crop: the first fruit, the farm, and both varieties |
@@ -194,13 +195,14 @@ Crafting Core.md
 Editing rules.md
 Experience farms.md
 Foods.md
+Honeycomb.md
 Mystical Agriculture.md
 Mutant Monsters.md
 Sanguine Neural Networks.md
 Tips.md
 ```
 
-`Sanguine Neural Networks.md`, `Crafting Core.md`, `Mutant Monsters.md` and `Mystical Agriculture.md` have no folder: one is a single block and a single item, one is the Crafting Core block from Extended Crafting, one is a mob-and-item mod and the last is a mod page started with one system, so none earns a tree. `Armor and weapon upgrades.md` is a cross-mod reference and has no folder either.
+`Sanguine Neural Networks.md`, `Crafting Core.md`, `Mutant Monsters.md` and `Mystical Agriculture.md` have no folder: one is a single block and a single item, one is the Crafting Core block from Extended Crafting, one is a mob-and-item mod and the last is a mod page started with one system, so none earns a tree. `Armor and weapon upgrades.md` is a cross-mod reference and has no folder either. `Honeycomb.md` is a single-item guide and has no folder either.
 
 Each block gets its own note, filed in the world folder where you get it.
 
@@ -247,6 +249,7 @@ Each block gets its own note, filed in the world folder where you get it.
 | NPCs | 2 sub-sections, 1 mob | Started |
 | Mob spawners | 1 guide | Written |
 | Gateways | 1 reference, 43 registered gates + 4 unloaded | Written |
+| Honeycomb | 1 reference | Written |
 | Apotheosis (enchanting) | 1 mod page, 1 guide, 1 block | Started |
 | Experience farms | 1 guide | Written |
 | Crafting Core (Extended Crafting) | 1 block | Written |
