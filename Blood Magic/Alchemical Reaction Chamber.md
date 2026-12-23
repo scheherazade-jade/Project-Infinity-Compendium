@@ -4,8 +4,8 @@ title: Alchemical Reaction Chamber
 mod: Blood Magic
 mod_version: 3.3.8-50
 pack: Project Infinity 0.1
-pack_version: 0.0.53.2
-verified: 2026-12-12
+pack_version: 0.0.53.3
+verified: 2026-12-23
 tags:
   - mod/blood-magic
   - arc
@@ -153,6 +153,9 @@ Examples in this build: ore → 3 dust with cutting fluid; ore → 4 fragments w
 | [`ARCFurnaceRecipeCategory.java`](https://github.com/WayofTime/BloodMagic/blob/1.20.1/src/main/java/wayoftime/bloodmagic/compat/jei/arc/ARCFurnaceRecipeCategory.java) | The furnace category is vanilla smelting |
 | [`ItemLavaCrystal.java`](https://github.com/WayofTime/BloodMagic/blob/1.20.1/src/main/java/wayoftime/bloodmagic/common/item/ItemLavaCrystal.java) | 50 LP per smelt |
 | ForgeBase — [Blood Magic guide](https://forgebase.johnhalls.com/projectinfinity/mods/blood-magic) · [Alchemical Reaction Chamber](https://forgebase.johnhalls.com/projectinfinity/items/bloodmagic/alchemicalreactionchamber) | Pack recipes and changes |
+
+> [!info] Sourced
+> **Game files (0.0.53.3 instance, checked 2026-12-23):** `mods/BloodMagic-1.18-1.20.1-3.3.8-50.jar` holds 101 `data/bloodmagic/recipes/arc/` recipes and `TileAlchemicalReactionChamber`; the instance's `kubejs/data/bloodmagic/recipes/` contains only `altar/` and `meteor/` (no ARC recipe override); `kubejs/server_scripts/recipe_change/remove_recipes.js` line 604 lists `bloodmagic:arc/reversion/netherite_ingot` and line 698 lists `bloodmagic:arcfurnace`.
 
 ## Related
 

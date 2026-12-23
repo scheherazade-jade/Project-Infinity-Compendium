@@ -4,8 +4,8 @@ title: Soul network
 mod: Blood Magic
 mod_version: 3.3.8-50
 pack: Project Infinity 0.1
-pack_version: 0.0.53.2
-verified: 2026-12-12
+pack_version: 0.0.53.3
+verified: 2026-12-23
 tags:
   - mod/blood-magic
   - soul-network
@@ -177,6 +177,9 @@ Two things that do **not** show it: the Blood Orb tooltip (only "Stores raw Life
 | [`BloodAltar.java`](https://github.com/WayofTime/BloodMagic/blob/1.20.1/src/main/java/wayoftime/bloodmagic/altar/BloodAltar.java) | Orb absorption, fill rate, capacity and rune multipliers |
 | [`TileAlchemyTable.java`](https://github.com/WayofTime/BloodMagic/blob/1.20.1/src/main/java/wayoftime/bloodmagic/common/tile/TileAlchemyTable.java#L540-L612) | Orb in the side slot picks the network and recipe tier |
 | Pack `config/bloodmagic-common.toml` | `sacrificialDaggerConversion = 100`, `defaultSacrificeValue = 25`, per-entity values |
+
+> [!info] Sourced
+> **Game files (0.0.53.3 instance, checked 2026-12-23):** `config/bloodmagic-common.toml` confirms `sacrificialDaggerConversion = 100`, `defaultSacrificeValue = 25` and the entity list (`villager;100`, `slime;15`, `enderman;10`, the nine 100-value animals and `dummmmmmy:target_dummy;0`).
 
 ## Related
 

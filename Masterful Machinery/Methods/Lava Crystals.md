@@ -4,8 +4,8 @@ title: Lava Crystals
 machine: Mechanical Empowerer
 mod: Masterful Machinery
 pack: Project Infinity 0.1
-pack_version: 0.0.53.2
-verified: 2026-12-12
+pack_version: 0.0.53.3
+verified: 2026-12-23
 tags:
   - mod/masterful-machinery
   - resource/lava-crystal
@@ -68,6 +68,9 @@ Exact item ids:
 - One Tier 1 batch (64 crystals) equals roughly **19 base-variant ores** at Fortune III (≈3.3 crystals each). The Empowerer instead consumes 256 redstone items and 256 Fire Essence.
 - Mining is cheaper to start and needs no power; the Empowerer is better once redstone and Fire Essence are automated and you want crystals without leaving the base.
 - The detailed per-ore strategy is on [[Lava Crystal Ore#Efficient farming]].
+
+> [!info] Sourced
+> **Game files (0.0.53.3 instance, checked 2026-12-23):** `kubejs/server_scripts/mods_recipes/masterfull_machinery/mechanical_empowerer/mechanical_empowerer_recipes_tier1.js` line 407 `createRecipe21(...)` builds the Lava Crystal recipe with `.ticks(1)` (line 157), 64 of each redstone item, 256 Fire Essence, `armorplus:lava_crystal` ×64 and `EMPOWERED_ENERGY = 400000` (line 8); `..._tier2.js` line 398 `createRecipe22(...)` with `.ticks(1)` (line 159), 256 of each item, 1,024 Fire Essence and ×256 out, `EMPOWERED_ENERGY = 40000000` (line 7).
 
 ## Related
 

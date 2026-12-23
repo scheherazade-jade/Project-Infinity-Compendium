@@ -4,8 +4,8 @@ title: Producing Flowers
 mod: Botania
 mod_version: 1.20.1-456-FORGE
 pack: Project Infinity 0.1
-pack_version: 0.0.53.2
-verified: 2026-12-12
+pack_version: 0.0.53.3
+verified: 2026-12-23
 tags:
   - mod/botania
   - flowers
@@ -71,6 +71,9 @@ There are **29** of them in the shipped build, plus **chibi** variants of severa
 
 > [!info] Sourced
 > The list and every one-liner are the module's own `botania.tagline.*` strings in [`en_us.json`](https://github.com/VazkiiMods/Botania/blob/release-1.20.1-456/Xplat/src/main/resources/assets/botania/lang/en_us.json), matching the classes in [`common/block/flower/functional`](https://github.com/VazkiiMods/Botania/tree/release-1.20.1-456/Xplat/src/main/java/vazkii/botania/common/block/flower/functional) plus `PureDaisyBlockEntity` and `ManastarBlockEntity` in `common/block/flower`. The chibi variants are the `*_chibi` registrations; the Lexica's "Flower Shrinking" entry is `botania.tagline.FlowerShrinking` — *"Smaller flowers with a smaller range"*.
+
+> [!info] Sourced
+> **Game files (0.0.53.3 instance, checked 2026-12-23):** `mods/Botania-1.20.1-456-FORGE.jar` has 27 block entities under `common/block/flower/functional/` plus `PureDaisyBlockEntity` and `ManastarBlockEntity` (29 flowers) and ten `*_chibi` variants; the `botania.tagline.*` strings are in its `en_us.json`.
 
 ## Related
 

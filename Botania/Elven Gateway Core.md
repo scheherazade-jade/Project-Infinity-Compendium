@@ -4,8 +4,8 @@ title: Elven Gateway Core
 mod: Botania
 mod_version: 1.20.1-456-FORGE
 pack: Project Infinity 0.1
-pack_version: 0.0.53.2
-verified: 2026-12-12
+pack_version: 0.0.53.3
+verified: 2026-12-23
 tags:
   - mod/botania
   - alfheim
@@ -86,7 +86,13 @@ Typical trades are Dreamwood, Elementium, Pixie Dust, Dragonstone, Elf Quartz an
 - The pack ships **Botania 1.20.1-456-FORGE**.
 - The **Mana Pylon** recipe is marked as changed by the pack on ForgeBase; the shape is still the mod's (2 gold, 2 manasteel, 1 mana diamond), so check JEI for the exact tags in use.
 - The **Elven Gateway Core** and **Natura Pylon** recipes are the mod's own ([ForgeBase — Elven Gateway Core](https://forgebase.johnhalls.com/projectinfinity/items/botania/alfheim_portal), [Natura Pylon](https://forgebase.johnhalls.com/projectinfinity/items/botania/natura_pylon)).
-- Two Project Infinity quests ask for the Elven Gateway Core; the Botania chapter is 79 quests long, and Alfheim is its Tier 4 step.
+- Two Project Infinity quests ask for the Elven Gateway Core (`botania.snbt` and `endgame.snbt`); the Botania chapter has **80** quests in the 0.0.53.3 instance, and Alfheim is its Tier 4 step.
+
+> [!warning] Correction — 2026-12-23
+> This line previously said the Botania chapter is 79 quests long (ForgeBase's count). The instance's `config/ftbquests/quests/chapters/botania.snbt` has 80 top-level quests.
+
+> [!info] Sourced
+> **Game files (0.0.53.3 instance, checked 2026-12-23):** `mods/Botania-1.20.1-456-FORGE.jar` holds the `alfheim_portal`, `natura_pylon`, `mana_pylon`, `mana_pool`, `glimmering_livingwood_log` and `twig_wand` recipes and `AlfheimPortalBlockEntity`; no `kubejs` file in the instance touches the pylon or portal recipes; `config/ftbquests/quests/chapters/botania.snbt` and `endgame.snbt` each contain an `alfheim_portal` item task.
 
 ## Related
 

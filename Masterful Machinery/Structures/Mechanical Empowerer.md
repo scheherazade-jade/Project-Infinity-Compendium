@@ -6,8 +6,8 @@ mod_version: 3-1.20.1-0.1.36.9
 controller: mm:mechanical_empowerer_controller
 tiers: 2
 pack: Project Infinity 0.1
-pack_version: 0.0.53.2
-verified: 2026-12-12
+pack_version: 0.0.53.3
+verified: 2026-12-23
 tags:
   - mod/masterful-machinery
 ---
@@ -83,13 +83,20 @@ Tier 2 therefore needs **27 Dark Steel Blocks** instead of 28, plus one Gigantic
 ## Running it
 
 - **Inputs** go in the item input port; **outputs** leave by the item output port; **energy** enters the energy input port.
-- Each process runs for **1 tick**, so the machine's throughput is one batch per tick per parallel slot.
+- **Tier 1 processes mostly run for 4 ticks** (`const TICKS = 4`, line 5 of `mechanical_empowerer_recipes_tier1.js`); six recipes — the `createRecipe21` family, including the Lava Crystal batch — set `.ticks(1)` explicitly (line 157). **Every Tier 2 process runs for 1 tick** (`const TICKS = 1` in `..._tier2.js`). A one-tick recipe makes one batch per tick per parallel slot; a four-tick recipe one every four ticks.
+
+> [!warning] Correction — 2026-12-23
+> This page previously said every process runs for 1 tick. The 0.0.53.3 instance's `mechanical_empowerer_recipes_tier1.js` has `const TICKS = 4` (line 5) and only `createRecipe21` (line 157) hard-codes `.ticks(1)`; `..._tier2.js` has `const TICKS = 1`. The Lava Crystal recipe is one of the one-tick ones, so [[Lava Crystals]]' table is unaffected.
+
 - The controller's **Parallel** readout shows how many processes run at once; the same recipe only runs once at a time.
 - At **400,000 FE per operation** (Tier 1) or **40,000,000 FE** (Tier 2), this machine needs serious power. It is not an early-game build.
 - Ports have Auto I/O, so a chest, hopper or AE2 interface can feed and drain it directly.
 
 > [!info] Sourced
 > Process definitions in `mechanical_empowerer_recipes_tier1.js` / `_tier2.js`; controller behaviour from the [ForgeBase Masterful Machinery guide](https://forgebase.johnhalls.com/projectinfinity/mods/masterful-machinery).
+
+> [!info] Sourced
+> **Game files (0.0.53.3 instance, checked 2026-12-23):** `mechanical_empowerer_layout.js` (`mm:mechanical_empowerer_structure1` / `_structure2`, `portsAnywhere(true)`, layers and keys exactly as tabulated — including `kubejs:fake_mob_masher`, `kubejs:infinity_4_block` and `mm:gigantic_fluid_port_input`); controller recipe `create3x3(event, 'mm:mechanical_empowerer_controller', [...])` in `kubejs/server_scripts/mods_recipes/masterfull_machinery/ports_and_controllers.js` line 737.
 
 ## Related
 

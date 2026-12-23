@@ -4,8 +4,8 @@ title: Runes
 mod: Blood Magic
 mod_version: 3.3.8-50
 pack: Project Infinity 0.1
-pack_version: 0.0.53.2
-verified: 2026-12-20
+pack_version: 0.0.53.3
+verified: 2026-12-23
 tags:
   - mod/blood-magic
   - altar
@@ -259,6 +259,9 @@ The **Ritual Diviner** paints them: the base Diviner places Blank, Air, Earth, F
 | [`EnumRuneType.java`](https://github.com/WayofTime/BloodMagic/blob/1.20.1/src/main/java/wayoftime/bloodmagic/ritual/EnumRuneType.java) · [`ItemRitualDiviner.java`](https://github.com/WayofTime/BloodMagic/blob/1.20.1/src/main/java/wayoftime/bloodmagic/common/item/ItemRitualDiviner.java#L582-L600) | The seven ritual runes and what the Diviner can paint |
 | [0.0.53.2 pack zip](https://mediafilez.forgecdn.net/files/10205/787/Project-Infinity-0.1-0.0.53.2.zip) | Rune recycling, the quest requirements and rewards, the meteor uses |
 | [ForgeBase — Blood Magic guide](https://forgebase.johnhalls.com/projectinfinity/mods/blood-magic) · [recipe changes](https://forgebase.johnhalls.com/projectinfinity/tweaks/blood-magic) | Pack version 3.3.8-50 and the recipe-change list |
+
+> [!info] Sourced
+> **Game files (0.0.53.3 instance, checked 2026-12-23):** the recycling recipes match lines 2–12 of `kubejs/server_scripts/mods_recipes/blood_magic/add.js` (blank → blank slate, speed → 2 blank, sacrifice/self-sacrifice → reinforced, dislocation/capacity → infused, augmented capacity/acceleration/charging → demonic, orb → 2 blank runes); `config/ftbquests/quests/chapters/blood_magic.snbt` quest11 asks for 8 `bloodmagic:blankrune` and quest13 offers a choice of 20 across the ten base rune ids; `remove_recipes.js` does not mention `rune`.
 
 ## Related
 

@@ -10,8 +10,8 @@ block_ids:
   - botania:floating_rosa_arcana
 world: Overworld
 pack: Project Infinity 0.1
-pack_version: 0.0.53.2
-verified: 2026-12-12
+pack_version: 0.0.53.3
+verified: 2026-12-23
 tags:
   - mod/botania
   - generating-flower
@@ -99,6 +99,9 @@ No Alfheim materials. The Floating Rosa Arcana is the usual shapeless craft, and
 | [`SpecialFlowerBlockEntity.java`](https://github.com/VazkiiMods/Botania/blob/release-1.20.1-456/Xplat/src/main/java/vazkii/botania/api/block_entity/SpecialFlowerBlockEntity.java) | The Enchanted Soil double tick |
 | Project Infinity 0.0.53.2 pack zip | No recipe rewrite; EMC 16; no quest |
 | [Greenhouse config](https://forgebase.johnhalls.com/projectinfinity/mods/botanical-extra-machinery-reforged) | The 50-per-point machine comparison |
+
+> [!info] Sourced
+> **Game files (0.0.53.3 instance, checked 2026-12-23):** `mods/Botania-1.20.1-456-FORGE.jar` has `petal_apothecary/rosa_arcana.json`; `config/ProjectE/pregenerated_emc.json` gives `botania:rosa_arcana` 16; `config/botanicalextramachinery/server.json5` sets `Flowers.rosaArcana = 50`; no quest in `config/ftbquests/quests/chapters/` names `rosa_arcana`.
 
 ## Related
 

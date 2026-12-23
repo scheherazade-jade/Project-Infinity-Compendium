@@ -3,7 +3,8 @@ type: world
 title: Mining Dimension
 mod: Just Another Mining Dimension
 pack: Project Infinity 0.1
-pack_version: 0.0.53.2
+pack_version: 0.0.53.3
+verified: 2026-12-23
 tags:
   - world/mining-dimension
 ---
@@ -48,6 +49,6 @@ Practical reading:
 - The mod's in-game guide claims Y 0–4 / 6–10 / 12–20 for the three variants. Those numbers do not match the files that generate the ore, in the Mining Dimension or the Overworld. See [[Lava Crystal Ore]].
 
 > [!note] Sourced, but not tested in a world
-> JAMD's own `dimension_type/mining.json` sets `min_y: -64` and `height: 384`; its `MinecraftOreCompact`/`OresCodec` pass the config's modifiers to vanilla's `PlacementModifier` codec, so `above_bottom`/`below_top` resolve exactly as they do in the Overworld. The pack values are from `config/jamd/mining.json`, quoted in the [ForgeBase JAMD guide](https://forgebase.johnhalls.com/projectinfinity/mods/just-another-mining-dimension). The Y numbers above are calculated from those files, not observed in game.
+> JAMD's own `dimension_type/mining.json` sets `min_y: -64` and `height: 384`; its `MinecraftOreCompact`/`OresCodec` pass the config's modifiers to vanilla's `PlacementModifier` codec, so `above_bottom`/`below_top` resolve exactly as they do in the Overworld. The pack values are from `config/jamd/mining.json`, quoted in the [ForgeBase JAMD guide](https://forgebase.johnhalls.com/projectinfinity/mods/just-another-mining-dimension). The Y numbers above are calculated from those files, not observed in game. **Game files (0.0.53.3 instance, checked 2026-12-23):** `config/jamd/mining.json` lists all three `armorplus:ore_lava_crystal*` entries and `nether.json` / `end.json` list none; `mods/jamd-forge-3.4.2+mc1.20.1.jar` `data/jamd/dimension_type/mining.json` has `height: 384` (with `min_y: -64`).
 
 Back to [[Mineable blocks]] · [[Home]].

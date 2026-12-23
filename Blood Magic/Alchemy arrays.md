@@ -4,8 +4,8 @@ title: Alchemy arrays
 mod: Blood Magic
 mod_version: 3.3.8-50
 pack: Project Infinity 0.1
-pack_version: 0.0.53.2
-verified: 2026-12-12
+pack_version: 0.0.53.3
+verified: 2026-12-23
 tags:
   - mod/blood-magic
   - alchemy-arrays
@@ -107,6 +107,9 @@ The day and night arrays behave like slow one-shots: at tick 100 they stop dropp
 | [`BlockAlchemyArray.java`](https://github.com/WayofTime/BloodMagic/blob/1.20.1/src/main/java/wayoftime/bloodmagic/common/block/BlockAlchemyArray.java) · [`TileAlchemyArray.java`](https://github.com/WayofTime/BloodMagic/blob/1.20.1/src/main/java/wayoftime/bloodmagic/common/tile/TileAlchemyArray.java) | Base/catalyst slots, craft trigger, drops |
 | [`BloodMagicRecipeRegistrar.getAlchemyArray`](https://github.com/WayofTime/BloodMagic/blob/1.20.1/src/main/java/wayoftime/bloodmagic/impl/BloodMagicRecipeRegistrar.java) | Partial match that changes the design on the base item |
 | Pack `remove_recipes.js` | Updraft array removed |
+
+> [!info] Sourced
+> **Game files (0.0.53.3 instance, checked 2026-12-23):** `kubejs/server_scripts/recipe_change/remove_recipes.js` line 545 is `'bloodmagic:array/updraft'`; the jar still ships `data/bloodmagic/recipes/array/updraft.json`, and `remove_recipes.js` is the only file in the instance's `kubejs` tree that mentions `bloodmagic:array/`.
 
 ## Related
 

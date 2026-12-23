@@ -10,8 +10,8 @@ block_ids:
   - botania:floating_spectrolus
 world: Overworld
 pack: Project Infinity 0.1
-pack_version: 0.0.53.2
-verified: 2026-12-12
+pack_version: 0.0.53.3
+verified: 2026-12-23
 tags:
   - mod/botania
   - generating-flower
@@ -141,7 +141,10 @@ The **Floating Spectrolus** is the usual shapeless craft: any floating flower + 
 - **Recipe: the mod's own.** No KubeJS override touches the petal-apothecary recipe at 0.0.53.2.
 - **Floating ↔ normal both work.** The pack adds the reverse recipe for all **52** flowers in its list.
 - **ProjectE gives it an EMC of 16** (`overrides/config/ProjectE/pregenerated_emc.json`), which is far below what its ingredients are worth — on a ProjectE world it is easier to transmute one than to craft it. That is a pack quirk, not a mod value.
-- **No quest asks for it.** The Botania chapter's 79 quests do not include a Spectrolus task; the Lexica's own *Spectrolus Setup* challenge (feed it only from inside the system, 100% efficiency) is the only guidance the mod gives.
+- **No quest asks for it.** The Botania chapter's **80** quests in the 0.0.53.3 instance do not include a Spectrolus task (no `spectrolus` in `botania.snbt` or any other chapter); the Lexica's own *Spectrolus Setup* challenge (feed it only from inside the system, 100% efficiency) is the only guidance the mod gives.
+
+> [!warning] Correction — 2026-12-23
+> This line previously said "the Botania chapter's 79 quests", from ForgeBase's count. The instance's `config/ftbquests/quests/chapters/botania.snbt` has 80 top-level quests (80 quest `id` entries).
 
 ## Pitfalls
 
@@ -169,6 +172,9 @@ The **Floating Spectrolus** is the usual shapeless craft: any floating flower + 
 | [`petal_apothecary/spectrolus.json`](https://github.com/VazkiiMods/Botania/blob/release-1.20.1-456/Xplat/src/generated/resources/data/botania/recipes/petal_apothecary/spectrolus.json) · [`floating_spectrolus.json`](https://github.com/VazkiiMods/Botania/blob/release-1.20.1-456/Xplat/src/generated/resources/data/botania/recipes/floating_spectrolus.json) | The recipe |
 | Project Infinity 0.0.53.2 pack zip: `kubejs/server_scripts/mods_recipes/botania/reverse_floating.js`, `config/ProjectE/pregenerated_emc.json`, `config/ftbquests/quests/chapters/botania.snbt` | Pack-added reverse recipe, EMC 16, and that no quest covers it |
 | [ForgeBase — Spectrolus](https://forgebase.johnhalls.com/projectinfinity/items/botania/spectrolus) | Pack recipe dump at 0.0.53.2: the petal recipe is the mod's, the floating reverse is pack-added |
+
+> [!info] Sourced
+> **Game files (0.0.53.3 instance, checked 2026-12-23):** `mods/Botania-1.20.1-456-FORGE.jar` has `petal_apothecary/spectrolus.json` and `floating_spectrolus.json`; `config/ProjectE/pregenerated_emc.json` gives `botania:spectrolus` 16; `kubejs/server_scripts/mods_recipes/botania/reverse_floating.js` lists 52 flowers (including `spectrolus`); no quest in `config/ftbquests/quests/chapters/` names `spectrolus`.
 
 ## Related
 

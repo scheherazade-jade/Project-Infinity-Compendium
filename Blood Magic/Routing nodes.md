@@ -4,8 +4,8 @@ title: Routing nodes
 mod: Blood Magic
 mod_version: 3.3.8-50
 pack: Project Infinity 0.1
-pack_version: 0.0.53.2
-verified: 2026-12-12
+pack_version: 0.0.53.3
+verified: 2026-12-23
 tags:
   - mod/blood-magic
   - routing
@@ -88,6 +88,9 @@ Routing nodes are **item-only**. They will not fill the altar with LP, empty its
 | [`TileMasterRoutingNode.java`](https://github.com/WayofTime/BloodMagic/blob/1.20.1/src/main/java/wayoftime/bloodmagic/common/tile/routing/TileMasterRoutingNode.java) · [`TileInputRoutingNode.java`](https://github.com/WayofTime/BloodMagic/blob/1.20.1/src/main/java/wayoftime/bloodmagic/common/tile/routing/TileInputRoutingNode.java) | Transfer cap, input/output direction, filter requirement |
 | [`BloodAltar.java` L380-L398](https://github.com/WayofTime/BloodMagic/blob/1.20.1/src/main/java/wayoftime/bloodmagic/altar/BloodAltar.java#L380-L398) · [`TileAltar.java`](https://github.com/WayofTime/BloodMagic/blob/1.20.1/src/main/java/wayoftime/bloodmagic/common/tile/TileAltar.java) | The altar's one slot and the output replacing the input |
 | [Filter entries](https://github.com/WayofTime/BloodMagic/tree/1.20.1/src/main/resources/assets/bloodmagic/patchouli_books/guide/en_us/entries/demon_will/item_routing) | Standard, Mod, Tag, Composite and Enchantment filters |
+
+> [!info] Sourced
+> **Game files (0.0.53.3 instance, checked 2026-12-23):** `mods/BloodMagic-1.18-1.20.1-3.3.8-50.jar` carries the guide entries `demon_will/item_routing/{routing_nodes,node_router,upgrades,standard_item_filter,composite_item_filter,tag_item_filter,mod_item_filter,enchantments_item_filter,copying_filters,filter_parts}.json` that this note cites.
 
 ## Related
 

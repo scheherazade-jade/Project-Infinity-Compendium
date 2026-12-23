@@ -4,8 +4,8 @@ title: Demon Will crystals
 mod: Blood Magic
 mod_version: 3.3.8-50
 pack: Project Infinity 0.1
-pack_version: 0.0.53.2
-verified: 2026-12-12
+pack_version: 0.0.53.3
+verified: 2026-12-23
 tags:
   - mod/blood-magic
   - demon-will
@@ -227,6 +227,9 @@ The harvest ritual's ceiling is **48 crystals/minute** (one per 25 ticks), so on
 | [`RitualCrystalHarvest.java`](https://github.com/WayofTime/BloodMagic/blob/1.20.1/src/main/java/wayoftime/bloodmagic/ritual/types/RitualCrystalHarvest.java) | Range, cost, one-crystal limit |
 | [`RitualZephyr.java`](https://github.com/WayofTime/BloodMagic/blob/1.20.1/src/main/java/wayoftime/bloodmagic/ritual/types/RitualZephyr.java) | Range, chest, 1 LP per item |
 | [`RitualForsakenSoul.java`](https://github.com/WayofTime/BloodMagic/blob/1.20.1/src/main/java/wayoftime/bloodmagic/ritual/types/RitualForsakenSoul.java) | Catalyst application, zones, costs |
+
+> [!info] Sourced
+> **Game files (0.0.53.3 instance, checked 2026-12-23):** `mods/BloodMagic-1.18-1.20.1-3.3.8-50.jar` holds the five crystal items in its lang, the `soulforge/*_crystal_block.json` recipes and the `crystal_split`/`crystal_harvest`/`crystal_catalyst` guide entries; no `kubejs` file in the instance mentions demon crystals.
 
 ## Related
 

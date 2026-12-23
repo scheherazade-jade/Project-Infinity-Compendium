@@ -11,9 +11,9 @@ block_ids:
   - armorplus:ore_lava_crystal_obsidian
 world: Overworld
 pack: Project Infinity 0.1
-pack_version: 0.0.53.2
+pack_version: 0.0.53.3
 tool: Pickaxe
-verified: 2026-12-12
+verified: 2026-12-23
 tags:
   - resource-block
   - mineable-block
@@ -38,7 +38,7 @@ Three ore blocks share the on-screen name **Lava Crystal Ore**. They are the onl
 | Actual generation band | Whole column | Y −64–120 | Whole column |
 
 > [!info] Sourced
-> Block IDs and registration: ArmorPlus `ModBlocks.java`, branch `1.20.1`. Hardness, blast resistance and light: `Variant.java` (`STONE(10, 500, 0)`, `OBSIDIAN(20, 1000, 4)`, `ORIGINAL(25, 2000, 8)`). Tool tiers: `ModBlockTagProvider.java` (stone → `needs_iron_tool`; obsidian and base → `needs_diamond_tool`). Drops: `ModBlockLootTableProvider.java`. The guide's Y bands come from `blocks/ore_lava_crystal.json`; the actual bands come from the `worldgen/placed_feature` JSON. All read from <https://github.com/sokratis12GR/ArmorPlus/tree/1.20.1>.
+> Block IDs and registration: ArmorPlus `ModBlocks.java`, branch `1.20.1`. Hardness, blast resistance and light: `Variant.java` (`STONE(10, 500, 0)`, `OBSIDIAN(20, 1000, 4)`, `ORIGINAL(25, 2000, 8)`). Tool tiers: `ModBlockTagProvider.java` (stone → `needs_iron_tool`; obsidian and base → `needs_diamond_tool`). Drops: `ModBlockLootTableProvider.java`. The guide's Y bands come from `blocks/ore_lava_crystal.json`; the actual bands come from the `worldgen/placed_feature` JSON. All read from <https://github.com/sokratis12GR/ArmorPlus/tree/1.20.1>. **Game files (local 0.0.53.3 instance, checked 2026-12-23):** `mods/armorplus-1.20.1-20.2.3.jar` carries the same `placed_feature` counts (15 / 25 / 20) and height anchors (`above_bottom` −60 / 0 / −30, `below_top` −30 / 200 / 0), the same loot tables (1–2 crystals, 1–2 shards, 3–7 shards) and the guide entry whose text still says Y 0–4 / 12–20 / 6–10; `config/jamd/mining.json` lists all three ores; `kubejs/server_scripts/mods_recipes/armorplus/add.js` holds the two smelting recipes; the two Empowerer scripts, the Powah energizing recipe and the extendedcrafting scripts (`crystaltine_ingot.js`, `neutron_collector.js`, `philosophers_stone.js`) are present; neither ProjectE EMC file has a `lava_crystal` entry.
 
 ## Where it generates
 

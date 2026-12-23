@@ -5,8 +5,8 @@ mod: Blood Magic
 mod_version: 3.3.8-50
 mod_id: bloodmagic
 pack: Project Infinity 0.1
-pack_version: 0.0.53.2
-verified: 2026-12-12
+pack_version: 0.0.53.3
+verified: 2026-12-23
 tags:
   - mod/blood-magic
 ---
@@ -140,9 +140,15 @@ Source: [ForgeBase](https://forgebase.johnhalls.com/projectinfinity/mods/blood-m
 
 - **43** Blood Magic recipes are not the mod's own: 34 rewritten, 7 added, 2 removed. They are alchemy-table dusts, smelting anointments, ARC dust/oxidisation recipes, soulforge charges and meteor recipes. **No ritual construction recipe** — Ritual Stone, Master Ritual Stone, Diviner, Activation Crystal — is affected; those use the mod's recipes. The meteor entries do matter to one ritual: they define what **Mark of the Falling Tower** can call down.
 - The pack adds **Compressed Slate**, **Double Compressed Slate**, **Blood Ingot** and **Zahraanite** through its own scripts.
-- The **Blood Magic** quest chapter has 7 quests: Blood Altar Tier 1, Tier 2, Tier 4, Tier 5, Edge of the Hidden Realm, Improving Self Sacrifice, and Ritual Diviner. Across the book, 35 quests ask for Blood Magic items.
+- The **Blood Magic** quest chapter (`blood_magic.snbt`) has **61 quests** in the 0.0.53.3 instance; Blood Altar Tier 1, Tier 2, Tier 4, Tier 5, Edge of the Hidden Realm, Improving Self Sacrifice and Ritual Diviner are among them, alongside Slates, Tier 3, the Well of Suffering ritual, the altar cards, the rune quests and BloodMagic Additions. A task scan of all 43 chapters finds **53 quests whose tasks name a `bloodmagic:` or `bmaddon:` item** (46 of them in the Blood Magic chapter; the other 7 in Crazy AE2, Masterful Machinery, Allthemodium and Ultimate Challenges).
+
+> [!warning] Correction — 2026-12-23
+> This line previously read "the Blood Magic quest chapter has 7 quests … Across the book, 35 quests ask for Blood Magic items" (ForgeBase's counts). The 0.0.53.3 instance's `config/ftbquests/quests/chapters/blood_magic.snbt` holds 61 top-level quests (61 quest `id` entries), and a scan of every chapter's `tasks:` sections finds 53 quests naming a `bloodmagic:` or `bmaddon:` item.
 
 Sources: [recipe changes](https://forgebase.johnhalls.com/projectinfinity/tweaks/blood-magic) · [mod guide](https://forgebase.johnhalls.com/projectinfinity/mods/blood-magic).
+
+> [!info] Sourced
+> **Game files (0.0.53.3 instance, checked 2026-12-23):** `config/bloodmagic-common.toml` carries `sacrificialDaggerConversion = 100`, `defaultSacrificeValue = 25`, the same `sacrificialValues` list, the same `[sigil_cost]` values (air 50, blood_light 10, water 100, lava 1000, void 50, teleposition 1000, fast_miner 100, green_grove 150, frost 100, magnetism 50, suppression 400) and `makeDungeonRitualCreativeOnly = false`; `kubejs/data/bloodmagic/recipes/meteor/{demonite,draconium,hellforged}.json` give syphon 1,000,000 / 5,000,000 / 10,000,000; `kubejs/data/bloodmagic/recipes/altar/slate.json` is the Blank Slate recipe (1,000 LP, level 0, consumption/drain rate 10); `kubejs/server_scripts/mods_recipes/blood_magic/add_altar.js` has Compressed Slate (9,000 LP, level 1) and Zahraanite (20,000 LP, level 4).
 
 ## Related
 

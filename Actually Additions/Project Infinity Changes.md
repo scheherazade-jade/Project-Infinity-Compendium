@@ -133,10 +133,13 @@ There is no dedicated Actually Additions quest chapter. Its items appear in two 
 
 | Chapter | Quest | Requirement |
 |---|---|---|
-| **Masterful Machinery** (chapter 23 of 42) | **Water Condenser Tier 1** | 1 × `actuallyadditions:empowered_diamatine_crystal_block` |
+| **Masterful Machinery** (`masterful_machinery.snbt`, Production group) | **Water Condenser Tier 1** | 1 × `actuallyadditions:empowered_diamatine_crystal_block` |
 | **Masterful Machinery** | **Prediction Chamber Tier 1** | **16 × `actuallyadditions:ender_casing`** |
 | **Masterful Machinery** | **Loot Fabrication Plant Tier 1** | **47 × `actuallyadditions:ender_casing`** |
-| **ProjectE Philo Stone** (chapter 31 of 42) | Three quests | `actuallyadditions:empowered_restonia_crystal`: two quests ask for 1, one asks for **2** |
+| **ProjectE Philo Stone** (`projecte.snbt`, Production group) | Three quests | `actuallyadditions:empowered_restonia_crystal`: two quests ask for 1, one asks for **2** |
+
+> [!warning] Correction — 2026-12-23
+> The chapter cells previously carried ForgeBase's numbering, "chapter 23 of 42" and "chapter 31 of 42". The 0.0.53.3 instance's `config/ftbquests/quests/chapters/` has **43** chapter files; both chapters sit in group `29543B666C58207C` (Production), with `masterful_machinery.snbt` at `order_index: 0` and `projecte.snbt` at `order_index: 8`. The task counts in the table above match the instance (`masterful_machinery.snbt` line 1021: 16 `ender_casing`; line 726: 47 `ender_casing`; line 3226: `empowered_diamatine_crystal_block`; `projecte.snbt` lines 636/658/1172: `empowered_restonia_crystal` ×1, ×1, ×2).
 
 The quest book describes the Machine Empowerer multiblock as making "most of the Actually Additions's Empowerer recipes way faster" (chapter text), which is why the Mechanical Empowerer controller and its tier recipes also appear in the Masterful Machinery scripts. The mod is not on the ATM Star quest path.
 

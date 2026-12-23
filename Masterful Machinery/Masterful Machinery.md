@@ -5,8 +5,8 @@ mod: Masterful Machinery
 mod_version: 3-1.20.1-0.1.36.9
 mod_id: mm
 pack: Project Infinity 0.1
-pack_version: 0.0.53.2
-verified: 2026-12-12
+pack_version: 0.0.53.3
+verified: 2026-12-23
 tags:
   - mod/masterful-machinery
 ---
@@ -52,11 +52,18 @@ An **Input Gateway** can be built into the shell in place of casing, or placed n
 
 ## In the pack
 
-- MM has its own quest chapter, **"Masterful Machinery"**, in the Production group: chapter 23 of 42, with 35 quests.
+- MM has its own quest chapter, **"Masterful Machinery"**, in the Production group (`masterful_machinery.snbt`, `order_index: 0` of the group): **36 quests** in the 0.0.53.3 instance.
+
+> [!warning] Correction — 2026-12-23
+> This line previously said "chapter 23 of 42, with 35 quests", from ForgeBase. The 0.0.53.3 instance's `config/ftbquests/quests/chapters/masterful_machinery.snbt` has **36** top-level quests (`quest1`–`quest36`; the last is *Ports !*), and the instance has **43** chapter files in all, not 42.
+
 - Most machines are tier ladders: you build Tier 1, then upgrade the structure for Tier 2, and so on. The **Mechanical Empowerer** is a two-tier ladder.
 - The pack adds its own controller recipes; do not trust the mod's default recipe from an outside wiki.
 
 Sources: [ForgeBase — Masterful Machinery guide](https://forgebase.johnhalls.com/projectinfinity/mods/masterful-machinery) · [Mechanical Empowerer Controller recipe](https://forgebase.johnhalls.com/projectinfinity/items/mm/mechanical_empowerer_controller) · [pack 0.0.53.2 files](https://mediafilez.forgecdn.net/files/10205/787/Project-Infinity-0.1-0.0.53.2.zip).
+
+> [!info] Sourced
+> **Game files (0.0.53.3 instance, checked 2026-12-23):** `mods/MasterfulMachinery-3-1.20.1-0.1.36.9.jar` (version matches); pack process scripts under `kubejs/server_scripts/mods_recipes/masterfull_machinery/` (15 machine folders plus `ports_and_controllers.js`), the controller recipes in `ports_and_controllers.js`; `config/ftbquests/quests/chapters/masterful_machinery.snbt` has id `53A9A5F61BF1DBC8` and 36 quests.
 
 ## Related
 

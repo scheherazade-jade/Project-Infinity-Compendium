@@ -7,9 +7,9 @@ mod_version: 1.20.1-20.2.3
 block_id: armorplus:block_lava_crystal
 world: Overworld
 pack: Project Infinity 0.1
-pack_version: 0.0.53.2
+pack_version: 0.0.53.3
 tool: Diamond pickaxe
-verified: 2026-12-12
+verified: 2026-12-23
 tags:
   - resource-block
   - mineable-block
@@ -33,7 +33,7 @@ The 9-crystal storage block of [[Lava Crystal Ore|Lava Crystal]], and the first 
 | Drops | Itself (any pickaxe of diamond tier or better) |
 
 > [!info] Sourced
-> Registration: `ModBlocks.java`. Properties: `APLavaBlock.java` — a copy of stone's properties with a red map colour, `strength(5.0f, 1000.0f)`, light level 8, and `requiresCorrectToolForDrops()`. Tool tier and self-drop: `ModBlockTagProvider.java` (`needs_diamond_tool`) and `ModBlockLootTableProvider.java` (`dropSelf`). All on ArmorPlus branch `1.20.1`.
+> Registration: `ModBlocks.java`. Properties: `APLavaBlock.java` — a copy of stone's properties with a red map colour, `strength(5.0f, 1000.0f)`, light level 8, and `requiresCorrectToolForDrops()`. Tool tier and self-drop: `ModBlockTagProvider.java` (`needs_diamond_tool`) and `ModBlockLootTableProvider.java` (`dropSelf`). All on ArmorPlus branch `1.20.1`. **Game files (local 0.0.53.3 instance, checked 2026-12-23):** `mods/armorplus-1.20.1-20.2.3.jar` carries the same shaped/shapeless recipes (`crafting/shaped/storage/block_lava_crystal.json`, `crafting/shapeless/storage/lava_crystal_to_item.json`, `compressed_lava_crystal.json`), and no `kubejs` script references `armorplus:block_lava_crystal` or `armorplus:compressed_lava_crystal`.
 
 ## How to make it
 

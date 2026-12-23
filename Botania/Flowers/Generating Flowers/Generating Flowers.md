@@ -4,8 +4,8 @@ title: Generating Flowers
 mod: Botania
 mod_version: 1.20.1-456-FORGE
 pack: Project Infinity 0.1
-pack_version: 0.0.53.2
-verified: 2026-12-12
+pack_version: 0.0.53.3
+verified: 2026-12-23
 tags:
   - mod/botania
   - flowers
@@ -71,6 +71,9 @@ Mana per second, not per operation, is what decides a farm — and that is arith
 > Spreaders: [`ManaSpreaderBlock.Variant`](https://github.com/VazkiiMods/Botania/blob/release-1.20.1-456/Xplat/src/main/java/vazkii/botania/common/block/mana/ManaSpreaderBlock.java) (burst 160/160/240/640, capacity 1,000/1,000/1,000/6,400, loss 4 after 60 / 20 after 120) and [`ManaBurstEntity.calculateBurstVelocity`](https://github.com/VazkiiMods/Botania/blob/release-1.20.1-456/Xplat/src/main/java/vazkii/botania/common/entity/ManaBurstEntity.java) (0.4 × 0.5 = 0.2 blocks/tick).
 >
 > Names and chapter taglines: the `botania.tagline.*` strings in the Botania lang file. No pack script changes any of these; the pack's only flower recipe change found so far is the floating → normal reversal.
+
+> [!info] Sourced
+> **Game files (0.0.53.3 instance, checked 2026-12-23):** `mods/Botania-1.20.1-456-FORGE.jar` has the 13 generating flower block entities (plus the `FluidGeneratorBlockEntity` base) with their petal-apothecary recipes; `config/ProjectE/pregenerated_emc.json` gives each of the five documented flowers EMC 16, and `config/ftbquests/quests/chapters/` has no task for any of them.
 
 ## Related
 

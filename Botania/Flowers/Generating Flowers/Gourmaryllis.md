@@ -10,8 +10,8 @@ block_ids:
   - botania:floating_gourmaryllis
 world: Overworld
 pack: Project Infinity 0.1
-pack_version: 0.0.53.2
-verified: 2026-12-12
+pack_version: 0.0.53.3
+verified: 2026-12-23
 tags:
   - mod/botania
   - generating-flower
@@ -177,6 +177,9 @@ The streak ladder above decides whether a value-12 meal pays 10,080 or 18,144. K
 | [`GeneratingFlowerBlockEntity.java`](https://github.com/VazkiiMods/Botania/blob/release-1.20.1-456/Xplat/src/main/java/vazkii/botania/api/block_entity/GeneratingFlowerBlockEntity.java) | `LINK_RANGE = 6`; `addMana` clamps at 18,144 |
 | Project Infinity 0.0.53.2 pack zip | No recipe rewrite; EMC 16; no quest |
 | Project Infinity 0.0.53.3 pack zip | `botanicalextramachinery/server.json5` has no Gourmaryllis Greenhouse mode; `add_pedestal_craft.js` uses one in the Wither Aconite recipe |
+
+> [!info] Sourced
+> **Game files (0.0.53.3 instance, checked 2026-12-23):** `mods/Botania-1.20.1-456-FORGE.jar` has `petal_apothecary/gourmaryllis.json`; `config/ProjectE/pregenerated_emc.json` gives `botania:gourmaryllis` 16; `config/botanicalextramachinery/server.json5` lists no `gourmaryllis` in `Flowers`; `kubejs/server_scripts/mods_recipes/botania/add_pedestal_craft.js` includes one `botania:gourmaryllis` in the Wither Aconite recipe; no quest in `config/ftbquests/quests/chapters/` names `gourmaryllis`.
 
 ## Related
 

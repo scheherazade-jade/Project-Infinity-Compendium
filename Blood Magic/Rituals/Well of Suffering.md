@@ -5,8 +5,8 @@ mod: Blood Magic
 mod_version: 3.3.8-50
 ritual: well_of_suffering
 pack: Project Infinity 0.1
-pack_version: 0.0.53.2
-verified: 2026-12-12
+pack_version: 0.0.53.3
+verified: 2026-12-23
 tags:
   - mod/blood-magic
   - rituals
@@ -142,6 +142,9 @@ A cow farm pays more per mob; a large zombie/spawner farm pays more per tick. Th
 | Nothing at all on activation | Crystal not bound; right-click it in the air first |
 | Runs but no LP | Altar more than 5 blocks horizontally away, altar full, or no mobs in the 21³ box |
 | Stops on its own with nausea | Network cannot pay the 2 LP per hit |
+
+> [!info] Sourced
+> **Game files (0.0.53.3 instance, checked 2026-12-23):** `wayoftime/bloodmagic/ritual/types/RitualWellOfSuffering.class` is in `mods/BloodMagic-1.18-1.20.1-3.3.8-50.jar`; `config/bloodmagic-common.toml` has no Well of Suffering entry (the ritual uses the mod's defaults), and no `kubejs` file references `well_of_suffering`.
 
 ## Related
 

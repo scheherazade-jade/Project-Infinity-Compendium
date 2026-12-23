@@ -10,8 +10,8 @@ block_ids:
   - botania:floating_narslimmus
 world: Overworld
 pack: Project Infinity 0.1
-pack_version: 0.0.53.2
-verified: 2026-12-12
+pack_version: 0.0.53.3
+verified: 2026-12-23
 tags:
   - mod/botania
   - generating-flower
@@ -106,6 +106,9 @@ No Alfheim materials, which makes this one of the cheaper generating flowers to 
 | [`SpecialFlowerBlockEntity.java`](https://github.com/VazkiiMods/Botania/blob/release-1.20.1-456/Xplat/src/main/java/vazkii/botania/api/block_entity/SpecialFlowerBlockEntity.java) | `ticksExisted++` in `tickFlower`, and the Enchanted Soil double tick |
 | Project Infinity 0.0.53.2 pack zip | No recipe rewrite; EMC 16; no quest |
 | [Greenhouse config](https://forgebase.johnhalls.com/projectinfinity/mods/botanical-extra-machinery-reforged) | The 100-per-slime-ball machine comparison |
+
+> [!info] Sourced
+> **Game files (0.0.53.3 instance, checked 2026-12-23):** `mods/Botania-1.20.1-456-FORGE.jar` has `petal_apothecary/narslimmus.json`; `config/ProjectE/pregenerated_emc.json` gives `botania:narslimmus` 16; `config/botanicalextramachinery/server.json5` sets `Flowers.narslimmus = 100`; no quest in `config/ftbquests/quests/chapters/` names `narslimmus`.
 
 ## Related
 

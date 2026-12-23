@@ -4,8 +4,8 @@ title: Building and activating rituals
 mod: Blood Magic
 mod_version: 3.3.8-50
 pack: Project Infinity 0.1
-pack_version: 0.0.53.2
-verified: 2026-12-12
+pack_version: 0.0.53.3
+verified: 2026-12-23
 tags:
   - mod/blood-magic
   - rituals
@@ -110,6 +110,9 @@ Sneak + right-click the Master Ritual Stone with a **Blood Orb in the off hand**
 - **Geode ritual settings** in this pack: activation **50,000 LP**, max budding blocks **7** (range 1–15), max harmed **8**, hurt damage **2**, and each of the five Will minimums **50**.
 
 Source: [ForgeBase — Blood Magic guide](https://forgebase.johnhalls.com/projectinfinity/mods/blood-magic).
+
+> [!info] Sourced
+> **Game files (0.0.53.3 instance, checked 2026-12-23):** `mods/BloodMagic-1.18-1.20.1-3.3.8-50.jar` has `ritual_stone_blank.json` (reinforced slate + obsidian + Tier-2 orb), `ritual_stone_master.json` (Ritual Stone + obsidian + Tier-3 orb) and `weak_activation_crystal.json` (altar recipe, 10,000 LP, level 2), and no Awakened crystal recipe; `config/bloodmagic-common.toml` `[Geode Ritual]` reads `activation_cost = 50000`, `max_budding_blocks = 7`, `max_harmed = 8`, `hurt_damage = 2` and all five `min_*_will = 50.0`.
 
 ## Related
 

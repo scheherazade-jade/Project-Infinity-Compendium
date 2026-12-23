@@ -4,8 +4,8 @@ title: Generating blood
 mod: Blood Magic
 mod_version: 3.3.8-50
 pack: Project Infinity 0.1
-pack_version: 0.0.53.2
-verified: 2026-12-12
+pack_version: 0.0.53.3
+verified: 2026-12-23
 tags:
   - mod/blood-magic
   - lp
@@ -215,6 +215,9 @@ For **crafting**, the bottleneck is different: the altar's tank and the **Blood 
 | [`BloodGeneratorBlockEntity.java`](https://github.com/edgemq/BloodMagicAdditions/blob/1.20.1/src/main/java/com/edgemq/bmaddon/blockentity/BloodGeneratorBlockEntity.java) · [guide](https://github.com/edgemq/BloodMagicAdditions/blob/1.20.1/src/main/resources/assets/bloodmagic/patchouli_books/guide/en_us/entries/bmaddon_me_automation/blood_generator.json) · `config/bmaddon-common.toml` | FE → Life Essence, 1M mB/t, 2.14G FE/t, auto-output |
 | [0.0.53.2 pack zip](https://mediafilez.forgecdn.net/files/10205/787/Project-Infinity-0.1-0.0.53.2.zip) | `bloodmagic-common.toml` values, `bmaddon-common.toml`, the blood-generator quest |
 | [ForgeBase — Blood Magic guide](https://forgebase.johnhalls.com/projectinfinity/mods/blood-magic) · [Woot addon](https://forgebase.johnhalls.com/projectinfinity/mods/blood-magic-woot-addon) | Pack version and the Woot upgrade's 10-LP cost |
+
+> [!info] Sourced
+> **Game files (0.0.53.3 instance, checked 2026-12-23):** `config/bloodmagic-common.toml` and `config/bmaddon-common.toml` match the numbers in the text (`[blood_generator]`: `energyCapacity`, `maxEnergyInput` and `energyPerOperation` 2,147,483,647; `lifeEssencePerOperation` 1,000,000; `workIntervalTicks` 1; `autoOutput` true; `maxFluidOutputPerTick` 2,147,483,647); `config/ftbquests/quests/chapters/blood_magic.snbt` has quest38 with the `bmaddon:blood_generator` task.
 
 ## Related
 

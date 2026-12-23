@@ -5,8 +5,8 @@ mod: Mekanism
 mod_version: 10.4.16
 mod_id: mekanism
 pack: Project Infinity 0.1
-pack_version: 0.0.53.2
-verified: 2026-12-12
+pack_version: 0.0.53.3
+verified: 2026-12-23
 tags:
   - mod/mekanism
 ---
@@ -60,6 +60,7 @@ The code path is the same: when the source is water and the flag is false, `suck
 | [`MekanismBlockTypes.java`](https://github.com/mekanism/Mekanism/blob/1.20.x/src/main/java/mekanism/common/registries/MekanismBlockTypes.java) | The pump's energy config (`MekanismConfig.usage.electricPump` / `storage.electricPump`) |
 | [ForgeBase — Mekanism guide](https://forgebase.johnhalls.com/projectinfinity/mods/mekanism) | Pack ships 10.4.16; 80-block range; *"Water and Heavy Water source blocks are not removed when pumped"*; 10 mB Heavy Water per block with a Filter Upgrade |
 | [0.0.53.2 pack zip](https://mediafilez.forgecdn.net/files/10205/787/Project-Infinity-0.1-0.0.53.2.zip) | `config/Mekanism/general.toml` (`pumpWaterSources = false`, `maxPumpRange = 80`, `pumpHeavyWaterAmount = 10`), `machine-usage.toml` (100 FE/t), `machine-storage.toml` (40,000 FE) |
+| Local 0.0.53.3 game instance (checked 2026-12-23) | `config/Mekanism/general.toml` lines 149/151/154 (same three values), `machine-usage.toml` (`electricPump = "100"`), `machine-storage.toml` (`electricPump = "40000"`); `mods/Mekanism-1.20.1-10.4.16.80.jar` `TileEntityElectricPump` (`BASE_TICKS_REQUIRED = 19`) |
 
 ## Related
 

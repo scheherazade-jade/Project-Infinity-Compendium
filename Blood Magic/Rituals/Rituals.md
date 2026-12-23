@@ -4,9 +4,9 @@ title: Rituals
 mod: Blood Magic
 mod_version: 3.3.8-50
 pack: Project Infinity 0.1
-pack_version: 0.0.53.2
+pack_version: 0.0.53.3
 ritual_count: 32
-verified: 2026-12-12
+verified: 2026-12-23
 tags:
   - mod/blood-magic
   - rituals
@@ -107,6 +107,9 @@ Several rituals that older wikis and videos describe have no implementation in B
 
 > [!warning] My inference
 > These eight names exist in the mod's English lang file, but there is no ritual class for any of them on the 1.20.1 branch and none appears in the guide's ritual list. Treat them as leftovers from other versions, not as hidden content.
+
+> [!info] Sourced
+> **Game files (0.0.53.3 instance, checked 2026-12-23):** `mods/BloodMagic-1.18-1.20.1-3.3.8-50.jar` has exactly 32 `wayoftime/bloodmagic/ritual/types/Ritual*.class` classes; `config/bloodmagic-common.toml` confirms the Geode Ritual's 50,000 activation.
 
 ## Related
 

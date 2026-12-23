@@ -4,8 +4,8 @@ title: Sanguine Neural Networks
 mod: Sanguine Neural Networks
 mod_version: 2.0.1
 pack: Project Infinity 0.1
-pack_version: 0.0.53.2
-verified: 2026-12-12
+pack_version: 0.0.53.3
+verified: 2026-12-23
 tags:
   - mod/sanguine-neural-networks
   - blood-magic
@@ -153,6 +153,9 @@ When `extrahnn` is installed and `extra_hnn_models_enabled` is on (both true her
 | [Forge `MultiPlayerGameMode` patch](https://github.com/MinecraftForge/MinecraftForge/blob/1.20.x/patches/minecraft/net/minecraft/client/multiplayer/MultiPlayerGameMode.java.patch) | Why shift is needed to reach the Wrench |
 | [Pack zip 0.0.53.2](https://mediafilez.forgecdn.net/files/10205/787/Project-Infinity-0.1-0.0.53.2.zip) | `overrides/config/sanguine_networks-common.toml`, `overrides/kubejs/server_scripts/mods_recipes/sanguine_networks/add_blood.js`, the 35 blanked `kubejs/data/sanguine_networks/recipes/blood/*.json` |
 | [ForgeBase — Sanguine Neural Networks](https://forgebase.johnhalls.com/projectinfinity/mods/sanguine-neural-networks) | Same tier tables and config values, published independently |
+
+> [!info] Sourced
+> **Game files (0.0.53.3 instance, checked 2026-12-23):** `mods/sanguine_networks-1.20.1-2.0.1.jar` (version matches); `config/sanguine_networks-common.toml` matches the five quoted values (`sacrificer_speed = 250`, `sacrificer_energy = 15000000`, `sacrificer_data = 1`, `faulty_data = false`, `extra_hnn_models_enabled = true`); `kubejs/data/sanguine_networks/recipes/blood/` holds 35 empty `{}` files and `recipes/catalyst/barrier.json` is blanked; `kubejs/server_scripts/mods_recipes/sanguine_networks/add_blood.js` has the four tiers exactly as tabulated (17 / 23 / 9 / 14 entities; energies 10,000 / 15,000 / 75,000 / 1,500,000) and the two `kubejs:infinity_11` (6.66×, infinite) and `kubejs:infinity_12` (16.66×, infinite) catalysts.
 
 ## Related
 

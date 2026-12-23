@@ -7,9 +7,9 @@ mod_version: 1.20.1-20.2.3
 block_id: armorplus:block_infused_lava_crystal
 world: Overworld
 pack: Project Infinity 0.1
-pack_version: 0.0.53.2
+pack_version: 0.0.53.3
 tool: Diamond pickaxe
-verified: 2026-12-12
+verified: 2026-12-23
 tags:
   - resource-block
   - mineable-block
@@ -33,7 +33,7 @@ Nine **Infused Lava Crystals** in one block. The infused crystal is the one that
 | Drops | Itself |
 
 > [!info] Sourced
-> Registration: `ModBlocks.java`. Properties: `APLavaBlock.java` (hardness 5, blast 1000, light 8, red map colour, correct tool required). Tier and self-drop: `ModBlockTagProvider.java`, `ModBlockLootTableProvider.java`. ArmorPlus branch `1.20.1`.
+> Registration: `ModBlocks.java`. Properties: `APLavaBlock.java` (hardness 5, blast 1000, light 8, red map colour, correct tool required). Tier and self-drop: `ModBlockTagProvider.java`, `ModBlockLootTableProvider.java`. ArmorPlus branch `1.20.1`. **Game files (local 0.0.53.3 instance, checked 2026-12-23):** `mods/armorplus-1.20.1-20.2.3.jar` carries the same `block_infused_lava_crystal.json`, `infused_lava_crystal_to_item.json`, `compressed_infused_lava_crystal.json` and `smithing/infused_lava_crystal.json` recipes.
 
 ## How to make Infused Lava Crystal
 

@@ -6,8 +6,8 @@ mod: Botanical Machinery
 mod_version: 1.20.1-3.0.10
 block_id: botanicalmachinery:mechanical_apothecary
 pack: Project Infinity 0.1
-pack_version: 0.0.53.2
-verified: 2026-12-12
+pack_version: 0.0.53.3
+verified: 2026-12-23
 tags:
   - mod/botania
   - botanical-machinery
@@ -192,7 +192,10 @@ The hand-fed block is the early-game option and the only one rain can fill. The 
 ## In this pack
 
 - **Version 1.20.1-3.0.10**, recipe unchanged.
-- **Quest:** chapter **"Botanical Machinery + Extra"** (Production, chapter 28 of 44, 74 quests) uses this block as its icon, and its first machine quest asks for it. The reward is a `kubejs:apotheotic_coin`.
+- **Quest:** chapter **"Botanical Machinery + Extra"** (`botanic.snbt`, Production group, 74 quests) uses this block as its icon, and its first machine quest asks for it. The reward is a `kubejs:apotheotic_coin`.
+
+> [!warning] Correction — 2026-12-23
+> This line previously gave the position as "chapter 28 of 44" (ForgeBase). The 0.0.53.3 instance has **43** chapter files in `config/ftbquests/quests/chapters/`; `botanic.snbt` is `order_index: 3` in group `29543B666C58207C` (Production) and its 74-quest count matches.
 - **The quest text is the water warning:** *"Can't provide water via AE2 so provide it with water somehow and delete the water from the pattern."* Plan a separate water line for any AE2/RS autocrafting setup.
 - **The speed multiplier is 1**, so 20 ticks per craft is the real figure here.
 - **It is the first rung of the apothecary ladder:** the Basic Apothecary from Botanical Extra Machinery Reforged is built from it. See [[Botanical Machinery]] for the tier table.
@@ -225,6 +228,9 @@ The hand-fed block is the early-game option and the only one rain can fill. The 
 | [LibX `BlockBE`](https://github.com/moddingx/LibX/blob/1.20/src/main/java/org/moddingx/libx/base/tile/BlockBE.java) · [`BaseItemStackHandler`](https://github.com/moddingx/LibX/blob/1.20/src/main/java/org/moddingx/libx/inventory/BaseItemStackHandler.java) · [`RecipeHelper`](https://github.com/moddingx/LibX/blob/1.20/src/main/java/org/moddingx/libx/crafting/RecipeHelper.java) | Drop-on-break rule, 64-item slot limit, item-count matching |
 | [0.0.53.2 pack zip](https://mediafilez.forgecdn.net/files/10205/787/Project-Infinity-0.1-0.0.53.2.zip) | `botanicalmachinery/server.json5`, `add_pedestal_craft.js`, `remove_recipes.js`, `botanic.snbt`, `ftbquestlocalizer` text |
 | [ForgeBase — Mechanical Apothecary](https://forgebase.johnhalls.com/projectinfinity/items/botanicalmachinery/mechanical_apothecary) · [Botanical Machinery guide](https://forgebase.johnhalls.com/projectinfinity/mods/botanical-machinery) | Pack recipe status, quest chapter, version, config values |
+
+> [!info] Sourced
+> **Game files (0.0.53.3 instance, checked 2026-12-23):** `config/botanicalmachinery/server.json5` line 63 has `mechanicalApothecary: 1`; `kubejs/server_scripts/mods_recipes/botania/add_pedestal_craft.js` carries the `botania:hydroangeas`, `botania:pure_daisy` and `mythicbotany:wither_aconite` recipes (Wither Aconite: token with `{self_aware:1b}` + 15 flowers); `kubejs/server_scripts/recipe_change/remove_recipes.js` lines 407/427/428 remove the three default recipes; `config/ftbquests/quests/chapters/botanic.snbt` has id `185D6EBA2956F921` and icon `botanicalmachinery:mechanical_apothecary`.
 
 ## Related
 

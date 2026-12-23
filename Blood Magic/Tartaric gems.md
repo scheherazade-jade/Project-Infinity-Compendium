@@ -4,8 +4,8 @@ title: Tartaric gems
 mod: Blood Magic
 mod_version: 3.3.8-50
 pack: Project Infinity 0.1
-pack_version: 0.0.53.2
-verified: 2026-12-20
+pack_version: 0.0.53.3
+verified: 2026-12-23
 tags:
   - mod/blood-magic
   - demon-will
@@ -125,6 +125,9 @@ Rituals do **not** read your gems directly — they read the **chunk aura** arou
 ## Hellfire Forge recipes
 
 The **Hellfire Forge** (the Soul Forge block, `TileSoulForge`) reads monster souls and Tartaric Gems in its input slots 0–4: it sums the will of each aspect, uses the **most plentiful aspect** there, checks it against the recipe's **minimum souls**, and drains the recipe's **soul drain** from that inventory when crafting ([`TileSoulForge.java` L143-L171](https://github.com/WayofTime/BloodMagic/blob/1.20.1/src/main/java/wayoftime/bloodmagic/common/tile/TileSoulForge.java#L143-L171), [`getWill`](https://github.com/WayofTime/BloodMagic/blob/1.20.1/src/main/java/wayoftime/bloodmagic/common/tile/TileSoulForge.java#L277-L296), [`consumeSouls`](https://github.com/WayofTime/BloodMagic/blob/1.20.1/src/main/java/wayoftime/bloodmagic/common/tile/TileSoulForge.java#L333)).
+
+> [!info] Sourced
+> **Game files (0.0.53.3 instance, checked 2026-12-23):** `kubejs/server_scripts/mods_recipes/blood_magic/tartaric_gems_souls.js` is present and holds the four gems with caps 64 / 256 / 1024 / 4096; its `modifyResult` rebuilds the gem with `withNBT({ souls: newSoul })` only, dropping `demonWillType`.
 
 ## Related
 
