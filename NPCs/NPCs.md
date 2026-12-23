@@ -3,7 +3,7 @@ type: index
 title: NPCs
 pack: Project Infinity 0.1
 pack_version: 0.0.53.3
-verified: 2026-12-17
+verified: 2026-12-23
 tags:
   - mobs
   - index
@@ -30,6 +30,7 @@ Each mob gets its own note in the matching folder, with its stats and drops and 
 ## Related
 
 - [[Mob spawners]] — how to build fast mob spawners and no-mob drop routes
+- [[Spawn eggs]] — making a spawn egg with Capturing or the Mob Swab loop, and which mobs cannot give one
 - [[Gateways]] — Gateways to Eternity gate waves: every gate's mob spawns, wave modifiers and rewards
 - [[Bosses]] — the boss-bar fights of each world: how to spawn or awaken them and what they drop
 - [[Home]] — the vault index and house style

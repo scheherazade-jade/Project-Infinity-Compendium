@@ -60,6 +60,7 @@ Notes still marked `pack_version: 0.0.53.2` were verified against that release. 
 | [[Mystical Agriculture]] | The crop mod — where the Mystical Flower crop can be planted |
 | [[NPCs]] | Mobs, split into [[Hostile mobs]] and [[Neutral mobs]] — notes for [[Ancient Remnant]] and [[Enderman]] |
 | [[Mob spawners]] | Quick mob spawners and drop farms: Apotheosis spawner upgrades, Insane AE2 Addons' digital Mob Farm, and the no-mob simulators |
+| [[Spawn eggs]] | Making spawn eggs without creative: the Capturing enchantment and the Mob Swab → GM Chicken Feed → chicken loop, the liquid-XP sources the feed needs, and which mobs cannot give an egg |
 | [[Gateways]] | Every Gateways to Eternity gate — the mob spawns of each gate wave by wave, with modifiers, timers and rewards; 43 registered gates plus 4 that do not load |
 | [[Bosses]] | Every boss-bar fight, grouped by world: how to spawn or awaken each boss and its reward — 30 bosses, the Cataclysm locator eyes, the Void Lords weapon chain and a mini-boss table |
 | [[Apotheosis]] | The Apotheosis overhaul for enchanting: [[Enchanting progression]] (the five stats, the shelf ladder to level 100, Infusion Enchanting, utility blocks) and [[Enchantment Library]] |
@@ -172,6 +173,7 @@ Light producing blocks/
 NPCs/
 ├── NPCs.md
 ├── Mob spawners.md
+├── Spawn eggs.md
 ├── Gateways.md
 ├── Bosses.md
 ├── Hostile mobs/
@@ -263,6 +265,7 @@ Each block gets its own note, filed in the world folder where you get it.
 | Mystical Agriculture | 1 mod page | Started |
 | NPCs | 2 sub-sections, 2 mobs | Started |
 | Mob spawners | 1 guide | Written |
+| Spawn eggs | 1 guide | Written |
 | Gateways | 1 reference, 43 registered gates + 4 unloaded | Written |
 | Bosses | 1 reference, 30 boss-bar fights + 17 mini-boss rows | Written |
 | Honeycomb | 1 reference | Written |
