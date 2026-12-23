@@ -45,6 +45,7 @@ Notes still marked `pack_version: 0.0.53.2` were verified against that release. 
 | [[Botanical Machinery]] | The Botania automation addon: its machines and the pack's tier ladder |
 | [[Mechanical Apothecary]] | The automated apothecary: water, a seed, 16 ingredient slots, no mana |
 | [[Masterful Machinery]] | Multiblock machines, their [[Structures]], and the [[Methods]] they run |
+| [[Ancient Factory]] | L_Ender's Cataclysm's underground factory: its six room pieces, the bell-and-minecart puzzle, and the hidden loot room the puzzle opens |
 | [[Crafting Core]] | Extended Crafting's Combination Crafting: the Core, pedestals, FE and pack uses |
 | [[Mekanism]] | The Electric Pump and the pack's infinite-water setup |
 | [[Porcelain Crucible]] | Ex Deorum's lava crucible: the nine heat sources in this pack, heat values and melting times |
@@ -104,6 +105,9 @@ Masterful Machinery/
 └── Methods/
     ├── Methods.md
     └── Lava Crystals.md
+
+Cataclysm/
+└── Ancient Factory.md
 
 Mekanism/
 └── Mekanism.md
@@ -258,4 +262,5 @@ Each block gets its own note, filed in the world folder where you get it.
 | Foods | 1 index, 133 foods, 4 excluded | Written |
 | Actually Additions (Actually Subtractions) | 1 mod page, 1 guide, 10 reference notes | Written |
 | Armor and weapon upgrades | 1 reference | Written |
+| Ancient Factory (L_Ender's Cataclysm) | 1 structure | Written |
 | Everything else | 0 | Not started |
