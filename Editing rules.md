@@ -76,6 +76,10 @@ The procedure that worked:
 
 If a whole section was replaced, reconcile in prose first; do not silently overwrite.
 
+## The public mirror
+
+The public GitHub repository <https://github.com/scheherazade-jade/Project-Infinity-Compendium> is a generated mirror of this vault and is never edited directly. Edit the canonical vault on Shizu, then republish with `/shizu-files/Deepseek/bin/publish-compendium`, which syncs the notes into the mirror checkout, commits and pushes. `README.md`, `LICENSE` (CC BY-SA 4.0) and `.github/FUNDING.yml` belong to the mirror only, and `.obsidian/` is not published. The mirror's history is a snapshot history — it is not an undo for an edit that was never published.
+
 ## Why these rules exist
 
 - **No git on the canonical vault.** Unlike the Sound Scryer repository, the vault on Shizu has no history and no revert. The public GitHub mirror is generated from it and is not an editing surface.
