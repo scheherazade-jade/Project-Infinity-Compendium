@@ -42,6 +42,8 @@ Enchanting at the Apotheosis Enchantment Table requires **lapis lazuli** in the 
 
 ## The shelf ladder
 
+Valid shelf positions are vanilla's — a bookshelf sits 2 blocks away on one horizontal axis and at most 2 on the other, at table height or one block above, with an `#enchantment_power_transmitter` block (such as air) at shelf height between it and the table. The [Minecraft Wiki's bookshelf placement section](https://minecraft.wiki/w/Enchanting_mechanics#Bookshelf_placement) has the layout diagrams; Apotheosis reads stats from those same positions.
+
 | Level | What gets you there | Recipe / requirement (from the jar) |
 |---:|---|---|
 | **30** | 15 bookshelves, the vanilla way | — |
@@ -104,7 +106,7 @@ The non-shelf stat blocks (also from the jar):
 - Draconic Endshelf: one adds 10 to a table already at 45 (cap 50) → **level 100**.
 
 > [!info] Sourced — shelf stats and recipes
-> `data/apotheosis/enchanting_stats/*.json` in `Apotheosis-1.20.1-7.4.8.jar` (the per-block values above; `rectification`, `quanta` and `arcana` are per block, `clues` is an integer), `mixin/CandleBlockMixin.java` (`1.25F × candles`), and the jar recipes `data/apotheosis/recipes/{dormant_deepshelf,echoing_deepshelf,soul_touched_deepshelf,echoing_sculkshelf,soul_touched_sculkshelf,endshelf,sightshelf,sightshelf_t2,rectifier,rectifier_t2,rectifier_t3}.json` plus `data/apotheosis/recipes/enchanting/{infused_hellshelf,infused_seashelf,deepshelf,infused_breath}.json`. The shelf order follows the jar's guide entries `.../entries/enchanting/progression/levels1_30.json`, `levels30_60.json`, `levels60_80.json` and `levels80_100.json`.
+> `data/apotheosis/enchanting_stats/*.json` in `Apotheosis-1.20.1-7.4.8.jar` (the per-block values above; `rectification`, `quanta` and `arcana` are per block, `clues` is an integer), `mixin/CandleBlockMixin.java` (`1.25F × candles`), and the jar recipes `data/apotheosis/recipes/{dormant_deepshelf,echoing_deepshelf,soul_touched_deepshelf,echoing_sculkshelf,soul_touched_sculkshelf,endshelf,sightshelf,sightshelf_t2,rectifier,rectifier_t2,rectifier_t3}.json` plus `data/apotheosis/recipes/enchanting/{infused_hellshelf,infused_seashelf,deepshelf,infused_breath}.json`. The shelf order follows the jar's guide entries `.../entries/enchanting/progression/levels1_30.json`, `levels30_60.json`, `levels60_80.json` and `levels80_100.json`. Shelf positions: [`ApothEnchantmentMenu.java`](https://github.com/Shadows-of-Fire/Apotheosis/blob/1.20/src/main/java/dev/shadowsoffire/apotheosis/ench/table/ApothEnchantmentMenu.java) (`gatherStats` iterates `EnchantmentTableBlock.BOOKSHELF_OFFSETS`; `canReadStatsFrom` requires a `BlockTags.ENCHANTMENT_POWER_TRANSMITTER` block between the table and the shelf), with the vanilla placement rules and layout diagrams on the [Minecraft Wiki](https://minecraft.wiki/w/Enchanting_mechanics#Bookshelf_placement).
 
 > [!warning] Source conflict — pack quest "level 50"
 > The pack's `nether_2` quest chapter contains the line "This shelf allows you to reach level 50 wich is needed to infuse them" (`kubejs/assets/ftbquestlocalizer/lang/en_us.json` in the 0.0.53.3 instance). The 7.4.8 data and guide say the Hellshelf/Seashelf tier caps at 22.5 Eterna (**level 45**) and the Infused Hellshelf recipe asks for Eterna 22.5. Which quest item the line refers to is not certain; the mod data puts the infusion gate at 45. **My inference:** the quest text is off by 5 or refers to a shelf's other stat.
