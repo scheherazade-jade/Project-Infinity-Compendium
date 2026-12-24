@@ -131,6 +131,7 @@ This note is for an agent (or a person in a hurry) starting from a question. For
 | How do I get the Big Dissolution Chamber? | [[Big Dissolution Chamber#Obtaining]] |
 | What addons can go in the Fluid Laser Base, and which helps output? | [[Fluid Laser Base#Addons the Fluid Laser Base accepts]] |
 | How do I maximise Fluid Laser output with addons? | [[Fluid Laser Base#Maximising output]] |
+| How much Liquid Sculk Matter does a Fluid Laser Base make per operation? | [[Liquid Sculk Matter#Per-operation amount]] |
 | How do Laser Relays connect and charge? | [[Laser Relays#Connections, range and the wrench]] |
 | How do Phantomfaces bind to a block? | [[Phantomfaces#Binding with the Phantom Connector]] |
 | How does the Mekanism Electric Pump behave? | [[Mekanism#Electric Pump]] |

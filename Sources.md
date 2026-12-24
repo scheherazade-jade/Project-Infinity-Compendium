@@ -55,6 +55,7 @@ Every source used in this vault, what it supports, and how far it can be trusted
 - [[#Industrial Foregoing — Stasis Chamber]]
 - [[#Industrial Foregoing — Big Dissolution Chamber]]
 - [[#Industrial Foregoing — Fluid Laser Base]]
+- [[#Industrial Foregoing: Extra Upgrades — Liquid Sculk Matter]]
 - [[#Applied Energistics, Extended Pattern Provider and Potion Brewer]]
 - [[#Draconic Evolution]]
 - [[#Tools]]
@@ -1084,6 +1085,20 @@ Specific files and classes read for **[[Fluid Laser Base]]**:
 - Titanium jar: `ProgressBarComponent`, `MultiProgressBarHandler`.
 - IFEU jar: `ModSpeedAddonItem`, `ModEfficiencyAddonItem`, `ModProcessingAddonItem`, `IFEUAddonItem`, `IFEUAugmentTypes`, `MixinAugmentWrapper`, `ifeu.mixins.json`, lang.
 - Pack: `config/industrialforegoing/machine-resource-production.toml`; `kubejs/server_scripts/mods_recipes/industrialforegoing/add_dissolution_chamber.js`; `add_kubejs.js`; `kubejs/server_scripts/recipe_change/remove_recipes.js`.
+
+## Industrial Foregoing: Extra Upgrades — Liquid Sculk Matter
+
+| Source | Link | Supports | Trust |
+|---|---|---|---|
+| `ifeu-1.20.1-2.5.000.jar` (local 0.0.53.3 Prism instance) | Local Prism instance | `data/ifeu/recipes/laser_drill_fluid/liquid_sculk_matter.json` (Warden, `ifeu:laser_lens_sculk`, 10 mB, depth −64..256, empty biome whitelist/blacklist, weight 8); lens recipes `data/ifeu/recipes/dissolution_chamber/laser_lens_sculk.json`, `data/ifeu/recipes/laser_lens_sculk.json`, `data/ifeu/recipes/laser_lens0_sculk.json`; consumer recipes `data/ifeu/recipes/infuser/{sculk,crying_obsidian}.json`, `data/ifeu/recipes/dissolution_chamber/{ultimate_machine_frame,liquid_dragon_breath}.json`, `data/ifeu/recipes/shaped/{dragon_star_block,enchanted_golden_apple}.json`; `assets/ifeu/lang/en_us.json` | Primary mod jar, JSON read directly 24 Dec 2026. |
+| `industrial-foregoing-1.20.1-3.5.28.jar` (local instance) | Local Prism instance | `FluidLaserBaseTile` (`onWork()`, `lambda$onWork$10`, 32,000 mB output tank) and `$1`; `LaserDrillTile` | Primary mod jar, bytecode read with `javap -p -c` 24 Dec 2026. |
+| Local 0.0.53.3 Prism instance: pack files | Local Prism instance | `config/jei/blacklist.json` line 4321 (`ifeu:liquid_sculk_matter_bucket`); `config/industrialforegoing/machine-resource-production.toml`; `kubejs/server_scripts/mods_recipes/masterfull_machinery/fire_attuned/fire_attuned_recipes_{1,2}.js` (1,500 mB Tier 1; 10,000 / 128,000 mB Tier 2); search of `kubejs/` for `liquid_sculk_matter` and `laser_drill_fluid` | Primary pack files, read directly 24 Dec 2026. |
+
+Specific files and classes read for **[[Liquid Sculk Matter]]**:
+
+- IFEU jar: `data/ifeu/recipes/laser_drill_fluid/liquid_sculk_matter.json`; `data/ifeu/recipes/dissolution_chamber/laser_lens_sculk.json`; `data/ifeu/recipes/laser_lens_sculk.json`; `data/ifeu/recipes/laser_lens0_sculk.json`; `data/ifeu/recipes/infuser/{sculk,crying_obsidian}.json`; `data/ifeu/recipes/dissolution_chamber/{ultimate_machine_frame,liquid_dragon_breath}.json`; `data/ifeu/recipes/shaped/{dragon_star_block,enchanted_golden_apple}.json`; `assets/ifeu/lang/en_us.json`.
+- Industrial Foregoing jar: `FluidLaserBaseTile`, `FluidLaserBaseTile$1`, `LaserDrillTile`.
+- Pack: `config/jei/blacklist.json`; `config/industrialforegoing/machine-resource-production.toml`; `kubejs/server_scripts/mods_recipes/masterfull_machinery/fire_attuned/fire_attuned_recipes_{1,2}.js`; search of `kubejs/`.
 
 ## Applied Energistics, Extended Pattern Provider and Potion Brewer
 
