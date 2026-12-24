@@ -84,6 +84,7 @@ This note is for an agent (or a person in a hurry) starting from a question. For
 | Question | Where the answer is |
 |---|---|
 | How do I get LP? | [[Generating blood#At a glance]] |
+| How do I turn Terrasteel into LP? | [[Blood from Terrasteel#The recipe]] |
 | How does the Soul Network work and how large can it be? | [[Soul network#What you need]] |
 | Which ritual does what? | [[Rituals#How to use the list]] |
 | How do I build and switch on a ritual? | [[Building and activating rituals#What you need]] |
@@ -102,6 +103,8 @@ This note is for an agent (or a person in a hurry) starting from a question. For
 | How do I build and run a Pressure Chamber? | [[Pressure Chamber#How to build it]] |
 | How does Combination Crafting (Crafting Core) work? | [[Crafting Core#Building the setup]] |
 | How do Multiblock controllers, ports and methods work? | [[Masterful Machinery#How a machine works]] |
+| How do I build the Fire Attuned multiblock? | [[Fire Attuned#Tier 1 layout]] |
+| How does Life Essence from the Fire Attuned machine reach the Soul Network? | [[Blood from Terrasteel#Getting the fluid into LP]] |
 | Which Flowline pipe moves what, and which upgrades apply? | [[Flowline#The five pipe types]] |
 | How do I get infinite water for the Mechanical Apothecary? | [[Tips#Infinite water for the Mechanical Apothecary]] |
 | How do I use the Mechanical Apothecary? | [[Mechanical Apothecary#Working it]] |

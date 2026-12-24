@@ -28,8 +28,8 @@ Masterful Machinery (MM) is the pack's framework for **custom multiblock machine
 
 This folder documents the machines and the methods that matter here:
 
-- **[[Structures]]** — the multiblocks themselves, starting with [[Mechanical Empowerer]]
-- **[[Methods]]** — what they produce, starting with [[Lava Crystals]]
+- **[[Structures]]** — the multiblocks themselves, starting with [[Mechanical Empowerer]], plus [[Fire Attuned]]
+- **[[Methods]]** — what they produce, starting with [[Lava Crystals]], plus [[Blood from Terrasteel]]
 
 ## On this page
 
@@ -82,10 +82,10 @@ An **Input Gateway** can be built into the shell in place of casing, or placed n
 Sources: [ForgeBase — Masterful Machinery guide](https://forgebase.johnhalls.com/projectinfinity/mods/masterful-machinery) · [Mechanical Empowerer Controller recipe](https://forgebase.johnhalls.com/projectinfinity/items/mm/mechanical_empowerer_controller) · [pack 0.0.53.2 files](https://mediafilez.forgecdn.net/files/10205/787/Project-Infinity-0.1-0.0.53.2.zip).
 
 > [!info] Sourced
-> **Game files (0.0.53.3 instance, checked 2026-12-23):** `mods/MasterfulMachinery-3-1.20.1-0.1.36.9.jar` (version matches); pack process scripts under `kubejs/server_scripts/mods_recipes/masterfull_machinery/` (15 machine folders plus `ports_and_controllers.js`), the controller recipes in `ports_and_controllers.js`; `config/ftbquests/quests/chapters/masterful_machinery.snbt` has id `53A9A5F61BF1DBC8` and 36 quests.
+> **Game files (0.0.53.3 instance, checked 2026-12-23):** `mods/MasterfulMachinery-3-1.20.1-0.1.36.9.jar` (version matches); pack process scripts under `kubejs/server_scripts/mods_recipes/masterfull_machinery/` (15 machine folders plus `ports_and_controllers.js`), the controller recipes in `ports_and_controllers.js`; `config/ftbquests/quests/chapters/masterful_machinery.snbt` has id `53A9A5F61BF1DBC8` and 36 quests. The Fire Attuned additions (`fire_attuned_layout.js`, `fire_attuned_recipes_{1,2}.js`, controller L725) were read the same way on 2026-12-23 — see [[Fire Attuned]] and [[Blood from Terrasteel]].
 
 ## Related
 
-- [[Structures]] · [[Mechanical Empowerer]]
-- [[Methods]] · [[Lava Crystals]]
+- [[Structures]] · [[Mechanical Empowerer]] · [[Fire Attuned]]
+- [[Methods]] · [[Lava Crystals]] · [[Blood from Terrasteel]]
 - [[Home]]

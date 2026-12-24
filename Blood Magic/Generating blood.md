@@ -26,7 +26,7 @@ tags:
 > [!abstract] In one line
 > All LP sources: sacrificial knife self-damage, mob sacrifice values per entity, and the FE-to-blood machines.
 
-Blood Magic's LP comes from two kinds of health — yours and a mob's — plus, in this pack, two machines that turn FE into blood. Almost every method fills a **Blood Altar**; the altar then fills a **Blood Orb**, and the orb moves the LP into your **Soul Network**:
+Blood Magic's LP comes from two kinds of health — yours and a mob's — plus, in this pack, machines that turn FE — or FE plus Terrasteel — into Life Essence fluid. Almost every method fills a **Blood Altar**; the altar then fills a **Blood Orb**, and the orb moves the LP into your **Soul Network**:
 
 ```
 your health ─┐
@@ -63,6 +63,7 @@ The practical limit is usually not the source but the last step. The altar fills
 | **Well of Suffering** | Altar | **Sacrifice value per 1 damage** (same per HP), once per 25 ticks per mob | **Mob farm** | Tier IV altar, 40,000 activation |
 | **Ritual of the Feathered Knife** | Altar | **100 LP × sacrificed HP × modifiers** | Attended player | Tier IV altar, 25,000 activation |
 | **Sanguine Neural Networks** | Altar | **10–300 LP per operation**, every 250 ticks | Machine | Trained HNN model + 15M FE |
+| **Fire Attuned (Terrasteel)** | Altar (as fluid) | **5,000 LP per Terrasteel Ingot** — 6 → 30,000 mB (T1) or 40 → 200,000 mB (T2) | Machine | [[Fire Attuned]] multiblock, Terrasteel + FE |
 | **BMAddon Blood Generator** | Life Essence fluid | **1,000,000 mB per tick** | Machine (endgame) | Extreme Crafting recipe + 2.14G FE/t |
 | **Incense Altar** | — | Multiplies self-sacrifice | Passive | Path structure |
 
@@ -161,6 +162,18 @@ The **Virtual Sacrificer** turns **FE + a trained Hostile Neural Networks model*
 
 Full numbers and tiers: [[Sanguine Neural Networks]].
 
+### Fire Attuned — Terrasteel to Life Essence
+
+The **[[Fire Attuned]]** multiblock turns **Terrasteel Ingots + FE** into **Life Essence fluid** (`bloodmagic:life_essence_fluid`), which is LP once it reaches a Blood Altar (1 mB = 1 LP):
+
+- **Tier 1** (`mm:blood_recipe1`): 6 Terrasteel + 150,000 FE, 40 ticks (2 s) → **30,000 mB** (750 mB/t).
+- **Tier 2** (`mm:blood_recipe2`): 40 Terrasteel + 1,000,000 FE, 10 ticks (0.5 s) → **200,000 mB** (20,000 mB/t).
+- Both tiers pay the same **5,000 LP per Terrasteel Ingot** and **5 FE per LP**; Tier 2 only adds throughput (26.7× the LP per tick).
+- **It makes fluid, not network LP.** Pipe the fluid output port into a Blood Altar; the altar then needs an orb to fill the network. The altar's pipe intake — 1 LP/tick with no runes, raised by Displacement and Acceleration runes — is the bottleneck; the full method is on [[Blood from Terrasteel]].
+
+> [!info] Sourced
+> `kubejs/server_scripts/mods_recipes/masterfull_machinery/fire_attuned/fire_attuned_recipes_{1,2}.js` (`mm:blood_recipe1` / `mm:blood_recipe2`), and the Blood Magic quest 48 text (`blood_magic.snbt`; `kubejs/assets/ftbquestlocalizer/lang/en_us.json`), 0.0.53.3 instance. Altar fluid loop: [`BloodAltar.java`](https://github.com/WayofTime/BloodMagic/blob/1.20.1/src/main/java/wayoftime/bloodmagic/altar/BloodAltar.java#L269-L289).
+
 ### BMAddon Blood Generator
 
 The **Blood Generator** (`bmaddon:blood_generator`) is the endgame FE-to-blood machine:
@@ -171,10 +184,13 @@ The **Blood Generator** (`bmaddon:blood_generator`) is the endgame FE-to-blood m
 - It produces **fluid**, not network LP. Pipe it into a Blood Altar (which accepts Life Essence) or into ME fluid storage; the **Blood Altar Assembler** is the AE2 machine that drinks ME Life Essence to craft altar recipes.
 - It is an **endgame Extreme Crafting** item and the Blood Magic chapter's quest calls it the "Endgame Blood generator"; the recipe is not a mid-game build.
 
-The generator makes supply irrelevant; the orb fill rate still limits how fast the **network** fills.
+The generator makes supply irrelevant, but the altar's pipe intake limits how fast the **network** fills.
 
 > [!info] Sourced
 > [`BloodGeneratorBlockEntity.java`](https://github.com/edgemq/BloodMagicAdditions/blob/1.20.1/src/main/java/com/edgemq/bmaddon/blockentity/BloodGeneratorBlockEntity.java) (FE in, Life Essence tank out, auto-output), the [generator guide entry](https://github.com/edgemq/BloodMagicAdditions/blob/1.20.1/src/main/resources/assets/bloodmagic/patchouli_books/guide/en_us/entries/bmaddon_me_automation/blood_generator.json), and the pack's `config/bmaddon-common.toml` (1,000,000 mB/op, energy 2,147,483,647, interval 1 tick, tank 2,147,483,647, autoOutput true). Quest text: `config/ftbquests/quests/chapters/blood_magic.snbt`, quest 38.
+
+> [!warning] Correction — 2026-12-23
+> This section previously said "the orb fill rate still limits how fast the **network** fills" (and the bottleneck section said a Generator "can fill the altar faster than any orb can empty it"). Piping fluid into a Blood Altar does not write to its main tank: `BloodAltar.fill` fills a **10%-of-capacity input buffer** (`bufferCapacity = 1,000 × capacityMultiplier`), and `update()` moves `(int)(20 × 1.2^Displacement)` mB from that buffer into the tank only every `max(20 − Acceleration, 1)` ticks ([`BloodAltar.java` L269-L289](https://github.com/WayofTime/BloodMagic/blob/1.20.1/src/main/java/wayoftime/bloodmagic/altar/BloodAltar.java#L269-L289), L492-L493). With no runes that is **20 mB per 20 ticks = 1 LP/tick** — slower than even a Weak orb's 2 LP/tick. A fluid source filling the altar through a pipe fills the network at the **altar's intake rate** until Displacement and Acceleration runes lift it above the orb's rate. The same limit applies to the [[Fire Attuned]] route.
 
 ### Not a confirmed source: the Woot upgrade
 
@@ -199,7 +215,7 @@ The altar-to-orb step is the ceiling:
 | Master | 25 LP/tick | 400 ticks |
 | Archmage's | 50 LP/tick | 200 ticks |
 
-Speed Runes raise the fill rate by **20% each**; Runes of the Orb raise the capacity the altar fills the orb to by **2% each**. A Blood Generator making 1M mB/t can fill the altar faster than any orb can empty it, so the **network** fills at the orb's rate, not the generator's.
+Speed Runes raise the fill rate by **20% each**; Runes of the Orb raise the capacity the altar fills the orb to by **2% each**. For LP that arrives as **piped fluid** (the Blood Generator, the [[Fire Attuned]] Life Essence route), there is an earlier ceiling: the altar's intake loop moves only 1 LP/tick from its input buffer into its tank without runes, and Displacement and Acceleration runes raise it ([[Blood from Terrasteel#Getting the fluid into LP]]). The orb rate is the ceiling only once that intake is at least as fast.
 
 For **crafting**, the bottleneck is different: the altar's tank and the **Blood Altar Assembler** can use Life Essence directly, without the orb.
 
@@ -209,7 +225,7 @@ For **crafting**, the bottleneck is different: the altar's tank and the **Blood 
 - **Mid:** Well of Suffering over a cow or zombie farm, with Runes of Sacrifice on the altar. The ritual pays per hit, so the goal is a farm that keeps mobs **arriving** in the 21³ box; the ritual does the killing.
 - **Attended:** Feathered Knife + Regeneration, with the Incense Altar for the ceremonial knife. The healing rate is the limit; it is not a hands-off farm.
 - **Tech:** Sanguine Neural Networks — FE and trained models, no mobs; tier 2 is the cheapest LP per FE, tier 4 the fastest.
-- **Endgame:** BMAddon Blood Generator — effectively creative supply; use it for crafting or ME storage, and remember the orb bottleneck for the network.
+- **Endgame:** BMAddon Blood Generator — effectively creative supply; use it for crafting or ME storage, and remember the altar intake and orb rates for the network.
 
 ## Pitfalls
 
@@ -235,14 +251,15 @@ For **crafting**, the bottleneck is different: the altar's tank and the **Blood 
 | [`RitualFeatheredKnife.java`](https://github.com/WayofTime/BloodMagic/blob/1.20.1/src/main/java/wayoftime/bloodmagic/ritual/types/RitualFeatheredKnife.java) · [`RitualRegeneration.java`](https://github.com/WayofTime/BloodMagic/blob/1.20.1/src/main/java/wayoftime/bloodmagic/ritual/types/RitualRegeneration.java) | Player drain, thresholds, will modifiers, healing loop |
 | [`ItemBloodOrb.java`](https://github.com/WayofTime/BloodMagic/blob/1.20.1/src/main/java/wayoftime/bloodmagic/common/item/ItemBloodOrb.java) | 200 LP per right-click, one heart, network-only |
 | [Incense Altar guide](https://github.com/WayofTime/BloodMagic/blob/1.20.1/src/main/resources/assets/bloodmagic/patchouli_books/guide/en_us/entries/utility/incense_altar.json) · [`TileIncenseAltar.java`](https://github.com/WayofTime/BloodMagic/blob/1.20.1/src/main/java/wayoftime/bloodmagic/common/tile/TileIncenseAltar.java) | Tranquility caps, incense, ceremonial knife |
-| [`BloodAltar.java`](https://github.com/WayofTime/BloodMagic/blob/1.20.1/src/main/java/wayoftime/bloodmagic/altar/BloodAltar.java) | Rune multipliers, orb fill rate, sacrifice calls |
+| [`BloodAltar.java`](https://github.com/WayofTime/BloodMagic/blob/1.20.1/src/main/java/wayoftime/bloodmagic/altar/BloodAltar.java) | Rune multipliers, orb fill rate, sacrifice calls, piped-fluid intake loop (L269-L289) |
+| `fire_attuned_recipes_1.js` / `fire_attuned_recipes_2.js` (0.0.53.3 instance) · `blood_magic.snbt` quest 48 | Fire Attuned Terrasteel → Life Essence process and the pack's quoted 750 / 20,000 mB per tick |
 | [Sanguine Neural Networks](https://github.com/MtcLeo05/Sanguine-Neural-Networks/tree/1.20.1) · [[Sanguine Neural Networks]] | 250-tick FE-to-LP machine, tiers and catalysts |
 | [`BloodGeneratorBlockEntity.java`](https://github.com/edgemq/BloodMagicAdditions/blob/1.20.1/src/main/java/com/edgemq/bmaddon/blockentity/BloodGeneratorBlockEntity.java) · [guide](https://github.com/edgemq/BloodMagicAdditions/blob/1.20.1/src/main/resources/assets/bloodmagic/patchouli_books/guide/en_us/entries/bmaddon_me_automation/blood_generator.json) · `config/bmaddon-common.toml` | FE → Life Essence, 1M mB/t, 2.14G FE/t, auto-output |
 | [0.0.53.2 pack zip](https://mediafilez.forgecdn.net/files/10205/787/Project-Infinity-0.1-0.0.53.2.zip) | `bloodmagic-common.toml` values, `bmaddon-common.toml`, the blood-generator quest |
 | [ForgeBase — Blood Magic guide](https://forgebase.johnhalls.com/projectinfinity/mods/blood-magic) · [Woot addon](https://forgebase.johnhalls.com/projectinfinity/mods/blood-magic-woot-addon) | Pack version and the Woot upgrade's 10-LP cost |
 
 > [!info] Sourced
-> **Game files (0.0.53.3 instance, checked 2026-12-23):** `config/bloodmagic-common.toml` and `config/bmaddon-common.toml` match the numbers in the text (`[blood_generator]`: `energyCapacity`, `maxEnergyInput` and `energyPerOperation` 2,147,483,647; `lifeEssencePerOperation` 1,000,000; `workIntervalTicks` 1; `autoOutput` true; `maxFluidOutputPerTick` 2,147,483,647); `config/ftbquests/quests/chapters/blood_magic.snbt` has quest38 with the `bmaddon:blood_generator` task.
+> **Game files (0.0.53.3 instance, checked 2026-12-23):** `config/bloodmagic-common.toml` and `config/bmaddon-common.toml` match the numbers in the text (`[blood_generator]`: `energyCapacity`, `maxEnergyInput` and `energyPerOperation` 2,147,483,647; `lifeEssencePerOperation` 1,000,000; `workIntervalTicks` 1; `autoOutput` true; `maxFluidOutputPerTick` 2,147,483,647); `config/ftbquests/quests/chapters/blood_magic.snbt` has quest38 with the `bmaddon:blood_generator` task and quest48 with `mm:fire_attuned_controller` plus 6 `botania:terrasteel_ingot`; `kubejs/server_scripts/mods_recipes/masterfull_machinery/fire_attuned/fire_attuned_recipes_{1,2}.js` carry the two Terrasteel → Life Essence recipes (6 → 30,000 mB, 40 → 200,000 mB).
 
 ## Related
 
@@ -252,6 +269,7 @@ For **crafting**, the bottleneck is different: the altar's tank and the **Blood 
 - [[Rituals]] — Well of Suffering, Feathered Knife and Regeneration in the ritual list
 - [[Building and activating rituals]] — Dusk runes and the Tier IV altar
 - [[Sanguine Neural Networks]] — the FE-to-LP machine
+- [[Blood from Terrasteel]] — the [[Fire Attuned]] multiblock that turns Terrasteel into Life Essence fluid
 - [[Home]]
 
 Back to [[Blood Magic]] · [[Home]].

@@ -54,10 +54,12 @@ Masterful Machinery/
 ├── Masterful Machinery.md
 ├── Structures/
 │   ├── Structures.md
-│   └── Mechanical Empowerer.md
+│   ├── Mechanical Empowerer.md
+│   └── Fire Attuned.md
 └── Methods/
     ├── Methods.md
-    └── Lava Crystals.md
+    ├── Lava Crystals.md
+    └── Blood from Terrasteel.md
 
 Cataclysm/
 └── Ancient Factory.md
@@ -187,7 +189,7 @@ Each block gets its own note, filed in the world folder where you get it.
 | Blood Magic rituals | 32 | Written |
 | Inscription tools (Blood Magic) | 1 reference | Written |
 | Tau Fruit (Blood Magic crop) | 1 | Written |
-| Masterful Machinery | 1 structure, 1 method | Written |
+| Masterful Machinery | 2 structures, 2 methods | Written |
 | Botania systems | 1 reference | Written |
 | Mana spending tools (Botania) | 1 reference | Written |
 | Spark Augments (Botania) | 1 index, 4 augment notes | Written |

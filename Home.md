@@ -53,7 +53,7 @@ Every note opens with a one-line summary (also in its properties as `summary`), 
 | Flowline | [[Flowline]] — [[Item Pipe]], [[Fluid Pipe]], [[Energy Pipe]], [[Chemical Pipe]], [[Universal Pipe]] |
 | Hostile Neural Networks | [[Hostile Neural Networks]], [[Sanguine Neural Networks]], [[LP per interval]] |
 | Industrial Foregoing | [[Ether Gas]], [[Stasis Chamber]] |
-| Masterful Machinery | [[Masterful Machinery]] — [[Structures]] ([[Mechanical Empowerer]]) and [[Methods]] ([[Lava Crystals]]) |
+| Masterful Machinery | [[Masterful Machinery]] — [[Structures]] ([[Mechanical Empowerer]], [[Fire Attuned]]) and [[Methods]] ([[Lava Crystals]], [[Blood from Terrasteel]]) |
 | Mekanism | [[Mekanism]] |
 | Mystical Agriculture | [[Mystical Agriculture]] |
 | Mutant Monsters | [[Mutant Monsters]] |

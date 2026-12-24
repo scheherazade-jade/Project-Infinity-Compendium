@@ -195,5 +195,6 @@ Sources: [recipe changes](https://forgebase.johnhalls.com/projectinfinity/tweaks
 - [[Sentient tools]] — the five will-powered tools: attunement, aspect stats, wear and repair
 - [[Tau Fruit]] — the dungeon crop behind Saturated Tau, Tau Oil and the Tier-4 altar
 - [[Sanguine Neural Networks]] — a pack machine that turns a Hostile Neural Networks model and FE into LP in the altar
+- [[Blood from Terrasteel]] — the [[Fire Attuned]] multiblock that turns Terrasteel Ingots into Life Essence fluid
 
 Back to [[Home]].
