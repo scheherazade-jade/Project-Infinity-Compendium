@@ -45,7 +45,7 @@ Each tier has a **scythe** and a **sickle** (`mysticalagriculture:<tier>_scythe`
 - Registered **ranges**: Inferium 3, Prudentium 4, Tertium 5, Imperium 6, Supremium 7, Awakened Supremium 8.
 - Attack modifier = 4.0 + tier bonus.
 
-**What makes them special:** the scythe and sickle are area harvesters. Each has a **range** — 3 at Inferium rising to 8 at Awakened Supremium — and using it on a crop harvests the mature crops in that area around it. The scythe is the sword-shaped one (it attacks at 1.2/s and is a `SwordItem`), the sickle the digger-shaped one (1.0/s). Each Essence tool has one augment slot at the Tinkering Table; the harvesting-area augments widen the sweep. The area is shown by the `ModTooltips.TOOL_AREA` tooltip.
+**What makes them special:** the scythe and sickle are area harvesters. Each has a **range** — 3 at Inferium rising to 8 at Awakened Supremium — and higher tiers have a greater area of effect. Using the scythe (right-click) or sickle on a crop harvests every fully grown crop in the area around it; the scythe leaves the crops in the ground, and it is also a sword-shaped weapon with an increased attack AOE (1.2/s, a `SwordItem`). The sickle is the digger-shaped one (1.0/s). Each Essence tool has one augment slot at the Tinkering Table; the area augments widen the sweep. The area is shown by the `ModTooltips.TOOL_AREA` tooltip.
 
 | Scythe / Sickle | Tier | Bonus | Attack dmg | Tooltip | Scythe attacks/s | Sickle attacks/s | Range |
 |---|---|---:|---:|---:|---:|---:|---:|
@@ -59,7 +59,7 @@ Each tier has a **scythe** and a **sickle** (`mysticalagriculture:<tier>_scythe`
 `EssenceScytheItem` implements `ITinkerable` (augmentable at the Tinkering Table) and shows the `ModTooltips.TOOL_AREA` area tooltip; augments include harvesting areas — see [[Armor and weapon upgrades#Mystical Agriculture and Mystical Adaptations]].
 
 > [!info] Sourced
-> `MysticalAgriculture-1.20.1-7.0.24.jar`: `lib.ModItemTier`, `common.items.tools.EssenceScytheItem` / `EssenceSickleItem`, `ModItems` scythe/sickle registrations (range int), lang `item.mysticalagriculture.*_scythe`; `Cucumber-1.20.1-7.0.16.jar`: `BaseScytheItem` (extends `SwordItem`, 4.0 / −2.8, `attackDamage` 4.0), `BaseSickleItem` (extends `DiggerItem`, 4.0 / −3.0, `ModTags.MINEABLE_WITH_SICKLE`), `ITinkerable`.
+> `MysticalAgriculture-1.20.1-7.0.24.jar`: `lib.ModItemTier`, `common.items.tools.EssenceScytheItem` / `EssenceSickleItem`, `ModItems` scythe/sickle registrations (range int), lang `item.mysticalagriculture.*_scythe`; `Cucumber-1.20.1-7.0.16.jar`: `BaseScytheItem` (extends `SwordItem`, 4.0 / −2.8, `attackDamage` 4.0), `BaseSickleItem` (extends `DiggerItem`, 4.0 / −3.0, `ModTags.MINEABLE_WITH_SICKLE`), `ITinkerable`, guide text `book.mysticalagriculture.entry.{scythes,sickles}`.
 
 ## Mystical Adaptations
 

@@ -77,7 +77,7 @@ From the Patchouli entries (`entries/tools/infinity_drill.json`, `infinity_tools
 `pneumaticcraft:jackhammer` extends `PressurizableItem` and runs on compressed air.
 
 - **Drill bits** (`DrillBitItem$DrillBitType`): Iron bit, Compressed Iron bit, Diamond bit and Netherite bit. Better bits unlock more dig modes and dig faster; the Jackhammer does nothing useful without a bit installed.
-- **Dig modes** (`DigMode`): **1 x 1**, **1 x 2**, **1 x 3**, **3 x 3 (cross)**, **3 x 3 (full)**, **Veinminer (ores/logs)** and **Veinminer (full)**. The byte lists each mode's block positions; which modes you can pick depends on the bit.
+- **Dig modes** (`DigMode`): **1 x 1**, **1 x 2**, **1 x 3**, **3 x 3 (cross)**, **3 x 3 (full)**, **Veinminer (ores/logs)** and **Veinminer (full)**. `getBreakPositions` builds each mode's block list; which modes you can pick depends on the bit.
 - **Air**: `base_air_usage = 50` per block in `config/pneumaticcraft-common.toml`; `max_vein_miner_range = 10`.
 - **Upgrades**: speed upgrade, volume upgrade (air storage grows as `2 × √U`), magnet upgrade (drops come to the mined block while vein mining), item life.
 - **Sneak + Right-click** opens the setup GUI (drill bit, dig mode, enchantment book); **Sneak + Mouse Wheel** switches dig mode; a **Silk Touch** or **Fortune** enchanted book placed in the GUI applies its enchantment and can be swapped at will.
