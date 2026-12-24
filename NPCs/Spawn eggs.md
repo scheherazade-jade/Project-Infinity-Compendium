@@ -9,6 +9,8 @@ keywords:
   - mob swab
   - gm chicken feed
   - mob grinding utils
+  - piglich
+  - allthemodium
 pack: Project Infinity 0.1
 pack_version: 0.0.53.3
 verified: 2026-12-23
@@ -69,9 +71,27 @@ This is the route the pack's quest book takes: quest 63 in the *Mob Grinding Uti
 | Players | any `Player` | `ItemMobSwab` checks `!(entity instanceof Player)`. |
 | Non-living entities | boats, minecarts, item frames, paintings, … | Forge calls `ItemStack.interactLivingEntity` only when the target is a `LivingEntity`. (An armor stand is a `LivingEntity`, so it can be swabbed — but it has no spawn egg item either.) |
 | Mobs that take the right-click first | **villagers** (trade screen), **saddled pigs / striders** (mount) | Forge runs the mob's own `interact`/`mobInteract` before the held item, and only a `PASS` reaches the swab. **Crouch-right-click** skips both checks — the villager or saddled pig/strider falls through to `PASS`, so the swab runs. **Wandering traders** work while standing: Mob Grinding Utils calls the swab directly for a `WanderingTrader` target in its `EntityInteract` handler. |
-| Mobs with no spawn egg item | vanilla **Giant** (`minecraft:giant`) and **Illusioner** (`minecraft:illusioner`); modded mobs that register no spawn egg item | The swab and feed succeed, but `ForgeSpawnEggItem.fromEntityType` returns null, so the chicken drops no egg — just the 4 feathers. |
+| Mobs with no spawn egg item | vanilla **Giant** (`minecraft:giant`) and **Illusioner** (`minecraft:illusioner`); **Piglich** (`allthemodium:piglich`, Allthemodium); modded mobs that register no spawn egg item | The swab and feed succeed, but `ForgeSpawnEggItem.fromEntityType` returns null, so the chicken drops no egg — just the 4 feathers. |
 
-Everything else works, including bosses. **No boss check exists**: the Twilight Forest's eight bosses all carry Forge spawn eggs (`twilightforest:naga_spawn_egg` and the other seven), so a living **Naga** swabs into a Naga Spawn Egg — a rematch after its courtyard spawner has been used (see [[Bosses]]). The spawned Naga is a plain one, with no courtyard home point: it drops the normal 6–11 Naga Scale and Naga Trophy, but the Reviving Ancient Buildings addon's `CourtEvents.nagaDefeated` ignores it, so that courtyard's sealed niches stay sealed.
+**Piglich (Allthemodium) — why the Mob Swab gives no egg.** Allthemodium registers `allthemodium:piglich` as an entity but **no spawn egg item**: there is no `*_spawn_egg` item or language key in the jar, and `ModRegistry.SPAWN_EGGS` is created as an empty list and never filled. So the swab itself works (Piglich is not in `no_swab`), GM Chicken Feed is made and fed, the 20-tick fuse runs — but `ChickenFuseEvent.getSpawnEgg` gets `null` from `ForgeSpawnEggItem.fromEntityType` and returns `ItemStack.EMPTY`, which the fuse does not drop. The chicken still drops **4 feathers** and is discarded. Apotheosis **Capturing** uses the same spawn-egg lookup, so it cannot drop a Piglich egg either.
+
+**What works instead for a Piglich.** Capture a **living Piglich** and move it with you:
+
+- **Industrial Foregoing Mob Imprisonment Tool** (`industrialforegoing:mob_imprisonment_tool`) — right-click a living, non-player mob; `MobImprisonmentToolItem.capture` only refuses a player, a dead mob, an already-full tool, or an entity type in `industrialforegoing:mob_imprisonment_tool_blacklist`, which is **empty** in 0.0.53.3 and has no pack override.
+- **Ender IO Soul Vial** (`enderio:empty_soul_vial`) — `EntityCaptureUtils.getCapturableStatus` requires `EntityType.canSerialize()`, the type not in `enderio:soul_vial_blacklist` (only `minecraft:warden`) and not in `#forge:bosses`; Piglich is in neither, and the pack overrides neither.
+
+Piglich spawns in **The Other**, in the **Ancient Pyramid** structure (`allthemodium:ancient_pyramid`): the structure JSON overrides monster spawns to `allthemodium:piglich` (weight 4500, 1 per piece), and its biome tag is only `allthemodium:soul_sand_valley`. Capture one there and take it to your Fluid Laser Base for the blue-lens Ether Gas recipe in [[Ether Gas]].
+
+> [!info] Sourced
+> Allthemodium: `allthemodium-1.20.1-47.1.25-2.5.8.jar` — `com/thevortex/allthemodium/registry/ModRegistry.class` (`PIGLICH` registered with `createMonsterEntity("piglich", …)`; `SPAWN_EGGS` is an empty `ArrayList` and is never added to), `com/thevortex/allthemodium/registry/ItemRegistry.class` (only four bucket items), `assets/allthemodium/lang/en_us.json` (no spawn-egg key; `entity.allthemodium.piglich` only), `data/allthemodium/worldgen/structure/ancient_pyramid.json` (`spawn_overrides.monster` → `allthemodium:piglich`, weight 4500, minCount 1, maxCount 1, `bounding_box: "piece"`), `data/allthemodium/tags/worldgen/biome/has_structure/ancient_pyramid_biomes.json` (`allthemodium:soul_sand_valley`), `data/allthemodium/worldgen/structure_set/ancient_pyramid.json` (spacing 15, separation 10).
+>
+> Mob Grinding Utils: `mob_grinding_utils-1.20.1-1.1.0.jar` — `ChickenFuseEvent.getSpawnEgg` returns `ItemStack.EMPTY` when `ForgeSpawnEggItem.fromEntityType` is null, and `lambda$startChickenFuse$0` skips the drop when the stack is `ItemStack.EMPTY`; `data/mob_grinding_utils/tags/entity_types/no_swab.json` lists only `minecraft:wither` and `minecraft:ender_dragon`.
+>
+> Industrial Foregoing: `industrial-foregoing-1.20.1-3.5.28.jar` — `com/buuz135/industrial/item/MobImprisonmentToolItem.class` (`capture`: rejects `Player`, dead mobs, `containsEntity`, and `isBlacklisted(EntityType)`); `data/industrialforegoing/tags/entity_types/mob_imprisonment_tool_blacklist.json` is empty; `data/industrialforegoing/recipes/mob_imprisonment_tool.json` (ghast tear + 4× `forge:plastic`).
+>
+> Ender IO: `EnderIO-1.20.1-6.2.18-beta-all.jar` — `com/enderio/base/common/util/EntityCaptureUtils.class` (`getCapturableStatus`: `canSerialize()`, `SOUL_VIAL_BLACKLIST`, `isBlacklistedBoss` = `forge:bosses`), `com/enderio/base/common/item/tool/SoulVialItem.class`; `data/enderio/tags/entity_types/soul_vial_blacklist.json` (`minecraft:warden`). No jar in 0.0.53.3 `mods/` has `allthemodium:piglich` in a `forge:bosses` entity tag, and `kubejs/data/` overrides neither blacklist.
+
+Everything with a spawn egg item works, including bosses. **No boss check exists**: the Twilight Forest's eight bosses all carry Forge spawn eggs (`twilightforest:naga_spawn_egg` and the other seven), so a living **Naga** swabs into a Naga Spawn Egg — a rematch after its courtyard spawner has been used (see [[Bosses]]). The spawned Naga is a plain one, with no courtyard home point: it drops the normal 6–11 Naga Scale and Naga Trophy, but the Reviving Ancient Buildings addon's `CourtEvents.nagaDefeated` ignores it, so that courtyard's sealed niches stay sealed.
 
 > [!info] Sourced
 > Spawn-egg lookup: `ForgeSpawnEggItem.fromEntityType` (`net.minecraftforge.common.ForgeSpawnEggItem` in `forge-1.20.1-47.4.29-universal.jar`) returns a `ForgeSpawnEggItem` from `TYPE_MAP` (filled in `CommonHandler.onCommonSetup`) or falls back to vanilla `SpawnEggItem.byId` (the `BY_ID` map populated by `SpawnEggItem`'s constructor; `client-1.20.1-20230612.114412-srg.jar`). Interaction order: `Player.m_36157_` (`interactOn`) in `forge-1.20.1-47.4.29-client.jar` — spectator check, `ForgeHooks.onInteractEntity`, then `entity.interact` (`Mob.m_6096_` → `m_6071_` `mobInteract`); only a `PASS` reaches `ItemStack.interactLivingEntity`, and that branch requires `entity instanceof LivingEntity`. `Mob.m_6071_` returns `PASS`. Villager: `Villager.mobInteract` opens the trade screen unless the player is crouching (`isSecondaryUseActive()`) or the held item is `Items.VILLAGER_SPAWN_EGG` (`Items.f_42601_`), then falls to `Mob.m_6071_`; `WanderingTrader.mobInteract` checks the same item but not crouching; `mob_grinding_utils` `EntityInteractionEvent.clickOnEntity` gives a `WanderingTrader` target its own `itemStack.interactLivingEntity` call. Saddled mount: `Pig.mobInteract`, `Strider.mobInteract` (`isSaddled` and `!isSecondaryUseActive()` → `startRiding`). No egg: vanilla `Items` / `en_us.json` have no Giant or Illusioner spawn egg (`entity.minecraft.giant`, `entity.minecraft.illusioner` are the entity names). Tag: `data/mob_grinding_utils/tags/entity_types/no_swab.json` in `mob_grinding_utils-1.20.1-1.1.0.jar` (`minecraft:wither`, `minecraft:ender_dragon`); the pack adds no `no_swab.json` (`kubejs/data/mob_grinding_utils/tags/entity_types/` holds only `no_spawn.json` and `no_dreadful_spawn.json`). Naga: `twilightforest-1.20.1-4.3.2508-universal.jar` `TFEntities` (Forge spawn eggs), `twilight-forest-reviving-ancient-buildings-1.20.1-forge-5.0.jar` `CourtEvents.nagaDefeated` / `CourtProgress` / `NicheBlockEntity`.
@@ -123,6 +143,7 @@ Specific files read for this note are listed in [[Sources#Spawn eggs]].
 - [[Bosses]] — the Naga and the other Twilight Forest bosses a swab can bring back
 - [[NPCs]] — the mob index; [[Hostile mobs]] and [[Neutral mobs]] — individual mob pages start there
 - [[Experience farms]] — where the XP for the feed comes from
+- [[Ether Gas]] — the Piglich's blue-lens route needs a live Piglich, since there is no spawn egg
 - [[Sources]] — every source used in the vault
 
 Back to [[NPCs]] · [[Home]] · [[Sources]]

@@ -65,6 +65,11 @@ tags:
 
 The base's **drill depth** is set with the two arrow buttons in its GUI (minimum −64, maximum 255) and defaults to the base's own Y level. Both Ether Gas recipes have an empty biome whitelist/blacklist, so the base works in any biome, provided the depth is inside −64..256 (Wither) or 0..256 (Piglich).
 
+For the **Piglich route**, note there is no Piglich spawn egg item in the pack, so the Mob Swab loop cannot make one (see [[Spawn eggs]]). Instead, capture a live Piglich in The Other's **Ancient Pyramid** (`allthemodium:soul_sand_valley` biome) with an Industrial Foregoing **Mob Imprisonment Tool** (`industrialforegoing:mob_imprisonment_tool`), bring it back and release it inside the base's 3×3×3 cube.
+
+> [!info] Sourced
+> Piglich has no spawn egg item — see [[Spawn eggs#Which mobs it covers — and the exceptions]]. `allthemodium-1.20.1-47.1.25-2.5.8.jar` registers only the `allthemodium:piglich` entity (`com/thevortex/allthemodium/registry/ModRegistry.class`); it spawns in `allthemodium:ancient_pyramid` (`data/allthemodium/worldgen/structure/ancient_pyramid.json` `spawn_overrides`, biome tag `allthemodium:soul_sand_valley`).
+
 > [!info] Sourced
 > `industrial-foregoing-1.20.1-3.5.28.jar` → `data/industrialforegoing/recipes/laser_drill_fluid/ether_gas.json` (catalyst `industrialforegoing:laser_lens10`, entity `minecraft:wither`, output 10 mB `industrialforegoing:ether_gas`, depth −64..256, weight 8, empty whitelist/blacklist); `com/buuz135/industrial/block/resourceproduction/tile/FluidLaserBaseTile.class` (decompiled with `javap`: empty catalyst returns; recipe filtered by catalyst and `getValidRarity`; the entity branch finds a matching `LivingEntity` in `Shapes.box(-1,0,-1,2,3,2)` moved to the base position, requires health > 5, deals 5 damage, then fills 10 mB; the empty-entity branch fills directly; output tank 32,000 mB; depth buttons clamp −64..255; default depth = base Y); `assets/industrialforegoing/patchouli_books/industrial_foregoing/en_us/entries/resource_production/{ether_gas,fluid_laser_base,laser_drill}.json`; `assets/industrialforegoing/lang/en_us.json` (`Fluid Laser Base`, `Laser Lens`, `Ether Gas`).
 >
