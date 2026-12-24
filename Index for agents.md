@@ -157,6 +157,11 @@ This note is for an agent (or a person in a hurry) starting from a question. For
 
 | Question | Where the answer is |
 |---|---|
+| How do I open the quest log? | [[Start Here#How to open the quest log]] |
+| What chapters and chapter groups are in the quest log, and how many quests? | [[Start Here#What is in the quest log]] |
+| How do quests complete — progression, tasks, item detection and rewards? | [[Start Here#How a quest completes]] |
+| What are Apotheotic Coins and what is the Shop chapter? | [[Start Here#Rewards, coins and the Shop]] |
+| What should I do first? | [[Start Here#Where to start]] |
 | Where is a claim's source, and how far can it be trusted? | [[Sources#The pack itself]] |
 | What are the rules for editing this vault? | [[Editing rules#The rules]] |
 | What is in the vault, and how is it filed? | [[Vault map]] and [[Home]] |

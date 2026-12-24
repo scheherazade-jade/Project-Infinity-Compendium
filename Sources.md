@@ -59,6 +59,7 @@ Every source used in this vault, what it supports, and how far it can be trusted
 - [[#Applied Energistics, Extended Pattern Provider and Potion Brewer]]
 - [[#Draconic Evolution]]
 - [[#Tools]]
+- [[#Start Here — the quest log]]
 - [[#Not yet checked]]
 
 ## The pack itself
@@ -1152,6 +1153,19 @@ Specific files and classes read for **[[Draconic Evolution]]**:
 
 Specific tier classes read for **[[Tools]]**: `ModToolTiers` (Advanced Netherite, Re-Avaritia), `ToolTiers` (Allthemodium), `APToolProperties` / `APToolType` (ArmorPlus), `ThermalExtraTiers` / `ExtraTier`, `ModItemTier` (Mystical Agriculture, Mystical Adaptations, Mystical Agradditions), `BaseMekanismMaterial` and the material default classes, `GooTier`, `BotaniaAPIImpl$ItemTier`, `QuartzToolType$1` / `FluixToolType$1`, `DragonPicaxeItem$1`, `IFEUTiers`, `NEToolTier`, `ItemTierCoFH` / `ModItems` (Redstone Arsenal), `EnumMatterType`, `TwilightItemTier`, `Tooltier` (Cataclysm), `Tiers` (NuclearCraft), `ArmoryItems.DARK_STEEL_TIER`, `AetherTier`, `MaterialRegistry$ToolMats` (Cyclic), `EquipCfg` (Draconic Evolution), `BMItemTier`.
 
+## Start Here — the quest log
+
+| Source | Link | Supports | Trust |
+|---|---|---|---|
+| `ftb-quests-forge-2001.4.22.jar` (local 0.0.53.3 Prism instance) | Local Prism instance | `META-INF/mods.toml` (mod id `ftbquests`, version 2001.4.22, display name FTB Quests, author FTB Team); `assets/ftbquests/lang/en_us.json` (key names, lock icon, progression mode, detection delay, consume and auto-claim strings, collect-rewards tooltip, sidebar button label, Quest Book tooltip); `assets/ftbquests/sidebar_buttons.json` (`quests` button, group `ftblibrary:info`, click `ftbquests:open_gui`); `data/ftbquests/recipes/book.json` (shapeless `minecraft:book` + `#forge:stone`); `dev/ftb/mods/ftbquests/client/FTBQuestsClient.class` (`KEY_QUESTS` keycode `-1`); `client/gui/quests/{QuestScreen,OtherButtonsPanelTop,CollectRewardsButton,ChapterPanel,ViewQuestPanel}.class` | Primary mod jar, read 24 Dec 2026. |
+| Local 0.0.53.3 Prism instance: quest files | Local Prism instance | `config/ftbquests/quests/data.snbt` (title, icon, progression mode, detection delay, consume/auto-claim/team/pause/lock settings); `config/ftbquests/quests/chapter_groups.snbt`; `config/ftbquests/quests/chapters/*.snbt` (43 files: chapter ids, groups, `order_index`, `progression_mode`, quest entries, tasks and rewards); `kubejs/assets/ftbquestlocalizer/lang/en_us.json` (chapter titles and quest text); `local/ftbquests/client-config.snbt` (`pinned_quests_pos`, `show_lock_icon`); `config/sidebar_buttons.json` (`ftbquests.quests: true`); `config/jei/blacklist.json`; `kubejs/server_scripts/recipe_change/remove_recipes.js` | Primary pack files, read 24 Dec 2026. The 43 chapters, 2,766 quests and task/reward counts are counts of these files. |
+| `ftb-library-forge-2001.2.13.jar` and `questsadditions-1.4.7.jar` (local instance) | Local Prism instance | FTB Library `FTBLibraryClient.areButtonsVisible` / `showButtons` (sidebar buttons are drawn on container screens); Quest Additions `questsadditions:time` and `questsadditions:killnbt` task types counted in the chapters | Primary mod jars, read 24 Dec 2026. |
+
+Specific files and classes read for **[[Start Here]]**:
+
+- `ftb-quests-forge-2001.4.22.jar`: `META-INF/mods.toml`; `assets/ftbquests/lang/en_us.json`; `assets/ftbquests/sidebar_buttons.json`; `data/ftbquests/recipes/book.json`; `dev/ftb/mods/ftbquests/client/FTBQuestsClient.class`; `dev/ftb/mods/ftbquests/client/gui/quests/{QuestScreen,OtherButtonsPanelTop,CollectRewardsButton,ChapterPanel,ViewQuestPanel}.class`.
+- Pack/instance: `config/ftbquests/quests/data.snbt`; `config/ftbquests/quests/chapter_groups.snbt`; `config/ftbquests/quests/chapters/*.snbt` (43 files); `kubejs/assets/ftbquestlocalizer/lang/en_us.json`; `local/ftbquests/client-config.snbt`; `config/sidebar_buttons.json`; `config/jei/blacklist.json`; `kubejs/server_scripts/recipe_change/remove_recipes.js`; `mods/` folder (FTB Quests 2001.4.22, FTB Library 2001.2.13, Quest Additions 1.4.7).
+
 ## Not yet checked
 
 - AE2 power conversion in a running world — the one-way FE → AE rule, Energy P2P tunnel tax, AppliedFlux FE storage/export behaviour and the Entropy Cradle's internal AE → FE buffer come from the installed jars, guide pages, configs and bytecode; no in-game energy transfer was measured.
@@ -1198,3 +1212,4 @@ Specific tier classes read for **[[Tools]]**: `ModToolTiers` (Advanced Netherite
 - Hostile Neural Networks and LP per interval in a running world — the 65 loaded data models, entity conditions, prediction and fabricator drops, and the LP-per-interval ranking come from the 0.0.53.3 jars and pack files, the mod source and bytecode; no model was trained, no simulation or fabrication run and no Virtual Sacrificer cycle measured in game.
 - Draconic Evolution in a running world — Draconium worldgen, loot, recipes, config values, Fusion Crafting tiers, Energy Core tiers, the Chaos Altar and the pack's recipe changes come from the Draconic Evolution 3.1.2.621 jar, the add-on jars, the 0.0.53.3 pack files and the quest chapter; no Fusion Crafting craft, Energy Core tier, reactor run or Chaos Guardian fight was performed in game.
 - Tools in a running world — every tier, constructor baseline, ability list and tooltip on [[Tools]] and its 11 category pages comes from the 0.0.53.3 mod jars, lang files and pack configs, read with `javap -c` / `unzip`; no tool was swung, mined with or fired in game, so attack figures, attacks/s and range values are code readings, and the per-slot arithmetic is labelled My inference.
+- The quest log in a running world — chapter, quest, task and reward counts, quest text and settings come from the 0.0.53.3 quest files and the FTB Quests 2001.4.22 jar and bytecode; the quest screen was not opened, no quest was completed and no reward was claimed in game.

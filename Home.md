@@ -33,6 +33,7 @@ Notes still marked `pack_version: 0.0.53.2` were verified against that release. 
 
 Every note opens with a one-line summary (also in its properties as `summary`), and long notes start with an on-page contents list.
 
+- **New to the pack:** [[Start Here]] — how the quest log works: how to open it, its chapter groups, how quests complete and how rewards and coins work.
 - **A quick answer:** [[Tips]] — short answers to the questions the vault gets asked.
 - **By question or keyword:** [[Index for agents]] — maps common questions and search terms straight to the note and section that answer them.
 - **The whole folder tree and progress:** [[Vault map]].
