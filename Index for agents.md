@@ -45,6 +45,7 @@ This note is for an agent (or a person in a hurry) starting from a question. For
 | Question | Where the answer is |
 |---|---|
 | How do I get spawn eggs? | [[Spawn eggs]] |
+| Which mobs cannot give a spawn egg via the Mob Swab, and why? | [[Spawn eggs#Mobs with no spawn egg item]] |
 | Why does the Mob Swab give no egg for a Piglich, and how do I get a Piglich instead? | [[Spawn eggs#Which mobs it covers — and the exceptions]] |
 | What is the fastest mob farm? | [[Mob spawners#Which one to build?]] |
 | How do I spawn a boss and what does it drop? | [[Bosses#How to read this note]] |

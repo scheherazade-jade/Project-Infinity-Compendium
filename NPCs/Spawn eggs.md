@@ -1,7 +1,7 @@
 ---
 type: reference
 title: Spawn eggs
-summary: "How to get spawn eggs in survival: the Apotheosis Capturing enchantment and the Mob Swab loop."
+summary: "How to get spawn eggs in survival: the Apotheosis Capturing enchantment, the Mob Swab loop, and every mob in the pack that has no spawn egg item."
 keywords:
   - spawn egg
   - capturing
@@ -11,6 +11,8 @@ keywords:
   - mob grinding utils
   - piglich
   - allthemodium
+  - no spawn egg
+  - spawn egg list
 pack: Project Infinity 0.1
 pack_version: 0.0.53.3
 verified: 2026-12-23
@@ -23,7 +25,7 @@ tags:
 # Spawn eggs
 
 > [!abstract] In one line
-> How to get spawn eggs in survival: the Apotheosis Capturing enchantment and the Mob Swab loop.
+> How to get spawn eggs in survival: the Apotheosis Capturing enchantment, the Mob Swab loop, and every mob in the pack that has no spawn egg item.
 
 A **spawn egg** spawns one mob of its entity type. In Project Infinity 0.1 there are two ways to make one without creative: the **Capturing** enchantment (Apotheosis — a chance on a kill) and the **Mob Swab → GM Chicken Feed → chicken** loop (Mob Grinding Utils — deterministic). Both end at the same lookup: the mob's entity type must have a spawn egg item, so neither route can make an egg for a mob that has none.
 
@@ -39,6 +41,7 @@ Nothing on this page was measured in a running world; the code behaviour comes f
 - [[#Capturing — the Apotheosis enchantment]]
 - [[#The Mob Swab loop — Mob Grinding Utils]]
 - [[#Which mobs it covers — and the exceptions]]
+- [[#Mobs with no spawn egg item]]
 - [[#Where to get liquid XP]]
 - [[#Sources]]
 - [[#Related]]
@@ -67,11 +70,11 @@ This is the route the pack's quest book takes: quest 63 in the *Mob Grinding Uti
 
 | Excluded or special | Mobs | Why |
 |---|---|---|
-| `mob_grinding_utils:no_swab` tag | `minecraft:wither`, `minecraft:ender_dragon` | The swab checks `entityType.is(NO_SWAB)`. Those two are the whole shipped tag, and 0.0.53.3 adds no override. |
+| `mob_grinding_utils:no_swab` tag | `minecraft:wither`, `minecraft:ender_dragon` | The swab checks `entityType.is(NO_SWAB)`. Those two are the whole shipped tag, and 0.0.53.3 adds no override. Both **do** have vanilla spawn egg items (`minecraft:wither_spawn_egg`, `minecraft:ender_dragon_spawn_egg`), so Capturing is the route for their eggs; only the swab refuses them. |
 | Players | any `Player` | `ItemMobSwab` checks `!(entity instanceof Player)`. |
 | Non-living entities | boats, minecarts, item frames, paintings, … | Forge calls `ItemStack.interactLivingEntity` only when the target is a `LivingEntity`. (An armor stand is a `LivingEntity`, so it can be swabbed — but it has no spawn egg item either.) |
 | Mobs that take the right-click first | **villagers** (trade screen), **saddled pigs / striders** (mount) | Forge runs the mob's own `interact`/`mobInteract` before the held item, and only a `PASS` reaches the swab. **Crouch-right-click** skips both checks — the villager or saddled pig/strider falls through to `PASS`, so the swab runs. **Wandering traders** work while standing: Mob Grinding Utils calls the swab directly for a `WanderingTrader` target in its `EntityInteract` handler. |
-| Mobs with no spawn egg item | vanilla **Giant** (`minecraft:giant`) and **Illusioner** (`minecraft:illusioner`); **Piglich** (`allthemodium:piglich`, Allthemodium); modded mobs that register no spawn egg item | The swab and feed succeed, but `ForgeSpawnEggItem.fromEntityType` returns null, so the chicken drops no egg — just the 4 feathers. |
+| Mobs with no spawn egg item | vanilla **Giant** (`minecraft:giant`) and **Illusioner** (`minecraft:illusioner`); **Piglich** (`allthemodium:piglich`, Allthemodium); and the other modded mobs in [[#Mobs with no spawn egg item]] | The swab and feed succeed, but `ForgeSpawnEggItem.fromEntityType` returns null, so the chicken drops no egg — just the 4 feathers. |
 
 **Piglich (Allthemodium) — why the Mob Swab gives no egg.** Allthemodium registers `allthemodium:piglich` as an entity but **no spawn egg item**: there is no `*_spawn_egg` item or language key in the jar, and `ModRegistry.SPAWN_EGGS` is created as an empty list and never filled. So the swab itself works (Piglich is not in `no_swab`), GM Chicken Feed is made and fed, the 20-tick fuse runs — but `ChickenFuseEvent.getSpawnEgg` gets `null` from `ForgeSpawnEggItem.fromEntityType` and returns `ItemStack.EMPTY`, which the fuse does not drop. The chicken still drops **4 feathers** and is discarded. Apotheosis **Capturing** uses the same spawn-egg lookup, so it cannot drop a Piglich egg either.
 
@@ -95,6 +98,56 @@ Everything with a spawn egg item works, including bosses. **No boss check exists
 
 > [!info] Sourced
 > Spawn-egg lookup: `ForgeSpawnEggItem.fromEntityType` (`net.minecraftforge.common.ForgeSpawnEggItem` in `forge-1.20.1-47.4.29-universal.jar`) returns a `ForgeSpawnEggItem` from `TYPE_MAP` (filled in `CommonHandler.onCommonSetup`) or falls back to vanilla `SpawnEggItem.byId` (the `BY_ID` map populated by `SpawnEggItem`'s constructor; `client-1.20.1-20230612.114412-srg.jar`). Interaction order: `Player.m_36157_` (`interactOn`) in `forge-1.20.1-47.4.29-client.jar` — spectator check, `ForgeHooks.onInteractEntity`, then `entity.interact` (`Mob.m_6096_` → `m_6071_` `mobInteract`); only a `PASS` reaches `ItemStack.interactLivingEntity`, and that branch requires `entity instanceof LivingEntity`. `Mob.m_6071_` returns `PASS`. Villager: `Villager.mobInteract` opens the trade screen unless the player is crouching (`isSecondaryUseActive()`) or the held item is `Items.VILLAGER_SPAWN_EGG` (`Items.f_42601_`), then falls to `Mob.m_6071_`; `WanderingTrader.mobInteract` checks the same item but not crouching; `mob_grinding_utils` `EntityInteractionEvent.clickOnEntity` gives a `WanderingTrader` target its own `itemStack.interactLivingEntity` call. Saddled mount: `Pig.mobInteract`, `Strider.mobInteract` (`isSaddled` and `!isSecondaryUseActive()` → `startRiding`). No egg: vanilla `Items` / `en_us.json` have no Giant or Illusioner spawn egg (`entity.minecraft.giant`, `entity.minecraft.illusioner` are the entity names). Tag: `data/mob_grinding_utils/tags/entity_types/no_swab.json` in `mob_grinding_utils-1.20.1-1.1.0.jar` (`minecraft:wither`, `minecraft:ender_dragon`); the pack adds no `no_swab.json` (`kubejs/data/mob_grinding_utils/tags/entity_types/` holds only `no_spawn.json` and `no_dreadful_spawn.json`). Naga: `twilightforest-1.20.1-4.3.2508-universal.jar` `TFEntities` (Forge spawn eggs), `twilight-forest-reviving-ancient-buildings-1.20.1-forge-5.0.jar` `CourtEvents.nagaDefeated` / `CourtProgress` / `NicheBlockEntity`.
+
+## Mobs with no spawn egg item
+
+This is the full list for 0.0.53.3: real, registered mobs (`LivingEntity`) that have **no spawn egg item**. The Mob Swab and GM Chicken Feed succeed, the 20-tick fuse runs, and the chicken drops only **4 feathers**; Apotheosis Capturing also drops nothing because it uses the same `ForgeSpawnEggItem.fromEntityType` lookup. Unless a mob is noted otherwise below, there is no egg item, no JEI entry and no craft for one.
+
+| Mod | Mob (entity id) | Detail |
+|---|---|---|
+| **Minecraft** (vanilla) | **Giant** (`minecraft:giant`), **Illusioner** (`minecraft:illusioner`) | The only vanilla living mobs with no spawn egg item. (`minecraft:wither` and `minecraft:ender_dragon` do have vanilla eggs; only the swab refuses them — see `no_swab` above.) |
+| **Allthemodium** | **Piglich** (`allthemodium:piglich`) | Allthemodium's only registered entity; no spawn egg item. Capture a live one with a Mob Imprisonment Tool or Soul Vial (see above). |
+| **Bosses of Mass Destruction** | **Night Lich** (`bosses_of_mass_destruction:lich`), **Obsidilith** (`bosses_of_mass_destruction:obsidilith`), **Nether Gauntlet** (`bosses_of_mass_destruction:gauntlet`), **Void Blossom** (`bosses_of_mass_destruction:void_blossom`) | The mod registers **no spawn egg items at all**: zero `*_spawn_egg` models and no `ForgeSpawnEggItem` use. |
+| **Botania** | **Guardian of Gaia** (`botania:doppleganger`), **Pink Wither** (`botania:pink_wither`), **Pixie** (`botania:pixie`) | Botania's three living mob types; Botania registers **no spawn egg items at all**. |
+| **L_Ender's Cataclysm** | **Drowned Host** (`cataclysm:drowned_host`) | The one Cataclysm mob without an egg: the jar has 40 `*_spawn_egg` item models for its other mobs and none for Drowned Host. |
+| **Draconic Evolution** | **Chaos Guardian** (`draconicevolution:draconic_guardian`), **Guardian Wither** (`draconicevolution:guardian_wither`) | The mod registers **no spawn egg items at all**. |
+| **Mutant Monsters** | **Endersoul Clone** (`mutantmonsters:endersoul_clone`) | Summoned clone (extends `Monster`); the other Mutant Monsters mobs have spawn eggs (`mutant_creeper`, `mutant_enderman`, `mutant_skeleton`, `mutant_snow_golem`, `mutant_zombie`, `creeper_minion`, `spider_pig`). |
+| **NuclearCraft** | **Boss of the Wasteland** (`nuclearcraft:feral_ghoul_boss`), **Thermal Anomaly** (`nuclearcraft:burning_anomaly`), **Electrical Anomaly** (`nuclearcraft:electric_anomaly`), **Gravitational Anomaly** (`nuclearcraft:gravitational_anomaly`), **Psi Anomaly** (`nuclearcraft:psycho_anomaly`), **Radioactive Anomaly** (`nuclearcraft:radioactive_anomaly`), **Spatial Anomaly** (`nuclearcraft:teleporting_anomaly`) | All extend `Mob`; NuclearCraft's only spawn egg item is `nuclearcraft:feral_ghoul_spawn_egg` (for the ordinary Feral Ghoul). |
+| **Twilight Forest** | **Lich Minion** (`twilightforest:lich_minion`), **Loyal Zombie** (`twilightforest:loyal_zombie`), **Rising Zombie** (`twilightforest:rising_zombie`), **Upper Goblin Knight** (`twilightforest:upper_goblin_knight`), **Roving Cube** (`twilightforest:roving_cube`), **Plateau Boss** (`twilightforest:plateau_boss`) | Registered with no egg colours (`make(…, 0, 0)`), so `TFEntities.build` never registers a spawn egg item; the jar has 53 other `*_spawn_egg` models. |
+| **Twilight Forest: Reviving Ancient Buildings** | **Minotaur Scholar** (`twilight_forest_reviving_ancient_buildings:minotaur_scholar`) | A villager-like `AbstractVillager` NPC; the addon's only spawn egg item is `end_cube_spawn_egg`. Crouch-right-click to swab it, as with a villager. |
+| **Aether Dragon** (`aether_dragon`) | **Tamed Aether Dragon** (`aether_dragon:tamed_aetherdragon`) | Registered mob with no egg item; the mod's other 14 mob egg items cover its other mobs. (`aether_dragon:shalkbbbb` is registered as a projectile, not a mob.) |
+
+Every other registered mob in the pack has a spawn egg item (or is in the exceptions table above — for example Cataclysm's other mobs, Void Lords, The Outer End, Bygone Nether, Mutant Monsters' mutants, Thunder Relics' Thunder King and Mythic Botany's Alfheim Pixie all have eggs).
+
+### Living entities that are not ordinary mobs
+
+These are `LivingEntity` types too, and none has a spawn egg item — but they are robots, drones, decoys or helpers rather than creatures you would normally swab. A swab may reach them (or their GUI may take the right-click first); either way, there is no egg to get.
+
+| Entity id | Mod | What it is |
+|---|---|---|
+| `minecraft:armor_stand` | Minecraft | Armor Stand — a `LivingEntity` with no spawn egg item |
+| `mekanism:robit` | Mekanism | Robit (`EntityRobit extends PathfinderMob`); obtained as the `mekanism:robit` item |
+| `pneumaticcraft:drone`, `pneumaticcraft:collector_drone`, `pneumaticcraft:guard_drone`, `pneumaticcraft:harvesting_drone`, `pneumaticcraft:logistics_drone`, `pneumaticcraft:amadrone`, `pneumaticcraft:programmable_controller` | PneumaticCraft: Repressurized | The drone entities extend `PathfinderMob`; deployed from their items; no spawn egg items |
+| `justdirethings:decoy_entity` | Just Dire Things | Decoy Entity (`extends LivingEntity`); no spawn egg item |
+| `endlessbiomes:falling_frisbee`, `endlessbiomes:block_ticker` | Endless Biomes | Registered as `PathfinderMob` / `Monster` classes but have no spawn egg items; the mod's 6 real mobs (`shiftling`, `perished_shiftling`, `anklor`, `radon_sentinel`, `riftite_sentinel`, `resistive_sentinel`) all have eggs |
+
+> [!info] Sourced
+> Found by scanning every `.class` in `mods/*.jar` and the vanilla `client-1.20.1-20230612.114412-srg.jar` for ancestry ending at `net/minecraft/world/entity/LivingEntity`, then checking each entity's registration and its jar's `*_spawn_egg` item models and `ForgeSpawnEggItem` references (23 Dec 2026). Key evidence:
+>
+> - **BOMD** `BOMD-Forge-1.20.1-1.1.2.jar` — `com/cerbon/bosses_of_mass_destruction/entity/BMDEntities.class` registers `lich`, `obsidilith`, `gauntlet`, `void_blossom`; all four extend `BaseEntity extends PathfinderMob`; 0 `*_spawn_egg` models, 0 `ForgeSpawnEggItem` references.
+> - **Botania** `Botania-1.20.1-456-FORGE.jar` — `vazkii/botania/common/entity/BotaniaEntities.class` (`PIXIE` → `PixieEntity extends FlyingMob`, `DOPPLEGANGER` → `GaiaGuardianEntity extends Mob`, `PINK_WITHER` → `PinkWitherEntity extends WitherBoss`); 0 `*_spawn_egg` models, 0 `ForgeSpawnEggItem` references.
+> - **Cataclysm** `L_Enders_Cataclysm-3.31.jar` — `com/github/L_Ender/cataclysm/init/ModEntities.class` registers `drowned_host` (`Drowned_Host_Entity extends Zombie`); the jar has 40 `*_spawn_egg` item models and none is `drowned_host_spawn_egg`.
+> - **Draconic Evolution** `Draconic-Evolution-1.20.1-3.1.2.621-universal.jar` — `com/brandon3055/draconicevolution/init/DEContent.class` registers `ENTITY_DRACONIC_GUARDIAN` (`DraconicGuardianEntity extends Mob`) and `ENTITY_GUARDIAN_WITHER` (`GuardianWither extends WitherBoss`); 0 `*_spawn_egg` models, 0 `ForgeSpawnEggItem` references.
+> - **Mutant Monsters** `MutantMonsters-v8.0.8-1.20.1-Forge.jar` — `fuzs/mutantmonsters/init/ModRegistry.class` registers `ENDERSOUL_CLONE_ENTITY_TYPE` (`EndersoulClone extends Monster`) and 7 spawn egg items (no egg for the clone); `fuzs/mutantmonsters/world/entity/EndersoulClone.class`.
+> - **NuclearCraft** `NuclearCraft-1.20.1-1.2.40.jar` — `igentuman/nc/setup/registration/Entities.class` registers `feral_ghoul_boss` (`EntityWastelandBoss extends EntityFeralGhoul extends Zombie`) and the six `*_anomaly` types (`AnomalyEntity extends Mob`); the jar's only spawn egg model is `feral_ghoul_spawn_egg.json`.
+> - **Twilight Forest** `twilightforest-1.20.1-4.3.2508-universal.jar` — `twilightforest/init/TFEntities.class`: `build(ResourceLocation, EntityType$Builder, boolean, int, int)` registers a spawn-egg item only when both colour ints are non-zero; `lich_minion`, `loyal_zombie`, `rising_zombie`, `upper_goblin_knight`, `roving_cube` and `plateau_boss` are built with `(0, 0)` colours; `TFEntityNames` resolves those six ids; the jar has 53 `*_spawn_egg` models and none for these six.
+> - **Twilight Forest: Reviving Ancient Buildings** `twilight-forest-reviving-ancient-buildings-1.20.1-forge-5.0.jar` — `ScholarContent` registers `minotaur_scholar` (`MinotaurScholar extends AbstractVillager`); `EndCubeContent` registers `end_cube` and the technical field entities; only `end_cube_spawn_egg.json` exists.
+> - **Aether Dragon** `aether_dragon-1.4.3.jar` — `com/aetherdragon/registry/ModEntities.class` registers `TAMED_DRAGON` as `tamed_aetherdragon` (`TamedAetherDragonEntity extends PathfinderMob`); `shalkbbbb` is registered via `registerProjectile`, not `registerMob`; no `tamed_aetherdragon_spawn_egg` model or lang key.
+> - **Vanilla** `client-1.20.1-20230612.114412-srg.jar` — `net/minecraft/world/item/Items.class` has no `giant_spawn_egg` or `illusioner_spawn_egg`, and does have `wither_spawn_egg` and `ender_dragon_spawn_egg`.
+> - **Technical living entities** — `Forge-justdirethings-1.2.1.jar` `DecoyEntity extends LivingEntity`; `Mekanism-1.20.1-10.4.16.80.jar` `EntityRobit extends PathfinderMob`, `ItemRobit`, `MekanismItems.ROBIT`; `pneumaticcraft-repressurized-6.0.23+mc1.20.1.jar` `ModEntityTypes` / `AbstractDroneEntity extends PathfinderMob` and the drone subclasses; `EndlessBiomes 1.6.1 - 1.20.1.jar` `EndlessbiomesModEntities` (`falling_frisbee` → `FallingFrisbeeEntity extends PathfinderMob`, `block_ticker` → `BlockTickerEntity extends Monster`) and only 6 spawn egg items in `EndlessbiomesModItems`.
+> - **Swab/feed behaviour for the no-egg mobs**: `mob_grinding_utils-1.20.1-1.1.0.jar` `ChickenFuseEvent.getSpawnEgg` returns `ItemStack.EMPTY` when `ForgeSpawnEggItem.fromEntityType` is null, and its fuse lambda drops the egg only when the stack is non-empty. No jar in 0.0.53.3 `mods/` adds entries to `mob_grinding_utils:no_swab` beyond `minecraft:wither` and `minecraft:ender_dragon`.
+>
+> Not tested in a running world: this is a static scan of the 0.0.53.3 jars, not a swabbing test of each mob.
 
 ## Where to get liquid XP
 
