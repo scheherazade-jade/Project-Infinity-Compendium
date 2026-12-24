@@ -10,7 +10,7 @@ keywords:
   - verification
 pack: Project Infinity 0.1
 pack_version: 0.0.53.2
-verified: 2026-12-12
+verified: 2026-12-24
 tags:
   - meta
   - workflow
@@ -49,6 +49,7 @@ These are the rules for changing this vault. They exist because the vault has **
 10. **Label what is not sourced.** A claim carries a source, or the words **My inference**. Arithmetic on constants is inference, not measurement.
 11. **Frontmatter is a contract.** `type`, `mod`, `block_id`, `world`, `pack_version`, `verified` — keep the existing keys and values; do not invent types or silently drop fields. Every note also carries `summary` (one sentence) and `keywords` (common names and search terms), and opens with a `> [!abstract] In one line` callout repeating the summary. A note with four or more `##` sections lists them under `## On this page` with `[[#Heading]]` links.
 12. **Personal notes are explicit.** A personal note by Scheherazade or Eris is a callout reading `> [!note] Personal note — Scheherazade` or `> [!note] Personal note — Eris` (em dash before the name), placed next to what it concerns. It is not a pack fact, never carries a source, and is not rewritten or removed by anyone but its author. Personal notes are published with the public vault, so keep private details out.
+13. **A disabled recipe means unobtainable.** If the pack removes or disables an item's recipe (for example in `remove_recipes.js`) or otherwise leaves no in-pack way to obtain it, treat the item or machine as **impossible to obtain in Project Infinity**. Do not present Creative mode, `/give`, admin commands, cheats, or editing the pack to restore a recipe as acquisition routes; state plainly that it is unobtainable and cite the removal evidence.
 
 ## Personal notes
 

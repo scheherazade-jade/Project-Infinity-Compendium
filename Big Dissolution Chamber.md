@@ -16,9 +16,9 @@ keywords:
   - threads
   - parallel processing
   - how to get
+  - unobtainable
   - uncraftable
-  - give command
-  - multiblock layout
+  - removed recipe
 mod: Industrial Foregoing: Extra Upgrades
 mod_version: 1.20.1-2.5.000
 pack: Project Infinity 0.1
@@ -43,7 +43,7 @@ The **Big Dissolution Chamber** (`ifeu:big_dissolution_chamber`) is a **3×3×3 
 - [[#Thread addon]]
 - [[#How a cycle uses the thread count]]
 - [[#Other addons and machines]]
-- [[#Obtaining and building]]
+- [[#Obtaining]]
 - [[#Project Infinity notes]]
 - [[#Sources]]
 - [[#Related]]
@@ -61,7 +61,7 @@ The **Big Dissolution Chamber** (`ifeu:big_dissolution_chamber`) is a **3×3×3 
 | Power | **180 FE/t** while processing; **10,000 FE** internal buffer |
 | Tanks | **64,000 mB** input and **64,000 mB** output |
 | Inputs / outputs | 8 input slots and 6 output slots |
-| Pack recipe | The mod's `ifeu:shaped/big_dissolution_chamber` recipe is **removed** by the pack and the block is blacklisted in JEI |
+| Pack availability | **Impossible to obtain in Project Infinity** — the mod's `ifeu:shaped/big_dissolution_chamber` recipe is removed and the block is blacklisted in JEI |
 
 > [!info] Sourced
 > `ifeu-1.20.1-2.5.000.jar` → `META-INF/mods.toml` (mod id `ifeu`, version 1.20.1-2.5.000, display name "Industrial Foregoing: Extra Upgrades"); `assets/ifeu/lang/en_us.json` (`block.ifeu.big_dissolution_chamber`, `tooltip.ifeu.big_dissolution_chamber1`); `net/yxiao233/ifeu/common/block/BigDissolutionChamberBlock.class` (`getRotationType()` returns `FOUR_WAY`; item tooltip prints `BigDissolutionChamberConfig.maxThread`; `getRenderShape` shows the model only in the `m` structure state); `net/yxiao233/ifeu/common/state/BigDissolutionChamberStructure.class` (27 entries, offsets span x −1…+1, y 0…+2, z −2…0 around `core`); `net/yxiao233/ifeu/common/block/entity/BigDissolutionChamberEntity.class` (8 input slots, 6 output slots, two 64,000 mB tanks, `getMaxProgress()` returns `maxProgress`, `getTickPower()` returns `powerPerTick`); `net/yxiao233/ifeu/common/config/machine/BigDissolutionChamberConfig.class`. Pack: `config/ifeu/machine.toml` → `[MachineConfig.BigDissolutionChamberConfig]` `maxProgress = 100`, `powerPerTick = 180`, `maxStoredPower = 10000`, `maxInputTankSize = 64000`, `maxOutputTankSize = 64000`, `maxThread = 8`, `inputRule = 1`; `kubejs/server_scripts/recipe_change/remove_recipes.js` line 581 (`ifeu:shaped/big_dissolution_chamber`); `config/jei/blacklist.json` line 4316 (`ifeu:big_dissolution_chamber`); no replacement recipe in `kubejs/`.
@@ -128,29 +128,20 @@ The other ifeu addon machines read their own types:
 > [!info] Sourced
 > `ifeu-1.20.1-2.5.000.jar` → scan of `net/yxiao233/ifeu/**/*.class` for `IFEUAugmentTypes`/`THREAD` references: `BigDissolutionChamberEntity` is the only block entity using `THREAD`, and `IFEULockableInventoryBundle` belongs to the same machine; `net/yxiao233/ifeu/mixin/entity/MixinStasisChamberTile.class` (`canAcceptAugment` → `IFEUAugmentTypes.HEAL`); `net/yxiao233/ifeu/common/block/entity/PrecisionCraftingTableEntity.class` (`canAcceptAugment` → `CHANCE`); `net/yxiao233/ifeu/api/block/entity/IFEUAreaWorkingTile.class` (`canAcceptAugment` → `SILK`, else false); `net/yxiao233/ifeu/common/block/entity/SimulatedHydroponicBedEntity.class` and `net/yxiao233/ifeu/mixin/entity/MixinHydroponicBedTile.class` (`canAcceptAugment` accepts any `IFEUAddonItem`; `getAugmentTier(..., APPLE)` is the only ifeu tier read); `BigDissolutionChamberEntity.canAcceptAugment` (rejects `ProcessingAddonItem` and `ModAppleAddonItem`).
 
-## Obtaining and building
+## Obtaining
 
-**In Project Infinity 0.0.53.3 there is no survival recipe for this block.** The pack removes the addon's own recipe in `kubejs/server_scripts/recipe_change/remove_recipes.js` line 581 (`ifeu:shaped/big_dissolution_chamber`) and blacklists `ifeu:big_dissolution_chamber` in `config/jei/blacklist.json` line 4316. The pack changelog records *"removed recipe for ifeu big dissolution chamber"*. No KubeJS recipe, quest task/reward, or loot-table entry adding it back was found in the instance. Outside Creative, the only way to get it on an unmodified pack is an operator command such as `/give @s ifeu:big_dissolution_chamber`, or editing the pack to restore a recipe.
+**Impossible to obtain in Project Infinity 0.0.53.3.** The pack removes the addon's own recipe in `kubejs/server_scripts/recipe_change/remove_recipes.js` line 581 (`ifeu:shaped/big_dissolution_chamber`) and blacklists `ifeu:big_dissolution_chamber` in `config/jei/blacklist.json` line 4316. The pack changelog records *"removed recipe for ifeu big dissolution chamber"*. No KubeJS recipe, quest task/reward, or loot-table entry adding it back was found in the instance, so there is no survival route — treat the machine as unobtainable in this pack.
 
-**The disabled jar recipe.** The addon's `data/ifeu/recipes/shaped/big_dissolution_chamber.json` is a **Fluid Crafting Table** (`ifeu:shaped`) recipe: 1,000 mB `ifeu:liquid_sculk_matter` plus this 3×3 grid (row-major in the JSON `inputs`):
-
-| | | |
-|---|---|---|
-| `forge:plastic` | `industrialforegoing:simple_black_hole_tank` | `forge:plastic` |
-| `industrialforegoing:dissolution_chamber` | `ifeu:ultimate_machine_frame` | `industrialforegoing:dissolution_chamber` |
-| `forge:plastic` | `industrialforegoing:simple_black_hole_unit` | `forge:plastic` |
-
-The `ifeu:machine_frame/ultimate` tag resolves only to `ifeu:ultimate_machine_frame`. To make the block craftable in a modified pack, re-add that recipe and remove the block from the JEI blacklist.
-
-**Building the multiblock.** Clear a **3×3×3 air space** and place **one** `Big Dissolution Chamber` block on the ground at the **bottom-centre of the face nearest you**; the machine places the other 26 blocks itself, extending **2 blocks upward and 2 blocks away in the direction you face**. The block you place is the `core`; only the centre block (`m` structure state) renders the 3×3×3 model, while the other 26 are invisible structure blocks. Breaking any part clears the whole 27-block structure; the item drop is tied to breaking the `core` part.
+> [!warning] Correction — 2026-12-24
+> An earlier version of this note listed out-of-pack workarounds for obtaining the block and restoring its recipe. Those are not in-pack acquisition routes and have been removed: per [[Editing rules#The rules]] rule 13, a disabled recipe means the item is treated as unobtainable.
 
 > [!info] Sourced
-> `ifeu-1.20.1-2.5.000.jar` → `net/yxiao233/ifeu/api/block/EnumPropertyTileBlock.class` (`setPlacedBy` lambda fills every non-`core` structure value with the matching state at `getBlockPos(pos, living.getDirection())` with flag 3; `canSurvive` lambda requires all 27 positions to be air; `preventDropFromOtherPart` clears all matching structure blocks and drops only for the default `CORE` value); `net/yxiao233/ifeu/api/block/IEnumProperty.class` (`rotateOffsetByFacing`); `net/yxiao233/ifeu/common/block/BigDissolutionChamberBlock.class` (`getRenderShape` returns MODEL only for `m`); `assets/ifeu/models/block/big_dissolution_chamber.json` (one box from −16 to 32 in x/y/z = a 3×3×3 model centred on the `m` block); `net/yxiao233/ifeu/common/recipe/ShapedRecipe.class` (`matches` maps `inputs[i]` to input slot `i`, row-major over 9 slots; `IFEURecipes` registers `ifeu:shaped` with `ShapedRecipe`); `net/yxiao233/ifeu/common/block/entity/FluidCraftingTableEntity.class` (checks `ShapedRecipe`); `data/ifeu/recipes/shaped/big_dissolution_chamber.json`; `data/ifeu/tags/items/machine_frame/ultimate.json`; `data/ifeu/recipes/dissolution_chamber/fluid_crafting_table.json`. Pack: `kubejs/changelog.md` line 427; `kubejs/server_scripts/recipe_change/remove_recipes.js` line 581; `config/jei/blacklist.json` line 4316; searches of `kubejs/`, `config/ftbquests/` and loot data found no other reference to `big_dissolution_chamber`.
+> Pack: `kubejs/server_scripts/recipe_change/remove_recipes.js` line 581; `config/jei/blacklist.json` line 4316; `kubejs/changelog.md` line 427; searches of `kubejs/`, `config/ftbquests/` and loot data found no other reference to `big_dissolution_chamber`. Addon jar: `data/ifeu/recipes/shaped/big_dissolution_chamber.json` is the only Big Dissolution Chamber recipe in `ifeu-1.20.1-2.5.000.jar`, and the pack removes it.
 
 ## Project Infinity notes
 
 - **Config.** `config/ifeu/machine.toml` → `[MachineConfig.BigDissolutionChamberConfig]` overrides the machine's values to `maxProgress = 100`, `powerPerTick = 180`, `maxStoredPower = 10000`, `maxInputTankSize = 64000`, `maxOutputTankSize = 64000`, `maxThread = 8`, `inputRule = 1`.
-- **Block recipe removed.** The mod's `data/ifeu/recipes/shaped/big_dissolution_chamber.json` (an `ifeu:shaped` recipe with `ifeu:liquid_sculk_matter`, plastic ×4, simple black hole tank, two dissolution chambers, an `ifeu:machine_frame/ultimate` tag and a simple black hole unit) is removed by `kubejs/server_scripts/recipe_change/remove_recipes.js` line 581, and `ifeu:big_dissolution_chamber` is in `config/jei/blacklist.json` line 4316. No replacement recipe for it was found in `kubejs/` in this instance.
+- **Block unobtainable.** The mod's `data/ifeu/recipes/shaped/big_dissolution_chamber.json` (an `ifeu:shaped` recipe with `ifeu:liquid_sculk_matter`, plastic ×4, simple black hole tank, two dissolution chambers, an `ifeu:machine_frame/ultimate` tag and a simple black hole unit) is removed by `kubejs/server_scripts/recipe_change/remove_recipes.js` line 581, and `ifeu:big_dissolution_chamber` is in `config/jei/blacklist.json` line 4316. No replacement recipe for it was found in `kubejs/` in this instance; treat the block as impossible to obtain.
 - **Thread addon recipes remain.** The ifeu jar's six `thread_addon_*.json` dissolution-chamber recipes are present and untouched by KubeJS; they are the Tier 1–6 recipes in [[#Thread addon]].
 - **Warning strings.** `kubejs/assets/kubejs/lang/ru_ru.json` carries two `tooltip.ifeu.big_dissolution_chamber_warning_*` strings (Russian only in this instance): not to use it for items with NBT such as real addons, and that AE2/RS patterns may be easier in multiples of 64.
 
