@@ -128,8 +128,10 @@ All tiers: harvest 5, durability 15000, speed 10.0, bonus 11.0, enchant 85.
 | Celestigem Hoe | 2.0 | 3.0 | 1561 | Drops Teleporter, Hammer |
 | Eclipse Alloy Hoe | 3.0 | 4.0 | 2561 | Drops Teleporter, Hammer |
 
+**What the abilities do.** Installed in a smithing table; Shift-right-click a held hoe to configure it. **Hammer** breaks an area around the block you mine (3×3 → 7×7 by tier); **Drops Teleporter** (bind an inventory with Shift-right-click) sends drops there; **Lava Repair** repairs the hoe if dropped in lava. See [[Pickaxes#Just Dire Things]].
+
 > [!info] Sourced
-> `Forge-justdirethings-1.2.1.jar`: `FerricoreHoe` (BaseHoe(GooTier, −2, −1.0); no ability calls), `BlazegoldHoe`, `CelestigemHoe`, `EclipseAlloyHoe` (`registerAbility` HAMMER / DROPTELEPORT / LAVAREPAIR).
+> `Forge-justdirethings-1.2.1.jar`: `FerricoreHoe` (BaseHoe(GooTier, −2, −1.0); no ability calls), `BlazegoldHoe`, `CelestigemHoe`, `EclipseAlloyHoe` (`registerAbility` HAMMER / DROPTELEPORT / LAVAREPAIR), lang `justdirethings.*.detailtext`, patchouli `entries/upgrade_{hammer,dropteleport,lavarepair}.json`.
 
 ## Mekanism Tools
 
@@ -161,10 +163,10 @@ Cucumber `BaseHoeItem(tier)` is `HoeItem(tier, −1, −2.0)` → 2.0/s; modifie
 | Awakened Supremium Hoe | 26.0 | 25.0 | 26.0 | unbreakable* | 30.0 |
 | Insanium Hoe | 31.0 | 30.0 | 31.0 | unbreakable* | 35.0 |
 
-\*uses −1.
+\*uses −1. Each Essence hoe has one augment slot; the **Tilling AOE** augments widen the farmland area it creates (up to 9×9; sneak while using it negates the area) — see [[Armor and weapon upgrades#Mystical Agriculture and Mystical Adaptations]].
 
 > [!info] Sourced
-> `MysticalAgriculture-1.20.1-7.0.24.jar`: `ModItemTier`, `EssenceHoeItem`; `Cucumber-1.20.1-7.0.16.jar` `BaseHoeItem` (HoeItem(tier, −1, −2.0)); `mysticaladaptations-1.20.1-1.0.1.jar` `ModItemTier.INSANIUM`.
+> `MysticalAgriculture-1.20.1-7.0.24.jar`: `ModItemTier`, `EssenceHoeItem`, guide text `book.mysticalagriculture.entry.tilling_aoe_augment`; `Cucumber-1.20.1-7.0.16.jar` `BaseHoeItem` (HoeItem(tier, −1, −2.0)); `mysticaladaptations-1.20.1-1.0.1.jar` `ModItemTier.INSANIUM`.
 
 ## NeoECOAE
 
@@ -197,8 +199,14 @@ Cucumber `BaseHoeItem(tier)` is `HoeItem(tier, −1, −2.0)` → 2.0/s; modifie
 
 The Infinity Hoe is **Eternal Fertility** (`ISwitchable`, `IUndamageable`).
 
+**What makes them special:**
+
+- **Eternal Fertility** (`infinity_hoe`) — right-click toggles its **Range** mode (lang `tooltip.avaritia.tool.infinity_hoe_sow`); switchable (`ISwitchable`) and indestructible (`IUndamageable`). Description: "Earth Resurrection!"
+- **Soul Hoe** (Blaze) — description "Power of soul, all things grow."
+- **Crystal Hoe** — description "One swing, life blooms; another, time flows."
+
 > [!info] Sourced
-> `Re-Avaritia-forge-1.20.1-1.4.5.jar`: `ModToolTiers`; `BlazeHoeItem`, `CrystalHoeItem`, `InfinityHoeItem` constructors; lang `infinity_hoe`.
+> `Re-Avaritia-forge-1.20.1-1.4.5.jar`: `ModToolTiers`; `BlazeHoeItem`, `CrystalHoeItem`, `InfinityHoeItem` constructors; lang `infinity_hoe`, `tooltip.avaritia.*`.
 
 ## Redstone Arsenal
 
@@ -218,11 +226,11 @@ Hoe for each of the eight metals (`thermal_extra:<metal>_hoe`), on the `ExtraTie
 
 - **Twilight Forest**: Ironwood Hoe, Steeleaf Hoe (Ironwood and Steeleaf tiers).
 - **Cataclysm**: Black Steel Hoe (`cataclysm:black_steel_hoe`), Black Steel tier.
-- **Botania**: Manasteel Hoe (`botania:manasteel_hoe`), Elementium Hoe (`botania:elementium_hoe`).
+- **Botania**: Manasteel Hoe (`botania:manasteel_hoe`) has no special ability; Elementium Hoe (`botania:elementium_hoe`) instantly moistens the farmland it tills, with or without water nearby.
 - **Blood Magic**: no hoe; its farming-style tool is the **Sentient Scythe** → [[Sickles and scythes]].
 
 > [!info] Sourced
-> `twilightforest-1.20.1-4.3.2508-universal.jar` item registry; `L_Enders_Cataclysm-3.31.jar` `Tooltier`; `Botania-1.20.1-456-FORGE.jar` registration; [[Sentient tools]].
+> `twilightforest-1.20.1-4.3.2508-universal.jar` item registry; `L_Enders_Cataclysm-3.31.jar` `Tooltier`; `Botania-1.20.1-456-FORGE.jar` registration and lexicon `entries/tools/elf_gear.json` + lang `botania.page.elfGear7b`; [[Sentient tools]].
 
 ## Sources
 

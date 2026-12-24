@@ -41,6 +41,8 @@ Conventions are on [[Tools#How to read a tool's stats]]. **Attack dmg** = `basel
 
 Every Thermal Extra metal has a **hammer** (3×3 mining) and an **excavator** (3×3 digging): `thermal_extra:<metal>_hammer` and `thermal_extra:<metal>_excavator`, for Signalum, Lumium, Enderium, Soul Infused, Twinite, Shellite, Dragonsteel, Abyssal. They use CoFH's `HammerItem` / `ExcavatorItem` classes on the `ExtraTier` tiers.
 
+**What makes them special:** the hammer breaks a 3×3 plane of blocks around the one you mine, and the excavator digs a 3×3 area — the area-digging counterparts of the pickaxe and shovel, one pair per metal in the same tier progression as the rest of Thermal Extra.
+
 | Metal | Tier (harvest / durability / speed / bonus / enchant) |
 |---|---|
 | Signalum | 4 / 1751 / 8.5 / 3.5 / 14 |
@@ -64,7 +66,7 @@ Attack baselines for the hammer/excavator constructors were not re-read; they ar
 | Flux-Infused Hammer | `redstone_arsenal:flux_hammer` | 6.0 / −3.4 | 2.5 | 8.5 | 9.5 | 0.6 | 800,000 |
 | Flux-Infused Excavator | `redstone_arsenal:flux_excavator` | 3.0 / −3.0 | 2.5 | 5.5 | 6.5 | 1.0 | 800,000 |
 
-Both are FE-powered (durability 0, 10,000 FE/t transfer), with Quelled / Empowered modes. The hammer fires the `FluxHammerShockwave` entity; the excavator is the digging counterpart.
+Both are FE-powered (durability 0, 10,000 FE/t transfer), with Quelled / Empowered modes. The hammer fires the `FluxHammerShockwave` entity; the excavator is the digging counterpart. **Empowered** is the state that spends FE for the flux effect (`useEnergy`), and **Quelled** turns that effect off.
 
 > [!info] Sourced
 > `redstone_arsenal-1.20.1-8.0.1.24.jar`: `init.registries.ModItems` lambdas (`FluxHammerItem(tier, 6.0, −3.4, …)`, `FluxExcavatorItem(tier, 3.0, −3.0, …)`, 800000 / 10000), `FluxHammerItem` (shockwave), `IMultiModeFluxItem`.
@@ -72,6 +74,8 @@ Both are FE-powered (durability 0, 10,000 FE/t transfer), with Quelled / Empower
 ## ProjectE
 
 `PEHammer` extends `PETool` with baseline **10.0**, speed **−3.0** and the `MINEABLE_WITH_PE_HAMMER` tag; attack modifier = 10.0 + matter bonus (3.0 DM / 4.0 RM), 1.0/s. Chargeable; `getDestroySpeed` = base + chargeModifier × charge (12 / 14).
+
+**What makes it special:** ProjectE's area hammer has no durability — it runs on its **Charge** bar, and charge adds the charge modifier (12 Dark Matter / 14 Red Matter) to its mining speed. It mines everything tagged `MINEABLE_WITH_PE_HAMMER` at harvest tier 4 (DM) or 5 (RM).
 
 | Hammer | Attack dmg | Tooltip | Attacks/s |
 |---|---:|---:|---:|
@@ -96,8 +100,10 @@ Ex Deorum's skyblock **hammers** break blocks through hammer recipes. Six tiers 
 
 Each compressed hammer mirrors its base tier; the compressed wooden hammer is a valid furnace fuel (`getBurnTime` 200). Tags: `exdeorum:hammers`, `exdeorum:compressed_hammers`.
 
+**What makes it special:** the Ex Deorum hammer is the skyblock grinding tool. Put it in a crafting grid with a block and the `exdeorum:hammer` recipe runs: cobblestone, diorite, granite or andesite becomes **gravel** (`hammer/gravel.json`), gravel becomes **sand** (`hammer/sand.json`), and other recipes crush basalt, deepslate, sandstone, prismarine and more. It also works as an ordinary digger.
+
 > [!info] Sourced
-> `exdeorum-1.53.jar`: `thedarkcolour.exdeorum.item.HammerItem` (extends `DiggerItem(1.0f, −2.8f, tier, null)`), `CompressedHammerItem` (`getBurnTime` 200), item registration (vanilla `Tiers`), `data/exdeorum/tags/items/hammers.json` etc.
+> `exdeorum-1.53.jar`: `thedarkcolour.exdeorum.item.HammerItem` (extends `DiggerItem(1.0f, −2.8f, tier, null)`), `CompressedHammerItem` (`getBurnTime` 200), item registration (vanilla `Tiers`), `data/exdeorum/tags/items/hammers.json`, hammer recipes `data/exdeorum/recipes/hammer/*.json`.
 
 ## AllTheOres ore hammers
 

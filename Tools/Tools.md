@@ -38,6 +38,7 @@ This is the cross-mod tool reference for Project Infinity 0.1 (0.0.53.3). Each *
 ## On this page
 
 - [[#The categories]]
+- [[#Signature abilities by tool]]
 - [[#How to read a tool's stats]]
 - [[#Tier tables at a glance]]
 - [[#Special ability systems at a glance]]
@@ -59,6 +60,34 @@ This is the cross-mod tool reference for Project Infinity 0.1 (0.0.53.3). Each *
 | Drills and powered tools | [[Drills]] | FE/air-powered mining tools: Actually Additions drill, Infinity Drill, Jackhammer, Atomic Disassembler, Meka-Tool |
 | Ranged weapons | [[Ranged weapons]] | Bows, crossbows and tridents |
 | Wrenches and utility tools | [[Wrenches and utility tools]] | Wrenches, shears and the small utility items |
+
+## Signature abilities by tool
+
+Most tools are stats. These are the named ones whose behaviour is something other than a bigger swing — the first stop when you want to know what an exotic tool actually does. Each category page carries the full description next to the tool's stats.
+
+| Tool | Category page | What makes it special |
+|---|---|---|
+| Terra Shatterer (Botania) | [[Pickaxes#Botania and MythicBotany]] | Stores mana; **sneak-right-click** toggles its area ability — 3×3 at rank B (1,000,000 mana), 5×5 at A, 7×7 at S, 9×9 at SS. Rank doesn't change mining speed; the ability drains mana while on |
+| Terra Blade / Thundercaller / Starcaller (Botania) | [[Swords#Botania and MythicBotany]] | Terra Blade: a full-strength swing fires a mana beam; Thundercaller: chain lightning in a crowd; Starcaller: calls a falling star on the point you look at |
+| Terra Truncator (Botania) | [[Axes#Botania and MythicBotany]] | Fells a whole tree (up to 32 blocks, leaves 3 steps deep, 10 blocks per tick); sneaking or an active Stone of Temperance stops it |
+| Elementium tool set (Botania) | [[Pickaxes#Botania and MythicBotany]], [[Shovels#Botania]], [[Axes#Botania and MythicBotany]], [[Hoes#Twilight Forest, Cataclysm, Botania and Blood Magic]], [[Ranged weapons#Botania]] | Pickaxe voids common blocks, shovel clears falling blocks above, axe decapitates (takes Looting), hoe moistens farmland, shears shear sheep in an area, sword boosts Pixies |
+| Vitreous Pickaxe (Botania) | [[Pickaxes#Botania and MythicBotany]] | A cheap Silk Touch: glass drops as an item |
+| Sentient tools (Blood Magic) | [[Pickaxes#Blood Magic]], [[Swords#Blood Magic]], [[Axes#Blood Magic]], [[Shovels#Blood Magic]], [[Sickles and scythes#Blood Magic Sentient Scythe]] | Attune to your carried Demon Will at level 1–7; **right-click** recalculates; the aspect sets bonus damage, attack speed and a rider (Wither, movement speed, absorption, or nothing extra) |
+| Actually Additions Drill | [[Drills#Actually Additions Drill]] | 5 upgrade slots: Speed I–III, Silk Touch, Fortune I–II, Area I (3×3) / II (5×5), Block Placing; sneaking disables the area break |
+| Infinity Drill / Hammer / Trident (Industrial Foregoing) | [[Drills#Industrial Foregoing Infinity Drill]], [[Hammers and excavators#Industrial Foregoing Infinity Hammer]], [[Ranged weapons#Industrial Foregoing]] | Seven tiers; area grows with tier; **Sneak + Right-click** opens the GUI; runs on biofuel; drops teleport to you; the hammer beheads and its right-click shatters a cone |
+| Pneumatic Jackhammer | [[Drills#PneumaticCraft Jackhammer]] | Drill-bit tier unlocks dig modes: 1×1, 1×2, 1×3, 3×3 (cross), 3×3 (full), Veinminer (ores/logs), Veinminer (full); Silk Touch / Fortune books swap in its GUI |
+| Atomic Disassembler | [[Drills#Mekanism Atomic Disassembler]] | Slow / Fast / Vein Mining modes (vein mining is off in this pack) |
+| Meka-Tool | [[Drills#Mekanism Meka-Tool]] | Modules: Vein Mining (with Extended mode), Blasting (area), Excavation Escalation, Silk Touch, Attack Amplification, Teleportation, Energy |
+| Just Dire Things tools | [[Pickaxes#Just Dire Things]] and the Just Dire Things section on each category page | Installable abilities in a smithing table: Hammer 3×3 → 7×7, Tree Feller, Ore Miner, Ore Scanner / X-Ray, Auto Smelter, Drops Teleporter, Sky Sweeper, Lawnmower, Instant Break, Lava Repair |
+| Draconic Evolution tools | [[Pickaxes#Draconic Evolution]] and the Draconic Evolution section on each category page | OP-energy powered (durability 0); modules — AOE, Damage, Energy, Mining Stabilizer, Tree Harvester |
+| Re-Avaritia tools | [[Swords#Re-Avaritia]], [[Pickaxes#Re-Avaritia]], [[Shovels#Re-Avaritia]], [[Axes#Re-Avaritia]], [[Hoes#Re-Avaritia]], [[Ranged weapons#Re-Avaritia and Avaritia Expand]] | Mode toggles: **Slaughter** (Sword of the Cosmos), **Range Dig** (World Breaker), **Range/Endest Pearl Attack** (Planet Eater), **Range Break** (Nature's Ruin), **Range** (Eternal Fertility), **Smelt**, **Fortune X / Silk Touch**; the Crystal Pickaxe mines Bedrock |
+| ProjectE tools | [[Swords#ProjectE]], [[Pickaxes#ProjectE]], [[Shovels#ProjectE]], [[Hammers and excavators#ProjectE]], [[Hoes#ProjectE]] | No durability; a **Charge** bar adds to mining speed (and sword damage and sweep); the Extra Function key runs an area attack; modes include Slay Hostile / Slay All and 3x Tallshot / Wideshot / Longshot |
+| Mystical Agriculture Essence tools | [[Pickaxes#Mystical Agriculture and Mystical Adaptations]] and the Mystical Agriculture section on each category page | One augment slot at the Tinkering Table: **Mining AOE** up to 9×9, **Attack AOE**, **Tilling AOE**, **Pathing AOE** |
+| Redstone Arsenal Flux tools | [[Hammers and excavators#Redstone Arsenal]] and the Redstone Arsenal section on each category page | FE-powered (800,000 FE); Quelled / Empowered mode — Empowered spends FE for the flux effect (Flux Slash, Shockwave, Flux Arrow) |
+| Cyclic mattocks, scythes and swords | [[Paxels and multi-tools#Cyclic mattocks]], [[Sickles and scythes#Cyclic scythes]], [[Swords#Cyclic]] | Mattocks mine 3×3 (Netherite 5×3) across dirt and stone; special swords shoot an Ender Pearl or a slowness / weakness splash; scythes harvest areas by block tag |
+| Cataclysm weapons | [[Swords#Cataclysm]], [[Pickaxes#Cataclysm]] | Right-click abilities: Infernal Forge AOE, Void Forge rune fan, Incinerator charged flame strike, Soul Render phantom halberds, Annihilator charged AOE |
+| Twilight Forest specials | [[Ranged weapons#Twilight Forest]], [[Swords#Twilight Forest]] | Ender Bow teleports you to the arrow, Seeker Bow homes, Tri-Bow fires three arrows, Fiery Sword burns, Knightmetal hurts armoured targets |
+| Actually Additions AIOT | [[Paxels and multi-tools#Actually Additions AIOTs]] | Axe, hoe, pickaxe and shovel in one; takes sword-compatible enchantments; right-click is an iron axe then hoe, sneak-right-click an iron shovel |
 
 ## How to read a tool's stats
 

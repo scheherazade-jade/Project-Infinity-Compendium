@@ -135,6 +135,8 @@ All attack at **1.2/s**.
 
 **Sentient Pickaxe** (`bloodmagic:soulpickaxe`): attack modifier **3 + will bonus**, speed **−2.8**, durability **520**; tier harvest 4, efficiency 6.0, attack bonus 2.0, enchant 50. It is will-attuned — see [[Sentient tools]] for the level 1–7 tables.
 
+**What makes it special:** it holds no will of its own. When it recalculates — **right-click** or your first hit — it totals one Demon Will aspect carried in your inventory, turns that total into a **level 1–7** (16 → 4,000 will) and caches the result. Each level adds **+1…+6 mining speed** on pickaxe blocks (efficiency 6.0 → 7.0–12.0) on top of the will-level attack bonus; kills drop Monster Souls of the attuned aspect, and the aspect rider applies as on the sword (Corrosive withers, Vengeful speed, Steadfast absorption). Below 16 will of every aspect it is inactive and only its base stats apply. Full tables are on [[Sentient tools]].
+
 > [!info] Sourced
 > [[Sentient tools]] — `ItemSentientPickaxe.java`, `BMItemTier.java`.
 
@@ -150,8 +152,29 @@ All attack at **1.2/s**.
 
 Manasteel/Elementium pickaxes spend **60 mana per durability point**; the Terra Shatterer's cost and rank area table are on [[Mana spending tools#Terra tools and durability-priced gear]]. Alfsteel tools are on [[Mana spending tools#MythicBotany's mana tools in this pack]].
 
+**What makes them special:**
+
+- **Terra Shatterer** — a pickaxe and a mana sink at once. Toss it on an outputting Mana Pool to fill it; unlike a Mana Tablet it cannot give mana back, and a dropped Shatterer never despawns. Its **rank** is set by the mana it holds, and rank does **not** change its mining speed, only the size of its **active ability**. **Sneak-right-click** toggles the ability on or off (rank D has none). With it on, the pick breaks an area around the clicked face: a 3-block column at C (a single block from a top or bottom face), **3×3** at B, 5×5 at A, 7×7 at S and 9×9 at SS.
+- **Vitreous Pickaxe** — a cheap Silk Touch for glass: glass blocks broken with it drop as glass items instead of nothing.
+- **Elementium Pickaxe** — voids cobblestone, dirt, netherrack and other common materials so only ores and useful blocks drop; "semi-disposable" blocks are not voided while you sneak. Crafting a Terra Shatterer together with an Elementium Pickaxe gives the Shatterer this voiding power permanently (it cannot be undone).
+- **Manasteel Pickaxe** — right-click places a torch from your inventory.
+- **Alf Shatterer** — MythicBotany's tier above the Terra Shatterer (4,600 durability, 200 mana per durability point); it keeps the rank and active-ability mechanics.
+
+**Terra Shatterer ranks** (stored mana → area the active ability breaks):
+
+| Rank | Stored mana needed | Active ability (clicked face) |
+|---|---:|---|
+| D | 0 | none |
+| C | 10,000 | a 3-block column (a single block from a top/bottom face) |
+| B | 1,000,000 | **3×3** |
+| A | 10,000,000 | 5×5 |
+| S | 100,000,000 | 7×7 |
+| SS | 1,000,000,000 | 9×9 |
+
+While the ability is on, the tool drains its stored mana every tick even when you are not swinging (1/tick at C, 2 at B, 3 at A, 4 at S, 5 at SS), so a Shatterer sitting exactly on a threshold can drop a rank. A **Ring of Thor** adds one rank to the area and spreads it across all three axes; an active **Stone of Temperance** caps the area at level 2 (the 3×3 region). Every block broken costs durability, paid at 100 mana per point whenever you carry mana.
+
 > [!info] Sourced
-> `Botania-1.20.1-456-FORGE.jar`: `BotaniaAPIImpl$ItemTier` (Manasteel/Elementium/Terrasteel values), `ManasteelPickaxeItem`, `terra.TerraShattererItem` (rank area), `VitreousPickaxeItem` (constructor `ManasteelPickaxeItem(MATERIAL, props, −1.0f)`); `MythicBotany-1.20.1-4.0.4.jar` `AlfsteelPick`; [[Mana spending tools]].
+> `Botania-1.20.1-456-FORGE.jar`: `BotaniaAPIImpl$ItemTier` (Manasteel/Elementium/Terrasteel values), `ManasteelPickaxeItem`, `terra.TerraShattererItem` (rank area), `VitreousPickaxeItem` (constructor `ManasteelPickaxeItem(MATERIAL, props, −1.0f)`), lexicon `entries/tools/{terra_pick,glass_pick,mana_gear,elf_gear}.json` and lang `botania.page.*` (ability text); `MythicBotany-1.20.1-4.0.4.jar` `AlfsteelPick`; [[Mana spending tools]].
 
 ## Cataclysm
 
@@ -195,10 +218,10 @@ Wyvern, Draconic and Chaotic pickaxes are modular, energy-powered. `EquipCfg` in
 | Draconic | 25.0 | 5.0 | 1.2 | |
 | Chaotic | 50.0 | 5.0 | 1.2 | |
 
-Durability **0**: the tools run on OP energy. Tool modules (AOE, Energy, Mining Stabilizer, Tree Harvest…) — see [[Draconic Evolution]] and [[Armor and weapon upgrades#Draconic Evolution]].
+Durability **0**: the pickaxe runs on OP energy (256 per block harvested) and takes **modules** from the Draconium, Wyvern, Draconic and Chaotic tiers: **AOE** (wider mining area, with an AOE Safe Mode that cancels if a block entity is in range), **Damage**, **Energy** (capacity and transfer), **Mining Stabilizer** and the tree-harvest line (Wyvern Tree Harvester, Draconic Forest Reduction Assistant, Chaotic Deforestation Module). Hold the tool and press the **Tool Modules** key (Shift+C by default) to open the module grid. The module list is on [[Armor and weapon upgrades#Draconic Evolution]] and the mod note is [[Draconic Evolution]].
 
 > [!info] Sourced
-> `Draconic-Evolution-1.20.1-3.1.2.621-universal.jar`: `init.EquipCfg` (harvest speed defaults 10/15/25/50, `pickaxeDamageMultiplier` 5.0, `pickaxeSwingSpeedMultiplier` 1.2, energyHarvest 256, energyAttack 1024), `items.equipment.ModularPickaxe`; `config/brandon3055/DraconicEvolution.cfg`.
+> `Draconic-Evolution-1.20.1-3.1.2.621-universal.jar`: `init.EquipCfg` (harvest speed defaults 10/15/25/50, `pickaxeDamageMultiplier` 5.0, `pickaxeSwingSpeedMultiplier` 1.2, energyHarvest 256, energyAttack 1024), `items.equipment.ModularPickaxe`, lang `item.draconicevolution.item_*_{aoe,energy,damage,mining_stability,tree_harvest}` and `item_prop.draconicevolution.*`; `config/brandon3055/DraconicEvolution.cfg`.
 
 ## Ender Dragon Loot and ifeu
 
@@ -223,8 +246,19 @@ Both use the vanilla pickaxe baseline 1 / −2.8.
 | Celestigem Pickaxe | 5 | 6 | 1561 | Ore Scanner, Ore Miner, Auto Smelter, Hammer, Drops Teleporter |
 | Eclipse Alloy Pickaxe | 6 | 7 | 2561 | X-Ray, Ore Miner, Auto Smelter, Hammer, Drops Teleporter, Instant Break |
 
+**What the abilities do.** Abilities are installed in a smithing table; Shift-right-click a held tool opens its settings screen (toggle or configure each ability), and the bind key (**V** by default) switches the whole tool on or off. In this pack:
+
+- **Ore Miner** (passive) — mines ore blocks connected to the one you mine, like an automatic vein miner limited to ores.
+- **Ore Scanner** (active) — marks nearby ores with particles you can see through blocks; it does not distinguish which ore is which.
+- **X-Ray** (active, Eclipse Alloy) — see-through view of nearby ores; replaces the Ore Scanner upgrade.
+- **Hammer** (passive) — breaks an area when you mine a block: **3×3** on Blazegold, up to **5×5** on Celestigem and up to **7×7** on Eclipse Alloy; the size can be toggled in the tool's settings.
+- **Auto Smelter** (passive) — mined blocks drop their smelted products; costs durability.
+- **Drops Teleporter** (passive) — Shift-right-click a chest or other inventory to bind it; drops from ores and mobs teleport straight into it.
+- **Lava Repair** (passive) — drop the tool in lava to repair it.
+- **Instant Break** (passive) — breaks blocks instantly; the energy cost rises with the block's hardness (obsidian costs far more than stone).
+
 > [!info] Sourced
-> `Forge-justdirethings-1.2.1.jar`: `common.items.tools.FerricorePickaxe`, `BlazegoldPickaxe`, `CelestigemPickaxe`, `EclipseAlloyPickaxe` (constructor `BasePickaxe(GooTier, 1, −2.8)` + `registerAbility`), `GooTier`, lang `justdirethings.ability.*`, `assets/justdirethings/patchouli_books/justdirethingsbook/en_us/entries/tool_*.json`.
+> `Forge-justdirethings-1.2.1.jar`: `common.items.tools.FerricorePickaxe`, `BlazegoldPickaxe`, `CelestigemPickaxe`, `EclipseAlloyPickaxe` (constructor `BasePickaxe(GooTier, 1, −2.8)` + `registerAbility`), `GooTier`, lang `justdirethings.ability.*` and `justdirethings.*.detailtext`, `assets/justdirethings/patchouli_books/justdirethingsbook/en_us/entries/{tool_*,upgrade_*}.json`.
 
 ## Mekanism Tools
 
@@ -258,10 +292,10 @@ Cucumber `BasePickaxeItem(tier)` is `PickaxeItem(tier, 1, −2.8)` → attack mo
 | Awakened Supremium Pickaxe | 26.0 | 27 | 28 | unbreakable* | 30.0 |
 | Insanium Pickaxe | 31.0 | 32 | 33 | unbreakable* | 35.0 |
 
-\*uses −1. Augmentable at the Tinkering Table; augments include Mining AOE — see [[Armor and weapon upgrades#Mystical Agriculture and Mystical Adaptations]].
+\*uses −1. Each Essence tool has **one augment slot** at the Tinkering Table; the **Mining AOE** augments widen the area the pickaxe breaks (up to 9×9, sneak to turn the area off). Other tool augments (e.g. **Attack AOE** for swords) are listed on [[Armor and weapon upgrades#Mystical Agriculture and Mystical Adaptations]].
 
 > [!info] Sourced
-> `MysticalAgriculture-1.20.1-7.0.24.jar`: `com.blakebr0.mysticalagriculture.lib.ModItemTier`, `EssencePickaxeItem`; `Cucumber-1.20.1-7.0.16.jar` `BasePickaxeItem` (1, −2.8); `mysticaladaptations-1.20.1-1.0.1.jar` `ModItemTier.INSANIUM`.
+> `MysticalAgriculture-1.20.1-7.0.24.jar`: `com.blakebr0.mysticalagriculture.lib.ModItemTier`, `EssencePickaxeItem`, guide text `book.mysticalagriculture.entry.{mining_aoe_augment,essence_tools}`; `Cucumber-1.20.1-7.0.16.jar` `BasePickaxeItem` (1, −2.8); `mysticaladaptations-1.20.1-1.0.1.jar` `ModItemTier.INSANIUM`.
 
 ## NeoECOAE
 
@@ -286,8 +320,10 @@ Pickaxe baseline **4.0**, speed **−2.8** (`PEPickaxe`); tier adds its attack b
 | Dark Matter Pickaxe | 7 | 8 | 1.2 | 14.0 | 12 |
 | Red Matter Pickaxe | 8 | 9 | 1.2 | 16.0 | 14 |
 
+**What makes it special:** the pickaxe never takes durability damage; instead it carries a **Charge** bar, and each charge point adds the charge modifier to its mining speed. The **Change Mode** key cycles through four left-click patterns (from `ToolHelper.digBasedOnMode`): **Standard** (one block), **3x Tallshot** (3 blocks vertically), **3x Wideshot** (3 blocks across the face you click) and **3x Longshot** (3 blocks deep behind the target).
+
 > [!info] Sourced
-> `ProjectE-1.20.1-PE1.0.1.jar`: `EnumMatterType` (DM attackDamage 3.0, efficiency 14.0, chargeModifier 12.0, harvest 4; RM 4.0 / 16.0 / 14.0 / 5), `PEPickaxe` (4, −2.8), `ToolHelper.getDestroySpeed`, `PETool`, lang `mode.projecte.pick.*`.
+> `ProjectE-1.20.1-PE1.0.1.jar`: `EnumMatterType` (DM attackDamage 3.0, efficiency 14.0, chargeModifier 12.0, harvest 4; RM 4.0 / 16.0 / 14.0 / 5), `PEPickaxe` (4, −2.8; implements `IItemMode` with four mode entries), `ToolHelper.getDestroySpeed`, `PETool`, lang `mode.projecte.pick.*`, `key.projecte.charge`, `key.projecte.mode`.
 
 ## Re-Avaritia
 
@@ -298,6 +334,12 @@ Pickaxes pass extreme constructor baselines; the tool classes override `getAttri
 | Blaze Lava Pickaxe | `avaritia:blaze_pickaxe` | 15 | 16 | right-click toggles smelting (`smelt`) |
 | Crystal Pickaxe | `avaritia:crystal_pickaxe` | 25 | 26 | `getDestroySpeed` 100.0; "This tool can mine Bedrock"; right-click switches Fortune X / Silk Touch |
 | World Breaker (`infinity_pickaxe`) | `avaritia:infinity_pickaxe` | 50 | 51 | right-click toggles **Hammer** mode; `getDestroySpeed` 8888.0 hammer / 9999.0 normal; config `pickaxe_break_range` |
+
+**What makes them special:**
+
+- **Blaze Lava Pickaxe** — right-click toggles **Smelt**; the description reads "Molten mountain hot smelted."
+- **Crystal Pickaxe** — can mine **Bedrock** (`getDestroySpeed` 100.0; JEI says "This tool can mine Bedrock"); right-click switches it between **Fortune X** and **Silk Touch**.
+- **World Breaker** — right-click toggles its **Range Dig** (Hammer) mode: `getDestroySpeed` is 8888.0 in Hammer mode and 9999.0 normally, and the `pickaxe_break_range` config sets the area.
 
 > [!info] Sourced
 > `Re-Avaritia-forge-1.20.1-1.4.5.jar`: `ModToolTiers` (BLAZE/CRYSTAL/INFINITY), `common.item.tools.blaze.BlazePickaxeItem` (PickaxeItem(BLAZE, −10, 0.0), `smelt`), `crystal.CrystalPickaxeItem` (PickaxeItem(CRYSTAL, −25, 0.0), `getDestroySpeed` 100.0, lang `tooltip.avaritia.crystal_pickaxe` "This tool can mine Bedrock"), `infinity.InfinityPickaxeItem` (PickaxeItem(INFINITY, −50, 0.0), `getAttributeModifiers`, `getDestroySpeed`, hammer toggle); lang `infinity_pickaxe_hammer`, `enchant_*`.

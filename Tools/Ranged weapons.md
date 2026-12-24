@@ -54,6 +54,8 @@ Bows whose damage is a vanilla value (bow damage is set by the **arrow**, not th
 - **Livingwood Bow** (`botania:livingwood_bow`) — mana per shot; 40 mana per durability in the [[Mana spending tools]] table.
 - **Crystal Bow** (`botania:crystal_bow`) — enhanced; arrow cost 200 mana per shot (100 with the Infinity enchantment); it is a mana-consuming weapon — see [[Mana spending tools]].
 
+**What makes them special:** both bows draw on your carried mana instead of needing arrows. The Livingwood Bow repairs at 40 mana per durability point; the **Crystal Bow** conjures an arrow whenever it can see 200 mana (100 with Infinity) — the shot still costs 1 durability, and paying that durability is what spends the mana.
+
 > [!info] Sourced
 > [[Mana spending tools]] — `LivingwoodBowItem`, `CrystalBowItem`.
 
@@ -70,12 +72,21 @@ Four bows (`justdirethings:bow_ferricore`, `bow_blazegold`, `bow_celestigem`, `b
 
 Lang names: `POTIONARROW` "Potion Arrow" ("Insert a Potion Canister to apply effects to enemies"), `SPLASH` "Splash", `LINGERING` "Lingering", `HOMING` "Homing Arrow", `EPICARROW` "Yondu Arrow", `PHASE` "Phase".
 
+**What the abilities do** (installed in a smithing table; Shift-right-click a held bow to configure it):
+
+- **Potion Arrow** — the bow takes **Potion Canisters** in its two slots; arrows carry the potion's effect to the enemies they hit.
+- **Splash** — arrow impacts become a splash effect, spreading the potion over a wider area.
+- **Lingering** — the potion leaves a lingering cloud like a lingering potion.
+- **Homing Arrow** — arrows seek nearby targets.
+- **Yondu Arrow** — activated ability: the next arrow chains from one mob to the next, up to 10 times.
+- **Phase** — walk through walls and obstacles while active (the floor and blocks such as bedrock stay solid).
+
 > [!info] Sourced
-> `Forge-justdirethings-1.2.1.jar`: `FerricoreBow`, `BlazegoldBow`, `CelestigemBow`, `EclipseAlloyBow` (constructor + `registerAbility`), `basetools.BaseBow` (`getMaxDraw` 20.0, `CANISTER_SLOTS` 2), lang `justdirethings.ability.*`.
+> `Forge-justdirethings-1.2.1.jar`: `FerricoreBow`, `BlazegoldBow`, `CelestigemBow`, `EclipseAlloyBow` (constructor + `registerAbility`), `basetools.BaseBow` (`getMaxDraw` 20.0, `CANISTER_SLOTS` 2), lang `justdirethings.ability.*` and `justdirethings.*.detailtext`, patchouli `entries/upgrade_{potionarrow,splash,lingering,homing,epicarrow,phase}.json`.
 
 ## Redstone Arsenal
 
-`flux_bow`, `flux_crossbow`, `flux_trident` — Flux-Infused tier; FE-powered (800,000 FE, 10,000 FE/t) with Quelled / Empowered modes and the `flux_trident` entity. `FluxBowItem`/`FluxCrossbowItem`/`FluxTridentItem` are `IMultiModeFluxItem`.
+`flux_bow`, `flux_crossbow`, `flux_trident` — Flux-Infused tier; FE-powered (800,000 FE, 10,000 FE/t) with Quelled / Empowered modes and the `flux_trident` entity. `FluxBowItem`/`FluxCrossbowItem`/`FluxTridentItem` are `IMultiModeFluxItem`. **Empowered** is the state that spends FE for the flux effect (`Flux Arrow`); **Quelled** turns that effect off.
 
 > [!info] Sourced
 > `redstone_arsenal-1.20.1-8.0.1.24.jar`: `ModItems`, `FluxBowItem`, `FluxCrossbowItem`, `FluxTridentItem`, lang.
@@ -85,7 +96,7 @@ Lang names: `POTIONARROW` "Potion Arrow" ("Insert a Potion Canister to apply eff
 `draconicevolution:wyvern_bow`, `draconic_bow`, `chaotic_bow` — energy-powered bows on the Wyvern, Draconic and Chaotic tiers; `EquipCfg` defaults: bow base damage 1.25 / 1.75 / 2.5, bow draw speed and energy per shot from the same config; modules apply. See [[Draconic Evolution]].
 
 > [!info] Sourced
-> `Draconic-Evolution-1.20.1-3.1.2.621-universal.jar`: `EquipCfg`, `ModularBow`; `config/brandon3055/DraconicEvolution.cfg`.
+> `Draconic-Evolution-1.20.1-3.1.2.621-universal.jar`: `EquipCfg`, `ModularBow`, lang `item.draconicevolution.item_*_aoe` / `proj_*` modules; `config/brandon3055/DraconicEvolution.cfg`.
 
 ## Mystical Agriculture and Mystical Adaptations
 
@@ -115,17 +126,18 @@ Bows on the ArmorPlus tiers (`armorplus:coal_bow`, `emerald_bow`, `infused_lava_
 
 ## Re-Avaritia and Avaritia Expand
 
-| Item | Mod | Note |
+| Item | Mod | What makes it special |
 |---|---|---|
-| Blaze Shining Bow (`avaritia:blaze_bow`) | Re-Avaritia | blaze tier bow, switchable |
+| Longbow of the Heavens (`avaritia:infinity_bow`) | Re-Avaritia | infinity bow; **Trace Attack** mode (`tooltip.avaritia.tool.infinity_bow_tracer`); advancement title "Heaven falls" |
+| Blaze Shining Bow (`avaritia:blaze_bow`) | Re-Avaritia | blaze tier bow; **Area Burning** mode (`tooltip.avaritia.tool.blaze_bow_burning`); switchable |
 | Crystal Bow (`avaritia:crystal_bow`) | Re-Avaritia | crystal tier bow |
-| Crossbow of the Inferno (`avaritia:infinity_crossbow`) | Re-Avaritia | infinity crossbow; fires inferno shots |
-| Trident of the Sea Abyss (`avaritia:infinity_trident`) | Re-Avaritia | infinity trident |
+| Crossbow of the Inferno (`avaritia:infinity_crossbow`) | Re-Avaritia | infinity crossbow; **MultiShoot** mode (`tooltip.avaritia.tool.infinity_crossbow_multi`) |
+| Trident of the Sea Abyss (`avaritia:infinity_trident`) | Re-Avaritia | infinity trident; modes **Normal**, **Loyalty** and **Riptide** (`infinity_trident_normal/loyalty/riptide`) |
 | Blaze Bow (`avaritia_expand:blaze_bow`) | Avaritia Expand | separate low-tier bow |
 | Crystal Matrix Bow (`avaritia_expand:crystal_bow`) | Avaritia Expand | separate crystal-tier bow |
 
 > [!info] Sourced
-> `Re-Avaritia-forge-1.20.1-1.4.5.jar` item registration/lang (`blaze_bow`, `crystal_bow`, `infinity_crossbow`, `infinity_trident`); `avaritia_expand-*.jar` item/lang.
+> `Re-Avaritia-forge-1.20.1-1.4.5.jar` item registration/lang (`blaze_bow`, `crystal_bow`, `infinity_bow` "Longbow of the Heavens", `infinity_crossbow`, `infinity_trident`; mode labels `tooltip.avaritia.tool.*`); `avaritia_expand-*.jar` item/lang.
 
 ## Cataclysm
 

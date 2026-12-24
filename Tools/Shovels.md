@@ -125,7 +125,7 @@ Shovel constructor: `ShovelItem(tier, tier.getAttackDamageBonus() + APToolType.S
 
 ## Blood Magic
 
-**Sentient Shovel** (`bloodmagic:soulshovel`) — will-attuned; attack modifier, speed, durability 520 and the level 1–7 will tables are on [[Sentient tools]].
+**Sentient Shovel** (`bloodmagic:soulshovel`) — attack modifier **3 + will bonus**, attack speed −2.8 inactive or −2.9 active, durability 520. It attunes to one Demon Will aspect carried in your inventory for a **level 1–7** bonus (right-click or your first hit recalculates), adds the cached **+1…+6 mining bonus** on shovel blocks, and drops Monster Souls of its aspect on kills; the aspect riders apply as on the sword. Full tables are on [[Sentient tools]].
 
 > [!info] Sourced
 > [[Sentient tools]] — `ItemSentientShovel.java`, `BMItemTier.java`.
@@ -134,8 +134,10 @@ Shovel constructor: `ShovelItem(tier, tier.getAttackDamageBonus() + APToolType.S
 
 Manasteel Shovel (`botania:manasteel_shovel`) and Elementium Shovel (`botania:elementium_shovel`), on the Manasteel (300 dura) and Elementium (720 dura) tiers, standard shovel baseline; they spend mana per durability point like the other Botania tools — see [[Mana spending tools]].
 
+**Elementium Shovel** — breaking a gravity-affected block (gravel, sand, etc.) also destroys all matching blocks above and below it, so gravel no longer falls on you while mining. **Manasteel Shovel** has no special ability.
+
 > [!info] Sourced
-> `Botania-1.20.1-456-FORGE.jar`: `BotaniaAPIImpl$ItemTier`; item registration; [[Mana spending tools]].
+> `Botania-1.20.1-456-FORGE.jar`: `BotaniaAPIImpl$ItemTier`; item registration; lexicon `entries/tools/elf_gear.json` and lang `botania.page.*`; [[Mana spending tools]].
 
 ## Cyclic
 
@@ -155,10 +157,10 @@ Manasteel Shovel (`botania:manasteel_shovel`) and Elementium Shovel (`botania:el
 
 ## Draconic Evolution
 
-Energy-powered, durability **0**. `EquipCfg` defaults: `shovelDamageMultiplier` **5.5**, `shovelSwingSpeedMultiplier` **1.0**, harvest speeds 10 / 15 / 25 / 50 (Draconium → Chaotic); energy harvest 256 per block. Modules and upgrade chain: [[Draconic Evolution]], [[Armor and weapon upgrades#Draconic Evolution]].
+Energy-powered, durability **0**. `EquipCfg` defaults: `shovelDamageMultiplier` **5.5**, `shovelSwingSpeedMultiplier` **1.0**, harvest speeds 10 / 15 / 25 / 50 (Draconium → Chaotic); energy harvest 256 per block. **What makes it special:** it is a modular, OP-energy-digging tool that takes the Draconium, Wyvern, Draconic and Chaotic module tiers (AOE, Damage, Energy, Mining Stabilizer, tree-harvest modules and more), opened with the **Tool Modules** key (Shift+C by default). Modules and upgrade chain: [[Draconic Evolution]], [[Armor and weapon upgrades#Draconic Evolution]].
 
 > [!info] Sourced
-> `Draconic-Evolution-1.20.1-3.1.2.621-universal.jar`: `init.EquipCfg`, `ModularShovel`; `config/brandon3055/DraconicEvolution.cfg`.
+> `Draconic-Evolution-1.20.1-3.1.2.621-universal.jar`: `init.EquipCfg`, `ModularShovel`, lang `item.draconicevolution.item_*_{aoe,energy,damage,mining_stability,tree_harvest}`; `config/brandon3055/DraconicEvolution.cfg`.
 
 ## Ender Dragon Loot and ifeu
 
@@ -181,8 +183,14 @@ Energy-powered, durability **0**. `EquipCfg` defaults: `shovelDamageMultiplier` 
 | Celestigem Shovel | 5.5 | 6.5 | 1561 | Sky Sweeper, Lawnmower, Auto Smelter, Hammer, Drops Teleporter |
 | Eclipse Alloy Shovel | 6.5 | 7.5 | 2561 | Sky Sweeper, Lawnmower, Auto Smelter, Hammer, Drops Teleporter, Instant Break |
 
+**What the abilities do.** Installed in a smithing table; Shift-right-click a held shovel opens its settings, and the bind key (**V**) switches the tool on or off:
+
+- **Sky Sweeper** (passive) — breaking a gravity-affected block such as gravel or sand also breaks the matching blocks above it automatically.
+- **Lawnmower** (active) — cuts all nearby grass and flowers and drops their items on the ground.
+- **Hammer** (passive) — breaks an area around the block you mine (3×3 → 7×7 by tier); **Auto Smelter**, **Drops Teleporter** and **Instant Break** work as on [[Pickaxes#Just Dire Things]].
+
 > [!info] Sourced
-> `Forge-justdirethings-1.2.1.jar`: `common.items.tools.FerricoreShovel`, `BlazegoldShovel`, `CelestigemShovel`, `EclipseAlloyShovel` (constructor `BaseShovel(GooTier, 1.5, −3.0)` + `registerAbility`), `GooTier`, lang `justdirethings.ability.*`.
+> `Forge-justdirethings-1.2.1.jar`: `common.items.tools.FerricoreShovel`, `BlazegoldShovel`, `CelestigemShovel`, `EclipseAlloyShovel` (constructor `BaseShovel(GooTier, 1.5, −3.0)` + `registerAbility`), `GooTier`, lang `justdirethings.ability.*` and `justdirethings.*.detailtext`, patchouli `entries/upgrade_{skysweeper,lawnmower,hammer,...}.json`.
 
 ## Mekanism Tools
 
@@ -255,7 +263,11 @@ Constructor baselines (attack, speed modifier): Blaze **−15.0 / +15.0**, Cryst
 | Crystal Shovel | `avaritia:crystal_shovel` | 25 | 26 | 4.0 |
 | Planet Eater (`infinity_shovel`) | `avaritia:infinity_shovel` | 100 | 101 | −46.0 |
 
-The Infinity Shovel is **Planet Eater** and has a **Destroyer** toggle plus config `shovel_break_range`; the blaze shovel has a switchable ability (`ISwitchable`).
+**What makes them special:**
+
+- **Planet Eater** (`infinity_shovel`) — right-click toggles **Destroyer**, whose lang label is "Range/Endest Pearl Attack"; the reach is set by the `shovel_break_range` config. It is switchable (`ISwitchable`).
+- **Blaze Fire Shovel** — switchable (`ISwitchable`); description "Spell born from Nether."
+- **Crystal Shovel** — description "Rises like wind, falls to slow."
 
 > [!info] Sourced
 > `Re-Avaritia-forge-1.20.1-1.4.5.jar`: `ModToolTiers`; `blaze.BlazeShovelItem`, `crystal.CrystalShovelItem`, `infinity.InfinityShovelItem` constructors (float pair as listed); lang `tooltip.avaritia.*`; `InfinityShovelItem` interfaces `ISwitchable`, `IUndamageable`, `ImmortalDropItem`.

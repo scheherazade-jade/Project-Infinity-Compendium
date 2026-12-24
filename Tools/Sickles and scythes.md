@@ -45,6 +45,8 @@ Each tier has a **scythe** and a **sickle** (`mysticalagriculture:<tier>_scythe`
 - Registered **ranges**: Inferium 3, Prudentium 4, Tertium 5, Imperium 6, Supremium 7, Awakened Supremium 8.
 - Attack modifier = 4.0 + tier bonus.
 
+**What makes them special:** the scythe and sickle are area harvesters. Each has a **range** — 3 at Inferium rising to 8 at Awakened Supremium — and using it on a crop harvests the mature crops in that area around it. The scythe is the sword-shaped one (it attacks at 1.2/s and is a `SwordItem`), the sickle the digger-shaped one (1.0/s). Each Essence tool has one augment slot at the Tinkering Table; the harvesting-area augments widen the sweep. The area is shown by the `ModTooltips.TOOL_AREA` tooltip.
+
 | Scythe / Sickle | Tier | Bonus | Attack dmg | Tooltip | Scythe attacks/s | Sickle attacks/s | Range |
 |---|---|---:|---:|---:|---:|---:|---:|
 | Inferium | 2000 dur / 9.0 speed / harvest 3 | 4.0 | 8.0 | 9.0 | 1.2 | 1.0 | 3 |
@@ -75,14 +77,14 @@ One **sickle** per metal: `thermal_extra:<metal>_sickle` for Signalum, Lumium, E
 
 ## Redstone Arsenal Flux Sickle
 
-**Flux-Infused Sickle** (`redstone_arsenal:flux_sickle`): `FluxSickleItem(tier, 3.5, −2.6, …)` → attack modifier 3.5 + 2.5 = **6.0** (tooltip 7.0), **1.4/s**; durability 0 (FE: 800,000 buffer, 10,000 FE/t); Quelled / Empowered modes; sweeps a hit box on left-click.
+**Flux-Infused Sickle** (`redstone_arsenal:flux_sickle`): `FluxSickleItem(tier, 3.5, −2.6, …)` → attack modifier 3.5 + 2.5 = **6.0** (tooltip 7.0), **1.4/s**; durability 0 (FE: 800,000 buffer, 10,000 FE/t); Quelled / Empowered modes; sweeps a hit box on left-click. **Empowered** is the state that spends FE for the sweep; **Quelled** turns it off.
 
 > [!info] Sourced
 > `redstone_arsenal-1.20.1-8.0.1.24.jar`: `ModItems` lambda (`FluxSickleItem(tier, 3.5, −2.6, …)`), `FluxSickleItem` (`IMultiModeFluxItem`, sweep hit box).
 
 ## Blood Magic Sentient Scythe
 
-`bloodmagic:soulscythe` — the will-attuned **Sentient Scythe**; its damage, speed, durability and will-level effects are tabulated on [[Sentient tools]].
+`bloodmagic:soulscythe` — the will-attuned **Sentient Scythe** (made from an iron hoe): attack modifier **4 + will bonus**, attack speed −3.0 inactive or −2.9 active, durability 520. It attunes to one Demon Will aspect carried in your inventory for a **level 1–7** bonus (right-click or your first hit recalculates; right-clicking in air also acts as a hoe without tilling), adds the cached **+1…+6 mining bonus** on hoe blocks, and drops Monster Souls of its aspect on kills; the aspect riders apply as on the sword. Full tables are on [[Sentient tools]].
 
 > [!info] Sourced
 > [[Sentient tools]] — `ItemSentientScythe.java`.

@@ -121,7 +121,7 @@ All attack at **1.0/s**.
 
 ## Blood Magic
 
-**Sentient Axe** (`bloodmagic:soulaxe`) — will-attuned; stats and the level 1–7 will tables are on [[Sentient tools]].
+**Sentient Axe** (`bloodmagic:soulaxe`) — the highest base attack of the five Sentient tools (attack modifier **8 + will bonus**), attack speed −3.0 inactive or −2.9 active. It attunes to one Demon Will aspect carried in your inventory for a **level 1–7** bonus (right-click or your first hit recalculates), adds the cached mining bonus on axe blocks, and drops Monster Souls of its aspect on kills; Corrosive withers targets, Vengeful adds movement speed in the main hand and Steadfast grants Absorption on kill. Full tables are on [[Sentient tools]].
 
 > [!info] Sourced
 > [[Sentient tools]] — `ItemSentientAxe.java`, `BMItemTier.java`.
@@ -135,8 +135,15 @@ All attack at **1.0/s**.
 | Terra Truncator | `botania:terra_axe` | Terrasteel; fells whole trees (`TERRA_TRUNCATOR`) |
 | Alf Truncator | `mythicbotany:alfsteel_axe` | Alfsteel; 4,600 durability, 200 mana per durability |
 
+**What makes them special:**
+
+- **Terra Truncator** — fells a whole tree from the log you break: a breadth-first search up to **32 blocks**, with leaves limited to **3 steps** from the trunk, breaking **10 blocks per tick**. It stops while you are sneaking or carrying an active **Stone of Temperance**. There is no separate mana cost: each log or leaf costs durability, paid at 100 mana per point when you carry mana. With a **Ring of Loki** cursor set, sneaking also makes it break at every stored cursor.
+- **Elementium Axe** — decapitates: a finishing blow on a Zombie or Skeleton variant, Creeper, Piglin or player can leave a head or skull. Unlike ordinary axes it accepts **Looting**, which raises the chance.
+- **Manasteel Axe** — right-click places a sapling from your inventory.
+- **Alf Truncator** — MythicBotany's tier above the Terra Truncator (4,600 durability, 200 mana per durability point).
+
 > [!info] Sourced
-> `Botania-1.20.1-456-FORGE.jar`: `BotaniaAPIImpl$ItemTier`, `TerraTruncatorItem`; `MythicBotany-1.20.1-4.0.4.jar` `AlfsteelAxe`; [[Mana spending tools]].
+> `Botania-1.20.1-456-FORGE.jar`: `BotaniaAPIImpl$ItemTier`, `TerraTruncatorItem`, lexicon `entries/tools/{terra_axe,elf_gear,mana_gear}.json` and lang `botania.page.*`; `MythicBotany-1.20.1-4.0.4.jar` `AlfsteelAxe`; [[Mana spending tools]].
 
 ## Cyclic
 
@@ -155,10 +162,10 @@ Axe baselines in the registration: Sandstone, Crystal and Emerald **5.0 / −3.0
 
 ## Draconic Evolution
 
-Energy-powered, durability **0**. `EquipCfg` defaults: `axeDamageMultiplier` **9.0**, `axeSwingSpeedMultiplier` **1.0**; harvest speed base 10/15/25/50; energy harvest 256/block, energy attack 1024. Modules: [[Draconic Evolution]], [[Armor and weapon upgrades#Draconic Evolution]].
+Energy-powered, durability **0**. `EquipCfg` defaults: `axeDamageMultiplier` **9.0**, `axeSwingSpeedMultiplier` **1.0**; harvest speed base 10/15/25/50; energy harvest 256/block, energy attack 1024. **What makes it special:** it takes the Draconium, Wyvern, Draconic and Chaotic module tiers (AOE, Damage, Energy, Mining Stabilizer, the tree-harvest modules and more), opened with the **Tool Modules** key (Shift+C by default). Modules: [[Draconic Evolution]], [[Armor and weapon upgrades#Draconic Evolution]].
 
 > [!info] Sourced
-> `Draconic-Evolution-1.20.1-3.1.2.621-universal.jar`: `EquipCfg`, `ModularAxe`; `config/brandon3055/DraconicEvolution.cfg`.
+> `Draconic-Evolution-1.20.1-3.1.2.621-universal.jar`: `EquipCfg`, `ModularAxe`, lang `item.draconicevolution.item_*_{aoe,energy,damage,mining_stability,tree_harvest}`; `config/brandon3055/DraconicEvolution.cfg`.
 
 ## Ender Dragon Loot and ifeu
 
@@ -181,8 +188,15 @@ Energy-powered, durability **0**. `EquipCfg` defaults: `axeDamageMultiplier` **9
 | Celestigem Axe | 11.0 | 12.0 | 1561 | Tree Feller, Leaf Breaker, Auto Smelter, Drops Teleporter |
 | Eclipse Alloy Axe | 12.0 | 13.0 | 2561 | Tree Feller, Leaf Breaker, Auto Smelter, Drops Teleporter, Instant Break |
 
+**What the abilities do.** Installed in a smithing table; Shift-right-click a held axe opens its settings, and the bind key (**V**) switches the tool on or off:
+
+- **Tree Feller** (passive) — breaking a piece of wood also breaks adjacent matching wood blocks, so a whole tree comes down in one swing (chopping a whole tree takes a little longer than one block).
+- **Leaf Breaker** (active) — right-click a leaves block to break the adjacent leaf blocks too.
+- **Hammer** (passive) — breaks an area around the block you mine (3×3 → 7×7 by tier; see [[Pickaxes#Just Dire Things]]).
+- **Auto Smelter** (passive), **Drops Teleporter** (bind an inventory with Shift-right-click; drops teleport there), **Lava Repair** (drop in lava), **Instant Break** (instant, energy scales with hardness) — as on [[Pickaxes#Just Dire Things]].
+
 > [!info] Sourced
-> `Forge-justdirethings-1.2.1.jar`: `FerricoreAxe`, `BlazegoldAxe`, `CelestigemAxe`, `EclipseAlloyAxe` constructors (`BaseAxe(GooTier, 7.0, −2.5)` + `registerAbility`), `GooTier`, lang `justdirethings.ability.*`.
+> `Forge-justdirethings-1.2.1.jar`: `FerricoreAxe`, `BlazegoldAxe`, `CelestigemAxe`, `EclipseAlloyAxe` constructors (`BaseAxe(GooTier, 7.0, −2.5)` + `registerAbility`), `GooTier`, lang `justdirethings.ability.*` and `justdirethings.*.detailtext`, patchouli `entries/upgrade_{treefeller,leafbreaker,hammer,...}.json`.
 
 ## Mekanism Tools
 
@@ -243,7 +257,11 @@ Constructor baselines (attack, speed modifier): Blaze **10.0 / −10.0**, Crysta
 | Crystal Axe | `avaritia:crystal_axe` | 75.0 | 76.0 | −21.0 |
 | Nature's Ruin (`infinity_axe`) | `avaritia:infinity_axe` | 200.0 | 201.0 | −46.0 |
 
-The Infinity Axe is **Nature's Ruin**, with a chain/range toggle (`ISwitchable`, `IFilterItem`) and config `axe_break_range`; the blaze axe is switchable.
+**What makes them special:**
+
+- **Nature's Ruin** (`infinity_axe`) — right-click toggles its **Range Break** mode (lang `tooltip.avaritia.tool.infinity_axe_range = Range Break`); the reach is set by the `axe_break_range` config. Its lang description is "Desolate nature!".
+- **Blaze Bush Axe** — the item description reads "Burn the forest, and the wood turns into charcoal."; JEI tells you to use the Blaze Bush Axe on logs to obtain Refined Coal. It is switchable (`ISwitchable`).
+- **Crystal Axe** — "Breaks rocks, shatters shields." in the description.
 
 > [!info] Sourced
 > `Re-Avaritia-forge-1.20.1-1.4.5.jar`: `ModToolTiers`; `BlazeAxeItem`, `CrystalAxeItem`, `InfinityAxeItem` constructors; lang `infinity_axe` etc.

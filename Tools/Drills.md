@@ -45,6 +45,8 @@ The full upgrade table, colour variants and behaviour are in [[Tools and Gear#Dr
 - **Attack**: +8 damage while charged (small bonus uncharged), attack speed +1.5.
 - **5 upgrade slots**; upgrades: Speed I/II/III, Silk Touch, Fortune I/II, Area I/II, Block Placing.
 
+**What makes it special:** it has no durability — it runs on FE and stops only when the battery empties. The **5 upgrade slots** (Sneak-right-click opens the upgrade GUI) turn it into an area miner: **Area I** breaks a 3×3 plane around the block you hit, **Area II** a 5×5 plane (plus one extra block above on side faces); each broken block costs its per-block energy, and sneaking disables the area break. **Block Placing** stores a hotbar slot when you right-click the augment with it, then lets you right-click with the drill to place blocks from that slot without switching. **Silk Touch** and **Fortune** are applied temporarily while breaking (Silk Touch wins if both are installed) and **Speed I/II/III** raise mining speed from 8.0 to 16 / 24 / 33 at rising energy cost.
+
 > [!info] Sourced
 > [[Tools and Gear#Drills]] — `ItemDrill`, `DrillUpgrade`, `DrillMode`, lang `item.actuallyadditions.drill_<colour>`.
 
@@ -65,6 +67,8 @@ Energy storage per tier in `config/jei/blacklist.json`:
 
 From the Patchouli entries (`entries/tools/infinity_drill.json`, `infinity_tools.json`): the drill's mining area grows with its tier/charge; **Sneak + Right Click** opens the tool GUI (charge toggle, area setting); **biofuel** is more efficient; drops are teleported to the player; Shift + Right Click changes the mining area.
 
+**What makes it special:** the bigger the tier, the bigger the area the drill mines in one use, and the higher tiers carry the huge energy buffers in the table. It can be charged from FE or run on **biofuel** (which it burns more efficiently than power); **Sneak + Right Click** opens its GUI to toggle charging or set the area, and **Shift + Right Click** cycles the mining area. Drops teleport back to you.
+
 > [!info] Sourced
 > `industrialforegoing-1.20.1-3.5.28.jar`: item registration `infinity_drill`, `assets/industrialforegoing/patchouli_books/.../entries/tools/infinity_drill.json`, `infinity_tools.json`; `config/jei/blacklist.json`.
 
@@ -72,14 +76,14 @@ From the Patchouli entries (`entries/tools/infinity_drill.json`, `infinity_tools
 
 `pneumaticcraft:jackhammer` extends `PressurizableItem` and runs on compressed air.
 
-- **Drill bits** (`DrillBitItem$DrillBitType`): Iron bit, Compressed Iron bit, Diamond bit, Netherite bit — each unlocks more dig modes (1×1, 1×2, 1×3, 3×3, 3×3 full, vein mining).
-- **Modes** are cycled through `DigMode`; `getBreakPositions` builds each mode's block list. Vein mining and a magnet harvest are among the modes.
+- **Drill bits** (`DrillBitItem$DrillBitType`): Iron bit, Compressed Iron bit, Diamond bit and Netherite bit. Better bits unlock more dig modes and dig faster; the Jackhammer does nothing useful without a bit installed.
+- **Dig modes** (`DigMode`): **1 x 1**, **1 x 2**, **1 x 3**, **3 x 3 (cross)**, **3 x 3 (full)**, **Veinminer (ores/logs)** and **Veinminer (full)**. The byte lists each mode's block positions; which modes you can pick depends on the bit.
 - **Air**: `base_air_usage = 50` per block in `config/pneumaticcraft-common.toml`; `max_vein_miner_range = 10`.
-- **Upgrades**: speed upgrade, volume upgrade (area grows as `2 × √U`), magnet upgrade, item life.
-- Sneak + Right Click opens the setup GUI; sneak + mouse wheel cycles mode; accepts Silk Touch / Fortune books (lang upgrade help).
+- **Upgrades**: speed upgrade, volume upgrade (air storage grows as `2 × √U`), magnet upgrade (drops come to the mined block while vein mining), item life.
+- **Sneak + Right-click** opens the setup GUI (drill bit, dig mode, enchantment book); **Sneak + Mouse Wheel** switches dig mode; a **Silk Touch** or **Fortune** enchanted book placed in the GUI applies its enchantment and can be swapped at will.
 
 > [!info] Sourced
-> `pneumaticcraft-repressurized-1.20.1-6.0.23.jar`: `JackHammerItem` (extends `PressurizableItem`; `getBreakPositions`, `DigMode`), `DrillBitItem$DrillBitType`, lang `pneumaticcraft.gui.tooltip.*`; `config/pneumaticcraft-common.toml` (`Jackhammer.base_air_usage` 50, `max_vein_miner_range` 10).
+> `pneumaticcraft-repressurized-1.20.1-6.0.23.jar`: `JackHammerItem` (extends `PressurizableItem`; `getBreakPositions`, `DigMode`), `DrillBitItem$DrillBitType`, lang `pneumaticcraft.gui.tooltip.*` and `pneumaticcraft.message.jackhammer.mode.*`, patchouli `book/en_us/entries/tools/jackhammer.json`; `config/pneumaticcraft-common.toml` (`Jackhammer.base_air_usage` 50, `max_vein_miner_range` 10).
 
 ## Mekanism Atomic Disassembler
 
@@ -97,7 +101,7 @@ From the Patchouli entries (`entries/tools/infinity_drill.json`, `infinity_tools
 | Min / max damage | 4 / 20 |
 | Attack speed | −2.4 (1.6/s) |
 
-Modes: Slow, Fast, Vein Mining (off in this pack).
+Modes: **Slow**, **Fast** and **Vein Mining** — `slowMode` and `fastMode` are on in this pack, `veinMining` is off (`gear.toml`). Mining speed comes from the mode, and each block costs `energyUsage` 10 J times the speed factor; 128 is the max vein-mining block count if it were enabled.
 
 > [!info] Sourced
 > `Mekanism-1.20.1-10.4.16.80.jar` / `MekanismTools`: `ItemAtomicDisassembler` registration; `config/Mekanism/gear.toml` `[gear.atomic_disassembler]`.
@@ -120,10 +124,10 @@ Modes: Slow, Fast, Vein Mining (off in this pack).
 | Hoe / shovel / axe / shears | 10 J |
 | Extended mining | true |
 
-It takes **modules** (the same module system as the MekaSuit armour) — see [[Mekanism]] and [[Armor and weapon upgrades#Mekanism]].
+**What makes it special:** it is the module-driven step up from the Atomic Disassembler. Installed units change what it does: **Vein Mining** (ore deposits and rapid tree felling, with an Extended mode), **Blasting** (destroys nearby blocks in the target plane), **Excavation Escalation** (dig speed), **Silk Touch**, **Attack Amplification**, **Teleportation** (quick travel to nearby blocks) and **Energy** (capacity) — the same module system as the MekaSuit armour. It also performs axe, shovel, hoe and shears actions. See [[Mekanism]] and [[Armor and weapon upgrades#Mekanism]].
 
 > [!info] Sourced
-> `config/Mekanism/gear.toml` `[gear.meka_tool]`, `mekanism:meka_tool` item; [[Mekanism]].
+> `config/Mekanism/gear.toml` `[gear.meka_tool]`, `mekanism:meka_tool` item; `Mekanism-1.20.1-10.4.16.80.jar` `gear.mekatool.ItemMekaTool` (module constants `VEIN_MINING_UNIT`, `BLASTING_UNIT`, `EXCAVATION_ESCALATION_UNIT`, `SILK_TOUCH_UNIT`, `ATTACK_AMPLIFICATION_UNIT`, `TELEPORTATION_UNIT`, `ENERGY_UNIT`) and `assets/mekanism/lang/en_us.json` `description.mekanism.*`; [[Mekanism]].
 
 ## Sources
 

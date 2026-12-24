@@ -86,6 +86,8 @@ The paxel extends `AxeItem`, so the tier attack bonus is added to the paxel dama
 | Celestigem Paxel | 4.0 | 5.0 | 6.0 | 1561 | Ore Scanner, Ore Miner, Sky Sweeper, Lawnmower, Tree Feller, Leaf Breaker, Auto Smelter, Hammer, Drops Teleporter |
 | Eclipse Alloy Paxel | 5.0 | 6.0 | 7.0 | 2561 | X-Ray, Ore Miner, Sky Sweeper, Lawnmower, Tree Feller, Leaf Breaker, Auto Smelter, Hammer, Drops Teleporter, Instant Break |
 
+**What makes them special:** these two carry the pickaxe, axe **and** shovel ability sets at once — Hammer (5×5 on Celestigem, 7×7 on Eclipse Alloy), Tree Feller + Leaf Breaker, Sky Sweeper + Lawnmower, Ore Miner (+ X-Ray on Eclipse Alloy), Auto Smelter, Drops Teleporter and Instant Break. See [[Pickaxes#Just Dire Things]] for what each ability does.
+
 > [!info] Sourced
 > `Forge-justdirethings-1.2.1.jar`: `common.items.tools.CelestigemPaxel`, `EclipseAlloyPaxel` (constructor + `registerAbility` lists), `GooTier`.
 
@@ -130,6 +132,8 @@ Six crystal AIOTs also exist: `actuallyadditions:paxel_crystal_{red,blue,light_b
 | Stone Mattock | `cyclic:mattock_stone` | Stone | 3×3 | 6.0 | 7.0 | 131 |
 | Obsidian Mattock | `cyclic:mattock` | Diamond | 3×3 | 8.0 | 9.0 | 1561 |
 | Netherite Mattock | `cyclic:mattock_nether` | Netherite | 5×3 | 9.0 | 10.0 | 2031 |
+
+**What makes it special:** each swing breaks a square area — **3×3** on the Stone and Obsidian Mattocks, **5×3** on the Netherite Mattock — and treats dirt and stone blocks equally, so one mattock does pickaxe and shovel work at once. The tooltips read "3x3 mining; equal parts shovel and pickaxe" (Netherite: "5x3 mining; equal parts shovel and pickaxe").
 
 > [!info] Sourced
 > `Cyclic-1.20.1-1.13.7.jar`: `item.equipment.MattockItem` (DiggerItem 5.0f, −3.0f), `ItemRegistry` lambdas (Tiers.STONE radius 1; Tiers.DIAMOND radius 1; Tiers.NETHERITE radius 2), lang `item.cyclic.mattock*.tooltip` and `.guide`.

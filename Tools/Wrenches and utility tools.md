@@ -59,10 +59,10 @@ These items are not tiered in the same way as the main tool categories; the tabl
 | Flux-Infused Battle Wrench | `redstone_arsenal:flux_wrench` | Redstone Arsenal | melee wrench and FE tool (see below) |
 | Omni Spade / Checkered Spade | `betterblockz:omni_spade`, `betterblockz:checkered_spade` | BetterBlockZ | right-click a block to cycle its variant; sneak + right-click to cycle back; sneak + right-click air to change mode |
 
-The listed item ids are from the local instance's lang keys; the functional notes come from each mod's lang/guide text where one exists. `redstone_arsenal:flux_wrench` ("Flux-Infused Battle Wrench") is a Flux tool: it spawns the `flux_wrench` entity when thrown and uses FE (800,000 buffer) with Quelled / Empowered modes.
+The listed item ids are from the local instance's lang keys; the functional notes come from each mod's lang/guide text where one exists. `redstone_arsenal:flux_wrench` ("Flux-Infused Battle Wrench") is a Flux tool: it spawns the `flux_wrench` entity when thrown and uses FE (800,000 buffer) with Quelled / Empowered modes — **Empowered** is the state that spends FE for the flux effect; **Quelled** turns it off.
 
 > [!info] Sourced
-> Local 0.0.53.3 `mods/` jars (lang files `assets/<mod>/lang/en_us.json` for each row; `redstone_arsenal` `FluxWrenchItem`, `MODItems`).
+> Local 0.0.53.3 `mods/` jars (lang files `assets/<mod>/lang/en_us.json` for each row; `redstone_arsenal` `FluxWrenchItem`, `MODItems`); Ex Deorum texts from `exdeorum-1.53.jar` lang (`info.exdeorum.sieve_mesh`, `info.exdeorum.watering_can`, `info.exdeorum.silk_worm`, `advancements.exdeorum.core.crook`) and item models.
 
 ## Shears
 
@@ -81,7 +81,10 @@ The listed item ids are from the local instance's lang keys; the functional note
 
 ## Other utility tools
 
-- **Crook**, **sieve meshes**, **watering can**, **porcelain buckets** — Ex Deorum skyblock tools: `exdeorum:crook`, `exdeorum:<material>_mesh`, `exdeorum:watering_can`, `exdeorum:porcelain_<bucket>`; the `CrookItem`, `MeshItem` (stack size 16) and watering-can tier classes are in `exdeorum-1.53.jar`.
+- **Crook** (`exdeorum:crook`, `exdeorum:bone_crook`) — doubles sapling drops from leaves; a Crook-harvested leaf has a 1-in-100 chance to drop a **Silk Worm**, which infests a tree's leaves (fully infested leaves give string instead of saplings).
+- **Sieve meshes** (`exdeorum:string_mesh`, `flint_mesh`, `iron_mesh`, `golden_mesh`, `diamond_mesh`, `netherite_mesh`) — used in the Sieve to sift soft blocks like gravel and dirt; each mesh gives different drops, and meshes take Fortune (more drops) and Efficiency (faster sifting).
+- **Watering cans** (`exdeorum:wooden_watering_can`, `stone_watering_can`, `iron_watering_can`, `golden_watering_can`, `diamond_watering_can`, `netherite_watering_can`) — speed up crop growth, tree growth and grass spreading; Golden and above never need refilling once full, Diamond waters a 3×3 area and Netherite can be used by machinery.
+- **Porcelain buckets** (`exdeorum:porcelain_bucket`, `porcelain_water_bucket`, `porcelain_lava_bucket`, `porcelain_milk_bucket`, `porcelain_witch_water_bucket`) — the skyblock bucket family; the `CrookItem`, `MeshItem` (stack size 16) and watering-can tier classes are in `exdeorum-1.53.jar`.
 - **Mob Grinding Utils** `null_sword` "Imaginary Not Here Sword" — a cheap wooden sword stand-in.
 - **Spawner Seeker** (`cyclic:spawner_seeker`, range 64) and Cyclic's other charms/rings live with Cyclic's gear; see [[Tools and Gear]] for Actually Additions utility items (batteries, rings, Bat's Wing, the All-In-One Tool booklet).
 

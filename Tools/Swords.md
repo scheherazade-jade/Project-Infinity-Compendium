@@ -143,6 +143,8 @@ The quartz swords are smithing-upgraded to Fluix (`quartz_sword` tag → Fluix B
 
 The **Sentient Sword** (`bloodmagic:soulsword`) has attack modifier **5 + will bonus**, speed **−2.4**, durability **520**, tier harvest 4, efficiency 6.0, attack bonus 2.0, enchantability 50. Its damage, speed and aspect effects scale with Demon Will level 1–7 and are fully tabulated on [[Sentient tools]].
 
+**What makes it special:** the Sentient Sword is Blood Magic's will collector. It totals one Demon Will aspect carried in your inventory into a **level 1–7** (16 → 4,000 will) and caches that level's bonus damage and attack speed; **right-click** (or your first hit) recalculates. On top of the level bonuses, the attuned aspect sets a rider: **Corrosive** adds Wither on hit, **Destructive** trades speed for the highest damage, **Vengeful** adds movement speed while the sword is in your main hand, and **Steadfast** grants Absorption on kill. Kills with the sword drop Monster Souls of the attuned aspect, and Looting rolls extra souls. Full tables are on [[Sentient tools]].
+
 > [!info] Sourced
 > [[Sentient tools]] — `ItemSentientSword.java`, `BMItemTier.java`, `SentientTooltipHelper.java`.
 
@@ -159,8 +161,17 @@ The **Sentient Sword** (`bloodmagic:soulsword`) has attack modifier **5 + will b
 
 All Botania tiers and the mana-cost rules are on [[Mana spending tools#Terra tools and durability-priced gear]] and [[Mana spending tools#MythicBotany's mana tools in this pack]].
 
+**What makes them special:**
+
+- **Terra Blade** — at full swing the sword fires a green mana beam that deals as much as a melee hit (a 100-mana burst, 33 mana per hit); the swing itself costs durability, paid at 100 mana per point. The lexicon puts its raw power on par with a Netherite Sword.
+- **Thundercaller** — the Terra Blade upgrade that trades the ranged beam for a **chain of lightning**: an attack in a crowd zaps nearby hostile mobs as well as the target. 60 mana per durability point.
+- **Starcaller** — the other Terra Blade upgrade: each swing **summons a falling star** at the point you are looking at, damaging whatever stands there. 120 mana per durability point.
+- **Elementium Sword** — while held, it increases the chance a **Pixie** spawns when you are hit (even with no Elementium armour worn) and strengthens any Pixies spawned.
+- **Manasteel Sword** — the plain Manasteel tier: 60 mana per durability point, no special ability.
+- **Alf Blade** — MythicBotany's smithing upgrade of the Terra Blade: 4,600 durability, 200 mana per durability point.
+
 > [!info] Sourced
-> `Botania-1.20.1-456-FORGE.jar`: `BotaniaAPIImpl$ItemTier` (Manasteel 300/6.2/2.0/3/20; Elementium 720/6.2/2.0/3/20; Terrasteel 2300/9.0/4.0/4/26), `ManasteelSwordItem` (3, −2.4), `TerraBladeItem`, `StarcallerItem`, `ThundercallerItem`; `MythicBotany-1.20.1-4.0.4.jar` `AlfsteelSword`; [[Mana spending tools]].
+> `Botania-1.20.1-456-FORGE.jar`: `BotaniaAPIImpl$ItemTier` (Manasteel 300/6.2/2.0/3/20; Elementium 720/6.2/2.0/3/20; Terrasteel 2300/9.0/4.0/4/26), `ManasteelSwordItem` (3, −2.4), `TerraBladeItem`, `StarcallerItem`, `ThundercallerItem`, lexicon `entries/tools/{terra_sword,mana_gear,elf_gear}.json` and lang `botania.page.*`; `MythicBotany-1.20.1-4.0.4.jar` `AlfsteelSword`; [[Mana spending tools]].
 
 ## Cataclysm
 
@@ -207,10 +218,10 @@ Wyvern, Draconic and Chaotic swords are modular, energy-powered tools. `EquipCfg
 | Draconic | 1.75 | 1.5 | 25 | 7.0 | 1.6 | 25.0 |
 | Chaotic | 2.5 | 2.0 | 35 | 7.0 | 1.6 | 50.0 |
 
-The sword's damage and swing speed are the base values × the multipliers (config comments: "applied to the base attack damage/speed"); durability is **0** — the tools are powered by OP energy (energy harvest 256 per block, energy attack 1024 per damage unit). They carry **modules** (AOE, Damage, Energy, Flight, etc.). Full module list and the fusion chain: [[Draconic Evolution]] and [[Armor and weapon upgrades#Draconic Evolution]].
+The sword's damage and swing speed are the base values × the multipliers (config comments: "applied to the base attack damage/speed"); durability is **0** — the tools are powered by OP energy (energy harvest 256 per block, energy attack 1024 per damage unit). They carry **modules** in the Draconium, Wyvern, Draconic and Chaotic tiers: **Damage** (+attack damage), **Energy** (capacity and transfer), **AOE** (an attack radius covering a 100° arc in the direction you look) and the shared tool/armour modules. Hold the sword and press the **Tool Modules** key (Shift+C by default). Full module list and the fusion chain: [[Draconic Evolution]] and [[Armor and weapon upgrades#Draconic Evolution]].
 
 > [!info] Sourced
-> `Draconic-Evolution-1.20.1-3.1.2.621-universal.jar`: `com.brandon3055.draconicevolution.init.EquipCfg` (defaults in comments: draconium/wyvern/draconic/chaotic damage, swing speed, harvest speed, enchantability, multipliers, energyHarvest 256, energyAttack 1024), `items.equipment.ModularSword`, `DETier` (uses 0); `config/brandon3055/DraconicEvolution.cfg` (−99 values).
+> `Draconic-Evolution-1.20.1-3.1.2.621-universal.jar`: `com.brandon3055.draconicevolution.init.EquipCfg` (defaults in comments: draconium/wyvern/draconic/chaotic damage, swing speed, harvest speed, enchantability, multipliers, energyHarvest 256, energyAttack 1024), `items.equipment.ModularSword`, `DETier` (uses 0), lang `item.draconicevolution.item_*_{damage,energy,aoe}` and `item_prop.draconicevolution.attack_aoe.*`; `config/brandon3055/DraconicEvolution.cfg` (−99 values).
 
 ## Ender Dragon Loot and ifeu
 
@@ -242,10 +253,19 @@ Swords are `SwordItem(tier, 3, −2.0)` → attack modifier **3 + bonus**, attac
 | Celestigem Sword | 4.0 | 7 | 8 | 1561 | Mob Scanner, Cauterize Wounds, Drops Teleporter, Auto Smoker |
 | Eclipse Alloy Sword | 5.0 | 8 | 9 | 2561 | Mob X-Ray, Cauterize Wounds, Drops Teleporter, Auto Smoker |
 
+**What the abilities do** (installed in a smithing table; Shift-right-click a held sword to configure it):
+
+- **Mob Scanner** (active) — marks nearby enemies with particles you can see through blocks.
+- **Mob X-Ray** (active, Eclipse Alloy) — replaces the Mob Scanner: applies the **Glowing** effect to every nearby living entity, mobs and passive animals alike.
+- **Cauterize Wounds** (active, right-click) — heals you instantly for some durability, with a cooldown.
+- **Drops Teleporter** — Shift-right-click an inventory to bind it; mob drops teleport straight into it.
+- **Auto Smoker** — cooked mob drops come out cooked (beef becomes steak); costs durability.
+- **Lava Repair** — drop the sword in lava to repair it.
+
 Ability names as in the lang: `MOBSCANNER` "Mob Scanner", `GLOWING` "Mob X-Ray", `CAUTERIZEWOUNDS` "Cauterize Wounds", `DROPTELEPORT` "Drops Teleporter", `SMOKER` "Auto Smoker", `LAVAREPAIR` "Lava Repair".
 
 > [!info] Sourced
-> `Forge-justdirethings-1.2.1.jar`: `com.direwolf20.justdirethings.common.items.tools.FerricoreSword`/`BlazegoldSword`/`CelestigemSword`/`EclipseAlloySword` (constructor `BaseSword(GooTier, 3, −2.0)` + `registerAbility` calls), `GooTier`, lang `justdirethings.ability.*`.
+> `Forge-justdirethings-1.2.1.jar`: `com.direwolf20.justdirethings.common.items.tools.FerricoreSword`/`BlazegoldSword`/`CelestigemSword`/`EclipseAlloySword` (constructor `BaseSword(GooTier, 3, −2.0)` + `registerAbility` calls), `GooTier`, lang `justdirethings.ability.*` and `justdirethings.*.detailtext`, patchouli `entries/upgrade_{mobscanner,glowing,cauterizewounds,dropteleport,smoker,lavarepair}.json`.
 
 ## Mekanism Tools
 
@@ -302,6 +322,8 @@ Cucumber's `BaseSwordItem(tier)` is `SwordItem(tier, 3, −2.4)` → attack modi
 
 ProjectE tools are energy/damage-free of durability (the tier reports **0** uses and **0** enchantability; `isBookEnchantable`/`canApplyAtEnchantingTable` return false). The sword constructor passes baseline **9**, speed **−2.4**, then the tier's `attackDamage` bonus is added (`EnumMatterType` attackDamage 3.0 Dark Matter, 4.0 Red Matter). **Charge** (IItemCharge) adds to mining speed/damage: `getDestroySpeed` returns base + `chargeModifier` × charge (chargeModifier 12 / 14). Modes exist for Red Matter weapons: Red Katar (`rm_katar`) — Slay Hostile / Slay All; Red Morningstar (`rm_morning_star`) — Standard / 3x Tallshot / 3x Wideshot / 3x Longshot.
 
+**What makes them special:** no durability — the sword instead has a **Charge** bar, and the charge adds directly to its attack damage and to its sweep hit box (`ChargeAttributeCache` / `getAttributeModifiers`, `getSweepHitBox` inflated by charge). Its **extra-function** key runs an area attack: the Dark Matter Sword hits hostile mobs only, the **Red Matter Sword** switches between **Slay Hostile** and **Slay All** (every entity in range), the **Red Katar** has the same two modes and the **Red Morningstar** has Standard / 3x Tallshot / 3x Wideshot / 3x Longshot for reach.
+
 | Sword | Tier | Attack dmg | Tooltip | Attacks/s | Charge modifier |
 |---|---|---:|---:|---:|---:|
 | Dark Matter Sword | Dark Matter | 12 | 13 | 1.6 | 12 |
@@ -320,12 +342,18 @@ Re-Avaritia's tools pass extreme constructor baselines; each class also override
 | Crystal Sword | `avaritia:crystal_sword` | 50 | 51 | right-click **Blade Slash** (entity `avaritia:blade_slash`; config `blade_slash_radius`, `blade_slash_damage`) |
 | Sword of the Cosmos (`infinity_sword`) | `avaritia:infinity_sword` | 1000 | 1001 | left-click sweep attack (`ToolUtils.sweepAttack`); right-click toggles **kill mode** (`infinity_sword_kill`, tooltip "Kill all you can see"); config `isSwordAttackEndless`, `sword_attack_range`, `sword_range_damage`, `is_sword_attack_lightning`, `is_sword_attack_explode` |
 
+**What makes them special:**
+
+- **Blaze Skull Sword** — right-click fires a fireball (`Fire Ball`); the item description reads "Beheads skeletons and scorches them black."
+- **Crystal Sword** — right-click fires **Blade Slash**, an `avaritia:blade_slash` entity; `blade_slash_radius` and `blade_slash_damage` set its reach and damage. Description: "Blades cut through, shadows vanquish foes."
+- **Sword of the Cosmos** — the endgame sword. Left-click sweeps an area (`ToolUtils.sweepAttack`); right-click toggles **Slaughter** (lang `infinity_sword_kill`), whose tooltip reads "Kill all you can see." The config sets the sweep: `isSwordAttackEndless`, `sword_attack_range`, `sword_range_damage`, `is_sword_attack_lightning`, `is_sword_attack_explode`.
+
 > [!info] Sourced
 > `Re-Avaritia-forge-1.20.1-1.4.5.jar`: `committee.nova.mods.avaritia.init.registry.ModToolTiers` (BLAZE/CRYSTAL/INFINITY ForgeTier values), `common.item.tools.blaze.BlazeSwordItem` (SwordItem(BLAZE, 0, 0.0), `fire_ball`), `crystal.CrystalSwordItem` (SwordItem(CRYSTAL, 0, 0.0), `blade_slash`), `infinity.InfinitySwordItem` (SwordItem(INFINITY, 900, 0.0), `onLeftClickEntity`, `infinity_sword_kill`), `InfinityPickaxeItem.getAttributeModifiers` ("Weapon modifier"); lang `tooltip.avaritia.*`, config keys `avaritia.*`.
 
 ## Redstone Arsenal
 
-The Flux-Infused tier: harvest 4, durability **0** (energy tool), speed 8.0, **attack bonus 2.5**, enchant 18. Sword baseline `FluxSwordItem(tier, 4, −2.4)` → attack modifier 6.5, tooltip 7.5, 1.6 attacks/s; 800,000 FE buffer, 10,000 FE/t transfer. Two modes: **Quelled** (0) / **Empowered** (1) (`info.redstone_arsenal.mode.0/1`). The class spawns the `FluxSlash` entity (empowered ranged effect) and is FE-powered.
+The Flux-Infused tier: harvest 4, durability **0** (energy tool), speed 8.0, **attack bonus 2.5**, enchant 18. Sword baseline `FluxSwordItem(tier, 4, −2.4)` → attack modifier 6.5, tooltip 7.5, 1.6 attacks/s; 800,000 FE buffer, 10,000 FE/t transfer. Two modes: **Quelled** (0) / **Empowered** (1) (`info.redstone_arsenal.mode.0/1`). The class spawns the `FluxSlash` entity (empowered ranged effect) and is FE-powered. **Empowered** is the state that fires the `FluxSlash` (on left-click) and spends FE (`useEnergy`); **Quelled** turns it off.
 
 > [!info] Sourced
 > `redstone_arsenal-1.20.1-8.0.1.24.jar`: `init.registries.ModItems` (MATERIAL_FLUX_METAL ItemTierCoFH(4, 0, 8.0, 2.5, 18); register locals 800000, 10000; `lambda$register$10` FluxSwordItem(tier, 4, −2.4)), `common.item.FluxSwordItem` (FluxSlash reference), `IMultiModeFluxItem`, `lang` `info.redstone_arsenal.mode.0/1`.
