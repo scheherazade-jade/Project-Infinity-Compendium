@@ -48,6 +48,7 @@ Every note opens with a one-line summary (also in its properties as `summary`), 
 | Botania | [[Elven Gateway Core]], [[Mana generation]], [[Mana spending tools]]; flowers: [[Flowers]] — [[Generating Flowers]] ([[Gourmaryllis]], [[Kekimurus]], [[Narslimmus]], [[Rosa Arcana]], [[Spectrolus]]) and [[Producing Flowers]] ([[Pollidisiac]]); sparks: [[Spark Augments]] ([[Dispersive]], [[Dominant]], [[Recessive]], [[Isolated]]) and [[Spark Varieties]] ([[Base Spark]], [[Malachite Spark]], [[Saffron Spark]], [[Shadow Spark]], [[Crimson Spark]], [[Aureate Spark]], [[Mazarine Spark]]) |
 | Botanical Machinery | [[Botanical Machinery]] — [[Mechanical Apothecary]] |
 | Cataclysm | [[Ancient Factory]], [[Ancient Remnant]] |
+| Draconic Evolution | [[Draconic Evolution]] |
 | Ex Deorum | [[Porcelain Crucible]] |
 | Extended Crafting | [[Crafting Core]] |
 | Flowline | [[Flowline]] — [[Item Pipe]], [[Fluid Pipe]], [[Energy Pipe]], [[Chemical Pipe]], [[Universal Pipe]] |

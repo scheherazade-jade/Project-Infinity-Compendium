@@ -119,6 +119,16 @@ This note is for an agent (or a person in a hurry) starting from a question. For
 | What can I actually obtain from Actually Additions? | [[Actually Additions#What is actually obtainable]] |
 | What did the pack change in Actually Additions? | [[Project Infinity Changes#Changed and removed mod recipes]] |
 
+### Draconic Evolution
+
+| Question | Where the answer is |
+|---|---|
+| What is Draconic Evolution and how do I start it? | [[Draconic Evolution#The progression ladder]] |
+| Where does Draconium Ore generate, and what does it drop? | [[Draconic Evolution#Where Draconium comes from]] |
+| How does Fusion Crafting work? | [[Draconic Evolution#Fusion Crafting]] |
+| How much does each Energy Core tier store? | [[Draconic Evolution#Energy storage and the reactor]] |
+| What did the pack change in Draconic Evolution? | [[Draconic Evolution#Project Infinity changes]] |
+
 ### Vault itself
 
 | Question | Where the answer is |

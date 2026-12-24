@@ -64,6 +64,9 @@ Masterful Machinery/
 Cataclysm/
 └── Ancient Factory.md
 
+Draconic Evolution/
+└── Draconic Evolution.md
+
 Mekanism/
 └── Mekanism.md
 
@@ -225,4 +228,5 @@ Each block gets its own note, filed in the world folder where you get it.
 | Armor and weapon upgrades | 1 reference | Written |
 | Ancient Factory (L_Ender's Cataclysm) | 1 structure | Written |
 | Ancient Remnant (L_Ender's Cataclysm) | 1 boss | Written |
+| Draconic Evolution | 1 mod page | Started |
 | Everything else | 0 | Not started |

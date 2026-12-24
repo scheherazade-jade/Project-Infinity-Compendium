@@ -53,6 +53,7 @@ Every source used in this vault, what it supports, and how far it can be trusted
 - [[#Allthemodium — The Other]]
 - [[#Industrial Foregoing — Ether Gas]]
 - [[#Industrial Foregoing — Stasis Chamber]]
+- [[#Draconic Evolution]]
 - [[#Not yet checked]]
 
 ## The pack itself
@@ -1052,6 +1053,22 @@ Specific files and classes read for **[[Stasis Chamber]]**:
 - Minecraft / Forge jars: `net.minecraft.world.entity.Entity`, `LivingEntity`, `Mob`; `WitherBoss`, `EnderDragon`; `MobEffects`; names via the Mojang 1.20.1 client mappings and Forge `joined.tsrg`.
 - Pack: `config/industrialforegoing/machine-misc.toml`; `config/ftbquests/quests/chapters/industrial_foregoing.snbt`; `kubejs/assets/ftbquestlocalizer/lang/en_us.json`; `config/collections_of_optimizations-common.toml`.
 
+## Draconic Evolution
+
+| Source | Link | Supports | Trust |
+|---|---|---|---|
+| `Draconic-Evolution-1.20.1-3.1.2.621-universal.jar` (local 0.0.53.3 Prism instance) | Local Prism instance | `META-INF/mods.toml` (mod id `draconicevolution`, version 3.1.2.621, author brandon3055, CoFH "Don't Be a Jerk" License); `assets/draconicevolution/lang/en_us.json`; `data/draconicevolution/recipes/**` (39 `fusion_crafting` recipes: 2 DRACONIUM, 12 WYVERN, 12 DRACONIC, 13 CHAOTIC; components, machines, modules, tools); `data/draconicevolution/worldgen/{configured_feature,placed_feature}/*_draconium_ore.json` and `forge/biome_modifier/*_draconium_ore.json`; `data/draconicevolution/loot_tables/blocks/{overworld,deepslate,nether,end}_draconium_ore.json`; `data/draconicevolution/multiblocks/energy_core_{1..8}.json`; `DEContent.class` (two living entities: `ENTITY_DRACONIC_GUARDIAN`, `ENTITY_GUARDIAN_WITHER`) | Primary mod jar, read directly 23 Dec 2026. |
+| `Draconic-Additions-1.20.1-2.4.1.5-universal.jar`, `PackagedDraconic-1.20.1-3.1.2.9.jar`, `draconicfixes-1.20.1-1.3.0.jar` (local instance) | Local Prism instance | `META-INF/mods.toml` (versions, authors, descriptions: Draconic Additions by FoxMcloud5655; PackagedDraconic by TheLMiffy1111; draconicfixes by Knozyy, unofficial fixes + Chaos Altar); `assets/draconicadditions/lang/en_us.json` | Primary mod jars, read directly 23 Dec 2026. |
+| [Draconic Evolution README, branch `1.20`](https://raw.githubusercontent.com/Draconic-Inc/Draconic-Evolution/1.20/README.md) | <https://github.com/Draconic-Inc/Draconic-Evolution/tree/1.20> | The mod's own premise paragraph (Draconium ore, Awakened Draconium, tools and armour) | Primary mod repository, read 23 Dec 2026. |
+| Local 0.0.53.3 Prism instance: pack files | Local Prism instance | `config/brandon3055/DraconicEvolution.cfg` (fusion range/min distance/times, `coreCapacity`, Chaos Island settings, guardian `-99` markers, `chaosDropCount`, `dragonDustLootModifier` 64, `dragonEggSpawnOverride`, `useToolTierTags`, `dislocator*`, `portalMax*`, `grinderEnergyPerHeart`, `[Stabilized Spawner]`, `[Reactor]`); `config/draconicfixes-common.toml` (`chaosAltar` cost `kubejs:infinity_2` ×4, `guardianDrops.drops`); `config/ftbquests/quests/chapters/draconic_evolution.snbt` (60 quests, `order_index` 9); `kubejs/assets/ftbquestlocalizer/lang/en_us.json` (`ftbquests.chapter.draconic_evolution.*` descriptions); `kubejs/server_scripts/mods_recipes/draconic_evolution/{add_kubejs,add_fusion_crafting}.js`; `kubejs/server_scripts/misc.js` (Grinder and Draconic Flight module recipes); `kubejs/server_scripts/recipe_change/remove_recipes.js`; `kubejs/server_scripts/kubejs_materials.js` (Dragon Heart from the two halves); `kubejs/server_scripts/lootjs/lootjs_add.js` (Ender Dragon: 1 % × 2 Draconium Blocks); `kubejs/data/draconicevolution/recipes/tools/*.json` (26 overrides); `kubejs/data/hostilenetworks/data_models/ender_dragon.json` (dragon heart halves) | Primary pack files, read directly 23 Dec 2026. |
+| ForgeBase — Draconic Evolution | <https://forgebase.johnhalls.com/projectinfinity/mods/draconic-evolution> | Fan overview of the mod's systems and the Energy Core GUI (Assemble Core, Activate, Tier Up/Down, Toggle Build Guide) | Fan project (John Hall), not official; read 23 Dec 2026. |
+
+Specific files and classes read for **[[Draconic Evolution]]**:
+
+- Jar: `META-INF/mods.toml`; `assets/draconicevolution/lang/en_us.json`; `data/draconicevolution/recipes/{components,machines,tools,modules,compress,decompress}/*.json` and `awakened_draconium_block.json`; `worldgen/**`; `forge/biome_modifier/*_draconium_ore.json`; `loot_tables/blocks/*_draconium_ore.json`; `multiblocks/energy_core_{1..8}.json`; `com/brandon3055/draconicevolution/init/DEContent.class`.
+- Add-on jars: `META-INF/mods.toml` of Draconic Additions 2.4.1.5, PackagedDraconic 3.1.2.9 and draconicfixes 1.20.1-1.3.0; `assets/draconicadditions/lang/en_us.json`.
+- Pack/instance: `config/brandon3055/DraconicEvolution.cfg`; `config/draconicfixes-common.toml`; `config/ftbquests/quests/chapters/draconic_evolution.snbt`; `kubejs/assets/ftbquestlocalizer/lang/en_us.json`; `kubejs/data/draconicevolution/recipes/tools/*.json` (26 files); `kubejs/server_scripts/mods_recipes/draconic_evolution/{add_kubejs,add_fusion_crafting}.js`; `kubejs/server_scripts/misc.js`; `kubejs/server_scripts/recipe_change/remove_recipes.js`; `kubejs/server_scripts/kubejs_materials.js`; `kubejs/server_scripts/lootjs/lootjs_add.js`; `kubejs/data/hostilenetworks/data_models/ender_dragon.json`; the instance's `mods/` folder.
+
 ## Not yet checked
 
 - The no-spawn-egg list in [[Spawn eggs]] in a running world — built by a static scan of every jar's `LivingEntity` classes, entity registries and spawn-egg item models; no swab, feed or Capturing kill was run in game.
@@ -1094,3 +1111,4 @@ Specific files and classes read for **[[Stasis Chamber]]**:
 - Ancient Remnant in a running world — the stats, attack timings, damage formulas, cap arithmetic, structure markers and pack recipes come from the decompiled Cataclysm 3.31 jar, the 0.0.53.3 pack files and configs; the mod wiki page is a stub used only for the infobox. Nothing was tested in a running game.
 - Bosses in a running world — the spawn triggers, health/attack multipliers, loot tables, the Void Lords weapon gate and the Warden of the Void's missing cathedral come from the 0.0.53.3 jars, config, KubeJS files and CFR decompiles; none of the 30 fights was played, and the multiplied health and attack figures are arithmetic on the base attributes and the config multipliers.
 - Hostile Neural Networks and LP per interval in a running world — the 65 loaded data models, entity conditions, prediction and fabricator drops, and the LP-per-interval ranking come from the 0.0.53.3 jars and pack files, the mod source and bytecode; no model was trained, no simulation or fabrication run and no Virtual Sacrificer cycle measured in game.
+- Draconic Evolution in a running world — Draconium worldgen, loot, recipes, config values, Fusion Crafting tiers, Energy Core tiers, the Chaos Altar and the pack's recipe changes come from the Draconic Evolution 3.1.2.621 jar, the add-on jars, the 0.0.53.3 pack files and the quest chapter; no Fusion Crafting craft, Energy Core tier, reactor run or Chaos Guardian fight was performed in game.
