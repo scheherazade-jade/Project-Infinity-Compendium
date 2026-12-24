@@ -104,6 +104,7 @@ This note is for an agent (or a person in a hurry) starting from a question. For
 | Which Flowline pipe moves what, and which upgrades apply? | [[Flowline#The five pipe types]] |
 | How do I get infinite water for the Mechanical Apothecary? | [[Tips#Infinite water for the Mechanical Apothecary]] |
 | How do I use the Mechanical Apothecary? | [[Mechanical Apothecary#Working it]] |
+| How does the Industrial Foregoing Stasis Chamber work? | [[Stasis Chamber#At a glance]] |
 | How do Laser Relays connect and charge? | [[Laser Relays#Connections, range and the wrench]] |
 | How do Phantomfaces bind to a block? | [[Phantomfaces#Binding with the Phantom Connector]] |
 | How does the Mekanism Electric Pump behave? | [[Mekanism#Electric Pump]] |

@@ -51,6 +51,8 @@ Every source used in this vault, what it supports, and how far it can be trusted
 - [[#Bosses — the boss-bar fights of every world]]
 - [[#Hostile Neural Networks and LP per interval]]
 - [[#Allthemodium — The Other]]
+- [[#Industrial Foregoing — Ether Gas]]
+- [[#Industrial Foregoing — Stasis Chamber]]
 - [[#Not yet checked]]
 
 ## The pack itself
@@ -1015,8 +1017,29 @@ Specific files read for **[[Ether Gas]]**:
 - Woot addon jar: the files listed in the second row; `LaserDrill` and `LaserDrill$Variant` bytecode read with `javap -p -c`.
 - Woot Revived jar and pack: the files listed in the third and fourth rows.
 
+## Industrial Foregoing — Stasis Chamber
+
+| Source | Link | Supports | Trust |
+|---|---|---|---|
+| `industrial-foregoing-1.20.1-3.5.28.jar` (local 0.0.53.3 Prism instance) | Local Prism instance | `META-INF/mods.toml`; `com/buuz135/industrial/block/misc/StasisChamberBlock.class`; `com/buuz135/industrial/block/misc/tile/StasisChamberTile.class`; `com/buuz135/industrial/config/machine/misc/StasisChamberConfig.class`; `com/buuz135/industrial/block/tile/{IndustrialWorkingTile,IndustrialWorkingTile$1,IndustrialWorkingTile$WorkAction,IndustrialAreaWorkingTile,IndustrialMachineTile}.class`; `com/buuz135/industrial/module/ModuleMisc.class` (`LivingTickEvent` handler); `com/buuz135/industrial/item/addon/{Speed,Efficiency,Processing,Range}AddonItem.class`; `assets/industrialforegoing/patchouli_books/industrial_foregoing/en_us/entries/misc/stasis_chamber.json` and `basics/addons.json`; `data/industrialforegoing/recipes/stasis_chamber.json`; `data/industrialforegoing/recipes/dissolution_chamber/{speed,efficiency,processing}_addon_{1,2}.json`; `assets/industrialforegoing/lang/en_us.json` | Primary mod jar, read with `javap -p -c` 23 Dec 2026. |
+| `titanium-1.20.1-3.8.37.jar` (local instance) | Local Prism instance | `com/hrznstudio/titanium/component/progress/{ProgressBarComponent,MultiProgressBarHandler}.class`; `com/hrznstudio/titanium/component/energy/EnergyStorageComponent.class` | Primary library jar, read directly 23 Dec 2026. |
+| `ifeu-1.20.1-2.5.000.jar` (local instance) | Local Prism instance | `META-INF/mods.toml` (mod id `ifeu`, version 1.20.1-2.5.000, display name "Industrial Foregoing: Extra Upgrades"); `ifeu.mixins.json`; `net/yxiao233/ifeu/mixin/entity/MixinStasisChamberTile.class`; `net/yxiao233/ifeu/api/item/{HealAddonItem,IFEUAddonItem}.class`; `net/yxiao233/ifeu/common/utils/AugmentInventoryHelper.class`; `assets/ifeu/lang/en_us.json` (`heal_addon_1..6`); `data/ifeu/recipes/dissolution_chamber/heal_addon_{1..6}.json` | Primary mod jar, read directly 23 Dec 2026. |
+| `collections_of_optimizations-6.0.19-all.jar` (local instance) | Local Prism instance | `com/misanthropy/collections_of_optimizations/mixin/industrialforegoing/MixinModuleMisc.class` (`coo$skipStasisTagChurn`); `com/misanthropy/collections_of_optimizations/core/PersistentKeys.class` (`lacks`) | Primary mod jar, read directly 23 Dec 2026. |
+| Minecraft 1.20.1 client mappings + Forge 47.4.29 / vanilla jars (local Prism libraries) | Local Prism libraries; Mojang 1.20.1 client mappings (`client.txt`) | Name resolution: `m_6072_` = `canChangeDimensions`, `m_6457_` = `startSeenByPlayer`, `m_6452_` = `stopSeenByPlayer`, `f_19597_` = `MOVEMENT_SLOWDOWN`, `m_21557_` = `setNoAi`, `m_5634_` = `heal`; `WitherBoss` and `EnderDragon` override `canChangeDimensions()` to false; `Entity` / `LivingEntity` / `Mob` bytecode | Official mappings and jars, read 23 Dec 2026. |
+| Local 0.0.53.3 Prism instance: pack files | Local Prism instance | `config/industrialforegoing/machine-misc.toml` (`[MachineMiscConfig.StasisChamberConfig]`); `config/ftbquests/quests/chapters/industrial_foregoing.snbt` (quests `5B6EC8BD14EAA0DF`, `4DE479CF689A5A65`, `59A3F536B6B19309`); `kubejs/assets/ftbquestlocalizer/lang/en_us.json` (`ftbquests.chapter.industrial_foregoing.quest26.description1`, `quest30.description2`, `quest46.description1`); `config/collections_of_optimizations-common.toml` (`industrialforegoing.skipStasisTagChurn`) | Primary pack files, read directly 23 Dec 2026. |
+
+Specific files and classes read for **[[Stasis Chamber]]**:
+
+- Industrial Foregoing jar: the files listed in the first row; `StasisChamberTile`, `StasisChamberBlock`, `StasisChamberConfig`, `IndustrialWorkingTile`, `IndustrialAreaWorkingTile`, `IndustrialMachineTile`, `ModuleMisc`, `SpeedAddonItem`, `EfficiencyAddonItem`, `ProcessingAddonItem`, `RangeAddonItem` bytecode read with `javap -p -c`.
+- Titanium jar: `ProgressBarComponent` (`tickBar`) and `MultiProgressBarHandler` (`update`) bytecode; `EnergyStorageComponent` constructor.
+- IFEU jar: `MixinStasisChamberTile` bytecode (`work()`, `canAcceptAugment`), `HealAddonItem` / `IFEUAddonItem` / `AugmentInventoryHelper` bytecode, `ifeu.mixins.json`, lang and the six `heal_addon_{1..6}.json` recipes.
+- Collections of Optimizations jar: `MixinModuleMisc` bytecode and `PersistentKeys.lacks` bytecode.
+- Minecraft / Forge jars: `net.minecraft.world.entity.Entity`, `LivingEntity`, `Mob`; `WitherBoss`, `EnderDragon`; `MobEffects`; names via the Mojang 1.20.1 client mappings and Forge `joined.tsrg`.
+- Pack: `config/industrialforegoing/machine-misc.toml`; `config/ftbquests/quests/chapters/industrial_foregoing.snbt`; `kubejs/assets/ftbquestlocalizer/lang/en_us.json`; `config/collections_of_optimizations-common.toml`.
+
 ## Not yet checked
 
+- Stasis Chamber in a running world — the 3×3×3 box, 1,000 FE per operation, the 25 % / 50 % heal rolls, Slowness at amplifier 135, the boss-bar hiding and the 50-tick AI release come from decompiled Industrial Foregoing, Titanium, ifeu and Collections of Optimizations bytecode plus the pack config; no Stasis Chamber was placed in game.
 - Piglich capture in a running world — the Mob Imprisonment Tool and Soul Vial acceptance of `allthemodium:piglich`, and the Ancient Pyramid spawn override, come from decompiled mod jars and structure JSONs; not tested in game.
 - Ether Gas in a running world — the Fluid Laser Base lens/mob/depth rules, the 5-damage drain and the Woot Laser Drill Upgrade's fluid-drop behaviour come from decompiled Industrial Foregoing / Woot addon bytecode and recipe JSONs; none of it was run in game.
 - The Other in a running world — the Teleport Pad destination switch, the auto-placed arrival pad and the 20-tick cooldown come from decompiled Allthemodium bytecode, and the pad recipe from KubeJS files; no pad was crafted or used in game.
