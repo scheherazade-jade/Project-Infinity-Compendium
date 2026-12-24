@@ -997,8 +997,24 @@ Specific files read for **[[The Other]]**:
 - Pack: the files listed in the second row; `kubejs/data/cataclysm/recipes/` contains only a stonecutting recipe (no `abyss_eye` override).
 - Cataclysm and Cyclic jars: the two recipe JSONs listed in the third row.
 
+## Industrial Foregoing — Ether Gas
+
+| Source | Link | Supports | Trust |
+|---|---|---|---|
+| `industrial-foregoing-1.20.1-3.5.28.jar` (local 0.0.53.3 Prism instance) | Local Prism instance | `META-INF/mods.toml` (mod id `industrialforegoing`); `data/industrialforegoing/recipes/laser_drill_fluid/{ether_gas,lava,oil}.json`; `data/industrialforegoing/recipes/dissolution_chamber/laser_lens{0..15}.json`; `data/industrialforegoing/recipes/{stasis_chamber,fluid_laser_base,laser_drill}.json`; `com/buuz135/industrial/block/resourceproduction/tile/FluidLaserBaseTile.class` and `$1` (decompiled with `javap -p -c`); `com/buuz135/industrial/recipe/LaserDrillFluidRecipe.class`; `com/buuz135/industrial/block/resourceproduction/tile/LaserDrillTile.class` and `ILaserBase.class`; `assets/industrialforegoing/patchouli_books/industrial_foregoing/en_us/entries/resource_production/{ether_gas,fluid_laser_base,laser_drill,ore_laser_base}.json` and `misc/stasis_chamber.json`; `assets/industrialforegoing/lang/en_us.json` | Primary mod jar, read directly 23 Dec 2026. |
+| `ifwootaddon-20.1.1.2.jar` (local 0.0.53.3 Prism instance) | Local Prism instance | `META-INF/mods.toml` (mod id `ifwootaddon`, version 20.1.1.2, display name "Industrial Foregoing: Woot Addon"); `assets/ifwootaddon/lang/en_us.json`; `assets/woot_revived/guidebook/upgrades/industrial-foregoing.md`; `wootrevived/ifwootaddon/upgrades/LaserDrill.class` and `LaserDrill$Variant.class` (decompiled with `javap -p -c`); `wootrevived/ifwootaddon/mixins/LaserLensItemMixin.class`; `wootrevived/ifwootaddon/registries/IFItemsRegistry.class`; `ifwootaddon.mixins.json`; `data/ifwootaddon/recipes/dissolution_chamber/{laser_drill_upgrade,stygian_laser_lens}.json`; `data/ifwootaddon/recipes/laser_drill_fluid/*.json` (15 mob-tear recipes); `data/ifwootaddon/recipes/laser_drill_ore/stygian_dust.json`; `data/ifwootaddon/recipes/laser_lens_*.json` | Primary mod jar, decompiled/read directly 23 Dec 2026. |
+| `woot-revived-20.1.1.11.jar` (local 0.0.53.3 Prism instance) | Local Prism instance | `META-INF/mods.toml` (mod id `woot_revived`, version 20.1.1.11); `assets/woot_revived/guidebook/machines-blocks/upgrade-slot.md`; `assets/woot_revived/lang/en_us.json`; `data/woot_revived/recipes/{upgrade_base,factory_upgrade}.json` | Primary mod jar, read directly 23 Dec 2026. |
+| Local 0.0.53.3 Prism instance: pack files | Local Prism instance | `kubejs/server_scripts/mods_recipes/industrialforegoing/add_ether_gas.js` (blue lens + `allthemodium:piglich` → 25 mB ether gas); `kubejs/server_scripts/mods_recipes/industrialforegoing/add_dissolution_chamber.js` (replacement Laser Drill Upgrade recipe); `kubejs/server_scripts/mods_recipes/industrialforegoing/add_laser.js`; `kubejs/server_scripts/recipe_change/remove_recipes.js` (line 431 `ifwootaddon:dissolution_chamber/laser_drill_upgrade`); `config/industrialforegoing/machine-resource-production.toml` (`FluidLaserBaseConfig.maxProgress = 20`); `config/ftbquests/quests/chapters/industrial_foregoing.snbt` (quest `4DE479CF689A5A65`, Ether Gas bucket task) and `woot.snbt` (quest `405320B5E5B9B6AC`, Laser Drill Upgrade task); `kubejs/assets/ftbquestlocalizer/lang/en_us.json` (`ftbquests.chapter.industrial_foregoing.quest30.description1–2`); `config/jei/blacklist.json` (line 4334 `industrialforegoing:ether_gas_bucket`); `kubejs/server_scripts/mods_recipes/ae2/add_reaction.js` and the Essenceforge / Fire Attuned scripts (ether gas as input) | Primary pack files, read directly 23 Dec 2026. |
+
+Specific files read for **[[Ether Gas]]**:
+
+- Industrial Foregoing jar: the files listed in the first row; `FluidLaserBaseTile`, `LaserDrillTile`, `LaserDrillFluidRecipe` and `ILaserBase` bytecode read with `javap -p -c`.
+- Woot addon jar: the files listed in the second row; `LaserDrill` and `LaserDrill$Variant` bytecode read with `javap -p -c`.
+- Woot Revived jar and pack: the files listed in the third and fourth rows.
+
 ## Not yet checked
 
+- Ether Gas in a running world — the Fluid Laser Base lens/mob/depth rules, the 5-damage drain and the Woot Laser Drill Upgrade's fluid-drop behaviour come from decompiled Industrial Foregoing / Woot addon bytecode and recipe JSONs; none of it was run in game.
 - The Other in a running world — the Teleport Pad destination switch, the auto-placed arrival pad and the 20-tick cooldown come from decompiled Allthemodium bytecode, and the pad recipe from KubeJS files; no pad was crafted or used in game.
 - The CurseForge project page itself (blocked by Cloudflare during this session).
 - Anything read from a running copy of the pack — none of these figures were verified in game yet.

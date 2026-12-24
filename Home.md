@@ -52,6 +52,7 @@ Every note opens with a one-line summary (also in its properties as `summary`), 
 | Extended Crafting | [[Crafting Core]] |
 | Flowline | [[Flowline]] — [[Item Pipe]], [[Fluid Pipe]], [[Energy Pipe]], [[Chemical Pipe]], [[Universal Pipe]] |
 | Hostile Neural Networks | [[Hostile Neural Networks]], [[Sanguine Neural Networks]], [[LP per interval]] |
+| Industrial Foregoing | [[Ether Gas]] |
 | Masterful Machinery | [[Masterful Machinery]] — [[Structures]] ([[Mechanical Empowerer]]) and [[Methods]] ([[Lava Crystals]]) |
 | Mekanism | [[Mekanism]] |
 | Mystical Agriculture | [[Mystical Agriculture]] |

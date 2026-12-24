@@ -153,6 +153,7 @@ Armor and weapon upgrades.md
 Blocks by colour.md
 Crafting Core.md
 Editing rules.md
+Ether Gas.md
 Experience farms.md
 Foods.md
 Honeycomb.md
@@ -166,7 +167,7 @@ Tips.md
 Vault map.md
 ```
 
-`Sanguine Neural Networks.md`, `Crafting Core.md`, `Mutant Monsters.md` and `Mystical Agriculture.md` have no folder: one is a single block and a single item, one is the Crafting Core block from Extended Crafting, one is a mob-and-item mod and the last is a mod page started with one system, so none earns a tree. `Armor and weapon upgrades.md` is a cross-mod reference and has no folder either. `Honeycomb.md` is a single-item guide and has no folder either. `Hostile Neural Networks.md` and `LP per interval.md` are cross-mod mob references and have no folder either. `Vault map.md` and `Index for agents.md` are navigation notes and sit at the root beside `Home.md`.
+`Sanguine Neural Networks.md`, `Crafting Core.md`, `Mutant Monsters.md` and `Mystical Agriculture.md` have no folder: one is a single block and a single item, one is the Crafting Core block from Extended Crafting, one is a mob-and-item mod and the last is a mod page started with one system, so none earns a tree. `Armor and weapon upgrades.md` is a cross-mod reference and has no folder either. `Honeycomb.md` and `Ether Gas.md` are single-item guides and have no folder either. `Hostile Neural Networks.md` and `LP per interval.md` are cross-mod mob references and have no folder either. `Vault map.md` and `Index for agents.md` are navigation notes and sit at the root beside `Home.md`.
 
 Each block gets its own note, filed in the world folder where you get it.
 
@@ -209,6 +210,7 @@ Each block gets its own note, filed in the world folder where you get it.
 | Gateways | 1 reference, 43 registered gates + 4 unloaded | Written |
 | Bosses | 1 reference, 30 boss-bar fights + 17 mini-boss rows | Written |
 | Honeycomb | 1 reference | Written |
+| Ether Gas (Industrial Foregoing) | 1 reference | Written |
 | Apotheosis (enchanting) | 1 mod page, 1 guide, 1 block | Started |
 | Experience farms | 1 guide | Written |
 | Crafting Core (Extended Crafting) | 1 block | Written |

@@ -37,6 +37,7 @@ This note is for an agent (or a person in a hurry) starting from a question. For
 | Where does Lava Crystal Ore generate and what does it drop? | [[Lava Crystal Ore#Where it generates]] |
 | How much hunger does a food restore? | [[Foods#Summary]] |
 | How do I get honeycomb? | [[Honeycomb#At a glance]] |
+| How do I make Ether Gas, and is Woot's Laser Drill Upgrade required? | [[Ether Gas#At a glance]] |
 | Where are Botania or Mystical Agriculture flowers planted? | [[Flowers#Where Botania flowers can be planted]] |
 
 ### Mobs, bosses, gates and XP
