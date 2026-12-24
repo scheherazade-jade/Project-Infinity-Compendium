@@ -96,6 +96,21 @@ This note is for an agent (or a person in a hurry) starting from a question. For
 | How do I get Tau Fruit, and why do I need it? | [[Tau Fruit#1. The first fruit: Simple Dungeons]] |
 | Which paint tools repaint Ritual Stones? | [[Inscription tools#What they are used for]] |
 
+### Applied Energistics, subnets and potion automation
+
+| Question | Where the answer is |
+|---|---|
+| How do I set up an AE2 subnet? | [[Subnets#Building one — step by step]] |
+| What keeps two AE2 networks apart, and how can they interact? | [[Subnets#The three ways a subnet talks to the main network]] |
+| Why won't my crafting CPU accept a result that is visible through a storage bus? | [[Subnets#The result must enter the network]] |
+| How do I use an Extended Pattern Provider, and how many patterns does it hold? | [[Extended Pattern Provider#At a glance]] and [[Extended Pattern Provider#Getting one]] |
+| What is different about the Extended Pattern Provider vs AE2's Pattern Provider? | [[Extended Pattern Provider#Extended Pattern Provider vs AE2 Pattern Provider]] |
+| How do I make a programmable potion brewer? | [[Potion Brewer#The subnet and Extended Pattern Provider build]] |
+| How does Industrial Foregoing's Potion Brewer work, and in what order does it brew? | [[Potion Brewer#How the brewer works]] |
+| How do I configure the Potion Brewer's faces for AE2? | [[Potion Brewer#Side configuration — one component per face]] |
+| How do I encode potion patterns? | [[Potion Brewer#Encoding the potion patterns]] |
+| Why does the potion brewer stall or import intermediate potions? | [[Potion Brewer#Pitfalls and limits]] |
+
 ### Machines, automation and power
 
 | Question | Where the answer is |

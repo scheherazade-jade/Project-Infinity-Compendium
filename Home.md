@@ -44,6 +44,7 @@ Every note opens with a one-line summary (also in its properties as `summary`), 
 |---|---|
 | Actually Additions | [[Actually Additions]] — [[Getting Started]], [[In-game Manual]], [[Crystals and Lenses]], [[Empowerer]], [[Power Generation and Oil]], [[Machines and Automation]], [[Laser Relays]], [[Phantomfaces]], [[Tools and Gear]], [[Crops and Food]], [[Project Infinity Changes]] |
 | Apotheosis | [[Apotheosis]] — [[Enchanting progression]], [[Enchantment Library]] |
+| Applied Energistics 2 | [[Applied Energistics]] — [[Subnets]], [[Extended Pattern Provider]] |
 | Blood Magic | [[Blood Magic]] — [[Soul network]], [[Generating blood]], [[Runes]], [[Alchemy arrays]], [[Alchemical Reaction Chamber]], [[Divination sigil]], [[Demon Will crystals]], [[Tartaric gems]], [[Routing nodes]], [[Sentient tools]], [[Tau Fruit]]; rituals: [[Rituals]], [[Building and activating rituals]], [[Well of Suffering]], [[Inscription tools]], [[Ritual will upgrades]] |
 | Botania | [[Elven Gateway Core]], [[Mana generation]], [[Mana spending tools]]; flowers: [[Flowers]] — [[Generating Flowers]] ([[Gourmaryllis]], [[Kekimurus]], [[Narslimmus]], [[Rosa Arcana]], [[Spectrolus]]) and [[Producing Flowers]] ([[Pollidisiac]]); sparks: [[Spark Augments]] ([[Dispersive]], [[Dominant]], [[Recessive]], [[Isolated]]) and [[Spark Varieties]] ([[Base Spark]], [[Malachite Spark]], [[Saffron Spark]], [[Shadow Spark]], [[Crimson Spark]], [[Aureate Spark]], [[Mazarine Spark]]) |
 | Botanical Machinery | [[Botanical Machinery]] — [[Mechanical Apothecary]] |
@@ -53,7 +54,7 @@ Every note opens with a one-line summary (also in its properties as `summary`), 
 | Extended Crafting | [[Crafting Core]] |
 | Flowline | [[Flowline]] — [[Item Pipe]], [[Fluid Pipe]], [[Energy Pipe]], [[Chemical Pipe]], [[Universal Pipe]] |
 | Hostile Neural Networks | [[Hostile Neural Networks]], [[Sanguine Neural Networks]], [[LP per interval]] |
-| Industrial Foregoing | [[Ether Gas]], [[Stasis Chamber]] |
+| Industrial Foregoing | [[Ether Gas]], [[Stasis Chamber]], [[Potion Brewer]] |
 | Masterful Machinery | [[Masterful Machinery]] — [[Structures]] ([[Mechanical Empowerer]], [[Fire Attuned]]) and [[Methods]] ([[Lava Crystals]], [[Blood from Terrasteel]]) |
 | Mekanism | [[Mekanism]] |
 | Mystical Agriculture | [[Mystical Agriculture]] |
@@ -67,6 +68,7 @@ Every note opens with a one-line summary (also in its properties as `summary`), 
 | Mobs, bosses and farming | [[NPCs]] ([[Hostile mobs]], [[Neutral mobs]], [[Enderman]]), [[Bosses]], [[Gateways]], [[Mob spawners]], [[Spawn eggs]], [[Experience farms]] |
 | Reference tables | [[Blocks by colour]], [[Light producing blocks]], [[Foods]], [[Honeycomb]], [[Armor and weapon upgrades]] |
 | Blocks you mine | [[Resource blocks]] — [[Mineable blocks]] by world |
+| AE2 subnets and automation | [[Subnets]], [[Extended Pattern Provider]], [[Potion Brewer]] |
 
 ## House style
 

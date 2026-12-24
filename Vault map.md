@@ -30,6 +30,11 @@ Resource blocks/
     ├── Twilight Forest/
     └── The Outer End/
 
+Applied Energistics/
+├── Applied Energistics.md
+├── Subnets.md
+└── Extended Pattern Provider.md
+
 Blood Magic/
 ├── Blood Magic.md
 ├── Soul network.md
@@ -167,13 +172,14 @@ Index for agents.md
 LP per interval.md
 Mystical Agriculture.md
 Mutant Monsters.md
+Potion Brewer.md
 Sanguine Neural Networks.md
 Stasis Chamber.md
 Tips.md
 Vault map.md
 ```
 
-`Sanguine Neural Networks.md`, `Crafting Core.md`, `Mutant Monsters.md` and `Mystical Agriculture.md` have no folder: one is a single block and a single item, one is the Crafting Core block from Extended Crafting, one is a mob-and-item mod and the last is a mod page started with one system, so none earns a tree. `Armor and weapon upgrades.md` is a cross-mod reference and has no folder either. `Honeycomb.md`, `Ether Gas.md` and `Stasis Chamber.md` are single-item or single-block guides and have no folder either. `Hostile Neural Networks.md` and `LP per interval.md` are cross-mod mob references and have no folder either. `Vault map.md` and `Index for agents.md` are navigation notes and sit at the root beside `Home.md`.
+`Sanguine Neural Networks.md`, `Crafting Core.md`, `Mutant Monsters.md` and `Mystical Agriculture.md` have no folder: one is a single block and a single item, one is the Crafting Core block from Extended Crafting, one is a mob-and-item mod and the last is a mod page started with one system, so none earns a tree. `Armor and weapon upgrades.md` is a cross-mod reference and has no folder either. `Honeycomb.md`, `Ether Gas.md` and `Stasis Chamber.md` are single-item or single-block guides and have no folder either. `Hostile Neural Networks.md` and `LP per interval.md` are cross-mod mob references and have no folder either. `Potion Brewer.md` is a single-machine guide (Industrial Foregoing) that includes its AE2 automation and has no folder either. `Vault map.md` and `Index for agents.md` are navigation notes and sit at the root beside `Home.md`.
 
 Each block gets its own note, filed in the world folder where you get it.
 
@@ -229,4 +235,6 @@ Each block gets its own note, filed in the world folder where you get it.
 | Ancient Factory (L_Ender's Cataclysm) | 1 structure | Written |
 | Ancient Remnant (L_Ender's Cataclysm) | 1 boss | Written |
 | Draconic Evolution | 1 mod page | Started |
+| Applied Energistics 2 | 1 mod page, 1 subnet guide, 1 Extended Pattern Provider guide | Started |
+| Potion Brewer (Industrial Foregoing) | 1 block + AE2 automation guide | Written |
 | Everything else | 0 | Not started |

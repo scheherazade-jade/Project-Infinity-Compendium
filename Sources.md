@@ -53,6 +53,7 @@ Every source used in this vault, what it supports, and how far it can be trusted
 - [[#Allthemodium — The Other]]
 - [[#Industrial Foregoing — Ether Gas]]
 - [[#Industrial Foregoing — Stasis Chamber]]
+- [[#Applied Energistics, Extended Pattern Provider and Potion Brewer]]
 - [[#Draconic Evolution]]
 - [[#Not yet checked]]
 
@@ -1053,6 +1054,24 @@ Specific files and classes read for **[[Stasis Chamber]]**:
 - Minecraft / Forge jars: `net.minecraft.world.entity.Entity`, `LivingEntity`, `Mob`; `WitherBoss`, `EnderDragon`; `MobEffects`; names via the Mojang 1.20.1 client mappings and Forge `joined.tsrg`.
 - Pack: `config/industrialforegoing/machine-misc.toml`; `config/ftbquests/quests/chapters/industrial_foregoing.snbt`; `kubejs/assets/ftbquestlocalizer/lang/en_us.json`; `config/collections_of_optimizations-common.toml`.
 
+## Applied Energistics, Extended Pattern Provider and Potion Brewer
+
+| Source | Link | Supports | Trust |
+|---|---|---|---|
+| `appliedenergistics2-forge-15.4.12.jar` (local 0.0.53.3 Prism instance) | Local Prism instance | `META-INF/mods.toml` (mod id `ae2`, version 15.4.12); in-game guide pages `assets/ae2/ae2guide/ae2-mechanics/{channels,subnetworks,autocrafting}.md`, `items-blocks-machines/{pattern_provider,interface,storage_bus,quartz_fiber,level_emitter}.md`, `example-setups/pipe-subnet.md`; lang strings for Blocking Mode, Lock Crafting, Report Inaccessible Items; `config/ae2/common.json` (`"channels": "default"`) | Primary mod jar and pack config, read 23 Dec 2026. |
+| AE2 source, branch `forge/1.20.1` | <https://github.com/AppliedEnergistics/Applied-Energistics-2/tree/forge/1.20.1> | `PatternProviderLogic.java` (`pushPattern` one target accepting all inputs, blocking check, active-side filtering), `PatternProviderTargetCache.java`, `InterfaceLogic.java` (`getInventory`: unconfigured → `networkStorage`), `StorageBusPart.java`, `MEInventoryHandler.java` (`Report Inaccessible Items`, extract filtering), `AEProcessingPattern.java` (`pushInputsToExternalInventory` sparse input order), `ProcessingPatternEncoding.java`, `PatternEncodingTermMenu.java`, `CraftingCpuLogic.java`, `CraftingServiceStorage.java`, `CraftingService.java` (`insertIntoCpus`), `ImportBusPart.java`, `IOBusPart.java`, `TickRates.java` | Primary source (mod author's repository), read 23 Dec 2026; branch `forge/1.20.1` is the 1.20.1 series (installed pack version 15.4.12). |
+| `ExtendedAE-1.20-1.4.22-forge.jar` (local instance) | Local Prism instance | `META-INF/mods.toml` (mod id `expatternprovider`, version `1.20-1.4.22-forge`); guide `assets/expatternprovider/ae2guide/epp_intro/{extended_pattern_provider,upgrade_items,epp_intro-index}.md`; recipes `data/expatternprovider/recipes/{epp,epp_part,epp_upgrade}.json`; `TileExPatternProvider` (36 pattern slots), `BlockExPatternProvider` (wrench push direction), lang | Primary mod jar; source `github.com/GlodBlock/ExtendedAE` branch `1.20.1-forge`; read 23 Dec 2026. |
+| `industrial-foregoing-1.20.1-3.5.28.jar` and `titanium-1.20.1-3.8.37.jar` (local instance) | Local Prism instance | `PotionBrewerTile` (1,000 mB water tank never drained, 0–100 blaze bar +20 per powder and −1 per brew step, bottle input, 6-slot brewing input applied left to right, 3 output slots limit 1, state machine, `ResourcefulFurnaceConfig.maxStoredPower` energy buffer, 80 FE/t, 100-tick stages), `PotionBrewerBlock`, recipes/patchouli/lang; Titanium `SidedInventoryComponent`, `MultiInventoryComponent`, `SidedFluidTankComponent`, `LockableInventoryBundle`, `FacingUtil`, `FaceMode` | Primary mod jars; source `github.com/InnovativeOnlineIndustries/Industrial-Foregoing` and `github.com/InnovativeOnlineIndustries/Titanium`, branch `1.20`; read 23 Dec 2026. |
+| Pack 0.0.53.3 files (local instance) | Local Prism instance | `config/ae2/common.json`; `config/industrialforegoing/machine-resource-production.toml` (`ResourcefulFurnaceConfig.maxStoredPower = 10000`); `config/expatternprovider-common.toml`; `config/ftbquests/quests/chapters/{industrial_foregoing,ae2_addons}.snbt`; `kubejs/assets/ftbquestlocalizer/lang/en_us.json` (Industrial Foregoing quest 23 text; AE2 Addons Mirror Pattern Provider text); `kubejs/server_scripts/recipe_change/remove_recipes.js` lines 563–564 (only `expatternprovider:cobblestone_cell` and `expatternprovider:water_cell`) | Primary pack files, read 23 Dec 2026. |
+| Minecraft 1.20.1 `PotionBrewing` / Forge `BrewingRecipeRegistry` | Local vanilla 1.20.1 client jar and Forge jars | Vanilla brewing chains used in the potion pattern examples; `BrewingRecipeRegistry.canBrew` / `brewPotions` called by `PotionBrewerTile` | Primary vanilla/Forge data. |
+
+Specific files and classes read for **[[Applied Energistics]]**, **[[Subnets]]**, **[[Extended Pattern Provider]]** and **[[Potion Brewer]]**:
+
+- AE2 jar: `META-INF/mods.toml`; `assets/ae2/ae2guide/ae2-mechanics/{channels,subnetworks,autocrafting}.md`; `assets/ae2/ae2guide/items-blocks-machines/{pattern_provider,interface,storage_bus,quartz_fiber,level_emitter}.md`; `assets/ae2/ae2guide/example-setups/pipe-subnet.md`; `assets/ae2/lang/en_us.json`; `appeng/helpers/patternprovider/{PatternProviderLogic,PatternProviderTargetCache}.java`; `appeng/helpers/InterfaceLogic.java`; `appeng/parts/storagebus/StorageBusPart.java`; `appeng/me/storage/MEInventoryHandler.java`; `appeng/crafting/pattern/{AEProcessingPattern,ProcessingPatternEncoding}.java`; `appeng/menu/me/items/PatternEncodingTermMenu.java`; `appeng/crafting/execution/CraftingCpuLogic.java`; `appeng/me/service/{CraftingService,CraftingServiceStorage}.java`; `appeng/parts/automation/{ImportBusPart,IOBusPart}.java`; `appeng/core/settings/TickRates.java`.
+- ExtendedAE jar: `META-INF/mods.toml`; `assets/expatternprovider/ae2guide/epp_intro/{extended_pattern_provider,upgrade_items,epp_intro-index}.md`; `assets/expatternprovider/lang/en_us.json`; `data/expatternprovider/recipes/{epp,epp_part,epp_upgrade}.json`; `TileExPatternProvider.java`, `BlockExPatternProvider.java`.
+- Industrial Foregoing / Titanium jars: `PotionBrewerTile.java`, `PotionBrewerBlock.java`, `IndustrialProcessingTile.java`, `IndustrialMachineTile.java`; `data/industrialforegoing/recipes/potion_brewer.json`; `assets/industrialforegoing/patchouli_books/industrial_foregoing/en_us/entries/resource_production/potion_brewer.json`; `SidedInventoryComponent.java`, `MultiInventoryComponent.java`, `SidedFluidTankComponent.java`, `LockableInventoryBundle.java`, `FacingUtil.java`, `IFacingComponent.java`.
+- Pack: `config/ae2/common.json`; `config/industrialforegoing/machine-resource-production.toml`; `config/expatternprovider-common.toml`; `config/ftbquests/quests/chapters/industrial_foregoing.snbt`; `config/ftbquests/quests/chapters/ae2_addons.snbt`; `kubejs/assets/ftbquestlocalizer/lang/en_us.json`; `kubejs/server_scripts/recipe_change/remove_recipes.js`.
+
 ## Draconic Evolution
 
 | Source | Link | Supports | Trust |
@@ -1071,6 +1090,7 @@ Specific files and classes read for **[[Draconic Evolution]]**:
 
 ## Not yet checked
 
+- Potion Brewer + AE2 subnet build in a running world — the Potion Brewer state machine, timing, face filters, blocking-mode behaviour, output Import Bus filter rule and pattern order come from the installed jars, the mods' source and the AE2/ExtendedAE in-game guides; no Potion Brewer or subnet build was placed or run in a world.
 - The no-spawn-egg list in [[Spawn eggs]] in a running world — built by a static scan of every jar's `LivingEntity` classes, entity registries and spawn-egg item models; no swab, feed or Capturing kill was run in game.
 - Stasis Chamber in a running world — the 3×3×3 box, 1,000 FE per operation, the 25 % / 50 % heal rolls, Slowness at amplifier 135, the boss-bar hiding and the 50-tick AI release come from decompiled Industrial Foregoing, Titanium, ifeu and Collections of Optimizations bytecode plus the pack config; no Stasis Chamber was placed in game.
 - Piglich capture in a running world — the Mob Imprisonment Tool and Soul Vial acceptance of `allthemodium:piglich`, and the Ancient Pyramid spawn override, come from decompiled mod jars and structure JSONs; not tested in game.
