@@ -54,6 +54,7 @@ Every source used in this vault, what it supports, and how far it can be trusted
 - [[#Industrial Foregoing — Ether Gas]]
 - [[#Industrial Foregoing — Stasis Chamber]]
 - [[#Industrial Foregoing — Big Dissolution Chamber]]
+- [[#Industrial Foregoing — Fluid Laser Base]]
 - [[#Applied Energistics, Extended Pattern Provider and Potion Brewer]]
 - [[#Draconic Evolution]]
 - [[#Tools]]
@@ -1067,6 +1068,22 @@ Specific files and classes read for **[[Big Dissolution Chamber]]**:
 
 - IFEU jar: `META-INF/mods.toml`; `BigDissolutionChamberBlock`, `BigDissolutionChamberStructure`, `BigDissolutionChamberEntity`, `BigDissolutionChamberConfig`; `EnumPropertyTileBlock`, `IEnumProperty`, `RelativeBlockPos`; `EnumPropertyIndustrialProcessingTile`, `EnumPropertyIndustrialMachineTile`, `EnumPropertyMachineTile`, `IFEUAreaWorkingTile`; `ModThreadAddonItem`, `IFEUAddonItem`, `IFEUAugmentTypes`; `AugmentInventoryHelper`, `InventoryComponentHelper`, `IFEULockableInventoryBundle`; `ShapedRecipe`, `IFEURecipes`, `FluidCraftingTableEntity`; `SimulatedHydroponicBedEntity`, `PrecisionCraftingTableEntity`; `MixinHydroponicBedTile`, `MixinStasisChamberTile`; `assets/ifeu/blockstates/big_dissolution_chamber.json`; `assets/ifeu/models/block/big_dissolution_chamber.json`; `assets/ifeu/lang/en_us.json`; `data/ifeu/recipes/dissolution_chamber/thread_addon_{1..6}.json`; `data/ifeu/recipes/dissolution_chamber/fluid_crafting_table.json`; `data/ifeu/recipes/shaped/big_dissolution_chamber.json`; `data/ifeu/tags/items/machine_frame/ultimate.json`.
 - Pack: `config/ifeu/machine.toml`; `config/jei/blacklist.json`; `kubejs/server_scripts/recipe_change/remove_recipes.js`; `kubejs/changelog.md`; `kubejs/assets/kubejs/lang/ru_ru.json`; search of `kubejs/` and `config/ftbquests/`.
+
+## Industrial Foregoing — Fluid Laser Base
+
+| Source | Link | Supports | Trust |
+|---|---|---|---|
+| `industrial-foregoing-1.20.1-3.5.28.jar` (local 0.0.53.3 Prism instance) | Local Prism instance | `FluidLaserBaseBlock`; `FluidLaserBaseTile` and `$1` (output tank 32,000 mB, energy storage, progress bar callbacks, `onWork()`, `canAcceptAugment`); `LaserDrillTile` (`work()`, `getWorkingArea()`, `getMaxProgress()`); `IndustrialMachineTile`, `IndustrialWorkingTile` and `$1`, `IndustrialAreaWorkingTile`, `RangeManager`; addon items `AddonItem`, `SpeedAddonItem`, `EfficiencyAddonItem`, `ProcessingAddonItem`, `RangeAddonItem`; `assets/industrialforegoing/lang/en_us.json`; patchouli `resource_production/{fluid_laser_base,laser_drill}.json` | Primary mod jar, bytecode read with `javap -p -c` 24 Dec 2026. |
+| `titanium-1.20.1-3.8.37.jar` (local instance) | Local Prism instance | `ProgressBarComponent` (`tickBar`, `setMaxProgress`, `setProgressIncrease`, `setOnStart`); `MultiProgressBarHandler` (`update`: `onStart` at 0, reset/finish at max) | Primary library jar, bytecode read with `javap -p -c` 24 Dec 2026. |
+| `ifeu-1.20.1-2.5.000.jar` (local instance) | Local Prism instance | `ModSpeedAddonItem`, `ModEfficiencyAddonItem`, `ModProcessingAddonItem` (extend the standard IF addon items); `IFEUAddonItem`, `IFEUAugmentTypes`; `MixinAugmentWrapper`; `ifeu.mixins.json`; `assets/ifeu/lang/en_us.json` | Primary mod jar, bytecode read with `javap -p -c` 24 Dec 2026. |
+| Local 0.0.53.3 Prism instance: pack files | Local Prism instance | `config/industrialforegoing/machine-resource-production.toml` (`FluidLaserBaseConfig.maxProgress = 20`; `LaserDrillConfig.maxProgress = 50`, `powerPerOperation = 1000`, `maxStoredPower = 10000`); `kubejs/server_scripts/mods_recipes/industrialforegoing/add_dissolution_chamber.js` (tier-6 addon NBT); `kubejs/server_scripts/mods_recipes/industrialforegoing/add_kubejs.js`; `kubejs/server_scripts/recipe_change/remove_recipes.js`; `config/ftbquests/quests/chapters/industrial_foregoing.snbt` and `kubejs/assets/ftbquestlocalizer/lang/en_us.json` (quest "Fluid Laser" naming) | Primary pack files, read directly 24 Dec 2026. |
+
+Specific files and classes read for **[[Fluid Laser Base]]**:
+
+- Industrial Foregoing jar: `FluidLaserBaseBlock`, `FluidLaserBaseTile`, `FluidLaserBaseTile$1`, `LaserDrillTile`, `IndustrialMachineTile`, `IndustrialWorkingTile`, `IndustrialWorkingTile$1`, `IndustrialAreaWorkingTile`, `RangeManager`, `AddonItem`, `SpeedAddonItem`, `EfficiencyAddonItem`, `ProcessingAddonItem`, `RangeAddonItem`, lang and patchouli entries.
+- Titanium jar: `ProgressBarComponent`, `MultiProgressBarHandler`.
+- IFEU jar: `ModSpeedAddonItem`, `ModEfficiencyAddonItem`, `ModProcessingAddonItem`, `IFEUAddonItem`, `IFEUAugmentTypes`, `MixinAugmentWrapper`, `ifeu.mixins.json`, lang.
+- Pack: `config/industrialforegoing/machine-resource-production.toml`; `kubejs/server_scripts/mods_recipes/industrialforegoing/add_dissolution_chamber.js`; `add_kubejs.js`; `kubejs/server_scripts/recipe_change/remove_recipes.js`.
 
 ## Applied Energistics, Extended Pattern Provider and Potion Brewer
 
