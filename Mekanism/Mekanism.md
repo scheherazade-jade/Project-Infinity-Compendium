@@ -1,6 +1,13 @@
 ---
 type: mod
 title: Mekanism
+summary: "Mekanism overview: the Electric Pump and the pack's infinite-water setup."
+keywords:
+  - mekanism
+  - electric pump
+  - water
+  - infinite water
+  - fe
 mod: Mekanism
 mod_version: 10.4.16
 mod_id: mekanism
@@ -12,6 +19,9 @@ tags:
 ---
 
 # Mekanism
+
+> [!abstract] In one line
+> Mekanism overview: the Electric Pump and the pack's infinite-water setup.
 
 Mekanism is the pack's large tech mod: ore processing, energy, gases and machines. This page starts with the one machine the rest of the vault needs — the **Electric Pump** — and grows as other systems are written up.
 

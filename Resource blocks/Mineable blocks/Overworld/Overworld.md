@@ -1,6 +1,11 @@
 ---
 type: world
 title: Overworld
+summary: "Overworld world page: where blocks filed here come from."
+keywords:
+  - overworld
+  - world
+  - mineable
 dimension: minecraft:overworld
 pack: Project Infinity 0.1
 pack_version: 0.0.53.2
@@ -9,6 +14,9 @@ tags:
 ---
 
 # Overworld
+
+> [!abstract] In one line
+> Overworld world page: where blocks filed here come from.
 
 The vanilla Overworld, and the source of every block filed here.
 

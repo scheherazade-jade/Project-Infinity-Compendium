@@ -1,6 +1,11 @@
 ---
 type: index
 title: Neutral mobs
+summary: "Index of neutral mob notes and what provokes each."
+keywords:
+  - neutral mobs
+  - mobs
+  - index
 pack: Project Infinity 0.1
 pack_version: 0.0.53.3
 verified: 2026-12-17
@@ -10,6 +15,9 @@ tags:
 ---
 
 # Neutral mobs
+
+> [!abstract] In one line
+> Index of neutral mob notes and what provokes each.
 
 Mobs that leave you alone until you provoke them — by hitting them, or for an Enderman by meeting its eyes. This is one half of [[NPCs]]; the other is [[Hostile mobs]].
 

@@ -1,6 +1,17 @@
 ---
 type: index
 title: Generating Flowers
+summary: "The 13 Botania generating flowers: mana per operation, fuel and buffers."
+keywords:
+  - generating flowers
+  - botania
+  - mana
+  - endoflame
+  - kekimurus
+  - gourmaryllis
+  - narslimmus
+  - spectrolus
+  - rosa arcana
 mod: Botania
 mod_version: 1.20.1-456-FORGE
 pack: Project Infinity 0.1
@@ -15,9 +26,19 @@ tags:
 
 # Generating Flowers
 
+> [!abstract] In one line
+> The 13 Botania generating flowers: mana per operation, fuel and buffers.
+
 Botania's **13 generating flowers** turn a resource into mana. Each one is a different answer to the same question — how cheaply can you buy a full mana buffer — and the differences decide what is worth automating. The Lexica's chapter for these is *"Flowers that consume resources to make mana"*.
 
 Every flower here needs the same two things to be useful: **fuel**, and a **bound Mana Spreader** to empty its buffer. A full buffer stops production, and the buffers range from 150 to 638,554 mana, so the drain is part of the design, not an afterthought.
+
+## On this page
+
+- [[#The 13]]
+- [[#What the cycle numbers mean]]
+- [[#Two multipliers that change all of it]]
+- [[#Related]]
 
 ## The 13
 

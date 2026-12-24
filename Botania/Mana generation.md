@@ -1,6 +1,16 @@
 ---
 type: reference
 title: Mana generation
+summary: "What limits a mana farm: spreader transport ceiling, flower production ceiling and five farm designs."
+keywords:
+  - mana generation
+  - mana farm
+  - spreader
+  - elven spreader
+  - gaia spreader
+  - design
+  - rates
+  - botania
 mod: Botania
 mod_version: 1.20.1-456-FORGE
 pack: Project Infinity 0.1
@@ -14,9 +24,23 @@ tags:
 
 # Mana generation
 
+> [!abstract] In one line
+> What limits a mana farm: spreader transport ceiling, flower production ceiling and five farm designs.
+
 A design note, not a block. The question it answers is *what actually limits a fast mana farm*, and the answer is almost never the flower. Every generator has two ceilings — how fast it **produces** mana, and how fast the **spreader** takes it away — and the transport one usually arrives first. This page collects the numbers, then five designs built on them.
 
 The per-flower constants are on [[Generating Flowers]]; the flower-by-flower pages live beside it. Nothing here was measured in game: the arithmetic is mine, the constants are the mod's.
+
+## On this page
+
+- [[#The transport ceiling]]
+- [[#The production ceiling]]
+- [[#Five designs]]
+- [[#Multipliers and rules]]
+- [[#The AE2 and machinery route]]
+- [[#Caveats]]
+- [[#Sources]]
+- [[#Related]]
 
 ## The transport ceiling
 

@@ -1,6 +1,15 @@
 ---
 type: reference
 title: Alchemy arrays
+summary: "Alchemy Array drawn with Arcane Ashes: base plus catalyst, transmutations and functional pads."
+keywords:
+  - alchemy array
+  - arcane ashes
+  - base
+  - catalyst
+  - sigil
+  - teleposition
+  - updraft
 mod: Blood Magic
 mod_version: 3.3.8-50
 pack: Project Infinity 0.1
@@ -12,6 +21,9 @@ tags:
 ---
 
 # Alchemy arrays
+
+> [!abstract] In one line
+> Alchemy Array drawn with Arcane Ashes: base plus catalyst, transmutations and functional pads.
 
 An **Alchemy Array** is a flat, one-block circle drawn on the ground with **Arcane Ashes**. You feed it two items — a **base** and a **catalyst** — and it either transmutes them into a result or becomes a permanent functional pad (movement, spikes, time control).
 
@@ -26,6 +38,17 @@ Arcane Ashes ──use on a block face──▶ [ array block ]
                                             ▼
                               200 ticks ──▶ output drops, array vanishes
 ```
+
+## On this page
+
+- [[#Getting the ashes]]
+- [[#Drawing and using one]]
+- [[#Crafting arrays (one-shot transmutations)]]
+- [[#Functional arrays (permanent)]]
+- [[#Pack notes]]
+- [[#Pitfalls]]
+- [[#Sources]]
+- [[#Related]]
 
 ## Getting the ashes
 

@@ -1,6 +1,14 @@
 ---
 type: index
 title: Flowers
+summary: "Botania flower families index: Generating (mana in) and Producing (mana out)."
+keywords:
+  - botania
+  - flowers
+  - generating
+  - producing
+  - functional
+  - index
 mod: Botania
 mod_version: 1.20.1-456-FORGE
 pack: Project Infinity 0.1
@@ -13,6 +21,9 @@ tags:
 
 # Flowers
 
+> [!abstract] In one line
+> Botania flower families index: Generating (mana in) and Producing (mana out).
+
 Botania's flowers are the mod's working parts, and the Lexica splits them by which way the mana flows:
 
 | Family | What it does | Folder |
@@ -21,6 +32,13 @@ Botania's flowers are the mod's working parts, and the Lexica splits them by whi
 | **Producing flowers** | Spend **mana** to do a job — grow, mine, move, fight. The Lexica calls this chapter *"Flowers that use mana for beneficial powers"*; this vault files them by what they produce | [[Producing Flowers]] |
 
 The vault's filing rule is the same as the mod's: **if it makes mana it lives in `Generating Flowers/`, and if it spends mana it lives in `Producing Flowers/`.** Each family has an index note, and each documented flower gets its own note beside it.
+
+## On this page
+
+- [[#How a flower is made]]
+- [[#Where Botania flowers can be planted]]
+- [[#Why the split matters]]
+- [[#Related]]
 
 ## How a flower is made
 

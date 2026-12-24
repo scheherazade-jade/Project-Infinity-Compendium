@@ -1,6 +1,13 @@
 ---
 type: index
 title: Producing Flowers
+summary: "The 29 producing (functional) Botania flowers and what each one does."
+keywords:
+  - producing flowers
+  - functional flowers
+  - botania
+  - index
+  - mana
 mod: Botania
 mod_version: 1.20.1-456-FORGE
 pack: Project Infinity 0.1
@@ -14,9 +21,20 @@ tags:
 
 # Producing Flowers
 
+> [!abstract] In one line
+> The 29 producing (functional) Botania flowers and what each one does.
+
 The flowers in this folder **spend mana to produce something** — a crop, an ore, a mob effect, a moved item. Botania's Lexica calls this chapter **"Functional Flowers"**, and its tagline is *"Flowers that use mana for beneficial powers"*; this vault files them as *Producing*, because that is the useful thing to sort on. Nothing here generates mana — that is [[Generating Flowers]].
 
 There are **29** of them in the shipped build, plus **chibi** variants of several, which do the same job over a smaller range. [[Pollidisiac]] is written up in full; the rest are the map so far.
+
+## On this page
+
+- [[#Growing and resources]]
+- [[#Mobs and combat]]
+- [[#Items, blocks and utility]]
+- [[#Notes]]
+- [[#Related]]
 
 ## Growing and resources
 

@@ -1,6 +1,16 @@
 ---
 type: reference
 title: Power Generation and Oil
+summary: "Coal Generator, Oil Generator, Bio Reactor, Heat Collector, batteries and the canola to oil chain."
+keywords:
+  - power
+  - coal generator
+  - oil generator
+  - bio reactor
+  - canola
+  - oil
+  - battery box
+  - energizer
 mod: Actually Subtractions (Actually Additions backport)
 mod_version: 1.2.14.20+mc1.20.1
 mod_id: actuallyadditions
@@ -16,10 +26,22 @@ tags:
 
 # Power Generation and Oil
 
+> [!abstract] In one line
+> Coal Generator, Oil Generator, Bio Reactor, Heat Collector, batteries and the canola to oil chain.
+
 Actually Additions calls its Forge Energy (FE) **CF** — Crystal Flux. Generators and machines use the standard Forge energy capability; the mod's own generators and sharing machines push energy into adjacent blocks automatically. This page covers every CF source, the canola → oil fuel chain, batteries and the machines that store or transfer CF.
 
 > [!info] Sourced
 > `TileEntityBase` / `ISharingEnergyProvider` handling in [`TileEntityBase.java`](https://github.com/MelnCat/ActuallyAdditions/blob/da2c776ea3ce78f1e5c0156f09d9bec7676b2e13/src/main/java/de/ellpeck/actuallyadditions/mod/tile/TileEntityBase.java); each machine class named below; energy values are the `CustomEnergyStorage` constructor arguments and JSON `energy`/`total_energy` fields. CF = FE: the code reads and writes `ForgeCapabilities.ENERGY`.
+
+## On this page
+
+- [[#What you need to generate FE]]
+- [[#Generators]]
+- [[#The canola → oil chain]]
+- [[#Energy storage and item charging]]
+- [[#Sources]]
+- [[#Related]]
 
 ## What you need to generate FE
 

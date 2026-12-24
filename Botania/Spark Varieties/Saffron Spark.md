@@ -1,6 +1,13 @@
 ---
 type: reference
 title: Saffron Spark
+summary: "Saffron Spark: 100,000 mana/tick, second upgrade tier, Runic Altar recipe."
+keywords:
+  - saffron spark
+  - spark
+  - tier 3
+  - botanical extra machinery
+  - mana
 mod: Botanical Extra Machinery Reforged
 mod_version: 1.3.0.7
 item_id: botanicalextramachinery:saffron_spark
@@ -15,7 +22,20 @@ tags:
 
 # Saffron Spark
 
+> [!abstract] In one line
+> Saffron Spark: 100,000 mana/tick, second upgrade tier, Runic Altar recipe.
+
 The **Saffron Spark** (`botanicalextramachinery:saffron_spark`) is the second upgrade tier: **100,000 mana/tick** — 100× a Botania Spark. It is crafted on the **Runic Altar** from a Malachite Spark, the four seasonal runes, Rune of Mana and the Saffron tier materials.
+
+## On this page
+
+- [[#At a glance]]
+- [[#Recipe]]
+- [[#What it does]]
+- [[#Using it]]
+- [[#Project Infinity notes]]
+- [[#Sources]]
+- [[#Related]]
 
 ## At a glance
 

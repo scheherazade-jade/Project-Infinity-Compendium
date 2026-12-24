@@ -1,6 +1,11 @@
 ---
 type: world
 title: The End
+summary: "The End world page; The Outer End has its own folder."
+keywords:
+  - the end
+  - world
+  - mineable
 dimension: minecraft:the_end
 pack: Project Infinity 0.1
 pack_version: 0.0.53.2
@@ -9,6 +14,9 @@ tags:
 ---
 
 # The End
+
+> [!abstract] In one line
+> The End world page; The Outer End has its own folder.
 
 End-only blocks go here. The pack also ships **The Outer End**, which has its own folder: [[The Outer End]].
 

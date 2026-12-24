@@ -1,6 +1,13 @@
 ---
 type: reference
 title: Shadow Spark
+summary: "Shadow Spark: 500,000 mana/tick, third upgrade tier, Runic Altar recipe."
+keywords:
+  - shadow spark
+  - spark
+  - tier 4
+  - botanical extra machinery
+  - mana
 mod: Botanical Extra Machinery Reforged
 mod_version: 1.3.0.7
 item_id: botanicalextramachinery:shadow_spark
@@ -15,7 +22,20 @@ tags:
 
 # Shadow Spark
 
+> [!abstract] In one line
+> Shadow Spark: 500,000 mana/tick, third upgrade tier, Runic Altar recipe.
+
 The **Shadow Spark** (`botanicalextramachinery:shadow_spark`) is the third upgrade tier: **500,000 mana/tick** — 500× a Botania Spark. It is crafted on the **Runic Altar** from a Saffron Spark, four sin runes, Rune of Mana and the Shadow tier materials.
+
+## On this page
+
+- [[#At a glance]]
+- [[#Recipe]]
+- [[#What it does]]
+- [[#Using it]]
+- [[#Project Infinity notes]]
+- [[#Sources]]
+- [[#Related]]
 
 ## At a glance
 

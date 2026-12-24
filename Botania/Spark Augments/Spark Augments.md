@@ -1,6 +1,13 @@
 ---
 type: index
 title: Spark Augments
+summary: "The four Botania Spark Augments, one per Spark: ids, runes, effects and Spark rules."
+keywords:
+  - spark augment
+  - spark
+  - spark tinkerer
+  - botania
+  - index
 mod: Botania
 mod_version: 1.20.1-456-FORGE
 pack: Project Infinity 0.1
@@ -14,6 +21,9 @@ tags:
 
 # Spark Augments
 
+> [!abstract] In one line
+> The four Botania Spark Augments, one per Spark: ids, runes, effects and Spark rules.
+
 Botania adds **exactly four Spark Augments** — item upgrades applied to a **Spark** entity. A Spark can carry **one** Augment at a time, and the four split the jobs between them: drain a pool into a player's mana items, pull mana from other pools into its own, push its own pool out to other sparks, or opt out of the pull/push network while still feeding blocks that draw from sparks.
 
 | Augment | Item id | Rune | Effect | Note |
@@ -22,6 +32,17 @@ Botania adds **exactly four Spark Augments** — item upgrades applied to a **Sp
 | **Spark Augment: Dominant** | `botania:spark_upgrade_dominant` | Rune of Fire | Pulls mana from nearby un-augmented sparks on Mana Pools into its own pool | [[Dominant]] |
 | **Spark Augment: Recessive** | `botania:spark_upgrade_recessive` | Rune of Earth | Pushes mana from its pool into nearby un-augmented or Dispersive sparks | [[Recessive]] |
 | **Spark Augment: Isolated** | `botania:spark_upgrade_isolated` | Rune of Air | Stops interaction with Dominant and Recessive sparks, while still feeding blocks served by the spark network | [[Isolated]] |
+
+## On this page
+
+- [[#The shared recipe]]
+- [[#The Spark itself]]
+- [[#Applying an augment]]
+- [[#How sparks move mana]]
+- [[#Spark Tinkerer]]
+- [[#Project Infinity notes]]
+- [[#Sources]]
+- [[#Related]]
 
 ## The shared recipe
 

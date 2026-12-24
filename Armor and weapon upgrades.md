@@ -1,6 +1,17 @@
 ---
 type: reference
 title: Armor and weapon upgrades
+summary: "Every armour and weapon set in the pack grouped by mod: tier upgrade, scaling system and enchant/affix route, or None."
+keywords:
+  - armor
+  - armour
+  - weapon
+  - upgrades
+  - smithing
+  - mekasuit
+  - living armour
+  - tier
+  - scaling
 pack: Project Infinity 0.1
 pack_version: 0.0.53.3
 verified: 2026-12-22
@@ -10,6 +21,9 @@ tags:
 ---
 
 # Armor and weapon upgrades
+
+> [!abstract] In one line
+> Every armour and weapon set in the pack grouped by mod: tier upgrade, scaling system and enchant/affix route, or None.
 
 This note answers *can this armour or weapon set be upgraded, and how* for every set in Project Infinity 0.1 (0.0.53.3). It covers three kinds of improvement:
 
@@ -24,6 +38,37 @@ Sets with no upgrade path are listed too, marked **None**.
 **Enchanting and affixes in this pack.** Apotheosis's **Enchantment module is on** and its **Adventure module is off**: the enchanting table (up to level 100), anvils, Infusion Enchanting, tomes and the Enchantment Library exist, but there are **no Apotheosis affixes, gems, reforging tables or affix loot** — see [[Apotheosis]] (module switches) and [[Enchanting progression]]. Infusion Enchanting has a fixed recipe list (shelves, Dragon's Breath, tomes, the Library, Inert Trident, Bottle o' Enchanting) and none of them upgrades a weapon or armour piece. Any ordinary enchantable item can use the Apotheosis table; an item's enchantability feeds **Arcana** at 50% of its value ([[Enchanting progression]]). Botania's Mana Enchanter is a separate Botania-only route (see that section).
 
 Nothing here was measured in a running world: recipes and tags come from the 0.0.53.3 pack's recipe dump on ForgeBase, the mod jars and mod source.
+
+## On this page
+
+- [[#Upgrade mechanisms at a glance]]
+- [[#Minecraft (vanilla)]]
+- [[#ArmorPlus]]
+- [[#Twilight Forest]]
+- [[#Thermal and Thermal Extra]]
+- [[#Mystical Agriculture and Mystical Adaptations]]
+- [[#Mekanism Tools]]
+- [[#Mekanism]]
+- [[#NuclearCraft]]
+- [[#Botania and MythicBotany]]
+- [[#Blood Magic]]
+- [[#PneumaticCraft: Repressurized]]
+- [[#Just Dire Things]]
+- [[#Outer End]]
+- [[#Advanced Netherite]]
+- [[#Draconic Evolution]]
+- [[#Draconic Additions]]
+- [[#ProjectE and ProjectExtended]]
+- [[#Cataclysm (L_Ender's Cataclysm)]]
+- [[#Allthemodium]]
+- [[#Cyclic]]
+- [[#Avaritia (Re:Avaritia) and Avaritia Expand]]
+- [[#Endless Biomes]]
+- [[#Ender Dragon Loot]]
+- [[#Redstone Arsenal]]
+- [[#AdvancedAE]]
+- [[#Smaller sets and single items]]
+- [[#Sources]]
 
 ## Upgrade mechanisms at a glance
 

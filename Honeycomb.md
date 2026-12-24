@@ -1,6 +1,16 @@
 ---
 type: reference
 title: Honeycomb
+summary: "How to get honeycomb in the pack: vanilla bees, the Mystical Agriculture Honey crop, ProjectE EMC and chest loot."
+keywords:
+  - honeycomb
+  - bees
+  - hive
+  - mystical agriculture
+  - honey
+  - emc
+  - wax
+  - candle
 item_id: minecraft:honeycomb
 mod: Minecraft
 mod_version: 1.20.1
@@ -15,7 +25,22 @@ tags:
 
 # Honeycomb
 
+> [!abstract] In one line
+> How to get honeycomb in the pack: vanilla bees, the Mystical Agriculture Honey crop, ProjectE EMC and chest loot.
+
 **Honeycomb** (`minecraft:honeycomb`) is the vanilla bee product and the pack's candle, waxing and sealing ingredient. Project Infinity leaves it alone: no `kubejs` script mentions honeycomb and no pack recipe adds or removes it. Everything below is either vanilla Minecraft 1.20.1 or a recipe already shipped in the 0.0.53.3 instance.
+
+## On this page
+
+- [[#At a glance]]
+- [[#1. Bees: shearing a full nest or hive (vanilla)]]
+- [[#2. Mystical Agriculture: the Honey crop]]
+- [[#3. Cyclic Melter → Solidifier: a net-neutral loop]]
+- [[#4. ProjectE EMC]]
+- [[#5. Loot and reward tables]]
+- [[#6. What is not a source]]
+- [[#Sources]]
+- [[#Related]]
 
 ## At a glance
 

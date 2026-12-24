@@ -1,6 +1,14 @@
 ---
 type: mod
 title: Masterful Machinery
+summary: "Masterful Machinery 3-1.20.1-0.1.36.9 overview: controllers, structures, ports and methods."
+keywords:
+  - masterful machinery
+  - multiblock
+  - controller
+  - port
+  - mm
+  - mod
 mod: Masterful Machinery
 mod_version: 3-1.20.1-0.1.36.9
 mod_id: mm
@@ -13,12 +21,23 @@ tags:
 
 # Masterful Machinery
 
+> [!abstract] In one line
+> Masterful Machinery 3-1.20.1-0.1.36.9 overview: controllers, structures, ports and methods.
+
 Masterful Machinery (MM) is the pack's framework for **custom multiblock machines**. You place a **controller**, build the structure around it, feed it through **ports**, and it runs the processes the pack's scripts define. In Project Infinity 0.1 it ships as **3-1.20.1-0.1.36.9**.
 
 This folder documents the machines and the methods that matter here:
 
 - **[[Structures]]** — the multiblocks themselves, starting with [[Mechanical Empowerer]]
 - **[[Methods]]** — what they produce, starting with [[Lava Crystals]]
+
+## On this page
+
+- [[#How a machine works]]
+- [[#Ports]]
+- [[#Controller settings]]
+- [[#In the pack]]
+- [[#Related]]
 
 ## How a machine works
 

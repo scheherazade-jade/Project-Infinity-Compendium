@@ -1,6 +1,14 @@
 ---
 type: reference
 title: Spawn eggs
+summary: "How to get spawn eggs in survival: the Apotheosis Capturing enchantment and the Mob Swab loop."
+keywords:
+  - spawn egg
+  - capturing
+  - apotheosis
+  - mob swab
+  - gm chicken feed
+  - mob grinding utils
 pack: Project Infinity 0.1
 pack_version: 0.0.53.3
 verified: 2026-12-23
@@ -12,6 +20,9 @@ tags:
 
 # Spawn eggs
 
+> [!abstract] In one line
+> How to get spawn eggs in survival: the Apotheosis Capturing enchantment and the Mob Swab loop.
+
 A **spawn egg** spawns one mob of its entity type. In Project Infinity 0.1 there are two ways to make one without creative: the **Capturing** enchantment (Apotheosis — a chance on a kill) and the **Mob Swab → GM Chicken Feed → chicken** loop (Mob Grinding Utils — deterministic). Both end at the same lookup: the mob's entity type must have a spawn egg item, so neither route can make an egg for a mob that has none.
 
 | Route | Needs | Chance / cost | Works on |
@@ -20,6 +31,15 @@ A **spawn egg** spawns one mob of its entity type. In Project Infinity 0.1 there
 | **Mob Swab loop** (Mob Grinding Utils) | A **Mob Swab** used on the living mob, **GM Chicken Feed**, a chicken | One swab and one feed per egg; a **20-tick** fuse | Every living mob not in `no_swab` that lets the click through and has a spawn egg item — exceptions below |
 
 Nothing on this page was measured in a running world; the code behaviour comes from the 0.0.53.3 jars plus the Forge 47.4.29 and vanilla 1.20.1 jars, read 23 Dec 2026.
+
+## On this page
+
+- [[#Capturing — the Apotheosis enchantment]]
+- [[#The Mob Swab loop — Mob Grinding Utils]]
+- [[#Which mobs it covers — and the exceptions]]
+- [[#Where to get liquid XP]]
+- [[#Sources]]
+- [[#Related]]
 
 ## Capturing — the Apotheosis enchantment
 

@@ -1,6 +1,13 @@
 ---
 type: reference
 title: Mutant Monsters
+summary: "Mutant mobs, Creeper Minion Egg, minions and tracker, the name clash and the pack's recipes."
+keywords:
+  - mutant monsters
+  - mutant creeper
+  - creeper minion egg
+  - minion
+  - tracker
 mod: Mutant Monsters
 mod_version: 8.0.8
 pack: Project Infinity 0.1
@@ -14,9 +21,22 @@ tags:
 
 # Mutant Monsters
 
+> [!abstract] In one line
+> Mutant mobs, Creeper Minion Egg, minions and tracker, the name clash and the pack's recipes.
+
 Mutant Monsters adds stronger versions of vanilla mobs and the gear they drop. This page covers the **Creeper Minion Egg** — what it is, how to hatch it, and what the minion and its tracker do — plus the item/entity name clash and the pack's recipes that use these items.
 
 The version in this pack is **8.0.8** ([`gradle.properties`](https://github.com/Fuzss/mutantmonsters/blob/1.20.1/gradle.properties): `modVersion=8.0.8`; [ForgeBase — Mutant Monsters](https://forgebase.johnhalls.com/projectinfinity/mods/mutant-monsters) lists 8.0.8 in 0.0.53.3).
+
+## On this page
+
+- [[#The Creeper Minion Egg]]
+- [[#The Creeper Minion]]
+- [[#Two things called almost the same]]
+- [[#Creeper Minion Tracker]]
+- [[#Pack uses]]
+- [[#Sources]]
+- [[#Related]]
 
 ## The Creeper Minion Egg
 

@@ -1,6 +1,16 @@
 ---
 type: reference
 title: Bosses
+summary: "Every boss-bar fight grouped by world: how to spawn or awaken each of 30 bosses and their rewards."
+keywords:
+  - bosses
+  - boss bar
+  - summon
+  - loot
+  - cataclysm
+  - locator eye
+  - void lords
+  - mini-boss
 pack: Project Infinity 0.1
 pack_version: 0.0.53.3
 verified: 2026-12-23
@@ -12,6 +22,9 @@ tags:
 
 # Bosses
 
+> [!abstract] In one line
+> Every boss-bar fight grouped by world: how to spawn or awaken each of 30 bosses and their rewards.
+
 A **boss** here means a mob that puts a **boss health bar** on screen. Project Infinity 0.1 has **30** of them; 29 can be met in survival. This note files each one under the world it is fought in, with the structure or item that starts the fight and the loot it pays out.
 
 | Fact | Value |
@@ -21,6 +34,21 @@ A **boss** here means a mob that puts a **boss health bar** on screen. Project I
 | Boss mods | L_Ender's Cataclysm **3.31**, Bosses of Mass Destruction **1.1.2**, The Twilight Forest **4.3.2508** + Twilight Boss Plus **1.3.3**, Void Lords **1.1.3**, Draconic Evolution **3.1.2.621**, Aether Dragon **1.4.3**, Botania **1.20.1-456**, vanilla 1.20.1 |
 | Boss-bar reworks | Wither Plus **0.2.3**, Warden Plus **0.4.0**, Ender Dragon Plus **0.3.2**, Twilight Boss Plus **1.3.3** — all enabled |
 | Verified in a running fight? | **No** — every value is read from the jars, the pack's config and KubeJS files, decompiled with CFR where the behaviour is in code |
+
+## On this page
+
+- [[#At a glance]]
+- [[#How to read this note]]
+- [[#Pack-wide changes to boss fights]]
+- [[#Overworld]]
+- [[#Nether]]
+- [[#The End]]
+- [[#Twilight Forest]]
+- [[#Worlds with no boss-bar fight]]
+- [[#Void Lords — the chain]]
+- [[#Mini-bosses and other named elites]]
+- [[#Repeat fights and other routes to the loot]]
+- [[#Limits of this note]]
 
 ## At a glance
 

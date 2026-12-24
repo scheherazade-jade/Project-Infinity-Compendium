@@ -1,6 +1,16 @@
 ---
 type: reference
 title: Mob spawners
+summary: "What makes mobs fastest: Apotheosis and other physical spawners, the digital Mob Farm, Woot shards and simulators."
+keywords:
+  - mob spawner
+  - apotheosis
+  - spawner
+  - mob farm
+  - ae2
+  - woot
+  - drops
+  - farming
 pack: Project Infinity 0.1
 pack_version: 0.0.53.3
 verified: 2026-12-23
@@ -12,6 +22,9 @@ tags:
 
 # Mob spawners
 
+> [!abstract] In one line
+> What makes mobs fastest: Apotheosis and other physical spawners, the digital Mob Farm, Woot shards and simulators.
+
 A design note, not a block. It answers two questions in Project Infinity 0.1: **what makes mobs fastest**, and **how do you build it around a chosen mob**? There are three kinds of answer: an upgraded **physical spawner** (Apotheosis, Mob Grinding Utils, Ender IO, Industrial Foregoing), a **digital spawner** that reads a real spawner but never spawns a mob (Insane AE2 Addons' Spawner Extractor and Mob Farm), and a **kill simulator** that needs no spawner at all (Hostile Neural Networks, Woot Revived).
 
 Nothing on this page was measured in a running world. Numbers come from the mod source and jars plus the 0.0.53.3 pack files; arithmetic on those constants is labelled **My inference**.
@@ -20,6 +33,18 @@ Nothing on this page was measured in a running world. Numbers come from the mod 
 > The pack's FAQ says classic natural-spawn farms are hard to make foolproof because modded mobs have unusual movement rules, recommends combining fast vector plates with fans and thicker walls, and names **Hostile Neural Networks, Woot, Crazy AE2 Addons, or Apotheosis spawner-based farms** as the alternatives to a natural-spawn or cursed-earth farm. It also warns to claim the farm's chunks or turn mob griefing off. Source: `overrides/kubejs/assets/kubejs/guides/kubejs/guide/faq/10.faq_mob_farm_issues.md` in the [0.0.53.3 pack zip](https://mediafilez.forgecdn.net/files/10248/230/Project-Infinity-0.1-0.0.53.3.zip).
 >
 > The FAQ's "Crazy AE2 Addons" mob farm is the **Spawner Extractor / Mob Farm Controller** pipeline. In 0.0.53.3 those blocks live in **Insane AE2 Addons 3.2.5** (`insaneae2addons:` ids), not in Crazy AE2 Addons 3.2.5 — the quest chapter and old guide still call it Crazy AE2. See the name note under [[#The digital mob generator — Insane AE2 Addons]].
+
+## On this page
+
+- [[#At a glance]]
+- [[#The quick physical spawner — Apotheosis]]
+- [[#The kill-and-collect side — Mob Grinding Utils, Dark Utilities]]
+- [[#The digital mob generator — Insane AE2 Addons]]
+- [[#The other spawner blocks]]
+- [[#No mob is ever spawned — the simulators]]
+- [[#Which one to build?]]
+- [[#Sources]]
+- [[#Related]]
 
 ## At a glance
 

@@ -1,6 +1,12 @@
 ---
 type: reference
 title: Tips
+summary: "Short practical answers to common questions, across mods."
+keywords:
+  - tips
+  - faq
+  - quick answers
+  - how to
 pack: Project Infinity 0.1
 pack_version: 0.0.53.3
 verified: 2026-12-16
@@ -10,7 +16,24 @@ tags:
 
 # Tips
 
+> [!abstract] In one line
+> Short practical answers to common questions, across mods.
+
 Short answers to questions the vault gets asked, kept here so they are findable without reading a whole mod page.
+
+## On this page
+
+- [[#Infinite water for the Mechanical Apothecary]]
+- [[#Keep the apothecary's water off the AE2 pattern]]
+- [[#Empty the Mechanical Apothecary before breaking it]]
+- [[#Take an exact number of items from the ME system into a chest]]
+- [[#Feed a Primitive Hydration Cell to the ARC through routing nodes]]
+- [[#Stop an empty bucket clogging the Alchemy Table]]
+- [[#What to do with a Creeper Minion Egg]]
+- [[#Why a Warp + Bore lens isn't sending the broken block back]]
+- [[#Heat sources for the Porcelain Crucible]]
+- [[#Sources]]
+- [[#Related]]
 
 ## Infinite water for the Mechanical Apothecary
 

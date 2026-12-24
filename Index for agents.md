@@ -1,0 +1,122 @@
+---
+type: index
+title: Index for agents
+summary: "Fast lookup for agents and search: how the vault's metadata works, and which note section answers which question."
+keywords:
+  - index
+  - agent
+  - search
+  - lookup
+  - questions
+  - navigation
+---
+# Index for agents
+
+> [!abstract] In one line
+> How to find anything in the vault: search hints, note conventions, and a question-to-section lookup table.
+
+This note is for an agent (or a person in a hurry) starting from a question. For a human-friendly browse of the whole vault, open [[Home]] or [[Vault map]].
+
+## How to search
+
+- **Grep first, read second.** Every note carries `summary:` (one sentence) and `keywords:` (common names, item ids, concepts) in its frontmatter. A grep for a keyword across `*.md` finds the notes that mention it; the hit list is usually short enough to pick from.
+- **Read the top of a note.** Every note opens with a `> [!abstract] In one line` callout repeating its summary, so the first screen tells you whether it is the right note.
+- **Use the on-page contents.** Notes with four or more sections start with an `## On this page` list of `[[#Heading]]` links. Open the note, click the section you need.
+- **Links in the table below point at the exact section**, e.g. `[[Runes#What each one does]]`. Follow the link rather than reading the whole note.
+- **Facts carry sources; edits follow [[Editing rules]].** If a claim is labelled **My inference** it is arithmetic or comparison, not a measurement. Personal notes are the author's own experience.
+
+## Questions by topic
+
+### Blocks, items and resources
+
+| Question | Where the answer is |
+|---|---|
+| Where is block X found or how do I get it? | [[Mineable blocks]] (by world) and [[Resource blocks]] |
+| Which blocks emit light, and at what level? | [[Light producing blocks]] |
+| Which blocks come in a colour? | [[Blocks by colour]] |
+| Where does Lava Crystal Ore generate and what does it drop? | [[Lava Crystal Ore#Where it generates]] |
+| How much hunger does a food restore? | [[Foods#Summary]] |
+| How do I get honeycomb? | [[Honeycomb#At a glance]] |
+| Where are Botania or Mystical Agriculture flowers planted? | [[Flowers#Where Botania flowers can be planted]] |
+
+### Mobs, bosses, gates and XP
+
+| Question | Where the answer is |
+|---|---|
+| How do I get spawn eggs? | [[Spawn eggs]] |
+| What is the fastest mob farm? | [[Mob spawners#Which one to build?]] |
+| How do I spawn a boss and what does it drop? | [[Bosses#How to read this note]] |
+| What spawns in each Gateway wave? | [[Gateways#Every gate at a glance]] |
+| How do I farm XP? | [[Experience farms#Which one to build?]] |
+| How do Hostile Neural Networks predictions and drops work? | [[Hostile Neural Networks#How a model works]] |
+| Which mob pays most LP per sacrificer interval? | [[LP per interval#Ranked mobs — least to most LP per interval]] |
+| How do I beat the Ancient Remnant? | [[Ancient Remnant#Strats]] |
+| How do I kill an Enderman without it teleporting? | [[Enderman#Strats]] |
+| How do I open the Ancient Factory's hidden loot room? | [[Ancient Factory#The bell-and-minecart puzzle]] |
+| What is the Creeper Minion Egg and how is it used? | [[Mutant Monsters#The Creeper Minion Egg]] |
+
+### Enchanting and gear
+
+| Question | Where the answer is |
+|---|---|
+| How do I get enchantments past level 30, up to 100? | [[Enchanting progression#The shelf ladder]] |
+| What is Infusion Enchanting? | [[Enchanting progression#Infusion Enchanting]] |
+| How do I store and take out enchantments? | [[Enchantment Library]] |
+| Can this armour or weapon be upgraded, and how? | [[Armor and weapon upgrades#Upgrade mechanisms at a glance]] |
+
+### Mana and Botania
+
+| Question | Where the answer is |
+|---|---|
+| What limits a mana farm, and what do I build? | [[Mana generation#The transport ceiling]] |
+| What does each generating flower pay? | [[Generating Flowers#The 13]] |
+| What do producing flowers do? | [[Producing Flowers]] |
+| How do sparks move mana, and what do augments do? | [[Spark Augments#How sparks move mana]] |
+| Which spark tier gives how much mana per tick? | [[Spark Varieties#The seven]] |
+| How do I open an Alfheim portal? | [[Elven Gateway Core#What it needs]] |
+| How much mana does a tool or bauble cost? | [[Mana spending tools#How a mana cost is paid]] |
+
+### Blood Magic
+
+| Question | Where the answer is |
+|---|---|
+| How do I get LP? | [[Generating blood#At a glance]] |
+| How does the Soul Network work and how large can it be? | [[Soul network#What you need]] |
+| Which ritual does what? | [[Rituals#How to use the list]] |
+| How do I build and switch on a ritual? | [[Building and activating rituals#What you need]] |
+| How do I build the Well of Suffering? | [[Well of Suffering#Building it]] |
+| What does each Blood Rune do, and how do they stack? | [[Runes#What each one does]] |
+| What does each Demon Will type change in a ritual? | [[Ritual will upgrades]] |
+| How do I store Demon Will? | [[Tartaric gems]] and [[Demon Will crystals#The crystal loop]] |
+| How do I automate the Alchemical Reaction Chamber? | [[Alchemical Reaction Chamber#Slot and face layout]] and [[Routing nodes#The rules]] |
+| How do I get Tau Fruit, and why do I need it? | [[Tau Fruit#1. The first fruit: Simple Dungeons]] |
+| Which paint tools repaint Ritual Stones? | [[Inscription tools#What they are used for]] |
+
+### Machines, automation and power
+
+| Question | Where the answer is |
+|---|---|
+| How do I build and run a Pressure Chamber? | [[Pressure Chamber#How to build it]] |
+| How does Combination Crafting (Crafting Core) work? | [[Crafting Core#Building the setup]] |
+| How do Multiblock controllers, ports and methods work? | [[Masterful Machinery#How a machine works]] |
+| Which Flowline pipe moves what, and which upgrades apply? | [[Flowline#The five pipe types]] |
+| How do I get infinite water for the Mechanical Apothecary? | [[Tips#Infinite water for the Mechanical Apothecary]] |
+| How do I use the Mechanical Apothecary? | [[Mechanical Apothecary#Working it]] |
+| How do Laser Relays connect and charge? | [[Laser Relays#Connections, range and the wrench]] |
+| How do Phantomfaces bind to a block? | [[Phantomfaces#Binding with the Phantom Connector]] |
+| How does the Mekanism Electric Pump behave? | [[Mekanism#Electric Pump]] |
+| How do I start Actually Additions? | [[Getting Started#The short order]] |
+| Which crystals and lens conversions exist? | [[Crystals and Lenses#The six crystals]] |
+| How is the Empowerer laid out? | [[Empowerer#Layout]] |
+| What does Sanguine Neural Networks do? | [[Sanguine Neural Networks#The cycle]] |
+| What can I actually obtain from Actually Additions? | [[Actually Additions#What is actually obtainable]] |
+| What did the pack change in Actually Additions? | [[Project Infinity Changes#Changed and removed mod recipes]] |
+
+### Vault itself
+
+| Question | Where the answer is |
+|---|---|
+| Where is a claim's source, and how far can it be trusted? | [[Sources#The pack itself]] |
+| What are the rules for editing this vault? | [[Editing rules#The rules]] |
+| What is in the vault, and how is it filed? | [[Vault map]] and [[Home]] |
+| Short practical answers | [[Tips]] |

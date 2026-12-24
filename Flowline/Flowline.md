@@ -1,6 +1,16 @@
 ---
 type: mod
 title: Flowline
+summary: "Flowline 0.3.38+1.20.1 overview: item, fluid, energy, chemical and universal pipes, filters and upgrades."
+keywords:
+  - flowline
+  - pipes
+  - item pipe
+  - fluid pipe
+  - energy pipe
+  - upgrades
+  - knozyy
+  - mod
 mod: Flowline
 mod_version: 0.3.38+1.20.1
 mod_id: flowline
@@ -15,7 +25,19 @@ tags:
 
 # Flowline
 
+> [!abstract] In one line
+> Flowline 0.3.38+1.20.1 overview: item, fluid, energy, chemical and universal pipes, filters and upgrades.
+
 **Flowline** (`flowline`, **0.3.38+1.20.1** in Project Infinity 0.1, by Knozyy) is the pack's configurable pipe mod: item, fluid, energy, chemical and universal pipes with per-side filters, distribution modes and upgrades. It has five pipe types, and every one of them accepts upgrades on the same general terms — the differences are which rules a side can filter and what each upgrade raises.
+
+## On this page
+
+- [[#The five pipe types]]
+- [[#Shared upgrade rules]]
+- [[#The upgrade items]]
+- [[#Recipes in Project Infinity 0.0.53.3]]
+- [[#Sources]]
+- [[#Related]]
 
 ## The five pipe types
 

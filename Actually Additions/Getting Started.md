@@ -1,6 +1,15 @@
 ---
 type: guide
 title: Getting Started
+summary: "Build order from first Black Quartz to Empowered crystal and Ender Casing, with the first recipes."
+keywords:
+  - getting started
+  - black quartz
+  - atomic reconstructor
+  - coal generator
+  - crusher
+  - empowerer
+  - progression
 mod: Actually Subtractions (Actually Additions backport)
 mod_version: 1.2.14.20+mc1.20.1
 mod_id: actuallyadditions
@@ -15,9 +24,25 @@ tags:
 
 # Getting Started
 
+> [!abstract] In one line
+> Build order from first Black Quartz to Empowered crystal and Ender Casing, with the first recipes.
+
 Actually Additions has no quest chapter in Project Infinity 0.1 and its in-game manual only covers the first machine ([[In-game Manual]]). This page is the build order that gets from your first Black Quartz to an Empowered crystal and an Ender Casing.
 
 Everything here is checked against the **Actually Subtractions 1.2.14.20+mc1.20.1** jar and the 0.0.53.3 pack scripts; recipe ids and crafting shapes are in the Sourced callouts. Nothing was measured in a running world.
+
+## On this page
+
+- [[#The short order]]
+- [[#Step 1 — Black Quartz]]
+- [[#Step 2 — Iron Casing, Reconstructor and first power]]
+- [[#Step 3 — First crystals]]
+- [[#Step 4 — Basic Coil and Crusher]]
+- [[#Step 5 — Tiny Coal and steady fuel]]
+- [[#Step 6 — Ethetic Quartz, Display Stand and Empowerer]]
+- [[#Step 7 — Quest targets and what comes next]]
+- [[#Sources]]
+- [[#Related]]
 
 ## The short order
 

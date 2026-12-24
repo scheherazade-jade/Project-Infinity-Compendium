@@ -1,6 +1,16 @@
 ---
 type: reference
 title: Ritual will upgrades
+summary: "The five Demon Will types and what each makes a ritual do differently."
+keywords:
+  - will
+  - raw
+  - steadfast
+  - corrosive
+  - destructive
+  - vengeful
+  - ritual
+  - upgrades
 mod: Blood Magic
 mod_version: 3.3.8-50
 pack: Project Infinity 0.1
@@ -12,6 +22,9 @@ tags:
 ---
 6
 # Ritual will upgrades
+
+> [!abstract] In one line
+> The five Demon Will types and what each makes a ritual do differently.
 
 Blood Magic has **five** Demon Will types, and many rituals behave differently depending on which ones they are allowed to consume.
 
@@ -25,6 +38,16 @@ Blood Magic has **five** Demon Will types, and many rituals behave differently d
 
 > [!info] Sourced
 > The five types are the complete `EnumDemonWillType` enum on the 1.20.1 branch: `DEFAULT`, `CORROSIVE`, `DESTRUCTIVE`, `VENGEFUL`, `STEADFAST`. Rituals read Will from the aura around the Master Ritual Stone, and the Ritual Tinkerer's **Set Will Consumed** mode decides which types a ritual may use. Effect text below is the mod's English lang (`ritual.bloodmagic.*`).
+
+## On this page
+
+- [[#Raw Will]]
+- [[#Steadfast Will]]
+- [[#Corrosive Will]]
+- [[#Destructive Will]]
+- [[#Vengeful Will]]
+- [[#Mixing them]]
+- [[#Related]]
 
 ## Raw Will
 

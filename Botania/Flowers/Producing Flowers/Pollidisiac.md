@@ -2,6 +2,14 @@
 type: block
 subtype: producing-flower
 title: Pollidisiac
+summary: "Pollidisiac: animal-breeding producing flower that feeds food to animals for 12 mana per item."
+keywords:
+  - pollidisiac
+  - breeding
+  - animals
+  - mana
+  - producing flower
+  - botania
 mod: Botania
 mod_version: 1.20.1-456-FORGE
 block_id: botania:pollidisiac
@@ -19,9 +27,22 @@ tags:
 
 # Pollidisiac
 
+> [!abstract] In one line
+> Pollidisiac: animal-breeding producing flower that feeds food to animals for 12 mana per item.
+
 The **Pollidisiac** is Botania's animal-breeding flower: a **producing (functional) flower** that picks food off the ground and feeds it to animals in range, putting adults in love so they breed and speeding up babies. It spends **12 mana per item**, holds **120 mana**, and works in a **13×13×13 box** around itself.
 
 It is the flower the [[Producing Flowers]] index lists as *"Makes animals breed"* — the item that lets animals reproduce in Botania.
+
+## On this page
+
+- [[#At a glance]]
+- [[#Getting one]]
+- [[#Feeding animals]]
+- [[#In this pack]]
+- [[#Pitfalls]]
+- [[#Sources]]
+- [[#Related]]
 
 ## At a glance
 

@@ -1,6 +1,12 @@
 ---
 type: mod
 title: Mystical Agriculture
+summary: "Mystical Agriculture overview, starting with where the Mystical Flower crop can be planted."
+keywords:
+  - mystical agriculture
+  - crops
+  - mystical flower
+  - essences
 mod: Mystical Agriculture
 mod_version: 7.0.24
 mod_id: mysticalagriculture
@@ -12,6 +18,9 @@ tags:
 ---
 
 # Mystical Agriculture
+
+> [!abstract] In one line
+> Mystical Agriculture overview, starting with where the Mystical Flower crop can be planted.
 
 Mystical Agriculture is the pack's crop mod: grow resources as crops, harvest essences, and turn them into materials, mob drops, tools and armour. This page starts with where its **Mystical Flower** crop can be planted and grows as other systems are written up.
 

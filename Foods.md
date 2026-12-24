@@ -1,6 +1,15 @@
 ---
 type: index
 title: Foods
+summary: "Every edible item in 0.0.53.3 grouped by hunger points restored, with item IDs and the four excluded foods."
+keywords:
+  - foods
+  - hunger
+  - nutrition
+  - saturation
+  - edible
+  - index
+  - excluded
 pack: Project Infinity 0.1
 pack_version: 0.0.53.3
 verified: 2026-12-18
@@ -11,6 +20,9 @@ tags:
 
 # Foods
 
+> [!abstract] In one line
+> Every edible item in 0.0.53.3 grouped by hunger points restored, with item IDs and the four excluded foods.
+
 Every **edible item** registered in Project Infinity 0.1 **0.0.53.3**, grouped by how many **hunger points** it restores. The hunger bar holds **20 points** (10 shanks; 1 shank = 2 points), so a food's hunger value is the amount it adds to the bar when eaten.
 
 - The value shown is the item's **`nutrition`** from its `FoodProperties`. Eating can only fill the part of the bar that is missing, and the bar never goes above 20. `Allthemodium Carrot` has a food value of **40**, which is listed under 40 with a note that the bar caps at 20.
@@ -20,6 +32,28 @@ Every **edible item** registered in Project Infinity 0.1 **0.0.53.3**, grouped b
 - **Disabled or removed foods are excluded** — see **Excluded by the pack** below for the four excluded items and why.
 
 **Total: 133 listed foods; 4 excluded foods.**
+
+## On this page
+
+- [[#Summary]]
+- [[#40 hunger points — fills the bar (capped at 20)]]
+- [[#20 hunger points — full bar]]
+- [[#18 hunger points — 9 shanks]]
+- [[#16 hunger points — 8 shanks]]
+- [[#14 hunger points — 7 shanks]]
+- [[#12 hunger points — 6 shanks]]
+- [[#10 hunger points — 5 shanks]]
+- [[#8 hunger points — 4 shanks]]
+- [[#7 hunger points — 3.5 shanks]]
+- [[#6 hunger points — 3 shanks]]
+- [[#5 hunger points — 2.5 shanks]]
+- [[#4 hunger points — 2 shanks]]
+- [[#3 hunger points — 1.5 shanks]]
+- [[#2 hunger points — 1 shank]]
+- [[#1 hunger point — ½ shank]]
+- [[#0 hunger points — edible, no hunger restored]]
+- [[#Excluded by the pack]]
+- [[#Related]]
 
 ## Summary
 

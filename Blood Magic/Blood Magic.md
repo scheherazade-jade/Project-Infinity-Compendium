@@ -1,6 +1,15 @@
 ---
 type: mod
 title: Blood Magic
+summary: "Blood Magic 3.3.8-50 overview: the LP loop, feeding the network, sigils, Blood Altar, runes and the ritual folder."
+keywords:
+  - blood magic
+  - lp
+  - life essence
+  - blood altar
+  - sigils
+  - living armour
+  - mod
 mod: Blood Magic
 mod_version: 3.3.8-50
 mod_id: bloodmagic
@@ -13,9 +22,27 @@ tags:
 
 # Blood Magic
 
+> [!abstract] In one line
+> Blood Magic 3.3.8-50 overview: the LP loop, feeding the network, sigils, Blood Altar, runes and the ritual folder.
+
 Blood Magic turns your own health, and the health of everything around you, into **Life Essence (LP)**. LP pays for sigils, rituals, alchemy and Living Armour. In Project Infinity 0.1 the mod ships as **3.3.8-50**.
 
 This page covers the systems. The rituals themselves have their own folder: **[[Rituals]]**.
+
+## On this page
+
+- [[#The loop]]
+- [[#Feeding the network]]
+- [[#Sigils]]
+- [[#Blood Altar and runes]]
+- [[#Alchemy Table]]
+- [[#Rituals]]
+- [[#Demon Will]]
+- [[#Living Armour and anointments]]
+- [[#Meteors]]
+- [[#Dungeons]]
+- [[#What the pack changes]]
+- [[#Related]]
 
 ## The loop
 

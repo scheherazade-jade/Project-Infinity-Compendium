@@ -2,6 +2,14 @@
 type: block
 subtype: generating-flower
 title: Narslimmus
+summary: "Narslimmus: natural slime-chunk slimes only, 2,400 small or 19,200 big, and the setup it needs."
+keywords:
+  - narslimmus
+  - slime
+  - slime chunk
+  - natural spawn
+  - mana
+  - botania
 mod: Botania
 mod_version: 1.20.1-456-FORGE
 block_id: botania:narslimmus
@@ -20,7 +28,20 @@ tags:
 
 # Narslimmus
 
+> [!abstract] In one line
+> Narslimmus: natural slime-chunk slimes only, 2,400 small or 19,200 big, and the setup it needs.
+
 The **Narslimmus** eats slimes that the world spawned by itself in a **slime chunk** and pays by size: **2,400** for a small one, **19,200** for a big one. It is the fastest per-slime generator in Botania and the fussiest about *provenance* — a slime from a spawner, a spawn egg or another slime splitting is not food, and the flower will sit next to it doing nothing.
+
+## On this page
+
+- [[#At a glance]]
+- [[#What counts as a slime]]
+- [[#The payouts]]
+- [[#Making one]]
+- [[#Pitfalls]]
+- [[#Sources]]
+- [[#Related]]
 
 ## At a glance
 

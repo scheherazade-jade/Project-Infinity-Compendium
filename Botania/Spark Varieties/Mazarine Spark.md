@@ -1,6 +1,14 @@
 ---
 type: reference
 title: Mazarine Spark
+summary: "Mazarine Spark: 5,000,000 mana/tick, final tier, Infinity Mana Catalyst ingredient."
+keywords:
+  - mazarine spark
+  - spark
+  - tier 7
+  - infinity mana catalyst
+  - botanical extra machinery
+  - mana
 mod: Botanical Extra Machinery Reforged
 mod_version: 1.3.0.7
 item_id: botanicalextramachinery:mazarine_spark
@@ -15,7 +23,20 @@ tags:
 
 # Mazarine Spark
 
+> [!abstract] In one line
+> Mazarine Spark: 5,000,000 mana/tick, final tier, Infinity Mana Catalyst ingredient.
+
 The **Mazarine Spark** (`botanicalextramachinery:mazarine_spark`) is the final and fastest tier: **5,000,000 mana/tick** — 5,000× a Botania Spark. It is crafted on the **Runic Altar** from an Aureate Spark, four sin runes, Rune of Mana and the Mazarine tier materials. It is the spark asked for by the pack's **Infinity Mana Catalyst** recipe.
+
+## On this page
+
+- [[#At a glance]]
+- [[#Recipe]]
+- [[#What it does]]
+- [[#Using it]]
+- [[#Project Infinity notes]]
+- [[#Sources]]
+- [[#Related]]
 
 ## At a glance
 

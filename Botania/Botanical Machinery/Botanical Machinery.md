@@ -1,6 +1,15 @@
 ---
 type: mod
 title: Botanical Machinery
+summary: "Botanical Machinery 1.20.1-3.0.10 overview: Botania automation addon machines and the pack's tier ladder."
+keywords:
+  - botanical machinery
+  - botania addon
+  - machines
+  - mana pool
+  - runic altar
+  - apothecary
+  - tier
 mod: Botanical Machinery
 mod_version: 1.20.1-3.0.10
 mod_id: botanicalmachinery
@@ -15,9 +24,22 @@ tags:
 
 # Botanical Machinery
 
+> [!abstract] In one line
+> Botanical Machinery 1.20.1-3.0.10 overview: Botania automation addon machines and the pack's tier ladder.
+
 Botanical Machinery (by MelanX) is the Botania addon that turns Botania's hand-fed blocks into machines: an apothecary with a GUI, a hopper-fed runic altar, a mechanical mana pool, a one-block Alfheim market and more. **It is not part of Botania** — it is a separate mod with its own blocks, recipes and config, and the pack treats it that way.
 
 Project Infinity 0.1 ships **1.20.1-3.0.10**, and the pack folds it into the quest chapter **"Botanical Machinery + Extra"** (`botanic.snbt`, Production group, 74 quests; the 0.0.53.3 instance has 43 chapter files), whose icon is the [[Mechanical Apothecary]].
+
+## On this page
+
+- [[#The machines]]
+- [[#What the pack changes]]
+- [[#The tier ladder]]
+- [[#Where to start]]
+- [[#Still to write]]
+- [[#Sources]]
+- [[#Related]]
 
 ## The machines
 

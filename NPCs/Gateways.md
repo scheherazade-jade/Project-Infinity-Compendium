@@ -1,6 +1,15 @@
 ---
 type: reference
 title: Gateways
+summary: "Every Gateways to Eternity gate: wave-by-wave mob spawns, modifiers, timers and rewards; 43 registered gates."
+keywords:
+  - gateways
+  - gateways to eternity
+  - gate pearl
+  - waves
+  - mobs
+  - rewards
+  - modifiers
 pack: Project Infinity 0.1
 pack_version: 0.0.53.3
 verified: 2026-12-23
@@ -11,6 +20,9 @@ tags:
 ---
 
 # Gateways
+
+> [!abstract] In one line
+> Every Gateways to Eternity gate: wave-by-wave mob spawns, modifiers, timers and rewards; 43 registered gates.
 
 A **Gateway** is a Gateways to Eternity 4.2.6 combat event: use a **Gate Pearl** on a block and a portal opens, then a fixed sequence of waves spawns. Each gate definition lists its waves — the mobs and counts, the attribute modifiers applied to the wave, the setup and maximum wave timers, and the rewards. This note is the **mob-spawn report for every gate in Project Infinity 0.0.53.3**: what spawns in each wave, how many, and what buffs the wave gets.
 
@@ -24,6 +36,17 @@ A **Gateway** is a Gateways to Eternity 4.2.6 combat event: use a **Gate Pearl**
 
 > [!info] Sourced
 > The 34 pack gate files are in `kubejs/data/gateways/gateways/`; the 7 base gates are in `GatewaysToEternity-1.20.1-4.2.6.jar` under `data/gateways/gateways/`; the 6 More Gateways files are in `gatewaysmg1.20.1-1.1.1.jar` under the same path. Display names come from `kubejs/assets/gateways/lang/en_us.json` and the two jars' `assets/gateways/lang/en_us.json`. **"Registered 43 gateways."** is `logs/latest.log`, 23 Dec 2026 12:55:04 — a client synced from the server; the four files above each carry a `forge:mod_loaded` condition for a mod with no jar in the 0.0.53.3 `mods/` folder, and Placebo's `DynamicRegistry` checks those conditions with Forge's condition context (`Placebo-1.20.1-8.6.3.jar`, `DynamicRegistry.class` calls `JsonUtil.checkConditions`). Gate size, colour, waves, modifiers and rewards are read directly from each JSON.
+
+## On this page
+
+- [[#How to read the tables]]
+- [[#Every gate at a glance]]
+- [[#Pack gates — the five-wave ladder (26 gates)]]
+- [[#Pack gates — the bespoke gates (8)]]
+- [[#Gateways to Eternity gates (7)]]
+- [[#Gateways To Eternity More Gateways (6 files, 2 registered)]]
+- [[#Sources]]
+- [[#Related]]
 
 ## How to read the tables
 

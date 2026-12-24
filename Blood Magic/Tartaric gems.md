@@ -1,6 +1,16 @@
 ---
 type: reference
 title: Tartaric gems
+summary: "Tartaric Gems: four sizes, one aspect each, portable will storage for sentient tools and the Demon Crucible."
+keywords:
+  - tartaric gem
+  - demon will
+  - petty
+  - lesser
+  - common
+  - greater
+  - sentient
+  - crucible
 mod: Blood Magic
 mod_version: 3.3.8-50
 pack: Project Infinity 0.1
@@ -12,6 +22,9 @@ tags:
 ---
 
 # Tartaric gems
+
+> [!abstract] In one line
+> Tartaric Gems: four sizes, one aspect each, portable will storage for sentient tools and the Demon Crucible.
 
 **Tartaric Gems** are the storage item for Demon Will. There are four sizes, and each gem holds **one aspect at a time** — Raw, Steadfast, Corrosive, Destructive or Vengeful. A gem is a portable battery: it powers **Sentient tools and weapons** carried with it, and it feeds a **Demon Crucible** to put its aspect into a ritual's chunk aura.
 
@@ -26,6 +39,14 @@ Crystals are the other form of Demon Will; making and harvesting them is on [[De
 
 > [!info] Sourced
 > Registered in [`BloodMagicItems.java`](https://github.com/WayofTime/BloodMagic/blob/1.20.1/src/main/java/wayoftime/bloodmagic/common/item/BloodMagicItems.java#L222-L226) as `soulgempetty` (64), `soulgemlesser` (256), `soulgemcommon` (1,024), `soulgemgreater` (4,096). The pack adds a recipe that merges Base Monster Souls into a gem of the same type, capped by that gem's limit ([[Blood Magic]]).
+
+## On this page
+
+- [[#One aspect per gem]]
+- [[#Sentient tools and weapons]]
+- [[#Fuelling a Demon Crucible and rituals]]
+- [[#Hellfire Forge recipes]]
+- [[#Related]]
 
 ## One aspect per gem
 

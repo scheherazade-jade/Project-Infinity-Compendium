@@ -1,9 +1,17 @@
 ---
 type: index
 title: Mineable blocks
+summary: "Index of mineable blocks sorted by the world you get them in."
+keywords:
+  - mineable blocks
+  - index
+  - worlds
 ---
 
 # Mineable blocks
+
+> [!abstract] In one line
+> Index of mineable blocks sorted by the world you get them in.
 
 Blocks you can mine in Project Infinity 0.1, sorted by the world you get them in.
 

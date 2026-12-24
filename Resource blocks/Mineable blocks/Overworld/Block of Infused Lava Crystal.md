@@ -2,6 +2,12 @@
 type: block
 subtype: storage
 title: Block of Infused Lava Crystal
+summary: "9 Infused Lava Crystals storage block: id, recipe and properties."
+keywords:
+  - infused lava crystal
+  - block
+  - armorplus
+  - storage
 mod: ArmorPlus
 mod_version: 1.20.1-20.2.3
 block_id: armorplus:block_infused_lava_crystal
@@ -19,6 +25,9 @@ tags:
 
 # Block of Infused Lava Crystal
 
+> [!abstract] In one line
+> 9 Infused Lava Crystals storage block: id, recipe and properties.
+
 Nine **Infused Lava Crystals** in one block. The infused crystal is the one that goes into weapons and armour, so this is the storage step for progression material, not just decoration.
 
 | Fact | Value |
@@ -34,6 +43,13 @@ Nine **Infused Lava Crystals** in one block. The infused crystal is the one that
 
 > [!info] Sourced
 > Registration: `ModBlocks.java`. Properties: `APLavaBlock.java` (hardness 5, blast 1000, light 8, red map colour, correct tool required). Tier and self-drop: `ModBlockTagProvider.java`, `ModBlockLootTableProvider.java`. ArmorPlus branch `1.20.1`. **Game files (local 0.0.53.3 instance, checked 2026-12-23):** `mods/armorplus-1.20.1-20.2.3.jar` carries the same `block_infused_lava_crystal.json`, `infused_lava_crystal_to_item.json`, `compressed_infused_lava_crystal.json` and `smithing/infused_lava_crystal.json` recipes.
+
+## On this page
+
+- [[#How to make Infused Lava Crystal]]
+- [[#How to make the block]]
+- [[#What it is for]]
+- [[#Related]]
 
 ## How to make Infused Lava Crystal
 

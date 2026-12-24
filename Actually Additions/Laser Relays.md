@@ -1,6 +1,14 @@
 ---
 type: reference
 title: Laser Relays
+summary: "Energy, Fluid and Item Laser Relays: ranges, loss, modes, upgrades, Item Interfaces and the Laser Wrench."
+keywords:
+  - laser relay
+  - laser wrench
+  - item interface
+  - range modifier
+  - energy
+  - fluid
 mod: Actually Subtractions (Actually Additions backport)
 mod_version: 1.2.14.20+mc1.20.1
 mod_id: actuallyadditions
@@ -17,6 +25,9 @@ tags:
 
 # Laser Relays
 
+> [!abstract] In one line
+> Energy, Fluid and Item Laser Relays: ranges, loss, modes, upgrades, Item Interfaces and the Laser Wrench.
+
 Laser Relays wire **energy, items and fluids** through the air over short links. Three relay families share one connection mechanic: place relays, link them with the **Laser Wrench**, and every block touching a relay in the same network can exchange the relay's resource through it. Links are capped by range (15 blocks, or 35 with a Range Modifier) and the relays must form a network of the same type.
 
 | Relay | Block id | Resource | Buffer / throughput | Loss |
@@ -32,6 +43,16 @@ Laser Relays wire **energy, items and fluids** through the air over short links.
 
 > [!info] Sourced
 > [`TileEntityLaserRelayEnergy.java`](https://github.com/MelnCat/ActuallyAdditions/blob/da2c776ea3ce78f1e5c0156f09d9bec7676b2e13/src/main/java/de/ellpeck/actuallyadditions/mod/tile/TileEntityLaserRelayEnergy.java) (`CAP = 1000`, `getLossPercentage() = 5`, `highestLoss = Math.max(...)`, `lowestCap = Math.min(...)`, `calcDeduction` uses `Mth.ceil(received * loss / 100)` when `LASER_RELAY_LOSS` is true), [`TileEntityLaserRelayEnergyAdvanced.java`](https://github.com/MelnCat/ActuallyAdditions/blob/da2c776ea3ce78f1e5c0156f09d9bec7676b2e13/src/main/java/de/ellpeck/actuallyadditions/mod/tile/TileEntityLaserRelayEnergyAdvanced.java) (`CAP = 10000`, 8%), [`TileEntityLaserRelayEnergyExtreme.java`](https://github.com/MelnCat/ActuallyAdditions/blob/da2c776ea3ce78f1e5c0156f09d9bec7676b2e13/src/main/java/de/ellpeck/actuallyadditions/mod/tile/TileEntityLaserRelayEnergyExtreme.java) (`CAP = 100000`, 10%); pack `actuallyadditions-common.toml` `laserRelayLoss = true`.
+
+## On this page
+
+- [[#Connections, range and the wrench]]
+- [[#Energy Laser Relays]]
+- [[#Fluid Laser Relays]]
+- [[#Item Laser Relays and Item Interfaces]]
+- [[#Recipes]]
+- [[#Sources]]
+- [[#Related]]
 
 ## Connections, range and the wrench
 

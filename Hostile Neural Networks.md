@@ -1,6 +1,15 @@
 ---
 type: reference
 title: Hostile Neural Networks
+summary: "HNN kill simulator: Data Model, Simulation Chamber, Loot Fabricator, Predictions and 65 mob data models."
+keywords:
+  - hostile neural networks
+  - hnn
+  - data model
+  - prediction
+  - simulation chamber
+  - loot fabricator
+  - mob drops
 mod: Hostile Neural Networks
 mod_version: 5.3.3
 pack: Project Infinity 0.1
@@ -13,6 +22,9 @@ tags:
 ---
 
 # Hostile Neural Networks
+
+> [!abstract] In one line
+> HNN kill simulator: Data Model, Simulation Chamber, Loot Fabricator, Predictions and 65 mob data models.
 
 **Hostile Neural Networks** (HNN, `hostilenetworks`, version 5.3.3) is a kill simulator. A **Data Model** records data from kills and simulations; the **Simulation Chamber** turns data and a **Prediction Matrix** into **Predictions**; the **Loot Fabricator** turns a model-bound Prediction into the mob's drops without spawning anything. In Project Infinity 0.1 it is the upstream mod for [[Sanguine Neural Networks]], which turns a trained model into LP in a Blood Altar.
 
@@ -29,6 +41,17 @@ tags:
 
 > [!info] Sourced — counts and files
 > `HostileNeuralNetworks-1.20.1-5.3.3.jar` (mods.toml `version="5.3.3"`) holds 67 `data/hostilenetworks/data_models/*.json` files and five `model_tiers/*.json`. The 0.0.53.3 instance's `kubejs/data/hostilenetworks/data_models/` holds 40 more files: 29 share a path with a jar file (override it) and 11 are new. Union by path = **78**; after evaluating each file's `conditions`, **65** should load — and the running game confirms the count: `logs/latest.log`, 23 Dec 2026 12:55:04, a client synced from the server, logs `[hostilenetworks/]: Registered 65 data_models.` and `Registered 5 model_tiers.` The 0.0.53.3 `mods/` folder has no `artifacts`, `reliquary` or `ars_nouveau` jar (`modlist.html` and the `logs/latest.log` mod list agree), which is why the 13 files below do not load. The jar's data models are under [`src/main/resources/data/hostilenetworks/data_models`](https://github.com/Shadows-of-Fire/Hostile-Neural-Networks/tree/1.20/src/main/resources/data/hostilenetworks/data_models) and its tier files under [`src/main/resources/data/hostilenetworks/model_tiers`](https://github.com/Shadows-of-Fire/Hostile-Neural-Networks/tree/1.20/src/main/resources/data/hostilenetworks/model_tiers) on the mod's `1.20` branch.
+
+## On this page
+
+- [[#How a model works]]
+- [[#Simulation Chamber]]
+- [[#Loot Fabricator]]
+- [[#Prediction items]]
+- [[#Data models]]
+- [[#Pack configuration]]
+- [[#Sources]]
+- [[#Related]]
 
 ## How a model works
 

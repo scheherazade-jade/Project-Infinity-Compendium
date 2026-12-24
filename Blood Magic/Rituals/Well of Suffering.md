@@ -1,6 +1,14 @@
 ---
 type: guide
 title: Well of Suffering
+summary: "Well of Suffering ritual: 36 painted stones around a Master Ritual Stone, the damage zone and LP into a nearby Blood Altar."
+keywords:
+  - well of suffering
+  - ritual
+  - blood altar
+  - mobs
+  - lp
+  - build
 mod: Blood Magic
 mod_version: 3.3.8-50
 ritual: well_of_suffering
@@ -15,6 +23,9 @@ tags:
 
 # Well of Suffering
 
+> [!abstract] In one line
+> Well of Suffering ritual: 36 painted stones around a Master Ritual Stone, the damage zone and LP into a nearby Blood Altar.
+
 **There is no altar shape for the Well of Suffering.** It is a **ritual**, not an altar: a **Master Ritual Stone** surrounded by **36 painted Ritual Stones**. The **Blood Altar is a separate block** placed nearby; the ritual damages mobs and puts the LP into that altar.
 
 Two structures are involved, and only one of them is the Well:
@@ -23,6 +34,15 @@ Two structures are involved, and only one of them is the Well:
 |---|---|---|
 | **Blood Altar** | The normal altar multiblock, Tier III or better | **Receives** the LP; the ritual only finds it |
 | **Well ritual** | Master Ritual Stone + 36 Ritual Stones | Damages mobs and calls the altar's sacrifice |
+
+## On this page
+
+- [[#What you need]]
+- [[#The rune pattern]]
+- [[#Building it]]
+- [[#Running it]]
+- [[#If it does not work]]
+- [[#Related]]
 
 ## What you need
 

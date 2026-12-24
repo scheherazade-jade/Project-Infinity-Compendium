@@ -1,6 +1,16 @@
 ---
 type: reference
 title: Crops and Food
+summary: "Canola, Flax, Rice and Coffee crops, coffee effects, Solidified Experience and the mod's loot drops."
+keywords:
+  - canola
+  - flax
+  - rice
+  - coffee
+  - solidified experience
+  - crops
+  - food
+  - loot
 mod: Actually Subtractions (Actually Additions backport)
 mod_version: 1.2.14.20+mc1.20.1
 mod_id: actuallyadditions
@@ -16,10 +26,22 @@ tags:
 
 # Crops and Food
 
+> [!abstract] In one line
+> Canola, Flax, Rice and Coffee crops, coffee effects, Solidified Experience and the mod's loot drops.
+
 Actually Additions adds four crops — **Canola**, **Flax**, **Rice** and **Coffee** — plus the Coffee Maker and Cup with Coffee, Solidified Experience, and the mob/chest loot injected by its loot modifiers. Most of the mod's old 1.12 food list (cheese, jams, pizzas, etc.) is not present in this 1.20.1 port; only the items listed here exist.
 
 > [!info] Sourced
 > Block/item registrations in `ActuallyBlocks.java` / `ActuallyItems.java` and the jar's `assets/actuallyadditions/lang/en_us.json` block list show only `canola`, `flax`, `rice`, `coffee` crop blocks; the old `TheFoods`/`TheJams` enums are marked `@Deprecated` and their items are not registered. Everything below comes from the jar and the `MelnCat/ActuallyAdditions` `port/1.20.1` source at `da2c776`.
+
+## On this page
+
+- [[#The four crops]]
+- [[#Coffee]]
+- [[#Solidified Experience]]
+- [[#Bat wings and dungeon chest loot]]
+- [[#Sources]]
+- [[#Related]]
 
 ## The four crops
 

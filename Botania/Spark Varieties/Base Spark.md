@@ -1,6 +1,13 @@
 ---
 type: reference
 title: Base Spark
+summary: "Base Spark: 1,000 mana/tick, first of seven tiers, converts from Botania's Spark."
+keywords:
+  - base spark
+  - spark
+  - tier 1
+  - botanical extra machinery
+  - mana
 mod: Botanical Extra Machinery Reforged
 mod_version: 1.3.0.7
 item_id: botanicalextramachinery:base_spark
@@ -15,7 +22,20 @@ tags:
 
 # Base Spark
 
+> [!abstract] In one line
+> Base Spark: 1,000 mana/tick, first of seven tiers, converts from Botania's Spark.
+
 The **Base Spark** (`botanicalextramachinery:base_spark`) is the first rung of Botanical Extra Machinery Reforged's seven-spark ladder and the only one that matches Botania's own Spark transfer rate: **1,000 mana/tick**. The mod's Lexica calls it *"a basic sparks, which is analogous to a regular spark."* It is still a separate item and entity from `botania:spark`, so it converts one-for-one but is placed from its own item.
+
+## On this page
+
+- [[#At a glance]]
+- [[#What it does]]
+- [[#Recipe]]
+- [[#Using it]]
+- [[#Project Infinity notes]]
+- [[#Sources]]
+- [[#Related]]
 
 ## At a glance
 

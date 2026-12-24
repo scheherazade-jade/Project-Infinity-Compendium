@@ -1,6 +1,13 @@
 ---
 type: index
 title: Rituals
+summary: "All 32 Blood Magic rituals: names, functions and the Will aspect each mainly uses."
+keywords:
+  - rituals
+  - blood magic
+  - list
+  - well of suffering
+  - feathered knife
 mod: Blood Magic
 mod_version: 3.3.8-50
 pack: Project Infinity 0.1
@@ -12,10 +19,27 @@ tags:
   - rituals
 ---
 
+# Rituals
+
+> [!abstract] In one line
+> All 32 Blood Magic rituals: names, functions and the Will aspect each mainly uses.
+
 Blood Magic's 32 rituals and what each one does in Project Infinity 0.1. Names are the ones printed in the mod's guide; functions are the mod's own descriptions.
 
 > [!info] Sourced
 > The count is exact: the 1.20.1 branch of Blood Magic has **32** ritual classes ([`ritual/types`](https://github.com/WayofTime/BloodMagic/tree/1.20.1/src/main/java/wayoftime/bloodmagic/ritual/types)) and the guide's ritual list has the same **32** entries ([book entries](https://github.com/WayofTime/BloodMagic/tree/1.20.1/src/main/resources/assets/bloodmagic/patchouli_books/guide/en_us/entries/rituals/ritual_list)). Names and one-line functions come from the mod's English lang file (`ritual.bloodmagic.*`), i.e. the text the game itself shows. The pack does not disable any of them.
+
+## On this page
+
+- [[#How to use the list]]
+- [[#Blood, health and Living Armour]]
+- [[#Farming, blocks and resources]]
+- [[#Crafting and automation]]
+- [[#Movement and control]]
+- [[#World, dungeons and meteors]]
+- [[#Numbers we know]]
+- [[#Rituals that are not in this version]]
+- [[#Related]]
 
 ## How to use the list
 

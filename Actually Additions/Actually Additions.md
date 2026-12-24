@@ -1,6 +1,16 @@
 ---
 type: mod
 title: Actually Additions
+summary: "Mod overview: Actually Subtractions (Actually Additions backport), its crystals, Empowerer, CF machines and what is actually obtainable."
+keywords:
+  - actually additions
+  - actually subtractions
+  - crystals
+  - empowerer
+  - atomic reconstructor
+  - cf
+  - fe
+  - mod
 mod: Actually Subtractions (Actually Additions backport)
 mod_version: 1.2.14.20+mc1.20.1
 mod_id: actuallyadditions
@@ -16,12 +26,25 @@ tags:
 
 # Actually Additions
 
+> [!abstract] In one line
+> Mod overview: Actually Subtractions (Actually Additions backport), its crystals, Empowerer, CF machines and what is actually obtainable.
+
 Project Infinity 0.1 ships **Actually Subtractions 1.2.14.20+mc1.20.1**, an unofficial 1.20.1 backport of Ellpeck's **Actually Additions** (mod id `actuallyadditions`, MIT). The pack's configs, recipes and item ids all use the `actuallyadditions` namespace, and the in-game manual still calls itself the Actually Additions Manual. Everything in this section is about that jar.
 
 The mod is a mid-game tech mod built around **six crystal colours**, the **Atomic Reconstructor** and **Empowerer**, **CF** (the mod's name for FE) machines, **Laser Relays**, **canola oil**, and handheld tools. Its in-game guide is a six-entry stub — see [[In-game Manual]] — so this section is the working reference for the mod in this pack.
 
 > [!info] Sourced — identity and version
 > **Actually Subtractions 1.2.14.20+mc1.20.1**, Modrinth project `p0GIFyBv`, file `ActuallySubtractions-1.20.1-1.2.14.20+mc1.20.1.jar`. Mod id `actuallyadditions`, MIT, by MelnCat (the port's repository is `MelnCat/ActuallyAdditions`, branch `port/1.20.1`, commit `da2c776ea3ce78f1e5c0156f09d9bec7676b2e13`, whose `gradle.properties` says `mod_version=1.2.14.20`). [ForgeBase — Actually Subtractions](https://forgebase.johnhalls.com/projectinfinity/mods/actually-subtractions) confirms 0.0.53.3 ships this version; [Modrinth version page](https://modrinth.com/project/p0GIFyBv/version/W4qz3vMV). Source jar and pack read 21 Dec 2026.
+
+## On this page
+
+- [[#At a glance]]
+- [[#The systems]]
+- [[#Progression at a glance]]
+- [[#What is actually obtainable]]
+- [[#Nothing here was measured in a running world]]
+- [[#Sources]]
+- [[#Related]]
 
 ## At a glance
 

@@ -1,6 +1,14 @@
 ---
 type: mod
 title: Apotheosis
+summary: "Apotheosis 1.20.1-7.4.8 overview: the enchanting overhaul, level 100 table, Infusion Enchanting, Library and modules kept on."
+keywords:
+  - apotheosis
+  - enchanting
+  - infusion
+  - spawner
+  - library
+  - charms
 mod: Apotheosis
 mod_version: 1.20.1-7.4.8
 mod_id: apotheosis
@@ -13,6 +21,9 @@ tags:
 ---
 
 # Apotheosis
+
+> [!abstract] In one line
+> Apotheosis 1.20.1-7.4.8 overview: the enchanting overhaul, level 100 table, Infusion Enchanting, Library and modules kept on.
 
 **Apotheosis** (`apotheosis`, **1.20.1-7.4.8** in Project Infinity 0.1, by Shadows_of_Fire) is the pack's enchanting overhaul. It replaces the vanilla Enchanting Table's bookshelf-count model with five block-provided stats, raises the table's ceiling from level 30 to **level 100**, and adds **Infusion Enchanting**, the **Enchantment Library** and — in the modules this pack keeps on — editable spawners and potion charms.
 

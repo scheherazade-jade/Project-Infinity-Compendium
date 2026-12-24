@@ -1,6 +1,16 @@
 ---
 type: reference
 title: Tools and Gear
+summary: "Drills and augments, AIOTs, batteries, rings, Teleport Staff, Leaf Blowers, sacks, goggles and the Water Bowl."
+keywords:
+  - drill
+  - aiot
+  - battery
+  - ring
+  - teleport staff
+  - leaf blower
+  - sack
+  - goggles
 mod: Actually Subtractions (Actually Additions backport)
 mod_version: 1.2.14.20+mc1.20.1
 mod_id: actuallyadditions
@@ -15,7 +25,24 @@ tags:
 
 # Tools and Gear
 
+> [!abstract] In one line
+> Drills and augments, AIOTs, batteries, rings, Teleport Staff, Leaf Blowers, sacks, goggles and the Water Bowl.
+
 Handheld items, armour-adjacent gadgets, rings, sacks and utility items from Actually Additions. Battery capacities live on [[Power Generation and Oil]] because they are part of the energy system; the Atomic Reconstructor's lenses are on [[Crystals and Lenses]].
+
+## On this page
+
+- [[#Drills]]
+- [[#AIOTs (All-In-One Tools)]]
+- [[#Batteries (item summary)]]
+- [[#Rings]]
+- [[#Teleport Staff]]
+- [[#Leaf Blowers]]
+- [[#Sacks]]
+- [[#Goggles, Water Bowl and Worms]]
+- [[#Other handheld items]]
+- [[#Sources]]
+- [[#Related]]
 
 ## Drills
 

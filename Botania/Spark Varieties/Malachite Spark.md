@@ -1,6 +1,13 @@
 ---
 type: reference
 title: Malachite Spark
+summary: "Malachite Spark: 25,000 mana/tick, first upgrade tier, Runic Altar recipe."
+keywords:
+  - malachite spark
+  - spark
+  - tier 2
+  - botanical extra machinery
+  - mana
 mod: Botanical Extra Machinery Reforged
 mod_version: 1.3.0.7
 item_id: botanicalextramachinery:malachite_spark
@@ -15,7 +22,20 @@ tags:
 
 # Malachite Spark
 
+> [!abstract] In one line
+> Malachite Spark: 25,000 mana/tick, first upgrade tier, Runic Altar recipe.
+
 The **Malachite Spark** (`botanicalextramachinery:malachite_spark`) is the first upgrade over the Base Spark: **25,000 mana/tick** — 25× a Botania Spark — and the entry point to the mod's Malachite tier. It is crafted on the **Runic Altar** from a Base Spark, the four elemental runes, Rune of Mana, and the Malachite tier materials.
+
+## On this page
+
+- [[#At a glance]]
+- [[#Recipe]]
+- [[#What it does]]
+- [[#Using it]]
+- [[#Project Infinity notes]]
+- [[#Sources]]
+- [[#Related]]
 
 ## At a glance
 

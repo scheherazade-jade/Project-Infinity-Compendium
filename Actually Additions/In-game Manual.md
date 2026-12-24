@@ -1,6 +1,12 @@
 ---
 type: reference
 title: In-game Manual
+summary: "The six-entry Actually Additions Manual (WIP): what it covers, why nothing unlocks and how to get it."
+keywords:
+  - manual
+  - booklet
+  - patchouli
+  - guidebook
 mod: Actually Subtractions (Actually Additions backport)
 mod_version: 1.2.14.20+mc1.20.1
 mod_id: actuallyadditions
@@ -15,12 +21,25 @@ tags:
 
 # In-game Manual
 
+> [!abstract] In one line
+> The six-entry Actually Additions Manual (WIP): what it covers, why nothing unlocks and how to get it.
+
 The **Actually Additions Manual (WIP)** (`actuallyadditions:booklet`) is a Patchouli book with **one category and six entries**. There is no unlock progression in it: what you see on first open is the entire book.
 
 Project Infinity sets `other.giveBookletOnFirstCraft = true`, so the manual is handed to you the first time you craft anything from the mod. You can also craft it directly: shapeless **1 Canola Seeds + 1 Paper → 1 Manual**.
 
 > [!info] Sourced — book definition and pack override
 > Jar `ActuallySubtractions-1.20.1-1.2.14.20+mc1.20.1`: `data/actuallyadditions/patchouli_books/booklet/book.json` (`custom_book_item: actuallyadditions:booklet`, `show_progress: false`, `i18n: true`, `version: 153`), `assets/actuallyadditions/patchouli_books/booklet/en_us/categories/getting_started.json`, and the six files in `.../entries/`. Recipe: `data/actuallyadditions/recipes/booklet.json` (canola_seeds + paper). Pack config: `overrides/config/actuallyadditions-common.toml` `[other] giveBookletOnFirstCraft = true`. The pack does not override any booklet page — the only override file mentioning the booklet is that config.
+
+## On this page
+
+- [[#Why "Getting Started" and "Entry Index" show the same list]]
+- [[#Why nothing unlocks later]]
+- [[#The six entries]]
+- [[#The 99 leftover chapter names]]
+- [[#Where to read instead]]
+- [[#Sources]]
+- [[#Related]]
 
 ## Why "Getting Started" and "Entry Index" show the same list
 

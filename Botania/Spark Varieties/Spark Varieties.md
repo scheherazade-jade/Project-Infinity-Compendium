@@ -1,6 +1,17 @@
 ---
 type: index
 title: Spark Varieties
+summary: "Botanical Extra Machinery Reforged's seven tiered sparks: rates, recipes and pack notes."
+keywords:
+  - spark varieties
+  - base spark
+  - malachite
+  - saffron
+  - shadow
+  - crimson
+  - aureate
+  - mazarine
+  - botanical extra machinery
 mod: Botanical Extra Machinery Reforged
 mod_version: 1.3.0.7
 pack: Project Infinity 0.1
@@ -14,7 +25,20 @@ tags:
 
 # Spark Varieties
 
+> [!abstract] In one line
+> Botanical Extra Machinery Reforged's seven tiered sparks: rates, recipes and pack notes.
+
 **Botanical Extra Machinery Reforged** (`botanicalextramachinery`, **1.3.0.7** in this pack) adds **seven tiered Sparks** — Base, Malachite, Saffron, Shadow, Crimson, Aureate and Mazarine. They are drop-in, higher-bandwidth versions of Botania's Spark: each is a separate item and entity, placed on top of a `SparkAttachable` block, joins the same Botania spark networks and accepts Botania's [[Spark Augments]]. The Lexica entry *Sparks* says: *"With each new tier, the spark transfers more mana than the previous tier. There is also a basic sparks, which is analogous to a regular spark."*
+
+## On this page
+
+- [[#The seven]]
+- [[#Shared mechanics]]
+- [[#Augments on these sparks]]
+- [[#The recipe chain]]
+- [[#Project Infinity notes]]
+- [[#Sources]]
+- [[#Related]]
 
 ## The seven
 

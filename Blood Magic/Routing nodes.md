@@ -1,6 +1,15 @@
 ---
 type: reference
 title: Routing nodes
+summary: "Blood Magic item network: Input, Output and Master nodes, Node Router links, filters and the 16-block limit."
+keywords:
+  - routing node
+  - node router
+  - item transport
+  - filter
+  - input
+  - output
+  - master
 mod: Blood Magic
 mod_version: 3.3.8-50
 pack: Project Infinity 0.1
@@ -14,7 +23,20 @@ tags:
 
 # Routing nodes
 
+> [!abstract] In one line
+> Blood Magic item network: Input, Output and Master nodes, Node Router links, filters and the 16-block limit.
+
 Blood Magic's **Routing Nodes** are its item-transport network — the mod's answer to pipes. They move **items**, not LP or Life Essence. They are also **not attached to an inventory with the Node Router**: a node is a **block placed next to** the inventory, and the Node Router only links **node to node**.
+
+## On this page
+
+- [[#The pieces]]
+- [[#The rules]]
+- [[#Attaching one to a Blood Altar]]
+- [[#It does not move blood]]
+- [[#Pitfalls]]
+- [[#Sources]]
+- [[#Related]]
 
 ## The pieces
 

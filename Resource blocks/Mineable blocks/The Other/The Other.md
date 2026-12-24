@@ -1,6 +1,12 @@
 ---
 type: world
 title: The Other
+summary: "Allthemodium's The Other dimension world page."
+keywords:
+  - the other
+  - allthemodium
+  - world
+  - mineable
 mod: Allthemodium
 dimension: allthemodium:the_other
 pack: Project Infinity 0.1
@@ -11,6 +17,9 @@ tags:
 ---
 
 # The Other
+
+> [!abstract] In one line
+> Allthemodium's The Other dimension world page.
 
 Allthemodium's hostile dimension, `allthemodium:the_other` — the destination of a Teleport Pad placed in the Nether. Blocks that only generate here go in this folder.
 

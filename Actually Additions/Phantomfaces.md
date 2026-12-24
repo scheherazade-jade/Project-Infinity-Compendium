@@ -1,6 +1,12 @@
 ---
 type: reference
 title: Phantomfaces
+summary: "Phantom Itemface, Liquiface, Energyface, Redstoneface, Placer and Breaker, binding and Range Boosters."
+keywords:
+  - phantomface
+  - phantom connector
+  - remote access
+  - range booster
 mod: Actually Subtractions (Actually Additions backport)
 mod_version: 1.2.14.20+mc1.20.1
 mod_id: actuallyadditions
@@ -14,6 +20,9 @@ tags:
 ---
 
 # Phantomfaces
+
+> [!abstract] In one line
+> Phantom Itemface, Liquiface, Energyface, Redstoneface, Placer and Breaker, binding and Range Boosters.
 
 A **Phantomface** is a remote-access block. You bind it to another block with a **Phantom Connector**, and from then on it acts as a remote copy of that block's inventory, fluid handler, energy capability or redstone signal — or, for the Placer and Breaker, operates on the bound block directly. It is how this mod reaches chests, tanks, cables and machines that are not adjacent to a pipe.
 
@@ -31,6 +40,16 @@ Range is checked as **distance² ≤ range²**, so a Phantomface at exactly 16 b
 
 > [!info] Sourced
 > [`TileEntityPhantomface.java`](https://github.com/MelnCat/ActuallyAdditions/blob/da2c776ea3ce78f1e5c0156f09d9bec7676b2e13/src/main/java/de/ellpeck/actuallyadditions/mod/tile/TileEntityPhantomface.java) (`RANGE = 16`, `upgradeRange` loops i = 0..2 over blocks at `pos.above(1 + i)` and doubles while they are `PHANTOM_BOOSTER`, `isBoundThingInRange` uses `distSqr <= range * range`), [`TileEntityPhantomPlacer.java`](https://github.com/MelnCat/ActuallyAdditions/blob/da2c776ea3ce78f1e5c0156f09d9bec7676b2e13/src/main/java/de/ellpeck/actuallyadditions/mod/tile/TileEntityPhantomPlacer.java) (`RANGE = 3`); `ActuallyBlocks.java` registrations.
+
+## On this page
+
+- [[#Binding with the Phantom Connector]]
+- [[#The four faces]]
+- [[#Phantom Breaker and Phantom Placer]]
+- [[#Range Booster]]
+- [[#Recipes quick reference]]
+- [[#Sources]]
+- [[#Related]]
 
 ## Binding with the Phantom Connector
 

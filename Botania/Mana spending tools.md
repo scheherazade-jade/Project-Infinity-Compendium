@@ -1,6 +1,16 @@
 ---
 type: reference
 title: Mana spending tools
+summary: "Botania mana carriers and the tools, weapons, baubles and relics that spend mana: costs, discounts and pack notes."
+keywords:
+  - mana spending
+  - mana tablet
+  - ring
+  - staff
+  - terra blade
+  - bauble
+  - relic
+  - botania
 mod: Botania
 mod_version: 1.20.1-456-FORGE
 pack: Project Infinity 0.1
@@ -14,9 +24,26 @@ tags:
 
 # Mana spending tools
 
+> [!abstract] In one line
+> Botania mana carriers and the tools, weapons, baubles and relics that spend mana: costs, discounts and pack notes.
+
 Botania's mana-using items come in two halves: the **carriers** that hold mana for you, and the **tools, weapons, baubles and relics** that spend it. This page covers both: where each item draws its mana from, what it charges per use, which discounts apply, and what Project Infinity changes.
 
 Blocks and flowers that consume mana are elsewhere: [[Mana generation]] covers pools, spreaders, spark transport and the machinery storage route, and [[Producing Flowers]] covers the functional flowers. This page is a code-and-pack reading, not a set of in-game measurements; arithmetic on the constants is labelled **My inference**.
+
+## On this page
+
+- [[#How a mana cost is paid]]
+- [[#Mana carriers]]
+- [[#Mana Blaster]]
+- [[#Rods]]
+- [[#Terra tools and durability-priced gear]]
+- [[#Building and utility items]]
+- [[#Baubles and relics]]
+- [[#MythicBotany's mana tools in this pack]]
+- [[#Project Infinity notes]]
+- [[#Sources]]
+- [[#Related]]
 
 ## How a mana cost is paid
 

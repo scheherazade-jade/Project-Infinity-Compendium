@@ -2,6 +2,12 @@
 type: block
 subtype: storage
 title: Compressed Infused Lava Crystal Block
+summary: "81 Infused Lava Crystals block: late-game ingredient, id and recipes."
+keywords:
+  - compressed infused lava crystal
+  - block
+  - armorplus
+  - ingredient
 mod: ArmorPlus
 mod_version: 1.20.1-20.2.3
 block_id: armorplus:compressed_infused_lava_crystal
@@ -18,6 +24,9 @@ tags:
 ---
 
 # Compressed Infused Lava Crystal Block
+
+> [!abstract] In one line
+> 81 Infused Lava Crystals block: late-game ingredient, id and recipes.
 
 81 Infused Lava Crystals in one block — and, unlike the plain compressed block, an actual late-game ingredient.
 

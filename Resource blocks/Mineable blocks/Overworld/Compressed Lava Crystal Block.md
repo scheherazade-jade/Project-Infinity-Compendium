@@ -2,6 +2,12 @@
 type: block
 subtype: storage
 title: Compressed Lava Crystal Block
+summary: "81 Lava Crystals block, storage only, with properties."
+keywords:
+  - compressed lava crystal
+  - block
+  - armorplus
+  - storage
 mod: ArmorPlus
 mod_version: 1.20.1-20.2.3
 block_id: armorplus:compressed_lava_crystal
@@ -18,6 +24,9 @@ tags:
 ---
 
 # Compressed Lava Crystal Block
+
+> [!abstract] In one line
+> 81 Lava Crystals block, storage only, with properties.
 
 81 crystals in one block. In Project Infinity 0.1 it is storage and nothing else.
 

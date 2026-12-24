@@ -2,6 +2,14 @@
 type: block
 subtype: generating-flower
 title: Spectrolus
+summary: "Spectrolus: wool-eating mana flower, 16-colour cycle, 1,200 per wool, 5,000 per sheep."
+keywords:
+  - spectrolus
+  - wool
+  - sheep
+  - colour cycle
+  - mana
+  - botania
 mod: Botania
 mod_version: 1.20.1-456-FORGE
 block_id: botania:spectrolus
@@ -20,9 +28,25 @@ tags:
 
 # Spectrolus
 
+> [!abstract] In one line
+> Spectrolus: wool-eating mana flower, 16-colour cycle, 1,200 per wool, 5,000 per sheep.
+
 The **Spectrolus** is Botania's wool-eating mana flower, and it takes payment before it checks whether it wants it: **every wool block item dropped near it is consumed**, but only the **one colour it currently wants** pays — and that colour moves one step along the spectrum with every correct feed. Start it wrong and it eats your wool for nothing.
 
 Feeding it a **sheep** instead is worth a little over four times as much, but the flower kills the sheep to get it — any sheep in its block, not just the right one.
+
+## On this page
+
+- [[#At a glance]]
+- [[#The colour cycle]]
+- [[#Feeding it wool]]
+- [[#Feeding it sheep]]
+- [[#Making one]]
+- [[#Running one]]
+- [[#In this pack]]
+- [[#Pitfalls]]
+- [[#Sources]]
+- [[#Related]]
 
 ## At a glance
 

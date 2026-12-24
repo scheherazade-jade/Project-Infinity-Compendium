@@ -2,6 +2,13 @@
 type: block
 subtype: generating-flower
 title: Kekimurus
+summary: "Kekimurus: placed cake, 1,800 mana per slice, 4 s per slice, 11x11x11 range."
+keywords:
+  - kekimurus
+  - cake
+  - mana
+  - botania
+  - slice
 mod: Botania
 mod_version: 1.20.1-456-FORGE
 block_id: botania:kekimurus
@@ -20,7 +27,20 @@ tags:
 
 # Kekimurus
 
+> [!abstract] In one line
+> Kekimurus: placed cake, 1,800 mana per slice, 4 s per slice, 11x11x11 range.
+
 The **Kekimurus** eats **placed cake**, one slice at a time, and is the steadiest of the simple mana generators: **1,800 mana per slice**, one slice every four seconds, seven slices to a cake. It is also the least fussy about *where* the cake is — any cake in an 11×11×11 box is food, including the one on your table.
+
+## On this page
+
+- [[#At a glance]]
+- [[#How it eats]]
+- [[#Cake economics]]
+- [[#Making one]]
+- [[#Pitfalls]]
+- [[#Sources]]
+- [[#Related]]
 
 ## At a glance
 

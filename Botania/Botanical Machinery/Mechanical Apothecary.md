@@ -2,6 +2,15 @@
 type: block
 subtype: machine
 title: Mechanical Apothecary
+summary: "Automated Petal Apothecary: seed, 16 ingredients, water, no mana; how to use it and its breaking pitfall."
+keywords:
+  - mechanical apothecary
+  - apothecary
+  - seed
+  - water
+  - flowers
+  - automation
+  - voids inventory
 mod: Botanical Machinery
 mod_version: 1.20.1-3.0.10
 block_id: botanicalmachinery:mechanical_apothecary
@@ -16,9 +25,24 @@ tags:
 
 # Mechanical Apothecary
 
+> [!abstract] In one line
+> Automated Petal Apothecary: seed, 16 ingredients, water, no mana; how to use it and its breaking pitfall.
+
 The **Mechanical Apothecary** is Botanical Machinery's automated Petal Apothecary: a GUI machine that takes a **seed**, up to **16 ingredients** and **water**, and turns them into flowers one at a time. The pack uses it as the icon of its Botanical Machinery chapter, and it is the block the Base Apothecary is built from.
 
 Two things surprise people. It uses **no mana at all** — the water tank is the fuel — and it **voids its contents when broken**.
+
+## On this page
+
+- [[#At a glance]]
+- [[#Crafting it]]
+- [[#Working it]]
+- [[#What it can make]]
+- [[#Compared with the Petal Apothecary]]
+- [[#In this pack]]
+- [[#Pitfalls]]
+- [[#Sources]]
+- [[#Related]]
 
 ## At a glance
 

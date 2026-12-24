@@ -2,6 +2,16 @@
 type: block
 subtype: multiblock
 title: Pressure Chamber
+summary: "PneumaticCraft: Repressurized Pressure Chamber: 3 to 5 cube multiblock, pressure, volume, interfaces, safety and recipes."
+keywords:
+  - pressure chamber
+  - pneumaticcraft
+  - multiblock
+  - pressure
+  - volume
+  - interface
+  - air
+  - threat
 mod: PneumaticCraft: Repressurized
 mod_version: 6.0.23+mc1.20.1
 block_id: pneumaticcraft:pressure_chamber_valve
@@ -16,9 +26,26 @@ tags:
 
 # Pressure Chamber
 
+> [!abstract] In one line
+> PneumaticCraft: Repressurized Pressure Chamber: 3 to 5 cube multiblock, pressure, volume, interfaces, safety and recipes.
+
 The **Pressure Chamber** is PneumaticCraft: Repressurized's hollow-cube multiblock, built in **3×3×3**, **4×4×4** or **5×5×5** sizes from **Pressure Chamber Wall**, **Pressure Chamber Glass**, **Pressure Chamber Valve** and **Pressure Chamber Interface** blocks. It does two jobs: it runs Pressure Chamber recipes once the stored air has reached the recipe's required pressure, and it stores compressed air like a battery.
 
 In Project Infinity it is the lossless way to make **Compressed Iron** — the alternative is explosion crafting, which costs about 20% of the ingots — and it is the machine behind Empty PCB, Etching Acid, the ice chain and the pack's Infinity 5 and Advanced Crafting Table recipes.
+
+## On this page
+
+- [[#At a glance]]
+- [[#The four blocks]]
+- [[#How to build it]]
+- [[#Getting items in and out]]
+- [[#Pressure, volume and safety]]
+- [[#Running a recipe]]
+- [[#Recipes in this pack]]
+- [[#Making the chamber blocks]]
+- [[#Tips and pitfalls]]
+- [[#Sources]]
+- [[#Related]]
 
 ## At a glance
 

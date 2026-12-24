@@ -2,6 +2,12 @@
 type: block
 subtype: pipe
 title: Fluid Pipe
+summary: "Flowline fluid pipe: fluid filter rules and upgrades per side."
+keywords:
+  - flowline
+  - fluid pipe
+  - filter
+  - upgrades
 mod: Flowline
 mod_version: 0.3.38+1.20.1
 block_id: flowline:fluid_pipe
@@ -16,7 +22,17 @@ tags:
 
 # Fluid Pipe
 
+> [!abstract] In one line
+> Flowline fluid pipe: fluid filter rules and upgrades per side.
+
 **Fluid Pipe** (`flowline:fluid_pipe`) is Flowline's fluid-carrying pipe. It is a filter-capable pipe whose filter rules are fluid rules: on an **Extract** side it accepts **Speed, Stack, Filter and Knozy**, and on an **Insert** side it accepts **Filter only**.
+
+## On this page
+
+- [[#What upgrades it can take]]
+- [[#Effects on the Fluid Pipe]]
+- [[#Recipe]]
+- [[#Related]]
 
 ## What upgrades it can take
 

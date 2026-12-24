@@ -1,6 +1,14 @@
 ---
 type: reference
 title: Project Infinity Changes
+summary: "Every pack script, recipe change, quest requirement, config value and integration that touches Actually Additions."
+keywords:
+  - pack changes
+  - kubejs
+  - config
+  - recipes
+  - quests
+  - emc
 mod: Actually Subtractions (Actually Additions backport)
 mod_version: 1.2.14.20+mc1.20.1
 mod_id: actuallyadditions
@@ -16,9 +24,23 @@ tags:
 
 # Project Infinity Changes
 
+> [!abstract] In one line
+> Every pack script, recipe change, quest requirement, config value and integration that touches Actually Additions.
+
 Project Infinity 0.1 **0.0.53.3** ships `ActuallySubtractions-1.20.1-1.2.14.20+mc1.20.1.jar`. This page records every way the pack bends the mod — config values, changed/removed recipes, KubeJS additions, quest requirements, worldgen, EMC and cross-mod recipes — so you can tell a pack recipe from the mod's own default.
 
 Nothing here was measured in a running world; it is read from the 0.0.53.3 pack zip and the mod jar/source. For the mod itself see [[Actually Additions]].
+
+## On this page
+
+- [[#Config (overrides/config/actuallyadditions-common.toml)]]
+- [[#Changed and removed mod recipes]]
+- [[#KubeJS recipes Project Infinity adds]]
+- [[#Quests]]
+- [[#Worldgen, JEI and ProjectE]]
+- [[#Version history relevant to this pack]]
+- [[#Sources]]
+- [[#Related]]
 
 ## Config (`overrides/config/actuallyadditions-common.toml`)
 

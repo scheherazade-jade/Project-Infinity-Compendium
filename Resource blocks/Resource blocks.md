@@ -1,9 +1,17 @@
 ---
 type: index
 title: Resource blocks
+summary: "Top of the resource block tree: blocks you gather, process or store."
+keywords:
+  - resource blocks
+  - blocks
+  - index
 ---
 
 # Resource blocks
+
+> [!abstract] In one line
+> Top of the resource block tree: blocks you gather, process or store.
 
 Blocks you gather, process or store resources with. This is the top of the block tree; every block entry lives somewhere below it.
 

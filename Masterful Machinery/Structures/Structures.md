@@ -1,6 +1,11 @@
 ---
 type: index
 title: Structures
+summary: "Index of documented Masterful Machinery structures."
+keywords:
+  - structures
+  - masterful machinery
+  - index
 pack: Project Infinity 0.1
 pack_version: 0.0.53.2
 tags:
@@ -8,6 +13,9 @@ tags:
 ---
 
 # Structures
+
+> [!abstract] In one line
+> Index of documented Masterful Machinery structures.
 
 The Masterful Machinery multiblocks documented in this vault.
 

@@ -1,6 +1,14 @@
 ---
 type: reference
 title: Sanguine Neural Networks
+summary: "Virtual Sacrificer and Wrench: an HNN data model and FE in, LP into a linked Blood Altar out."
+keywords:
+  - sanguine neural networks
+  - virtual sacrificer
+  - wrench
+  - lp
+  - hnn
+  - blood altar
 mod: Sanguine Neural Networks
 mod_version: 2.0.1
 pack: Project Infinity 0.1
@@ -14,9 +22,24 @@ tags:
 
 # Sanguine Neural Networks
 
+> [!abstract] In one line
+> Virtual Sacrificer and Wrench: an HNN data model and FE in, LP into a linked Blood Altar out.
+
 The mod adds **one block** and **one item**: the **Virtual Sacrificer** and the **Wrench**. Everything else it adds is two recipe types and one tick loop. It is an addon for **Hostile Neural Networks** and **Blood Magic**: put an HNN data model in, feed it FE, and it fills a linked Blood Altar with LP — no mob, no player, no dagger.
 
 The whole value of the block is the model's tier: the same machine pays 10–300 LP per operation depending only on how much data the model holds.
+
+## On this page
+
+- [[#What the mod adds]]
+- [[#The cycle]]
+- [[#Slots and automation]]
+- [[#Numbers in this pack]]
+- [[#Catalysts]]
+- [[#Extra HNN combined models]]
+- [[#Traps]]
+- [[#Sources]]
+- [[#Related]]
 
 ## What the mod adds
 

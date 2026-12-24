@@ -1,6 +1,14 @@
 ---
 type: structure
 title: Ancient Factory
+summary: "L_Ender's Cataclysm's Ancient Factory dungeon: six room pieces, the bell/button/minecart puzzle and the hidden loot room."
+keywords:
+  - ancient factory
+  - cataclysm
+  - harbinger
+  - dungeon
+  - puzzle
+  - loot room
 mod: L_Ender's Cataclysm
 mod_version: "3.31"
 mod_id: cataclysm
@@ -17,7 +25,18 @@ tags:
 
 # Ancient Factory
 
+> [!abstract] In one line
+> L_Ender's Cataclysm's Ancient Factory dungeon: six room pieces, the bell/button/minecart puzzle and the hidden loot room.
+
 The **Ancient Factory** (`cataclysm:ancient_factory`) is L_Ender's Cataclysm's underground Overworld dungeon — the structure of the mod's third boss, **The Harbinger**. In Project Infinity 0.1 it ships with Cataclysm **3.31** (`L_Enders_Cataclysm-3.31.jar`). Besides the boss, the factory holds a sealed five-by-nine loot room in the boss-room piece, opened by a small **bell, button and minecart puzzle** built into the factory's rail lines.
+
+## On this page
+
+- [[#At a glance]]
+- [[#Layout]]
+- [[#The bell-and-minecart puzzle]]
+- [[#The hidden room and what it gives]]
+- [[#Related]]
 
 ## At a glance
 

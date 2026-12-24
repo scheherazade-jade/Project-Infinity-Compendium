@@ -1,6 +1,11 @@
 ---
 type: world
 title: Nether
+summary: "Nether-only blocks world page."
+keywords:
+  - nether
+  - world
+  - mineable
 dimension: minecraft:the_nether
 pack: Project Infinity 0.1
 pack_version: 0.0.53.2
@@ -9,6 +14,9 @@ tags:
 ---
 
 # Nether
+
+> [!abstract] In one line
+> Nether-only blocks world page.
 
 Nether-only blocks go here.
 

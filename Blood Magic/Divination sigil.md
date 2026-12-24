@@ -1,6 +1,14 @@
 ---
 type: reference
 title: Divination sigil
+summary: "Divination Sigil readout: costs no LP, no durability; what it prints aimed at air, a Blood Altar or Incense Altar."
+keywords:
+  - divination sigil
+  - readout
+  - seer's sigil
+  - soul network
+  - lp
+  - altar
 mod: Blood Magic
 mod_version: 3.3.8-50
 pack: Project Infinity 0.1
@@ -13,6 +21,9 @@ tags:
 
 # Divination sigil
 
+> [!abstract] In one line
+> Divination Sigil readout: costs no LP, no durability; what it prints aimed at air, a Blood Altar or Incense Altar.
+
 The **Divination Sigil** is Blood Magic's readout tool: point it at nothing and it tells you the LP in your **Soul Network**; point it at a **Blood Altar** or **Incense Altar** and it reads that block instead. It costs **no LP**, has **no durability**, and is never consumed by use.
 
 ```
@@ -22,6 +33,18 @@ right-click with it
         ├─ aiming at a Blood Altar ────────▶ tier + the ALTAR's LP + capacity
         └─ aiming at an Incense Altar ─────▶ tranquility + sacrifice bonus
 ```
+
+## On this page
+
+- [[#Making one]]
+- [[#What it reads]]
+- [[#If nothing appears]]
+- [[#The HUD panel]]
+- [[#The Seer's Sigil]]
+- [[#Other things it does]]
+- [[#Pitfalls]]
+- [[#Sources]]
+- [[#Related]]
 
 ## Making one
 

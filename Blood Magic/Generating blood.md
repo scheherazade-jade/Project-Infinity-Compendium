@@ -1,6 +1,15 @@
 ---
 type: reference
 title: Generating blood
+summary: "All LP sources: sacrificial knife self-damage, mob sacrifice values per entity, and the FE-to-blood machines."
+keywords:
+  - lp
+  - generating blood
+  - sacrificial knife
+  - dagger
+  - sacrifice
+  - mob values
+  - blood altar
 mod: Blood Magic
 mod_version: 3.3.8-50
 pack: Project Infinity 0.1
@@ -14,6 +23,9 @@ tags:
 
 # Generating blood
 
+> [!abstract] In one line
+> All LP sources: sacrificial knife self-damage, mob sacrifice values per entity, and the FE-to-blood machines.
+
 Blood Magic's LP comes from two kinds of health — yours and a mob's — plus, in this pack, two machines that turn FE into blood. Almost every method fills a **Blood Altar**; the altar then fills a **Blood Orb**, and the orb moves the LP into your **Soul Network**:
 
 ```
@@ -26,6 +38,19 @@ FE ──────────┘                                   │
 One exception: a **Blood Orb right-click** puts 200 LP straight into the network, with no altar involved.
 
 The practical limit is usually not the source but the last step. The altar fills an orb at **2–50 LP/tick** depending on the orb tier, so generating more LP than the orb can move just leaves the altar full. The numbers are on [[Soul network]]; the runes that speed it up are on [[Runes]].
+
+## On this page
+
+- [[#At a glance]]
+- [[#Self-sacrifice]]
+- [[#Mob sacrifice]]
+- [[#The pack's machines]]
+- [[#Multipliers]]
+- [[#The pipeline bottleneck]]
+- [[#Designs, by stage]]
+- [[#Pitfalls]]
+- [[#Sources]]
+- [[#Related]]
 
 ## At a glance
 

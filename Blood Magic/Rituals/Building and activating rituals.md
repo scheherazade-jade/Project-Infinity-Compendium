@@ -1,6 +1,13 @@
 ---
 type: guide
 title: Building and activating rituals
+summary: "How a ritual is built and switched on: Master Ritual Stone, painted stones, Ritual Diviner, Activation Crystal."
+keywords:
+  - ritual
+  - master ritual stone
+  - activation crystal
+  - ritual diviner
+  - building
 mod: Blood Magic
 mod_version: 3.3.8-50
 pack: Project Infinity 0.1
@@ -13,9 +20,22 @@ tags:
 
 # Building and activating rituals
 
+> [!abstract] In one line
+> How a ritual is built and switched on: Master Ritual Stone, painted stones, Ritual Diviner, Activation Crystal.
+
 A ritual is a **Master Ritual Stone** in the middle, surrounded by **Ritual Stones** painted with the right elements, switched on with an **Activation Crystal**. The **Ritual Diviner** builds the pattern for you and paints the stones; the tools that paint Ritual Stones by hand and go into the Diviner recipes are on [[Inscription tools]].
 
 The order is: **select** the ritual on the Diviner, **build** the pattern, **bind and use** the Activation Crystal. It then runs continuously in a loaded chunk until a redstone signal stops it. Those three stages are below.
+
+## On this page
+
+- [[#What you need]]
+- [[#Selecting the ritual]]
+- [[#Building it]]
+- [[#When it does not start]]
+- [[#Executing it]]
+- [[#Pack notes]]
+- [[#Related]]
 
 ## What you need
 

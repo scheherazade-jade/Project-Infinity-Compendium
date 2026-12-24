@@ -1,6 +1,15 @@
 ---
 type: reference
 title: Tau Fruit
+summary: "Tau Fruit dungeon crop: Simple Dungeon chest source, the farm, Saturated Tau and the Blood Altar Tier 4 gate."
+keywords:
+  - tau fruit
+  - saturated tau
+  - weak blood shard
+  - tier 4
+  - dungeon
+  - farm
+  - crop
 mod: Blood Magic
 mod_version: 3.3.8-50
 block_id: bloodmagic:weak_tau
@@ -20,6 +29,9 @@ tags:
 
 # Tau Fruit
 
+> [!abstract] In one line
+> Tau Fruit dungeon crop: Simple Dungeon chest source, the farm, Saturated Tau and the Blood Altar Tier 4 gate.
+
 **Tau Fruit** is Blood Magic's dungeon crop: one item and two blocks. **Nothing in this pack crafts it** — the first fruit comes out of a Simple Dungeon chest, and every fruit after that comes from a farm you plant yourself. It is also the gate on **Blood Altar Tier 4**: Saturated Tau is the only recipe route to Weak Blood Shards, and those shards are what the Tier-4 capstones and the Master Blood Orb need.
 
 | | Tau Fruit | Saturated Tau |
@@ -27,6 +39,16 @@ tags:
 | Block / item id | `bloodmagic:weak_tau` | `bloodmagic:strong_tau` |
 | How you get it | Dungeon chests, then a farm | A mob growing on a weak plant, or an ARC recipe |
 | What it is for | Tau Oil, lengthening catalysts, explosive cell | Weak Blood Shards |
+
+## On this page
+
+- [[#1. The first fruit: Simple Dungeons]]
+- [[#2. Farming it]]
+- [[#3. Saturated Tau]]
+- [[#4. What Tau Fruit is for]]
+- [[#5. Pitfalls]]
+- [[#Sources]]
+- [[#Related]]
 
 ## 1. The first fruit: Simple Dungeons
 

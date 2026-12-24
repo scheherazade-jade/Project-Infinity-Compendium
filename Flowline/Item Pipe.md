@@ -2,6 +2,12 @@
 type: block
 subtype: pipe
 title: Item Pipe
+summary: "Flowline item pipe: filter-capable; all working upgrades on Extract, Filter only on Insert."
+keywords:
+  - flowline
+  - item pipe
+  - filter
+  - upgrades
 mod: Flowline
 mod_version: 0.3.38+1.20.1
 block_id: flowline:item_pipe
@@ -16,7 +22,17 @@ tags:
 
 # Item Pipe
 
+> [!abstract] In one line
+> Flowline item pipe: filter-capable; all working upgrades on Extract, Filter only on Insert.
+
 **Item Pipe** (`flowline:item_pipe`) is Flowline's item-carrying pipe. It is a filter-capable pipe: it accepts all of the working upgrades on an **Extract** side and **Filter Upgrades only** on an **Insert** side.
+
+## On this page
+
+- [[#What upgrades it can take]]
+- [[#Effects on the Item Pipe]]
+- [[#Recipe]]
+- [[#Related]]
 
 ## What upgrades it can take
 

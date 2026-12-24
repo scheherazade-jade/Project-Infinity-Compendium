@@ -1,6 +1,17 @@
 ---
 type: reference
 title: Sentient tools
+summary: "Sentient Sword, Pickaxe, Axe, Shovel and Scythe: will levels 1 to 7, Hellfire Forge recipes and stats."
+keywords:
+  - sentient
+  - sword
+  - pickaxe
+  - axe
+  - shovel
+  - scythe
+  - will
+  - hellfire forge
+  - living armour
 mod: Blood Magic
 mod_version: 3.3.8-50
 pack: Project Infinity 0.1
@@ -13,11 +24,25 @@ tags:
 
 # Sentient tools
 
+> [!abstract] In one line
+> Sentient Sword, Pickaxe, Axe, Shovel and Scythe: will levels 1 to 7, Hellfire Forge recipes and stats.
+
 **Sentient tools** are Blood Magic's five will-powered upgrades of iron gear: the **Sentient Sword**, **Pickaxe**, **Axe**, **Shovel** and **Scythe**. Each is made in the **Hellfire Forge** (the Soul Forge) from a **Petty Tartaric Gem** and the matching **iron** tool.
 
 A Sentient tool holds no will of its own. Whenever it recalculates, it totals the Demon Will you carry across your inventories, picks one aspect, turns that aspect's total into a **level** from 1 to 7, and writes the resulting stats into its own NBT. The item's attributes, mining speed, will drain and soul drops all read those cached values until the next recalculation. Repair is in an anvil with **Demon Will crystals** (the guide's *Crystallized Will*) or **Imbued Slate**.
 
 Where the will comes from and how the gems store it is on [[Tartaric gems]]; how to make the crystals is on [[Demon Will crystals]].
+
+## On this page
+
+- [[#The five tools]]
+- [[#How a tool attunes to your will]]
+- [[#What the aspect and level change]]
+- [[#The tools one by one]]
+- [[#Maintaining a Sentient tool]]
+- [[#Pack notes (Project Infinity 0.1, 0.0.53.3)]]
+- [[#Sources]]
+- [[#Related]]
 
 ## The five tools
 

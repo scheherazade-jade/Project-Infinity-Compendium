@@ -1,6 +1,13 @@
 ---
 type: block
 title: Crafting Core
+summary: "Extended Crafting Combination Crafting: Core, pedestals in a 7x7 area, FE cost and the pack's uses."
+keywords:
+  - crafting core
+  - extended crafting
+  - combination crafting
+  - pedestal
+  - endgame
 mod: Extended Crafting
 mod_version: 1.20.1-6.2.0
 block_id: extendedcrafting:crafting_core
@@ -14,7 +21,22 @@ tags:
 
 # Crafting Core
 
+> [!abstract] In one line
+> Extended Crafting Combination Crafting: Core, pedestals in a 7x7 area, FE cost and the pack's uses.
+
 The **Crafting Core** (`extendedcrafting:crafting_core`) is the centre block of Extended Crafting's **Combination Crafting** system. There is no fixed multiblock: place a Crafting Core, put one item on it, put the remaining ingredients on **Pedestals** within a **7×7 area on the same Y level**, and feed the Core **FE**. It starts crafting by itself and replaces the centre item with the result.
+
+## On this page
+
+- [[#At a glance]]
+- [[#Crafting it]]
+- [[#Building the setup]]
+- [[#How a recipe matches]]
+- [[#Power, progress and completion]]
+- [[#Automation]]
+- [[#Project Infinity notes]]
+- [[#Sources]]
+- [[#Related]]
 
 ## At a glance
 

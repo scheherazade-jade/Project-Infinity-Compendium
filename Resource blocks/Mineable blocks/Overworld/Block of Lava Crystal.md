@@ -2,6 +2,12 @@
 type: block
 subtype: storage
 title: Block of Lava Crystal
+summary: "9 Lava Crystals storage block: id, recipe, hardness, light and pickaxe."
+keywords:
+  - lava crystal
+  - block
+  - armorplus
+  - storage
 mod: ArmorPlus
 mod_version: 1.20.1-20.2.3
 block_id: armorplus:block_lava_crystal
@@ -18,6 +24,9 @@ tags:
 ---
 
 # Block of Lava Crystal
+
+> [!abstract] In one line
+> 9 Lava Crystals storage block: id, recipe, hardness, light and pickaxe.
 
 The 9-crystal storage block of [[Lava Crystal Ore|Lava Crystal]], and the first step towards the compressed form.
 

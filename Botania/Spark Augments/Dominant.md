@@ -1,6 +1,13 @@
 ---
 type: reference
 title: Spark Augment: Dominant
+summary: "Spark Augment Dominant: pulls mana from nearby un-augmented sparks' pools into its own."
+keywords:
+  - spark augment
+  - dominant
+  - mana pool
+  - collector
+  - botania
 mod: Botania
 mod_version: 1.20.1-456-FORGE
 item_id: botania:spark_upgrade_dominant
@@ -15,7 +22,20 @@ tags:
 
 # Spark Augment: Dominant
 
+> [!abstract] In one line
+> Spark Augment Dominant: pulls mana from nearby un-augmented sparks' pools into its own.
+
 The **Spark Augment: Dominant** turns a Spark into a **mana collector**: it pulls mana out of nearby **un-augmented Sparks' Mana Pools** and puts it into the pool under its own Spark, until its own pool is full. The Lexica: *"makes a Spark pull Mana from nearby non-augmented Sparks' pools into its own, until the latter is full."*
+
+## On this page
+
+- [[#At a glance]]
+- [[#What it does]]
+- [[#Recipe]]
+- [[#Using it]]
+- [[#Project Infinity notes]]
+- [[#Sources]]
+- [[#Related]]
 
 ## At a glance
 

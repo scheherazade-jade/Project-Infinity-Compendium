@@ -1,6 +1,16 @@
 ---
 type: reference
 title: Enchanting progression
+summary: "The five enchanting stats, the shelf ladder to level 100, Infusion Enchanting and the utility blocks."
+keywords:
+  - enchanting
+  - bookshelf
+  - stats
+  - level 100
+  - infusion
+  - hellshelf
+  - endshelf
+  - arcana
 mod: Apotheosis
 mod_version: 1.20.1-7.4.8
 pack: Project Infinity 0.1
@@ -14,9 +24,23 @@ tags:
 
 # Enchanting progression
 
+> [!abstract] In one line
+> The five enchanting stats, the shelf ladder to level 100, Infusion Enchanting and the utility blocks.
+
 A guide note, not a block. It covers the Apotheosis **Enchantment module** in Project Infinity 0.1: the five stats the Enchanting Table reads, the shelf ladder from level 30 to 100, Infusion Enchanting, and the utility blocks around them. The spawner module is on [[Mob spawners]]; the enchantment bank is on [[Enchantment Library]].
 
 Nothing here was measured in a running world. The numbers come from the mod's own guide (`apoth_chronicle` in `Apotheosis-1.20.1-7.4.8.jar`), the jar's `enchanting_stats` data files, the 7.4.8 source, and the 0.0.53.3 pack files. Arithmetic beyond those statements is labelled **My inference**.
+
+## On this page
+
+- [[#At a glance — the five stats]]
+- [[#Lapis cost]]
+- [[#The shelf ladder]]
+- [[#Infusion Enchanting]]
+- [[#The Enchanting Table info screen]]
+- [[#Changes to vanilla enchanting in Apotheosis]]
+- [[#Utility shelves and items]]
+- [[#Related]]
 
 ## At a glance — the five stats
 

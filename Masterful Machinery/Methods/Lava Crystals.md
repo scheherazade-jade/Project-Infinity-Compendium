@@ -1,6 +1,13 @@
 ---
 type: method
 title: Lava Crystals
+summary: "Bulk Lava Crystal recipe: Mechanical Empowerer plus redstone and Fire Essence, 64 or 256 per operation."
+keywords:
+  - lava crystal
+  - mechanical empowerer
+  - method
+  - fire essence
+  - bulk recipe
 machine: Mechanical Empowerer
 mod: Masterful Machinery
 pack: Project Infinity 0.1
@@ -13,7 +20,19 @@ tags:
 
 # Lava Crystals
 
+> [!abstract] In one line
+> Bulk Lava Crystal recipe: Mechanical Empowerer plus redstone and Fire Essence, 64 or 256 per operation.
+
 The pack's bulk recipe for **Lava Crystals**: feed a [[Mechanical Empowerer]] redstone materials and Mystical Agriculture **Fire Essence**, and it returns 64 or 256 crystals per operation. It is the only mass-production recipe for the item in the pack's files.
+
+## On this page
+
+- [[#The recipe]]
+- [[#Per-crystal economics]]
+- [[#Setting it up]]
+- [[#Keeping it fed]]
+- [[#Compared with mining]]
+- [[#Related]]
 
 ## The recipe
 

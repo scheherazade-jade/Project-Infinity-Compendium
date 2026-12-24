@@ -2,6 +2,14 @@
 type: block
 subtype: machine
 title: Porcelain Crucible
+summary: "Ex Deorum lava crucible: the nine pack heat sources, heat values and melting times."
+keywords:
+  - porcelain crucible
+  - ex deorum
+  - lava
+  - crucible
+  - heat source
+  - melting
 mod: Ex Deorum
 mod_version: "1.53"
 block_id: exdeorum:porcelain_crucible
@@ -15,7 +23,19 @@ tags:
 
 # Porcelain Crucible
 
+> [!abstract] In one line
+> Ex Deorum lava crucible: the nine pack heat sources, heat values and melting times.
+
 The **Porcelain Crucible** (`exdeorum:porcelain_crucible`) is Ex Deorum's **lava crucible**: place it directly on top of a heat source, put cobblestone, stone, gravel or netherrack into it, and it melts them into lava. Ex Deorum's own heat list is not what this pack uses — Project Infinity 0.1 removes the mod's default heat sources and registers **nine** of its own.
+
+## On this page
+
+- [[#At a glance]]
+- [[#Heat sources in this pack]]
+- [[#Rules and pitfalls]]
+- [[#Making it]]
+- [[#Sources]]
+- [[#Related]]
 
 ## At a glance
 

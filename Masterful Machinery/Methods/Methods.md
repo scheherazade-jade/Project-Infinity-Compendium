@@ -1,6 +1,11 @@
 ---
 type: index
 title: Methods
+summary: "Index of documented Masterful Machinery methods with machine, tier and output."
+keywords:
+  - methods
+  - masterful machinery
+  - index
 pack: Project Infinity 0.1
 pack_version: 0.0.53.2
 tags:
@@ -8,6 +13,9 @@ tags:
 ---
 
 # Methods
+
+> [!abstract] In one line
+> Index of documented Masterful Machinery methods with machine, tier and output.
 
 Documented Masterful Machinery production methods in Project Infinity 0.1. Each page is a recipe plus the machine and infrastructure it needs.
 

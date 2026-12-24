@@ -2,6 +2,13 @@
 type: block
 subtype: pipe
 title: Energy Pipe
+summary: "Flowline FE pipe: no filter; Speed, Stack and Knozy on Extract only."
+keywords:
+  - flowline
+  - energy pipe
+  - fe
+  - power
+  - upgrades
 mod: Flowline
 mod_version: 0.3.38+1.20.1
 block_id: flowline:energy_pipe
@@ -16,7 +23,17 @@ tags:
 
 # Energy Pipe
 
+> [!abstract] In one line
+> Flowline FE pipe: no filter; Speed, Stack and Knozy on Extract only.
+
 **Energy Pipe** (`flowline:energy_pipe`) is Flowline's FE-carrying pipe. It is the odd one out for upgrades: it has **no filter**, so its real upgrades are **Speed, Stack and Knozy on an Extract side**; **nothing it accepts on an Insert side has any effect**.
+
+## On this page
+
+- [[#What upgrades it can take]]
+- [[#Effects on the Energy Pipe]]
+- [[#Recipe]]
+- [[#Related]]
 
 ## What upgrades it can take
 

@@ -2,6 +2,14 @@
 type: block
 subtype: multiblock
 title: Empowerer
+summary: "Empowerer block and four Display Stands: layout, charging, 13 mod recipes plus two pack Ender IO recipes."
+keywords:
+  - empowerer
+  - display stand
+  - empowered crystal
+  - ethetic quartz
+  - ender casing
+  - recipe
 mod: Actually Subtractions (Actually Additions backport)
 mod_version: 1.2.14.20+mc1.20.1
 mod_id: actuallyadditions
@@ -18,7 +26,20 @@ tags:
 
 # Empowerer
 
+> [!abstract] In one line
+> Empowerer block and four Display Stands: layout, charging, 13 mod recipes plus two pack Ender IO recipes.
+
 The **Empowerer** turns a crystal (or crystal block) into its empowered form. It is not a single block: the `actuallyadditions:empowerer` block holds the base item, and **four Display Stands** placed exactly **3 blocks away** from it in the four cardinal directions hold the four modifiers. Each Display Stand needs its own FE.
+
+## On this page
+
+- [[#Layout]]
+- [[#Crafting the parts]]
+- [[#Energy accounting]]
+- [[#All empowering recipes]]
+- [[#Uses of empowered products]]
+- [[#Sources]]
+- [[#Related]]
 
 ## Layout
 

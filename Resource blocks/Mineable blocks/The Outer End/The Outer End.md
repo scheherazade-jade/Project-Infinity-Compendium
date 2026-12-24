@@ -1,6 +1,11 @@
 ---
 type: world
 title: The Outer End
+summary: "The Outer End world page."
+keywords:
+  - outer end
+  - world
+  - mineable
 mod: The Outer End
 pack: Project Infinity 0.1
 pack_version: 0.0.53.2
@@ -9,6 +14,9 @@ tags:
 ---
 
 # The Outer End
+
+> [!abstract] In one line
+> The Outer End world page.
 
 Blocks from **The Outer End** go here. Vanilla End blocks belong in [[The End]].
 

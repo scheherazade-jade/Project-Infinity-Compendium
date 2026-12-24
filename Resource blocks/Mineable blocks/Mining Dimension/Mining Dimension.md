@@ -1,6 +1,12 @@
 ---
 type: world
 title: Mining Dimension
+summary: "Just Another Mining Dimension's three mining dimensions."
+keywords:
+  - mining dimension
+  - jamd
+  - world
+  - mining
 mod: Just Another Mining Dimension
 pack: Project Infinity 0.1
 pack_version: 0.0.53.3
@@ -10,6 +16,9 @@ tags:
 ---
 
 # Mining Dimension
+
+> [!abstract] In one line
+> Just Another Mining Dimension's three mining dimensions.
 
 The three mining dimensions added by **Just Another Mining Dimension** (JAMD).
 

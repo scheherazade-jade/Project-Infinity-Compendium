@@ -1,6 +1,15 @@
 ---
 type: structure
 title: Mechanical Empowerer
+summary: "Two-tier multiblock: build, controller, ports, FE cost (400k or 40M per operation) and uses."
+keywords:
+  - mechanical empowerer
+  - multiblock
+  - structure
+  - tier 1
+  - tier 2
+  - fe
+  - masterful machinery
 mod: Masterful Machinery
 mod_version: 3-1.20.1-0.1.36.9
 controller: mm:mechanical_empowerer_controller
@@ -14,6 +23,9 @@ tags:
 
 # Mechanical Empowerer
 
+> [!abstract] In one line
+> Two-tier multiblock: build, controller, ports, FE cost (400k or 40M per operation) and uses.
+
 A two-tier Masterful Machinery multiblock that bulk-converts materials by consuming a large amount of energy — 400,000 FE per operation at Tier 1, 40,000,000 FE at Tier 2. In this pack its headline use is turning redstone and Fire Essence into **64 or 256 Lava Crystals per operation**; the method is on [[Lava Crystals]].
 
 | Fact | Value |
@@ -24,6 +36,14 @@ A two-tier Masterful Machinery multiblock that bulk-converts materials by consum
 | Energy input | Required (ports in the layout) |
 | Item ports | One input, one output |
 | Quest | "Mechanical Empowerer Tier 1", then Tier 2 |
+
+## On this page
+
+- [[#Controller recipe]]
+- [[#Tier 1 layout]]
+- [[#Tier 2 layout]]
+- [[#Running it]]
+- [[#Related]]
 
 ## Controller recipe
 

@@ -1,6 +1,17 @@
 ---
 type: reference
 title: Runes
+summary: "Blood Runes around the altar: ten types plus reinforced versions, effects, stacking, recipes and the Tier-2 corner rule."
+keywords:
+  - blood rune
+  - altar upgrade
+  - capacity
+  - speed
+  - sacrifice
+  - orb
+  - charging
+  - reinforced
+  - corner
 mod: Blood Magic
 mod_version: 3.3.8-50
 pack: Project Infinity 0.1
@@ -14,6 +25,9 @@ tags:
 
 # Runes
 
+> [!abstract] In one line
+> Blood Runes around the altar: ten types plus reinforced versions, effects, stacking, recipes and the Tier-2 corner rule.
+
 Blood Magic uses the word **rune** for two unrelated things, and they are not interchangeable:
 
 | | **Blood Runes** | **Ritual runes** |
@@ -23,6 +37,19 @@ Blood Magic uses the word **rune** for two unrelated things, and they are not in
 | Where this page covers them | The whole page below | The last section |
 
 This page is about the **Blood Runes**, the altar-upgrade blocks. Botania's runes (Rune of Air, Rune of Spring, …) are a different mod's system and are not covered here.
+
+## On this page
+
+- [[#The ten Blood Runes]]
+- [[#What each one does]]
+- [[#Making them]]
+- [[#Placing them: the altar tiers]]
+- [[#Stacking and caps]]
+- [[#In this pack]]
+- [[#Ritual runes (the other thing)]]
+- [[#Pitfalls]]
+- [[#Sources]]
+- [[#Related]]
 
 ## The ten Blood Runes
 

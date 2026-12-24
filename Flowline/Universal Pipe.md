@@ -2,6 +2,14 @@
 type: block
 subtype: pipe
 title: Universal Pipe
+summary: "Flowline universal pipe: items, fluids and energy on one side-switchable pipe; no chemicals."
+keywords:
+  - flowline
+  - universal pipe
+  - item
+  - fluid
+  - energy
+  - upgrades
 mod: Flowline
 mod_version: 0.3.38+1.20.1
 block_id: flowline:universal_pipe
@@ -16,7 +24,18 @@ tags:
 
 # Universal Pipe
 
+> [!abstract] In one line
+> Flowline universal pipe: items, fluids and energy on one side-switchable pipe; no chemicals.
+
 **Universal Pipe** (`flowline:universal_pipe`) moves **items, fluids and energy at once**. Each side can switch its three channels on and off. It is a filter-capable pipe — for items and fluids, not energy — and on an **Extract** side it accepts **Speed, Stack, Filter and Knozy**; on an **Insert** side it accepts **Filter only**. It does **not** move chemicals.
+
+## On this page
+
+- [[#What upgrades it can take]]
+- [[#Effects on the Universal Pipe]]
+- [[#Other pipes]]
+- [[#Recipe]]
+- [[#Related]]
 
 ## What upgrades it can take
 

@@ -1,6 +1,17 @@
 ---
 type: reference
 title: Inscription tools
+summary: "Five Ritual Stone paint tools (Air, Earth, Fire, Water, Dusk): altar recipes, Diviner crafts, hand-painting, durability."
+keywords:
+  - inscription tool
+  - ritual stone
+  - paint
+  - diviner
+  - dusk
+  - air
+  - earth
+  - fire
+  - water
 mod: Blood Magic
 mod_version: 3.3.8-50
 pack: Project Infinity 0.1
@@ -13,9 +24,21 @@ tags:
 
 # Inscription tools
 
+> [!abstract] In one line
+> Five Ritual Stone paint tools (Air, Earth, Fire, Water, Dusk): altar recipes, Diviner crafts, hand-painting, durability.
+
 **Inscription Tools** are Blood Magic's paints for **Ritual Stones**. Right-click a Ritual Stone with one to repaint it as that tool's element, or spend the tools as ingredients: the four elemental tools make the **Ritual Diviner**, and two **Inscription Tool: Dusk** upgrade it into the **Ritual Diviner [Dusk]**.
 
 Five tools exist in 3.3.8-50: **Air, Earth, Fire, Water** and **Dusk**. There is no Dawn tool.
+
+## On this page
+
+- [[#Making one]]
+- [[#What they are used for]]
+- [[#No Dawn tool]]
+- [[#Pack notes]]
+- [[#Sources]]
+- [[#Related]]
 
 ## Making one
 

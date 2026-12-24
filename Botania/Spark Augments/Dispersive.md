@@ -1,6 +1,13 @@
 ---
 type: reference
 title: Spark Augment: Dispersive
+summary: "Spark Augment Dispersive: drains its pool into mana items held by nearby players."
+keywords:
+  - spark augment
+  - dispersive
+  - mana items
+  - charge
+  - botania
 mod: Botania
 mod_version: 1.20.1-456-FORGE
 item_id: botania:spark_upgrade_dispersive
@@ -15,7 +22,20 @@ tags:
 
 # Spark Augment: Dispersive
 
+> [!abstract] In one line
+> Spark Augment Dispersive: drains its pool into mana items held by nearby players.
+
 The **Spark Augment: Dispersive** turns a Spark into a **personal mana charger**: instead of moving mana to other sparks, it drains the receiver under its Spark into **mana-containing items held by nearby players**. The Lexica's one-liner: *"allows a Spark to drain the Mana in its pool to charge nearby players' Mana-containing items."*
+
+## On this page
+
+- [[#At a glance]]
+- [[#What it does]]
+- [[#Recipe]]
+- [[#Using it]]
+- [[#Project Infinity notes]]
+- [[#Sources]]
+- [[#Related]]
 
 ## At a glance
 

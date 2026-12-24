@@ -1,6 +1,13 @@
 ---
 type: reference
 title: Spark Augment: Isolated
+summary: "Spark Augment Isolated: opts a Spark out of the Dominant/Recessive network but still feeds blocks."
+keywords:
+  - spark augment
+  - isolated
+  - opt out
+  - spark network
+  - botania
 mod: Botania
 mod_version: 1.20.1-456-FORGE
 item_id: botania:spark_upgrade_isolated
@@ -15,7 +22,21 @@ tags:
 
 # Spark Augment: Isolated
 
+> [!abstract] In one line
+> Spark Augment Isolated: opts a Spark out of the Dominant/Recessive network but still feeds blocks.
+
 The **Spark Augment: Isolated** opts a Spark **out** of the Dominant/Recessive redistribution network. It does not pull mana from other sparks and does not push its pool out to them, and other Dominant and Recessive sparks ignore it — but it is **still allowed to interact with blocks that receive mana from the spark network**, such as a Terrestrial Agglomeration Plate or Mana Enchanter. The Lexica: *"prevents a Spark from interacting with any Dominant or Recessive Sparks, but still allows it to interact with blocks that can receive their Mana from the Spark network."*
+
+## On this page
+
+- [[#At a glance]]
+- [[#What it does]]
+- [[#Recipe]]
+- [[#Using it]]
+- [[#Pitfalls]]
+- [[#Project Infinity notes]]
+- [[#Sources]]
+- [[#Related]]
 
 ## At a glance
 

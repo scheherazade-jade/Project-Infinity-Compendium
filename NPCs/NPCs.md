@@ -1,6 +1,13 @@
 ---
 type: index
 title: NPCs
+summary: "Mobs index split into Hostile and Neutral mobs, each with stats, drops and strats notes."
+keywords:
+  - npcs
+  - mobs
+  - hostile
+  - neutral
+  - index
 pack: Project Infinity 0.1
 pack_version: 0.0.53.3
 verified: 2026-12-23
@@ -10,6 +17,9 @@ tags:
 ---
 
 # NPCs
+
+> [!abstract] In one line
+> Mobs index split into Hostile and Neutral mobs, each with stats, drops and strats notes.
 
 Mobs in Project Infinity 0.1, filed by how they treat you when you first meet them:
 

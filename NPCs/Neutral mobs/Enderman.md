@@ -1,6 +1,13 @@
 ---
 type: reference
 title: Enderman
+summary: "Enderman: stats, teleportation, drops and strategies to stop teleporting or kill it safely."
+keywords:
+  - enderman
+  - ender pearl
+  - teleport
+  - mob
+  - strats
 mob_id: minecraft:enderman
 mod: Minecraft
 mod_version: 1.20.1
@@ -15,9 +22,20 @@ tags:
 
 # Enderman
 
+> [!abstract] In one line
+> Enderman: stats, teleportation, drops and strategies to stop teleporting or kill it safely.
+
 The **Enderman** is a tall neutral mob that spawns in all three dimensions and drops **Ender Pearls**. It ignores you until you hit it or meet its eyes. Its defining trick is **teleportation**: it dodges projectiles, escapes damage and wanders off at random. Every strat below is either a way to **stop the teleport** or a way to kill it without giving it the chance.
 
 The base mob is vanilla `minecraft:enderman` at Minecraft 1.20.1; the mechanics below are the vanilla ones. Project Infinity adds the Botania **Vinculotus**, which hijacks Enderman teleports, and several modded routes to its drops — see **Pack notes** below.
+
+## On this page
+
+- [[#At a glance]]
+- [[#Strats]]
+- [[#Pack notes]]
+- [[#Sources]]
+- [[#Related]]
 
 ## At a glance
 

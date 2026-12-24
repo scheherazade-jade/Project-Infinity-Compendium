@@ -1,6 +1,15 @@
 ---
 type: reference
 title: Elven Gateway Core
+summary: "Alfheim portal: 5x5 Livingwood frame, Elven Gateway Pylons, mana cost, opening and elven trades."
+keywords:
+  - elven gateway core
+  - alfheim portal
+  - pylons
+  - livingwood
+  - gaia ingot
+  - trade
+  - botania
 mod: Botania
 mod_version: 1.20.1-456-FORGE
 pack: Project Infinity 0.1
@@ -12,6 +21,9 @@ tags:
 ---
 
 # Elven Gateway Core
+
+> [!abstract] In one line
+> Alfheim portal: 5x5 Livingwood frame, Elven Gateway Pylons, mana cost, opening and elven trades.
 
 The **Elven Gateway Core** is the block at the bottom of the **Alfheim Portal** — the 5×5 Livingwood frame that opens a trading link to Alfheim. The Lexica calls the whole thing "The Portal to Alfheim"; the block itself is named Elven Gateway Core (`botania:alfheim_portal`).
 
@@ -31,6 +43,15 @@ L  .  .  .  L
 | **.** | Air |
 
 The frame is **5 wide × 5 tall**. The top and bottom outer corners stay empty, the inner **3×3** is the portal opening, and the core sits at the bottom centre. The horizontal/vertical split in the pattern is cosmetic — the multiblock accepts any `botania:livingwood_logs` block in the `L` slots and any glimmering variant in the `G` slots.
+
+## On this page
+
+- [[#What it needs]]
+- [[#Activating it]]
+- [[#Using it]]
+- [[#Pitfalls]]
+- [[#Project Infinity notes]]
+- [[#Related]]
 
 ## What it needs
 

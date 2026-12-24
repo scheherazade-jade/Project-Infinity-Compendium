@@ -1,0 +1,222 @@
+---
+type: index
+title: Vault map
+summary: "Folder tree, filing rules and the writing progress table for the compendium."
+keywords:
+  - vault map
+  - folder tree
+  - structure
+  - filing rules
+  - progress
+---
+# Vault map
+
+> [!abstract] In one line
+> Every folder, where a note should be filed, and how far the writing has got.
+
+Back to [[Home]].
+
+## Folder tree
+
+```
+Resource blocks/
+└── Mineable blocks/
+    ├── Overworld/
+    ├── Nether/
+    ├── The End/
+    ├── Hunting Dimension/
+    ├── Mining Dimension/
+    ├── The Other/
+    ├── Twilight Forest/
+    └── The Outer End/
+
+Blood Magic/
+├── Blood Magic.md
+├── Soul network.md
+├── Alchemy arrays.md
+├── Alchemical Reaction Chamber.md
+├── Divination sigil.md
+├── Demon Will crystals.md
+├── Tartaric gems.md
+├── Sentient tools.md
+├── Generating blood.md
+├── Runes.md
+├── Routing nodes.md
+├── Tau Fruit.md
+└── Rituals/
+    ├── Rituals.md
+    ├── Building and activating rituals.md
+    ├── Well of Suffering.md
+    ├── Inscription tools.md
+    └── Ritual will upgrades.md
+
+Masterful Machinery/
+├── Masterful Machinery.md
+├── Structures/
+│   ├── Structures.md
+│   └── Mechanical Empowerer.md
+└── Methods/
+    ├── Methods.md
+    └── Lava Crystals.md
+
+Cataclysm/
+└── Ancient Factory.md
+
+Mekanism/
+└── Mekanism.md
+
+Ex Deorum/
+└── Porcelain Crucible.md
+
+PneumaticCraft/
+└── Pressure Chamber.md
+
+Flowline/
+├── Flowline.md
+├── Item Pipe.md
+├── Fluid Pipe.md
+├── Energy Pipe.md
+├── Chemical Pipe.md
+└── Universal Pipe.md
+
+Botania/
+├── Elven Gateway Core.md
+├── Mana generation.md
+├── Mana spending tools.md
+├── Spark Augments/
+│   ├── Spark Augments.md
+│   ├── Dispersive.md
+│   ├── Dominant.md
+│   ├── Recessive.md
+│   └── Isolated.md
+├── Spark Varieties/
+│   ├── Spark Varieties.md
+│   ├── Base Spark.md
+│   ├── Malachite Spark.md
+│   ├── Saffron Spark.md
+│   ├── Shadow Spark.md
+│   ├── Crimson Spark.md
+│   ├── Aureate Spark.md
+│   └── Mazarine Spark.md
+├── Botanical Machinery/
+│   ├── Botanical Machinery.md
+│   └── Mechanical Apothecary.md
+└── Flowers/
+    ├── Flowers.md
+    ├── Generating Flowers/
+    │   ├── Generating Flowers.md
+    │   ├── Gourmaryllis.md
+    │   ├── Kekimurus.md
+    │   ├── Narslimmus.md
+    │   ├── Rosa Arcana.md
+    │   └── Spectrolus.md
+    └── Producing Flowers/
+        ├── Producing Flowers.md
+        └── Pollidisiac.md
+
+Light producing blocks/
+└── Light producing blocks.md
+
+NPCs/
+├── NPCs.md
+├── Mob spawners.md
+├── Gateways.md
+├── Bosses.md
+├── Spawn eggs.md
+├── Hostile mobs/
+│   ├── Hostile mobs.md
+│   └── Ancient Remnant.md
+└── Neutral mobs/
+    ├── Neutral mobs.md
+    └── Enderman.md
+
+Apotheosis/
+├── Apotheosis.md
+├── Enchanting progression.md
+└── Enchantment Library.md
+
+Actually Additions/
+├── Actually Additions.md
+├── Getting Started.md
+├── In-game Manual.md
+├── Crystals and Lenses.md
+├── Empowerer.md
+├── Power Generation and Oil.md
+├── Machines and Automation.md
+├── Laser Relays.md
+├── Phantomfaces.md
+├── Tools and Gear.md
+├── Crops and Food.md
+└── Project Infinity Changes.md
+
+Armor and weapon upgrades.md
+Blocks by colour.md
+Crafting Core.md
+Editing rules.md
+Experience farms.md
+Foods.md
+Honeycomb.md
+Hostile Neural Networks.md
+Index for agents.md
+LP per interval.md
+Mystical Agriculture.md
+Mutant Monsters.md
+Sanguine Neural Networks.md
+Tips.md
+Vault map.md
+```
+
+`Sanguine Neural Networks.md`, `Crafting Core.md`, `Mutant Monsters.md` and `Mystical Agriculture.md` have no folder: one is a single block and a single item, one is the Crafting Core block from Extended Crafting, one is a mob-and-item mod and the last is a mod page started with one system, so none earns a tree. `Armor and weapon upgrades.md` is a cross-mod reference and has no folder either. `Honeycomb.md` is a single-item guide and has no folder either. `Hostile Neural Networks.md` and `LP per interval.md` are cross-mod mob references and have no folder either. `Vault map.md` and `Index for agents.md` are navigation notes and sit at the root beside `Home.md`.
+
+Each block gets its own note, filed in the world folder where you get it.
+
+**Sorting rules**
+
+1. A naturally generated block is filed under the world where it generates.
+2. A crafted or processed block is filed under the world its raw material comes from.
+3. If a block generates in more than one world, its note lives in the main world and the other world's page links to it — no duplicate notes.
+
+## Progress
+
+| Area | Entries | Status |
+|---|---|---|
+| Lava Crystal blocks (ArmorPlus) | 5 | Written |
+| Blood Magic systems | 11 references | Written |
+| Blood Magic rituals | 32 | Written |
+| Inscription tools (Blood Magic) | 1 reference | Written |
+| Tau Fruit (Blood Magic crop) | 1 | Written |
+| Masterful Machinery | 1 structure, 1 method | Written |
+| Botania systems | 1 reference | Written |
+| Mana spending tools (Botania) | 1 reference | Written |
+| Spark Augments (Botania) | 1 index, 4 augment notes | Written |
+| Spark Varieties (Botanical Extra Machinery Reforged) | 1 index, 7 spark notes | Written |
+| Spectrolus (Botania flower) | 1 block | Written |
+| Botania flowers | 2 category indexes, 6 flower notes, 1 mana guide | Partly written |
+| Botanical Machinery | 1 mod page, 1 machine | Started |
+| Mekanism | 1 mod page, 1 machine | Started |
+| Ex Deorum | 1 block | Started |
+| PneumaticCraft | 1 multiblock | Started |
+| Flowline | 1 index, 5 pipe notes | Written |
+| Tips | 1 page | Started |
+| Sanguine Neural Networks | 1 block, 1 item, 2 recipe types | Written |
+| Hostile Neural Networks | 1 reference, 65 loaded data models (13 not loaded) | Written |
+| LP per interval | 1 reference, 63 ranked mobs | Written |
+| Mutant Monsters | 1 mod page | Written |
+| Mystical Agriculture | 1 mod page | Started |
+| NPCs | 2 sub-sections, 2 mobs | Started |
+| Mob spawners | 1 guide | Written |
+| Spawn eggs | 1 guide | Written |
+| Gateways | 1 reference, 43 registered gates + 4 unloaded | Written |
+| Bosses | 1 reference, 30 boss-bar fights + 17 mini-boss rows | Written |
+| Honeycomb | 1 reference | Written |
+| Apotheosis (enchanting) | 1 mod page, 1 guide, 1 block | Started |
+| Experience farms | 1 guide | Written |
+| Crafting Core (Extended Crafting) | 1 block | Written |
+| Light producing blocks | 1 reference, 19 mod groups | Written |
+| Blocks by colour | 1 reference, 1,770 blocks, 28 mod groups | Written |
+| Foods | 1 index, 133 foods, 4 excluded | Written |
+| Actually Additions (Actually Subtractions) | 1 mod page, 1 guide, 10 reference notes | Written |
+| Armor and weapon upgrades | 1 reference | Written |
+| Ancient Factory (L_Ender's Cataclysm) | 1 structure | Written |
+| Ancient Remnant (L_Ender's Cataclysm) | 1 boss | Written |
+| Everything else | 0 | Not started |

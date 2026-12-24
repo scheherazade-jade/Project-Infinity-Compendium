@@ -1,6 +1,14 @@
 ---
 type: reference
 title: LP per interval
+summary: "Every mob with a Sanguine blood recipe ranked least to most LP per sacrificer interval, with its HNN model data."
+keywords:
+  - lp
+  - sacrificer
+  - sanguine neural networks
+  - lp per interval
+  - ranking
+  - mobs
 pack: Project Infinity 0.1
 pack_version: 0.0.53.3
 verified: 2026-12-23
@@ -13,6 +21,9 @@ tags:
 
 # LP per interval
 
+> [!abstract] In one line
+> Every mob with a Sanguine blood recipe ranked least to most LP per sacrificer interval, with its HNN model data.
+
 Every mob that can pay LP in the [[Sanguine Neural Networks]] **Virtual Sacrificer**, ranked **least to most LP per interval**, with its [[Hostile Neural Networks]] model data kept alongside. An **interval** is one sacrificer operation: `sacrificer_speed = 250` ticks (12.5 s at 20 TPS) from the pack's `config/sanguine_networks-common.toml`.
 
 | Fact | Value |
@@ -24,6 +35,16 @@ Every mob that can pay LP in the [[Sanguine Neural Networks]] **Virtual Sacrific
 | HNN coverage | All 63 have an HNN model that loads; **2** other loaded HNN models — Chaos Guardian and Ur-Ghast — have no blood recipe and are listed under [[#Mobs with no LP]] |
 | Energy per interval | Tier 1 **2.5M** · Tier 2 **3.75M** · Tier 3 **18.75M** · Tier 4 **375M** FE (energy/tick × 250) |
 | Verified in a running world? | **No** — read from the pack's `add_blood.js` and config; arithmetic is **My inference** |
+
+## On this page
+
+- [[#How to read the ranking]]
+- [[#The four tiers at a glance]]
+- [[#Ranked mobs — least to most LP per interval]]
+- [[#Predictions and fabricator drops by mob]]
+- [[#Mobs with no LP]]
+- [[#Sources]]
+- [[#Related]]
 
 ## How to read the ranking
 

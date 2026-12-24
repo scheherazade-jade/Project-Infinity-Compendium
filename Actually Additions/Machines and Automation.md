@@ -1,6 +1,16 @@
 ---
 type: reference
 title: Machines and Automation
+summary: "Crusher, Powered Furnace, Lava Factory, Vertical Digger, Farmer, Breaker and the other Actually Additions machines."
+keywords:
+  - crusher
+  - powered furnace
+  - lava factory
+  - farmer
+  - breaker
+  - placer
+  - ranged collector
+  - xp solidifier
 mod: Actually Subtractions (Actually Additions backport)
 mod_version: 1.2.14.20+mc1.20.1
 mod_id: actuallyadditions
@@ -15,9 +25,20 @@ tags:
 
 # Machines and Automation
 
+> [!abstract] In one line
+> Crusher, Powered Furnace, Lava Factory, Vertical Digger, Farmer, Breaker and the other Actually Additions machines.
+
 This page covers the machines that turn resources into other resources or move blocks and items. Power generation and the canola chain are on [[Power Generation and Oil]]; laser logistics on [[Laser Relays]]; remote block/inventory access on [[Phantomfaces]]; the Coffee Maker's effects are on [[Crops and Food]].
 
 All CF numbers are `CustomEnergyStorage(capacity, maxReceive, maxExtract)` arguments and per-tick costs in the 1.2.14.20 source. Nothing was measured in a running world.
+
+## On this page
+
+- [[#Processing machines]]
+- [[#Farming and resource collection]]
+- [[#Crafting-recipe quick reference]]
+- [[#Sources]]
+- [[#Related]]
 
 ## Processing machines
 

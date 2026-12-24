@@ -1,6 +1,13 @@
 ---
 type: reference
 title: Aureate Spark
+summary: "Aureate Spark: 2,500,000 mana/tick, fifth tier, Runic Altar recipe."
+keywords:
+  - aureate spark
+  - spark
+  - tier 5
+  - botanical extra machinery
+  - mana
 mod: Botanical Extra Machinery Reforged
 mod_version: 1.3.0.7
 item_id: botanicalextramachinery:aureate_spark
@@ -15,7 +22,20 @@ tags:
 
 # Aureate Spark
 
+> [!abstract] In one line
+> Aureate Spark: 2,500,000 mana/tick, fifth tier, Runic Altar recipe.
+
 The **Aureate Spark** (`botanicalextramachinery:aureate_spark`) is the fifth upgrade tier: **2,500,000 mana/tick** — 2,500× a Botania Spark. It is crafted on the **Runic Altar** from a Crimson Spark, three sin runes, Rune of Mana and the Aureate tier materials. Its only recipe use is as the ingredient for the final Mazarine Spark.
+
+## On this page
+
+- [[#At a glance]]
+- [[#Recipe]]
+- [[#What it does]]
+- [[#Using it]]
+- [[#Project Infinity notes]]
+- [[#Sources]]
+- [[#Related]]
 
 ## At a glance
 

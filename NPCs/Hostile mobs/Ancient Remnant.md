@@ -1,6 +1,14 @@
 ---
 type: reference
 title: Ancient Remnant
+summary: "Cataclysm's Cursed Pyramid boss: stats, Necklace of the Desert, attacks and strategies."
+keywords:
+  - ancient remnant
+  - cataclysm
+  - cursed pyramid
+  - necklace of the desert
+  - boss
+  - strats
 mob_id: cataclysm:ancient_remnant
 mod: L_Ender's Cataclysm
 mod_version: "3.31"
@@ -16,6 +24,9 @@ tags:
 
 # Ancient Remnant
 
+> [!abstract] In one line
+> Cataclysm's Cursed Pyramid boss: stats, Necklace of the Desert, attacks and strategies.
+
 The **Ancient Remnant** (`cataclysm:ancient_remnant`) is the undead dinosaur boss of L_Ender's Cataclysm's **Cursed Pyramid**. It is not a wandering mob: the pyramid's lower level spawns it **asleep**, and a **Necklace of the Desert** — brushed from the pyramid's suspicious sand — wakes it. In Project Infinity 0.1 its `cataclysm-common.toml` multipliers raise it to **675 health** (450 × 1.5) and **30 attack damage** (25 × 1.2).
 
 It fights with a front bite, line stomps, a three-slam ground tail, a rear tail sweep, a sandstorm roar, a spiral of desert steles, and — once its rage meter fills — a block-breaking charge. **Arrows and tridents cannot hurt it except while it is in its charge-stun state.** At half health it enters a second phase: a damage-immune roar, then a slow regeneration and double stomps.
@@ -24,6 +35,16 @@ It fights with a front bite, line stomps, a three-slam ground tail, a rear tail 
 > Base attributes from the `Ancient_Remnant_Entity` attribute supplier (the mod reuses the method name `maledictus()`) in `L_Enders_Cataclysm-3.31.jar`: max health **450**, movement speed **0.33**, attack damage **25**, armor **12**, armor toughness **4**, knockback resistance **1.0** (100%), follow range **70**. `ModEntities.ANCIENT_REMNANT` registers it at size **4.35 × 5.0**, `fireImmune()`, tracking range **10** chunks. The mod wiki's infobox gives the same base numbers (450 health, 25 attack, 12 armor, 4 toughness, 100% knockback resistance).
 >
 > Pack config `config/cataclysm-common.toml`, `[mobs.ancient_remnant.combat_config]`: `health_multiplier = 1.5`, `attack_multiplier = 1.2`. The entity calls `setConfigattribute(healthMultiplier, attackMultiplier)`, which adds the difference as a flat modifier and refills health. **My inference (arithmetic):** 450 + (450 × 1.5 − 450) = **675 HP**, and 25 + (25 × 1.2 − 25) = **30 attack damage**.
+
+## On this page
+
+- [[#At a glance]]
+- [[#Drops]]
+- [[#The Cursed Pyramid]]
+- [[#Strats]]
+- [[#Pack notes]]
+- [[#Sources]]
+- [[#Related]]
 
 ## At a glance
 

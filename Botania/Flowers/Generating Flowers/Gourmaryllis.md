@@ -2,6 +2,14 @@
 type: block
 subtype: generating-flower
 title: Gourmaryllis
+summary: "Gourmaryllis: food value squared times 70 times streak up to 1.8x, 18,144 buffer and feeding rules."
+keywords:
+  - gourmaryllis
+  - food
+  - mana
+  - streak
+  - cooldown
+  - botania
 mod: Botania
 mod_version: 1.20.1-456-FORGE
 block_id: botania:gourmaryllis
@@ -20,7 +28,22 @@ tags:
 
 # Gourmaryllis
 
+> [!abstract] In one line
+> Gourmaryllis: food value squared times 70 times streak up to 1.8x, 18,144 buffer and feeding rules.
+
 The **Gourmaryllis** eats food and turns it into mana, one meal at a time. Its payout is **food value squared**, so a steak is worth far more than four apples' worth of hunger, and its multiplier climbs to **1.8×** if you keep a varied diet. It is the highest sustained producer among the simple flowers — and the one that punishes sloppy feeding hardest, because it destroys whatever it cannot digest.
+
+## On this page
+
+- [[#At a glance]]
+- [[#How one feeding works]]
+- [[#Food value, and why it is squared]]
+- [[#The streak]]
+- [[#Making one]]
+- [[#Strategies for using it effectively]]
+- [[#Pitfalls]]
+- [[#Sources]]
+- [[#Related]]
 
 ## At a glance
 

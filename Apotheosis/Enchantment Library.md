@@ -1,6 +1,13 @@
 ---
 type: block
 title: Enchantment Library
+summary: "Enchantment Library and Library of Alexandria: block stats, points per enchantment and recipes."
+keywords:
+  - enchantment library
+  - library of alexandria
+  - enchanted books
+  - points
+  - block
 mod: Apotheosis
 mod_version: 1.20.1-7.4.8
 block_id: apotheosis:library
@@ -14,6 +21,9 @@ tags:
 ---
 
 # Enchantment Library
+
+> [!abstract] In one line
+> Enchantment Library and Library of Alexandria: block stats, points per enchantment and recipes.
 
 The **Enchantment Library** (`apotheosis:library`) is Apotheosis's enchantment bank. Insert enchanted books and every enchantment on them is stored as **points** in a separate pool per enchantment — not as books. Click a stored enchantment to pull levels back out onto the book in the output slot. Its later upgrade is the **Library of Alexandria** (`apotheosis:ender_library`).
 
@@ -31,6 +41,13 @@ The **Enchantment Library** (`apotheosis:library`) is Apotheosis's enchantment b
 
 > [!info] Sourced — block behaviour
 > [`EnchLibraryBlock.java`](https://github.com/Shadows-of-Fire/Apotheosis/blob/1.20/src/main/java/dev/shadowsoffire/apotheosis/ench/library/EnchLibraryBlock.java): right-click opens the menu (`use`); `getDrops` and `getCloneItemStack` copy the block entity's `saveWithoutMetadata()` into `BlockEntityTag`, and `setPlacedBy` loads it back; the tooltip shows `tooltip.enchlib.capacity` and `tooltip.enchlib.item` ("Storing %d enchantments.").
+
+## On this page
+
+- [[#Points: how storage works]]
+- [[#Using the block]]
+- [[#Recipe — Enchantment Library]]
+- [[#Library of Alexandria]]
 
 ## Points: how storage works
 

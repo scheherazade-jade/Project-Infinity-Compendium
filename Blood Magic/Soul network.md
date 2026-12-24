@@ -1,6 +1,15 @@
 ---
 type: reference
 title: Soul network
+summary: "Soul Network: per-player LP pool created by binding a Blood Orb, its capacity, tiers and how items draw from it."
+keywords:
+  - soul network
+  - lp
+  - blood orb
+  - capacity
+  - binding
+  - living armour
+  - network
 mod: Blood Magic
 mod_version: 3.3.8-50
 pack: Project Infinity 0.1
@@ -13,6 +22,9 @@ tags:
 
 # Soul network
 
+> [!abstract] In one line
+> Soul Network: per-player LP pool created by binding a Blood Orb, its capacity, tiers and how items draw from it.
+
 The **Soul Network** is not a block. It is a pool of **LP** stored per player in the world save, and the thing that connects every bound Blood Magic item to that pool: sigils, rituals, the Alchemy Table, Living Armour. You do not build it — you **create it by binding a Blood Orb**, then fill it.
 
 ```
@@ -22,6 +34,20 @@ health / mobs ──▶ Blood Altar (LP tank) ──▶ Blood Orb (bound to you)
                                     ▼                                     ▼
                               rituals, sigils                    Alchemy Table, Living Armour
 ```
+
+## On this page
+
+- [[#What you need]]
+- [[#Setting it up]]
+- [[#The altar fills orbs; it does not drain them]]
+- [[#The five orbs]]
+- [[#Upgrading]]
+- [[#Higher orbs in place of lower ones]]
+- [[#Spending from it]]
+- [[#Checking the balance]]
+- [[#Pitfalls]]
+- [[#Sources]]
+- [[#Related]]
 
 ## What you need
 

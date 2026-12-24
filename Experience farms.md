@@ -1,6 +1,15 @@
 ---
 type: reference
 title: Experience farms
+summary: "Where XP comes from and how to farm it: mob-farm collection, AE2 and Woot, Experience crop, Essenceforge, storage and sinks."
+keywords:
+  - experience
+  - xp farm
+  - bottles o enchanting
+  - mob farm
+  - woot
+  - essenceforge
+  - xp solidifier
 pack: Project Infinity 0.1
 pack_version: 0.0.53.3
 verified: 2026-12-20
@@ -12,12 +21,29 @@ tags:
 
 # Experience farms
 
+> [!abstract] In one line
+> Where XP comes from and how to farm it: mob-farm collection, AE2 and Woot, Experience crop, Essenceforge, storage and sinks.
+
 A design note, not a block. It answers three questions for Project Infinity 0.1: **where experience comes from**, **which routes can be automated**, and **where the XP should be kept or spent**. The spawner half of a mob farm — Apotheosis stats, the Insane AE2 Addons Mob Farm, Woot — is on [[Mob spawners]]; this page covers the XP half and the non-mob routes.
 
 Nothing on this page was measured in a running world. The numbers come from the mod sources, the 0.0.53.3 jars and pack files; arithmetic is labelled **My inference**.
 
 > [!info] Sourced — one XP point is 20 mB of any liquid XP
 > Every liquid-experience system in the pack uses **20 mB per XP point**: one bucket (1,000 mB) is **50 XP**, and a 32,000 mB tank holds **1,600 XP**. The fluids are all in the `forge:experience` fluid tag — `mob_grinding_utils:fluid_xp`, `cyclic:xpjuice`, `enderio:xp_juice`, `justdirethings:xp_fluid`, `industrialforegoing:essence`, `pneumaticcraft:memory_essence`, `sophisticatedcore:xp_still` and `cofh_core:experience`. Sources: Mob Grinding Utils [`TileEntitySinkTank.java`](https://github.com/vadis365/Mob-Grinding-Utils/blob/MC1.20.1-forge/MobGrindingUtils/MobGrindingUtils/src/main/java/mob_grinding_utils/tile/TileEntitySinkTank.java) (20 mB / 1 XP per tick) and [`TileEntityAbsorptionHopper.java`](https://github.com/vadis365/Mob-Grinding-Utils/blob/MC1.20.1-forge/MobGrindingUtils/MobGrindingUtils/src/main/java/mob_grinding_utils/tile/TileEntityAbsorptionHopper.java) (`xpAmount × 20`); EnderIO [`ExperienceUtil.java`](https://github.com/Team-EnderIO/EnderIO/blob/1.20.1/src/main/java/com/enderio/base/common/util/ExperienceUtil.java) (`EXP_TO_FLUID = 20`); Cyclic `TileExpPylon.class` (`FLUID_PER_EXP = 20`); Just Dire Things' Experience Holder guide (`20mb per 1 experience point`); Industrial Foregoing `MobCrusherTile.class` (`experience × 20`); PneumaticCraft [`MiscEventHandler.java`](https://github.com/TeamPneumatic/pnc-repressurized/blob/1.20.1/src/main/java/me/desht/pneumaticcraft/common/event/MiscEventHandler.java) (`registerXPFluid(…, 20)`); and the `data/forge/tags/fluids/experience.json` tag files in the 0.0.53.3 jars.
+
+## On this page
+
+- [[#At a glance]]
+- [[#What an XP point looks like]]
+- [[#Route 1 — real-mob XP]]
+- [[#Route 2 — digital kills (no entities)]]
+- [[#Route 3 — the Mystical Agriculture Experience crop]]
+- [[#Route 4 — bottles and conversions]]
+- [[#Where the XP goes]]
+- [[#What is not an XP farm]]
+- [[#Which one to build?]]
+- [[#Sources]]
+- [[#Related]]
 
 ## At a glance
 

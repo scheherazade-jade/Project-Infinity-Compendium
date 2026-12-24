@@ -1,6 +1,12 @@
 ---
 type: reference
 title: Spark Augment: Recessive
+summary: "Spark Augment Recessive: pushes its pool's mana into nearby non-augmented or Dispersive sparks."
+keywords:
+  - spark augment
+  - recessive
+  - distributor
+  - botania
 mod: Botania
 mod_version: 1.20.1-456-FORGE
 item_id: botania:spark_upgrade_recessive
@@ -15,7 +21,21 @@ tags:
 
 # Spark Augment: Recessive
 
+> [!abstract] In one line
+> Spark Augment Recessive: pushes its pool's mana into nearby non-augmented or Dispersive sparks.
+
 The **Spark Augment: Recessive** makes a Spark a **mana distributor**: it pushes mana out of the pool under its Spark into nearby **un-augmented or Dispersive** sparks, until its own pool is empty. The Lexica: *"makes a Spark distribute all of the Mana in its pool into any nearby non-augmented or Dispersive Sparks' pools, until its own is completely empty."*
+
+## On this page
+
+- [[#At a glance]]
+- [[#What it does]]
+- [[#Recipe]]
+- [[#Using it]]
+- [[#Pitfalls]]
+- [[#Project Infinity notes]]
+- [[#Sources]]
+- [[#Related]]
 
 ## At a glance
 

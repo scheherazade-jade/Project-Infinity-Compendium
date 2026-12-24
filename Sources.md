@@ -1,11 +1,57 @@
 ---
 type: index
 title: Sources
+summary: "Every source used in the vault, what it supports and how far it can be trusted."
+keywords:
+  - sources
+  - citations
+  - references
+  - trust
+  - links
 ---
 
 # Sources
 
+> [!abstract] In one line
+> Every source used in the vault, what it supports and how far it can be trusted.
+
 Every source used in this vault, what it supports, and how far it can be trusted. Accessed 12 Dec 2026; 0.0.53.3 update checked 14 Dec 2026.
+
+## On this page
+
+- [[#The pack itself]]
+- [[#The mod]]
+- [[#Blood Magic]]
+- [[#BMAddon (BloodMagic AE2 Addition)]]
+- [[#Masterful Machinery]]
+- [[#Botania]]
+- [[#Water supply machines]]
+- [[#Sanguine Neural Networks]]
+- [[#AdvancedAE — ME Stock Export Bus]]
+- [[#Mutant Monsters]]
+- [[#Mystical Agriculture]]
+- [[#Light producing blocks]]
+- [[#Extended Crafting — Crafting Core]]
+- [[#Blocks by colour]]
+- [[#Ex Deorum — Porcelain Crucible]]
+- [[#NPCs — Enderman]]
+- [[#PneumaticCraft — Pressure Chamber]]
+- [[#Foods]]
+- [[#Flowline]]
+- [[#Mob spawners]]
+- [[#Spawn eggs]]
+- [[#Experience farms]]
+- [[#Actually Additions]]
+- [[#Apotheosis — enchanting]]
+- [[#Armor and weapon upgrades]]
+- [[#Gateways]]
+- [[#Honeycomb]]
+- [[#L_Ender's Cataclysm — Ancient Factory]]
+- [[#L_Ender's Cataclysm — Ancient Remnant]]
+- [[#Bosses — the boss-bar fights of every world]]
+- [[#Hostile Neural Networks and LP per interval]]
+- [[#Allthemodium — The Other]]
+- [[#Not yet checked]]
 
 ## The pack itself
 

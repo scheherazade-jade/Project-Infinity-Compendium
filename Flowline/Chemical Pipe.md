@@ -2,6 +2,14 @@
 type: block
 subtype: pipe
 title: Chemical Pipe
+summary: "Flowline Mekanism chemical pipe: moves gases and slurries; upgrades per side."
+keywords:
+  - flowline
+  - chemical pipe
+  - mekanism
+  - gas
+  - slurry
+  - upgrades
 mod: Flowline
 mod_version: 0.3.38+1.20.1
 block_id: flowline:chemical_pipe
@@ -17,7 +25,18 @@ tags:
 
 # Chemical Pipe
 
+> [!abstract] In one line
+> Flowline Mekanism chemical pipe: moves gases and slurries; upgrades per side.
+
 **Chemical Pipe** (`flowline:chemical_pipe`) is Flowline's Mekanism chemical pipe, added only when Mekanism is installed (it is in Project Infinity 0.0.53.3). It moves Mekanism gases, infuse types, pigments and slurries. It is a filter-capable pipe: on an **Extract** side it accepts **Speed, Stack, Filter and Knozy**, and on an **Insert** side it accepts **Filter only**.
+
+## On this page
+
+- [[#What upgrades it can take]]
+- [[#Effects on the Chemical Pipe]]
+- [[#Other pipes]]
+- [[#Recipe]]
+- [[#Related]]
 
 ## What upgrades it can take
 

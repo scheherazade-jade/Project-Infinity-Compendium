@@ -1,6 +1,16 @@
 ---
 type: reference
 title: Demon Will crystals
+summary: "Five Demon Will crystals and Crystal Clusters: growth, splitting, harvesting and recipes."
+keywords:
+  - demon will
+  - will crystal
+  - crystal cluster
+  - raw
+  - steadfast
+  - corrosive
+  - destructive
+  - vengeful
 mod: Blood Magic
 mod_version: 3.3.8-50
 pack: Project Infinity 0.1
@@ -12,6 +22,9 @@ tags:
 ---
 
 # Demon Will crystals
+
+> [!abstract] In one line
+> Five Demon Will crystals and Crystal Clusters: growth, splitting, harvesting and recipes.
 
 **Will Crystals** are the bottled form of Demon Will: one item per aspect, plus a block form called a **Crystal Cluster** that grows more of itself. There are five crystals, and only one of them can be grown from scratch — the other four come out of a ritual that splits a raw cluster apart.
 
@@ -27,6 +40,18 @@ The rituals that change behaviour by aspect are on [[Ritual will upgrades]]. Thi
 
 > [!info] Sourced
 > Names are the mod's English lang entries, and the five-type list is `EnumDemonWillType` on the 1.20.1 branch: `DEFAULT`, `CORROSIVE`, `DESTRUCTIVE`, `VENGEFUL`, `STEADFAST`. The item ids are the registration names in [`BloodMagicItems.java`](https://github.com/WayofTime/BloodMagic/blob/1.20.1/src/main/java/wayoftime/bloodmagic/common/item/BloodMagicItems.java) and the generated lang file.
+
+## On this page
+
+- [[#The crystal loop]]
+- [[#1. Raw crystals: the Demon Crystallizer]]
+- [[#2. The four aspects: Resonance of the Faceted Crystal]]
+- [[#3. Growing more of one aspect]]
+- [[#4. Automating collection]]
+- [[#5. What the loop actually yields]]
+- [[#6. Pitfalls]]
+- [[#Sources]]
+- [[#Related]]
 
 ## The crystal loop
 

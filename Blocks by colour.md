@@ -1,6 +1,16 @@
 ---
 type: index
 title: Blocks by colour
+summary: "Every colour-named non-station block JEI shows, grouped by primary, secondary and tertiary colour and lightness, by mod."
+keywords:
+  - colour
+  - color
+  - blocks
+  - dye
+  - light
+  - dark
+  - decoration
+  - jei
 pack: Project Infinity 0.1
 pack_version: 0.0.53.3
 verified: 2026-12-22
@@ -10,6 +20,9 @@ tags:
 ---
 
 # Blocks by colour
+
+> [!abstract] In one line
+> Every colour-named non-station block JEI shows, grouped by primary, secondary and tertiary colour and lightness, by mod.
 
 A colour index of the non-station blocks Project Infinity shows in JEI. Every block whose registered id or display name carries a dye colour is listed under **primary**, **secondary** or **tertiary** colours; the neutral colours are kept apart at the end. Each colour section is split into **Lighter** and **Darker** subsections by the measured lightness of the block's textures. Blocks the pack excludes are left out — see below.
 
@@ -55,6 +68,14 @@ A colour index of the non-station blocks Project Infinity shows in JEI. Every bl
 
 > [!info] Sourced — how the list was built
 > Block ids and display names come from the **Project Infinity 0.1 0.0.53.3** pack archive (<https://mediafilez.forgecdn.net/files/10248/230/Project-Infinity-0.1-0.0.53.3.zip>): the 374 mod jars named in its `manifest.json` (each jar's `assets/*/lang/en_us.json` and `assets/*/blockstates/` read directly), the pack's `overrides/` language files and `overrides/mods/cc-tweaked-1.20.1-forge-1.122.0.jar`, plus the vanilla Minecraft 1.20.1 client jar's language file and blockstates. Read 16 Dec 2026; the JEI exclusions in `overrides/kubejs/client_scripts/jei/hide_combined.js` and `overrides/config/jei/blacklist.json` were re-checked 18 Dec 2026. The lightness values come from the block textures in the 28 mod jars named in that manifest plus the vanilla 1.20.1 client jar, downloaded from the CurseForge CDN (manifest file IDs; jar names cross-checked against ForgeBase's 0.0.53.3 mod list) and read directly on 22 Dec 2026; the texture averaging, the dye-tint rule and the median L* split are **My inference**, not statements in the pack. The colour-word matching, station filtering and group assignment are **My inference**, not statements in the pack.
+
+## On this page
+
+- [[#Counts]]
+- [[#Primary colours]]
+- [[#Secondary colours]]
+- [[#Tertiary colours]]
+- [[#Neutral colours]]
 
 ## Counts
 

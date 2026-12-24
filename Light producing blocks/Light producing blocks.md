@@ -1,6 +1,15 @@
 ---
 type: index
 title: Light producing blocks
+summary: "Light-emitting blocks grouped by mod, with light levels and how to get each."
+keywords:
+  - light
+  - lighting
+  - lamp
+  - torch
+  - glowstone
+  - light level
+  - blocks
 pack: Project Infinity 0.1
 pack_version: 0.0.53.3
 verified: 2026-12-16
@@ -11,6 +20,9 @@ tags:
 
 # Light producing blocks
 
+> [!abstract] In one line
+> Light-emitting blocks grouped by mod, with light levels and how to get each.
+
 Blocks in Project Infinity 0.1 whose job is to make light, grouped by mod.
 
 **What counts here:** a dedicated light block — a torch, lantern, lamp, light block or glowstone-like light source. Multi-colour families, forms (flat/panel/bar) and technical on/off counterparts get one row each. **What does not:** blocks that happen to glow while doing something else — ores, flowers, crops, leaves, logs, mana glass, fire jets, or the Lava Crystal family already filed under [[Resource blocks]]. Near misses are listed at the end.
@@ -19,6 +31,29 @@ Light values are the **block light level** the block emits, on Minecraft's 0–1
 
 > [!info] Sourced — how the tables were built
 > Light levels and mechanics come from the mod source or from the shipped jar, read at the exact pack version where the exact jar could be fetched; the file for each mod is named in that mod's callout. Recipes and "no recipe in Project Infinity 0.1" statements come from the **Project Infinity 0.1 0.0.53.3 recipe dump** as shown on [ForgeBase item pages](https://forgebase.johnhalls.com/projectinfinity/items). Verifications are against 0.0.53.3 (released 12 Dec 2026), read 16 Dec 2026.
+
+## On this page
+
+- [[#Minecraft (vanilla)]]
+- [[#Actually Additions]]
+- [[#BetterBlockZ]]
+- [[#Blood Magic]]
+- [[#Botania]]
+- [[#Chipped and Rechiseled]]
+- [[#Cyclic]]
+- [[#Ender IO]]
+- [[#Endless Biomes]]
+- [[#FramedBlocks]]
+- [[#Integrated Dynamics]]
+- [[#L_Ender's Cataclysm]]
+- [[#PneumaticCraft: Repressurized]]
+- [[#ProjectE and ProjectExtended]]
+- [[#Silent's Gems]]
+- [[#The Outer End]]
+- [[#Torchmaster]]
+- [[#The Twilight Forest]]
+- [[#Void Lords]]
+- [[#Near misses and exclusions]]
 
 ## Minecraft (vanilla)
 

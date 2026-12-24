@@ -1,6 +1,11 @@
 ---
 type: world
 title: Hunting Dimension
+summary: "Hunting Dimension Reforged world page for blocks mined there."
+keywords:
+  - hunting dimension
+  - world
+  - mineable
 pack: Project Infinity 0.1
 pack_version: 0.0.53.2
 tags:
@@ -8,6 +13,9 @@ tags:
 ---
 
 # Hunting Dimension
+
+> [!abstract] In one line
+> Hunting Dimension Reforged world page for blocks mined there.
 
 Blocks from **Hunting Dimension Reforged** go here.
 

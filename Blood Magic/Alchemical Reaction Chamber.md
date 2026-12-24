@@ -1,6 +1,14 @@
 ---
 type: reference
 title: Alchemical Reaction Chamber
+summary: "ARC block: 200-tick processor, five output slots, two tanks, tools, crafting and feeding it with routing nodes."
+keywords:
+  - arc
+  - alchemical reaction chamber
+  - processor
+  - hydration cell
+  - tool
+  - fluid
 mod: Blood Magic
 mod_version: 3.3.8-50
 pack: Project Infinity 0.1
@@ -13,11 +21,25 @@ tags:
 
 # Alchemical Reaction Chamber
 
+> [!abstract] In one line
+> ARC block: 200-tick processor, five output slots, two tanks, tools, crafting and feeding it with routing nodes.
+
 The **Alchemical Reaction Chamber** (ARC) is Blood Magic's one-block processor: an input item, a **tool**, and optionally a fluid go in; items and sometimes fluid come out. It has five output slots and two internal 20-bucket tanks, and it runs on a 200-tick cycle at ×1 speed.
 
 It is not the [[Alchemy arrays|Alchemy Array]]; the ARC is a machine block, the array is a drawn circle.
 
 **Craft:** 3 stone across the top; Imbued Slate + a **Blood Orb of tier 3 or higher** (Magician's, Master or Archmage) + Imbued Slate; Iron Block + Furnace + Iron Block. The orb is a **crafting remainder** and is returned.
+
+## On this page
+
+- [[#The two JEI categories]]
+- [[#How the ARC chooses]]
+- [[#Slot and face layout]]
+- [[#Tools]]
+- [[#Pack notes]]
+- [[#Recipe anatomy]]
+- [[#Sources]]
+- [[#Related]]
 
 ## The two JEI categories
 

@@ -1,6 +1,13 @@
 ---
 type: reference
 title: Crimson Spark
+summary: "Crimson Spark: 1,000,000 mana/tick, fourth upgrade tier, Runic Altar recipe."
+keywords:
+  - crimson spark
+  - spark
+  - tier 5
+  - botanical extra machinery
+  - mana
 mod: Botanical Extra Machinery Reforged
 mod_version: 1.3.0.7
 item_id: botanicalextramachinery:crimson_spark
@@ -15,7 +22,20 @@ tags:
 
 # Crimson Spark
 
+> [!abstract] In one line
+> Crimson Spark: 1,000,000 mana/tick, fourth upgrade tier, Runic Altar recipe.
+
 The **Crimson Spark** (`botanicalextramachinery:crimson_spark`) is the fourth upgrade tier: **1,000,000 mana/tick** — 1,000× a Botania Spark, and enough to empty a full standard Botania Mana Pool (1,000,000 mana) in one tick if the destination has room (**My inference**). It is crafted on the **Runic Altar** from a Shadow Spark, three sin runes, Rune of Mana and the Crimson tier materials.
+
+## On this page
+
+- [[#At a glance]]
+- [[#Recipe]]
+- [[#What it does]]
+- [[#Using it]]
+- [[#Project Infinity notes]]
+- [[#Sources]]
+- [[#Related]]
 
 ## At a glance
 

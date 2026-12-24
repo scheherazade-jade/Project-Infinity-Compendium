@@ -1,6 +1,16 @@
 ---
 type: reference
 title: Crystals and Lenses
+summary: "Atomic Reconstructor: the six crystals, its numbers, every lens and every laser conversion recipe."
+keywords:
+  - atomic reconstructor
+  - crystal
+  - lens
+  - restonia
+  - palo
+  - diamatine
+  - emerald
+  - conversion
 mod: Actually Subtractions (Actually Additions backport)
 mod_version: 1.2.14.20+mc1.20.1
 mod_id: actuallyadditions
@@ -16,7 +26,20 @@ tags:
 
 # Crystals and Lenses
 
+> [!abstract] In one line
+> Atomic Reconstructor: the six crystals, its numbers, every lens and every laser conversion recipe.
+
 The **Atomic Reconstructor** is the mod's crystal maker and general-purpose laser. It turns raw materials into the six crystal types, converts those crystals into blocks, cycles lenses, changes colours, splits enchanted books, and — with the Lens of the Miner — turns stone into ore. This page covers the crystals, the Reconstructor's numbers, every lens and every conversion recipe.
+
+## On this page
+
+- [[#The six crystals]]
+- [[#The Atomic Reconstructor]]
+- [[#The lenses]]
+- [[#Default-lens conversion recipes]]
+- [[#Lens of the Miner — weighted ore tables]]
+- [[#Sources]]
+- [[#Related]]
 
 ## The six crystals
 

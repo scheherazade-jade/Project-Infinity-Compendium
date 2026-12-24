@@ -2,6 +2,15 @@
 type: block
 subtype: generating-flower
 title: Rosa Arcana
+summary: "Rosa Arcana: 50 mana per XP point, 1,000/s from a player, XP orbs and disenchanting."
+keywords:
+  - rosa arcana
+  - experience
+  - xp
+  - mana
+  - orb
+  - disenchant
+  - botania
 mod: Botania
 mod_version: 1.20.1-456-FORGE
 block_id: botania:rosa_arcana
@@ -20,7 +29,20 @@ tags:
 
 # Rosa Arcana
 
+> [!abstract] In one line
+> Rosa Arcana: 50 mana per XP point, 1,000/s from a player, XP orbs and disenchanting.
+
 The **Rosa Arcana** turns **experience** into mana at **50 per XP point**, from three sources in a fixed order: a player standing on it, an XP orb in range, or an enchanted item it can disenchant. A player gives it **1 point per tick** — **1,000 mana/s** — which makes it the strongest simple generator in the mod, paid for with your levels.
+
+## On this page
+
+- [[#At a glance]]
+- [[#The three intakes, in order]]
+- [[#Rates]]
+- [[#Making one]]
+- [[#Pitfalls]]
+- [[#Sources]]
+- [[#Related]]
 
 ## At a glance
 
