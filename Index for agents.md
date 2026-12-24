@@ -66,6 +66,9 @@ This note is for an agent (or a person in a hurry) starting from a question. For
 | What is Infusion Enchanting? | [[Enchanting progression#Infusion Enchanting]] |
 | How do I store and take out enchantments? | [[Enchantment Library]] |
 | Can this armour or weapon be upgraded, and how? | [[Armor and weapon upgrades#Upgrade mechanisms at a glance]] |
+| What are the stats and abilities of a modded sword, pickaxe, axe, shovel, hoe, paxel, hammer, drill or bow? | [[Tools#The categories]] |
+| What durability, mining speed and attack bonus does each tool tier have? | [[Tools#Tier tables at a glance]] |
+| Which tools have special abilities (Hammer, Tree Feller, modes, augments)? | [[Tools#Special ability systems at a glance]] |
 
 ### Mana and Botania
 

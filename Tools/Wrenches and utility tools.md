@@ -1,0 +1,102 @@
+---
+type: reference
+title: Wrenches and utility tools
+summary: "Wrenches, shears and small utility tools in Project Infinity 0.1, which mod adds each and what it does."
+keywords:
+  - wrench
+  - wrenches
+  - shears
+  - utility
+  - crook
+  - screwdriver
+  - tool stats
+pack: Project Infinity 0.1
+pack_version: 0.0.53.3
+verified: 2026-12-24
+tags:
+  - guide
+  - tools
+  - wrench
+---
+
+# Wrenches and utility tools
+
+> [!abstract] In one line
+> Wrenches, shears and small utility tools in Project Infinity 0.1, which mod adds each and what it does.
+
+These items are not tiered in the same way as the main tool categories; the table lists item id, display name, mod and what the tooltip/guide says it does. "No tier" means the item is a single utility item.
+
+## On this page
+
+- [[#Wrenches]]
+- [[#Shears]]
+- [[#Other utility tools]]
+- [[#Sources]]
+
+## Wrenches
+
+| Wrench | Item id | Mod | Use |
+|---|---|---|---|
+| Wrench | `cyclic:cable_wrench` | Cyclic | right-click a Cyclic cable to change settings (extract / block / normal); works on `forge:tools/wrench` blocks; crouch to block |
+| Laser Wrench | `actuallyadditions:laser_wrench` | Actually Additions | rotates / breaks Actually Additions laser structures |
+| Ferricore Wrench | `justdirethings:ferricore_wrench` | Just Dire Things | rotates and configures Just Dire Things blocks |
+| Certus Quartz Wrench | `ae2:certus_quartz_wrench` | AE2 | rotates AE2 devices; can dismantle them |
+| Nether Quartz Wrench | `ae2:nether_quartz_wrench` | AE2 | same, on the nether quartz wrench |
+| Pneumatic Wrench | `pneumaticcraft:pneumatic_wrench` | PneumaticCraft | rotates PneumaticCraft blocks; wrenches air-logistics tubes |
+| Yeta Wrench | `enderio:yeta_wrench` | EnderIO | rotates EnderIO conduits and machines |
+| Wrench | `integrateddynamics:wrench` | Integrated Dynamics | shifts between using modes: default (remove parts/rotate blocks) and saving offsets (shift + right-click in air changes mode) |
+| Wrench | `flowline:wrench` | Flowline | Flowline block rotation/configuration |
+| Wrench | `masterfulmachinery:wrench`? (local id `mm:wrench`) | Masterful Machinery | configures Masterful Machinery machines |
+| Smart Wrench / Smart Wrench (Select) | `rftoolsbase:smartwrench`, `rftoolsbase:smartwrench_select` | RFTools Base | pick and configure RFTools blocks / shape cards |
+| Wrench | `powah:wrench` | Powah | rotates and links Powah cables |
+| Wrench | `laserio:laser_wrench` | LaserIO | configures LaserIO nodes in-world |
+| Wrench | `logisticsnetworks:wrench` | Logistics Networks | configures Logistics Networks cables |
+| Wrench | `sanguinenetworks:wrench` | Sanguine Networks | configures Sanguine Networks cables |
+| Sky Wrench | `skylogistics:sky_wrench` | Sky Logistics | configures Sky Logistics cables |
+| Facade Wrench | `cable_facades:facade_wrench` | Cable Facades | applies cable facades |
+| Framed Wrench | `framedblocks:framed_wrench` | FramedBlocks | rotates/cycles FramedBlocks shapes |
+| Wrench | `ifeu:wrench` | ifeu | configures ifeu blocks |
+| Flux-Infused Battle Wrench | `redstone_arsenal:flux_wrench` | Redstone Arsenal | melee wrench and FE tool (see below) |
+| Omni Spade / Checkered Spade | `betterblockz:omni_spade`, `betterblockz:checkered_spade` | BetterBlockZ | right-click a block to cycle its variant; sneak + right-click to cycle back; sneak + right-click air to change mode |
+
+The listed item ids are from the local instance's lang keys; the functional notes come from each mod's lang/guide text where one exists. `redstone_arsenal:flux_wrench` ("Flux-Infused Battle Wrench") is a Flux tool: it spawns the `flux_wrench` entity when thrown and uses FE (800,000 buffer) with Quelled / Empowered modes.
+
+> [!info] Sourced
+> Local 0.0.53.3 `mods/` jars (lang files `assets/<mod>/lang/en_us.json` for each row; `redstone_arsenal` `FluxWrenchItem`, `MODItems`).
+
+## Shears
+
+| Shears | Item id | Mod | Note |
+|---|---|---|---|
+| Flint Shears | `cyclic:shears_flint` | Cyclic | "break more quickly than regular shears, but easier to craft in the early-game" |
+| Obsidian Shears | `cyclic:shears_obsidian` | Cyclic | "like regular shears... but they last longer. A lot longer." |
+| Manasteel Shears / Elementium Shears | `botania:manasteel_shears`, `botania:elementium_shears` | Botania | mana-powered shears on the Botania tiers |
+| Essence Shears | `mysticalagriculture:<tier>_shears` (Inferium → Awakened Supremium) | Mystical Agriculture | six tiers, plus `mysticaladaptations:insanium_shears` |
+| Dark Matter Shears / Red Matter Shears | `projecte:dm_shears`, `projecte:rm_shears` | ProjectE | chargeable shears (see [[Swords#ProjectE]]) |
+| Neutronium Shears | `avaritia_expand:neutron_shears` | Avaritia Expand | endgame shears |
+| Shears | `minecraft:shears` | Minecraft | vanilla |
+
+> [!info] Sourced
+> `Cyclic-1.20.1-1.13.7.jar` lang `item.cyclic.shears_*.guide`; Mystical Agriculture item registration; ProjectE `PEItems`; `avaritia_expand` lang; `Botania` item registration.
+
+## Other utility tools
+
+- **Crook**, **sieve meshes**, **watering can**, **porcelain buckets** — Ex Deorum skyblock tools: `exdeorum:crook`, `exdeorum:<material>_mesh`, `exdeorum:watering_can`, `exdeorum:porcelain_<bucket>`; the `CrookItem`, `MeshItem` (stack size 16) and watering-can tier classes are in `exdeorum-1.53.jar`.
+- **Mob Grinding Utils** `null_sword` "Imaginary Not Here Sword" — a cheap wooden sword stand-in.
+- **Spawner Seeker** (`cyclic:spawner_seeker`, range 64) and Cyclic's other charms/rings live with Cyclic's gear; see [[Tools and Gear]] for Actually Additions utility items (batteries, rings, Bat's Wing, the All-In-One Tool booklet).
+
+> [!info] Sourced
+> `exdeorum-1.53.jar`: `CrookItem`, `MeshItem`, `WateringCanItem`, crop/bucket items; `mob_grinding_utils` lang; `Cyclic` item registration; [[Tools and Gear]].
+
+## Sources
+
+| Source | What it supports | Trust |
+|---|---|---|
+| Local 0.0.53.3 `mods/` jars (24 Dec 2026) | Item ids, lang names, guide text | Primary mod files via `unzip` / `javap`; not measured in game |
+| [[Tools and Gear]] | Actually Additions utility items | Vault note |
+
+## Related
+
+- [[Tools]] · [[Swords]] · [[Pickaxes]] · [[Shovels]] · [[Axes]] · [[Hoes]] · [[Paxels and multi-tools]] · [[Hammers and excavators]] · [[Sickles and scythes]] · [[Drills]] · [[Ranged weapons]]
+
+Back to [[Home]].

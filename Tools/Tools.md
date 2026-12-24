@@ -1,0 +1,213 @@
+---
+type: index
+title: Tools
+summary: "Every tool category in Project Infinity 0.1, one page per category: stats by mod, attack values and special abilities."
+keywords:
+  - tools
+  - pickaxe
+  - shovel
+  - sword
+  - axe
+  - hoe
+  - paxel
+  - hammer
+  - excavator
+  - sickle
+  - scythe
+  - drill
+  - wrench
+  - tool stats
+  - tool tiers
+  - durability
+pack: Project Infinity 0.1
+pack_version: 0.0.53.3
+verified: 2026-12-24
+tags:
+  - guide
+  - tools
+  - index
+---
+
+# Tools
+
+> [!abstract] In one line
+> Every tool category in Project Infinity 0.1, one page per category: stats by mod, attack values and special abilities.
+
+This is the cross-mod tool reference for Project Infinity 0.1 (0.0.53.3). Each **tool category** has its own page: what the category is, which mods add tools to it, the stats of each tool and the special abilities it carries. The numbers were read from the mod jars in the local 0.0.53.3 instance (`mods/`), the pack's config files and the mods' own code; nothing here was measured in a running world. Arithmetic (attack values worked out from a constructor baseline plus the tier bonus) is marked **My inference**.
+
+## On this page
+
+- [[#The categories]]
+- [[#How to read a tool's stats]]
+- [[#Tier tables at a glance]]
+- [[#Special ability systems at a glance]]
+- [[#Sources]]
+- [[#Related]]
+
+## The categories
+
+| Category | Page | What it is |
+|---|---|---|
+| Swords | [[Swords]] | Melee weapons: every `SwordItem` (and the mod swords built on it) |
+| Pickaxes | [[Pickaxes]] | `PickaxeItem` tools, including AIOTs and the modded "pickaxe" weapons |
+| Shovels | [[Shovels]] | `ShovelItem` tools |
+| Axes | [[Axes]] | `AxeItem` tools and battle axes |
+| Hoes | [[Hoes]] | `HoeItem` tools |
+| Paxels and multi-tools | [[Paxels and multi-tools]] | Tools that cover several categories: paxels, AIOTs, mattocks, spaxels, the Salt Instrument |
+| Hammers and excavators | [[Hammers and excavators]] | Area-digging tools: hammers, excavators, Ex Deorum hammers, ore hammers |
+| Sickles and scythes | [[Sickles and scythes]] | Harvest tools: Mystical Agriculture and Thermal Extra sickles/scythes, the Sentient Scythe, Cyclic scythes |
+| Drills and powered tools | [[Drills]] | FE/air-powered mining tools: Actually Additions drill, Infinity Drill, Jackhammer, Atomic Disassembler, Meka-Tool |
+| Ranged weapons | [[Ranged weapons]] | Bows, crossbows and tridents |
+| Wrenches and utility tools | [[Wrenches and utility tools]] | Wrenches, shears and the small utility items |
+
+## How to read a tool's stats
+
+- **Durability** is the tier's `getUses()`. A usage value of **−1** (Mystical Agriculture's Supremium/Awakened Supremium/Insanium tiers) gives no positive max damage; **My inference**: such an item cannot be damaged.
+- **Harvest level** is the tier's `getLevel()`: vanilla **0** wood/gold, **1** stone, **2** iron, **3** diamond, **4** netherite; modded tiers go to **5** and above. Forge sorts modded tiers with `TierSortingRegistry`.
+- **Mining speed** is the tier's `getSpeed()` and is the speed multiplier against blocks the tool is correct for. A few mods multiply it again in the item class (Advanced Netherite does; see its section).
+- **Attack damage** in the tables is the vanilla **attack-damage modifier**: `item baseline + tier.getAttackDamageBonus()`. The in-game tooltip adds the player's **1** base attack damage, so the number on screen is the table value **+ 1**. Where a mod's tool is not a plain vanilla constructor, the baseline is given and the arithmetic is marked **My inference**.
+- **Attack speed** in attacks per second is `4.0 + the attack-speed modifier` (vanilla sword −2.4 → **1.6/s**, pickaxe −2.8 → **1.2/s**, shovel −3.0 → **1.0/s**).
+- **Enchantability** is the tier's `getEnchantmentValue()`.
+- Tiers below are the `Tier` the mod builds for its tools; every tool of that material shares the tier row.
+
+## Tier tables at a glance
+
+### Minecraft (vanilla 1.20.1)
+
+From `net.minecraft.world.item.Tiers` in the 1.20.1 game jar.
+
+| Tier | Harvest level | Durability | Mining speed | Attack bonus | Enchantability |
+|---|---:|---:|---:|---:|---:|
+| Wooden | 0 | 59 | 2.0 | 0.0 | 15 |
+| Stone | 1 | 131 | 4.0 | 1.0 | 5 |
+| Iron | 2 | 250 | 6.0 | 2.0 | 14 |
+| Diamond | 3 | 1561 | 8.0 | 3.0 | 10 |
+| Golden | 0 | 32 | 12.0 | 0.0 | 22 |
+| Netherite | 4 | 2031 | 9.0 | 4.0 | 15 |
+
+### Modded tiers
+
+| Mod | Tier | Harvest | Durability | Speed | Attack bonus | Enchant | Note |
+|---|---|---:|---:|---:|---:|---:|---|
+| **Advanced Netherite** | Netherite-Iron | 4 | 2281 | 1.0 × 12 | 4.0 | 15 | `breaking_speed_multipliers` ×12 |
+| | Netherite-Gold | 4 | 2313 | 1.0 × 20 | 4.0 | 25 | ×20 |
+| | Netherite-Emerald | 4 | 2651 | 1.0 × 29 | 5.0 | 20 | ×29 |
+| | Netherite-Diamond | 4 | 3092 | 1.0 × 39 | 5.0 | 15 | ×39 |
+| **Allthemodium** | Allthemodium | 5 | 15000 | 10.0 | 11.0 | 85 | identical for all four tiers |
+| | Vibranium | 5 | 15000 | 10.0 | 11.0 | 85 | |
+| | Unobtainium | 5 | 15000 | 10.0 | 11.0 | 85 | |
+| | Alloy | 5 | 15000 | 10.0 | 11.0 | 85 | |
+| **ArmorPlus** | Coal | 1 | 60 | 2.0 | 0.0 | 10 | |
+| | Redstone | 2 | 250 | 6.0 | 1.0 | 60 | |
+| | Lapis | 2 | 250 | 6.0 | 1.0 | 60 | |
+| | Emerald | 3 | 1561 | 8.0 | 3.0 | 60 | |
+| | Obsidian | 3 | 5200 | 6.0 | 2.0 | 30 | |
+| | Infused Lava | 4 | 3000 | 10.0 | 3.0 | 60 | |
+| | Guardian | 4 | 6000 | 14.0 | 5.0 | 70 | |
+| | Super Star | 4 | 6000 | 14.0 | 5.0 | 70 | |
+| | Ender Dragon | 4 | 6000 | 14.0 | 5.0 | 70 | |
+| | Slayer | 5 | 9001 | 20.0 | 7.0 | 100 | |
+| **Thermal Extra** | Signalum | 4 | 1751 | 8.5 | 3.5 | 14 | |
+| | Lumium | 4 | 1751 | 8.5 | 3.5 | 14 | |
+| | Enderium | 5 | 1961 | 9.5 | 4.5 | 15 | |
+| | Soul Infused | 4 | 1751 | 8.5 | 3.5 | 14 | |
+| | Twinite | 4 | 2001 | 10.0 | 5.0 | 16 | |
+| | Shellite | 4 | 2001 | 10.5 | 5.5 | 16 | |
+| | Dragonsteel | 4 | 2001 | 11.0 | 6.0 | 16 | |
+| | Abyssal | 4 | 2001 | 11.5 | 6.5 | 16 | |
+| **Mystical Agriculture** | Inferium | 3 | 2000 | 9.0 | 4.0 | 12 | |
+| | Prudentium | 3 | 2800 | 11.0 | 6.0 | 14 | |
+| | Tertium | 4 | 4000 | 14.0 | 9.0 | 16 | |
+| | Imperium | 4 | 6000 | 19.0 | 13.0 | 18 | |
+| | Supremium | 5 | −1 | 25.0 | 20.0 | 20 | unbreakable (**My inference**) |
+| | Awakened Supremium | 5 | −1 | 30.0 | 25.0 | 22 | |
+| | Soulium | 0 | 400 | 5.0 | 3.0 | 15 | |
+| **Mystical Adaptations** | Insanium | 6 | −1 | 35.0 | 30.0 | 24 | |
+| **Mekanism Tools** | Bronze | 2 | 375 | 7.0 | 2.0 | 10 | axe 7.0 / −3.0 |
+| | Lapis Lazuli | 1 | 128 | 9.0 | 1.0 | 32 | axe 4.0 / −2.9 |
+| | Osmium | 2 | 1024 | 4.0 | 4.0 | 14 | axe 8.0 / −3.3 |
+| | Refined Glowstone | 3 | 384 | 15.0 | 2.0 | 20 | axe 6.0 / −2.9 |
+| | Refined Obsidian | 4 | 4096 | 12.0 | 8.0 | 18 | axe 7.0 / −2.9 |
+| | Steel | 3 | 500 | 8.0 | 3.0 | 16 | axe 7.0 / −3.0 |
+| **Just Dire Things** | Ferricore | 2 | 500 | 7.0 | 2.5 | 15 | |
+| | Blazegold | 3 | 1440 | 12.0 | 3.0 | 22 | |
+| | Celestigem | 4 | 1561 | 10.0 | 4.0 | 18 | |
+| | Eclipse Alloy | 5 | 2561 | 16.0 | 5.0 | 25 | |
+| **Botania** | Manasteel | 3 | 300 | 6.2 | 2.0 | 20 | |
+| | Elementium | 3 | 720 | 6.2 | 2.0 | 20 | |
+| | Terrasteel | 4 | 2300 | 9.0 | 4.0 | 26 | |
+| **AE2** | Certus / Nether Quartz tools | 2 | 250 | 6.0 | 2.0 | 14 | = `Tiers.IRON` exactly |
+| | Fluix | 2 | 750 | 7.2 | 2.4 | 14 | IRON ×3 uses, ×1.2 speed and bonus |
+| **Ender Dragon Loot** | Dragon | 4 | 2785 | 11.0 | 5.0 | 20 | |
+| **ifeu** | Dragon Star | 5 | 4096 | 18.0 | 7.0 | 25 | |
+| **NeoECOAE** | Aluminum | 2 | 250 | 6.0 | 2.0 | 14 | |
+| | Aluminum Alloy | 2 | 500 | 6.0 | 2.0 | 14 | |
+| | Tungsten | 3 | 1700 | 8.0 | 3.0 | 10 | |
+| | Black Tungsten Alloy | 4 | 2500 | 9.9 | 4.0 | 15 | |
+| **Re-Avaritia** | Blaze | 7777 | 7777 | 25.0 | 25.0 | 77 | |
+| | Crystal | 8888 | 8888 | 50.0 | 50.0 | 888 | |
+| | Infinity | 9999 | 9999 | 100.0 | 100.0 | 9999 | |
+| **Redstone Arsenal** | Flux-Infused | 4 | 0 | 8.0 | 2.5 | 18 | energy tool: 800,000 FE buffer |
+| **ProjectE** | Dark Matter | 4 | 0 | 14.0 | 3.0 | 0 | not enchantable |
+| | Red Matter | 5 | 0 | 16.0 | 4.0 | 0 | charge modifier 12 / 14 |
+| **Twilight Forest** | Ironwood | 2 | 512 | 6.5 | 2.0 | 25 | |
+| | Fiery | 4 | 1024 | 9.0 | 4.0 | 10 | |
+| | Steeleaf | 3 | 131 | 8.0 | 3.0 | 9 | |
+| | Knightmetal | 3 | 512 | 8.0 | 3.0 | 8 | |
+| | Giant | 1 | 1024 | 4.0 | 1.0 | 5 | |
+| | Ice | 0 | 32 | 1.0 | 3.5 | 5 | |
+| | Glass | 0 | 1 | 1.0 | 36.0 | 30 | |
+| **Cataclysm** | Ancient Metal / Black Steel | 3 | 750 | 8.0 | 2.0 | 25 | |
+| | Monstrosity | 4 | 2800 | 9.0 | 4.0 | 25 | |
+| | Cursium / Ignitium / Scylla | 4 | 2800 | 9.0 | 2.0 | 16 | |
+| **NuclearCraft** | Tough | 8 | 10000 | 12.0 | 10.0 | 22 | |
+| | Thorium | 7 | 10000 | 10.0 | 6.0 | 18 | |
+| | QNP | 9 | 50000 | 20.0 | 14.0 | 25 | |
+| **EnderIO** | Dark Steel | 3 | 2000 | 8.0 | 3.0 | 25 | |
+| **Aether Dragon** | Crystalite | 3 | 500 | 2.0 | 6.0 | 20 | |
+| **Blood Magic** | Sentient | 4 | 520 | 6.0 | 2.0 | 50 | see [[Sentient tools]] |
+| **Cyclic** | Netherbrick | 2 | 141 | 9.0 | 1.0 | 24 | arithmetic on vanilla tiers |
+| | Sandstone | 1 | 151 | 3.0 | 0.5 | 16 | |
+| | Copper | 1 | 190 | 5.0 | 1.5 | 12 | |
+| | Amethyst | 2 | 255 | 6.2 | 2.1 | 24 | |
+| | Emerald | 3 | 1593 | 16.0 | 4.5 | 23 | bonus from `cyclic.items.emerald.damage` |
+| | Gem Obsidian (Crystal) | 4 | 6244 | 32.0 | 10.5 | 23 | bonus from `cyclic.items.obsidian.damage` |
+| **Draconic Evolution** | Draconium / Wyvern / Draconic / Chaotic | — | 0 | 10 / 15 / 25 / 50 | 1.125 / 1.25 / 1.75 / 2.5 | 12 / 15 / 25 / 35 | energy tools; see page |
+
+> [!info] Sourced — tier tables
+> Minecraft: `client-1.20.1-20230612.114412-srg.jar` → `net.minecraft.world.item.Tiers` (static initialiser: level, uses, speed, attack bonus, enchant value). Modded tiers: each mod jar's tier class read with `javap -c` from the local 0.0.53.3 instance — Advanced Netherite `ModToolTiers` + `Config$ToolProperties`; Allthemodium `ToolTiers`; ArmorPlus `APToolProperties` / `APToolType`; Thermal Extra `ThermalExtraTiers` / `ExtraTier`; Mystical Agriculture `ModItemTier`, Mystical Adaptations `ModItemTier`, Mystical Agradditions `ModItemTier`; Mekanism Tools `BaseMekanismMaterial` and the six material-default classes; Just Dire Things `GooTier`; Botania `BotaniaAPIImpl$ItemTier`; AE2 `QuartzToolType$1` / `FluixToolType$1`; Ender Dragon Loot `DragonPicaxeItem$1`; ifeu `IFEUTiers`; NeoECOAE `NEToolTier`; Re-Avaritia `ModToolTiers`; Redstone Arsenal `ModItems.MATERIAL_FLUX_METAL`; ProjectE `EnumMatterType`; Twilight Forest `TwilightItemTier`; Cataclysm `Tooltier`; NuclearCraft `Tiers`; EnderIO `ArmoryItems.DARK_STEEL_TIER`; Aether Dragon `AetherTier`; Cyclic `MaterialRegistry$ToolMats` + `config/cyclic.toml`; Draconic Evolution `EquipCfg` (pack config `config/brandon3055/DraconicEvolution.cfg` holds −99, the "use internal default" marker); Blood Magic `BMItemTier` (see [[Sentient tools]]).
+
+## Special ability systems at a glance
+
+| Mod | System | Where |
+|---|---|---|
+| Just Dire Things | Installable **abilities** in a smithing table (Hammer, Tree Feller, Ore Miner, Auto Smelter, Flight and more) | Per-tool ability lists on its category pages; full upgrade list in [[Armor and weapon upgrades#Just Dire Things]] |
+| Draconic Evolution | **Modules** (AOE, Damage, Energy, Mining Stabilizer, Tree Harvest, etc.) on Wyvern/Draconic/Chaotic tools | [[Draconic Evolution]] and [[Armor and weapon upgrades#Draconic Evolution]] |
+| Botania / MythicBotany | Tools spend **mana** from carried mana items instead of only durability; Terra Shatterer ranks D–SS widen its area | [[Mana spending tools]] |
+| Blood Magic | **Sentient** tools attune to Demon Will; levels 1–7 change damage, speed and effects | [[Sentient tools]] |
+| Mystical Agriculture | **Augments** installed at the Tinkering Table; scythes and sickles have an area range | [[Armor and weapon upgrades#Mystical Agriculture and Mystical Adaptations]] |
+| Mekanism | MekaSuit-style **modules** on the Meka-Tool; Atomic Disassembler modes | [[Mekanism]] and [[Drills]] |
+| ProjectE | **Charge** bar (adds to mining speed and damage) and **modes** (Standard / 3x Tallshot / 3x Wideshot / 3x Longshot) | [[Swords]], [[Pickaxes]] |
+| Redstone Arsenal | **Quelled / Empowered** mode; FE-powered tools | [[Swords]], [[Pickaxes]], [[Hammers and excavators]] |
+| Actually Additions | **Drill upgrades** (Speed, Fortune, Silk Touch, Area, Block Placing) and AIOTs | [[Tools and Gear]] |
+| Re-Avaritia | Switchable modes: Kill all (sword), Hammer (pickaxe), Destroyer (shovel), Range (axe), Sow (hoe), Blade Slash (crystal sword) | [[Swords]] etc. |
+| PneumaticCraft | Jackhammer **drill bits** unlock dig modes | [[Drills]] |
+
+## Sources
+
+| Source | What it supports | Trust |
+|---|---|---|
+| Local 0.0.53.3 Prism instance `mods/` jars (`Project Infinity 0.1-0.0.52.1` folder, all 373 jars read 24 Dec 2026) | Every tier value, constructor baseline, ability list and tooltip quoted in this section | Primary mod files, read directly with `javap` / `unzip`; no in-game run |
+| `net.minecraft.world.item.Tiers`, `DiggerItem`, `SwordItem`, `AxeItem`, `HoeItem`, `Items` (client 1.20.1 srg jar) | Vanilla tiers, baselines and attack/speed formulas | Primary decompiled game classes |
+| Pack files in the instance: `config/cyclic.toml`, `config/Mekanism/gear.toml`, `config/pneumaticcraft-common.toml`, `config/brandon3055/DraconicEvolution.cfg`, `config/advancednetherite-common.toml` | Config readings | Primary pack files |
+| Mod lang files in the jars (`assets/<mod>/lang/en_us.json`) | Display names and tooltip texts | Primary mod files |
+| Existing vault notes: [[Mana spending tools]], [[Sentient tools]], [[Tools and Gear]], [[Armor and weapon upgrades]] | Botania, Blood Magic and Actually Additions tool detail | Vault notes, already verified |
+| [Minecraft Wiki — Tool](https://minecraft.wiki/w/Tool) | Vanilla attack-speed and attack-damage conventions | Community wiki |
+
+## Related
+
+- [[Armor and weapon upgrades]] — the upgrade path for the same gear
+- [[Vault map]]
+- [[Home]]
+
+Back to [[Home]].

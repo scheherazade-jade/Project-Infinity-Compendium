@@ -159,6 +159,20 @@ Actually Additions/
 ├── Crops and Food.md
 └── Project Infinity Changes.md
 
+Tools/
+├── Tools.md
+├── Swords.md
+├── Pickaxes.md
+├── Shovels.md
+├── Axes.md
+├── Hoes.md
+├── Paxels and multi-tools.md
+├── Hammers and excavators.md
+├── Sickles and scythes.md
+├── Drills.md
+├── Ranged weapons.md
+└── Wrenches and utility tools.md
+
 Armor and weapon upgrades.md
 Blocks by colour.md
 Crafting Core.md
@@ -179,7 +193,7 @@ Tips.md
 Vault map.md
 ```
 
-`Sanguine Neural Networks.md`, `Crafting Core.md`, `Mutant Monsters.md` and `Mystical Agriculture.md` have no folder: one is a single block and a single item, one is the Crafting Core block from Extended Crafting, one is a mob-and-item mod and the last is a mod page started with one system, so none earns a tree. `Armor and weapon upgrades.md` is a cross-mod reference and has no folder either. `Honeycomb.md`, `Ether Gas.md` and `Stasis Chamber.md` are single-item or single-block guides and have no folder either. `Hostile Neural Networks.md` and `LP per interval.md` are cross-mod mob references and have no folder either. `Potion Brewer.md` is a single-machine guide (Industrial Foregoing) that includes its AE2 automation and has no folder either. `Vault map.md` and `Index for agents.md` are navigation notes and sit at the root beside `Home.md`.
+`Sanguine Neural Networks.md`, `Crafting Core.md`, `Mutant Monsters.md` and `Mystical Agriculture.md` have no folder: one is a single block and a single item, one is the Crafting Core block from Extended Crafting, one is a mob-and-item mod and the last is a mod page started with one system, so none earns a tree. `Armor and weapon upgrades.md` is a cross-mod reference and has no folder either. `Tools/` is the cross-mod tool reference ([[Tools]]), one index plus one page per tool category, filed apart from the per-mod folders. `Honeycomb.md`, `Ether Gas.md` and `Stasis Chamber.md` are single-item or single-block guides and have no folder either. `Hostile Neural Networks.md` and `LP per interval.md` are cross-mod mob references and have no folder either. `Potion Brewer.md` is a single-machine guide (Industrial Foregoing) that includes its AE2 automation and has no folder either. `Vault map.md` and `Index for agents.md` are navigation notes and sit at the root beside `Home.md`.
 
 Each block gets its own note, filed in the world folder where you get it.
 
@@ -232,6 +246,7 @@ Each block gets its own note, filed in the world folder where you get it.
 | Foods | 1 index, 133 foods, 4 excluded | Written |
 | Actually Additions (Actually Subtractions) | 1 mod page, 1 guide, 10 reference notes | Written |
 | Armor and weapon upgrades | 1 reference | Written |
+| Tools | 1 index, 11 category pages | Written |
 | Ancient Factory (L_Ender's Cataclysm) | 1 structure | Written |
 | Ancient Remnant (L_Ender's Cataclysm) | 1 boss | Written |
 | Draconic Evolution | 1 mod page | Started |

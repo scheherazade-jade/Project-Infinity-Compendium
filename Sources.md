@@ -55,6 +55,7 @@ Every source used in this vault, what it supports, and how far it can be trusted
 - [[#Industrial Foregoing — Stasis Chamber]]
 - [[#Applied Energistics, Extended Pattern Provider and Potion Brewer]]
 - [[#Draconic Evolution]]
+- [[#Tools]]
 - [[#Not yet checked]]
 
 ## The pack itself
@@ -1088,6 +1089,17 @@ Specific files and classes read for **[[Draconic Evolution]]**:
 - Add-on jars: `META-INF/mods.toml` of Draconic Additions 2.4.1.5, PackagedDraconic 3.1.2.9 and draconicfixes 1.20.1-1.3.0; `assets/draconicadditions/lang/en_us.json`.
 - Pack/instance: `config/brandon3055/DraconicEvolution.cfg`; `config/draconicfixes-common.toml`; `config/ftbquests/quests/chapters/draconic_evolution.snbt`; `kubejs/assets/ftbquestlocalizer/lang/en_us.json`; `kubejs/data/draconicevolution/recipes/tools/*.json` (26 files); `kubejs/server_scripts/mods_recipes/draconic_evolution/{add_kubejs,add_fusion_crafting}.js`; `kubejs/server_scripts/misc.js`; `kubejs/server_scripts/recipe_change/remove_recipes.js`; `kubejs/server_scripts/kubejs_materials.js`; `kubejs/server_scripts/lootjs/lootjs_add.js`; `kubejs/data/hostilenetworks/data_models/ender_dragon.json`; the instance's `mods/` folder.
 
+## Tools
+
+| Source | Link | Supports | Trust |
+|---|---|---|---|
+| Local 0.0.53.3 Prism instance `mods/` jars (the `Project Infinity 0.1-0.0.52.1` instance, 373 jars) | Local Prism instance | Tool tier classes, constructor baselines, abilities and lang tooltips for every set in [[Tools]] and its 11 category pages, read with `javap -c` and `unzip -p` on 24 Dec 2026 | Primary mod files, read directly; no in-game measurements |
+| `net.minecraft.world.item.{Tiers,Items,SwordItem,PickaxeItem,ShovelItem,AxeItem,HoeItem,DiggerItem}` (`client-1.20.1-20230612.114412-srg.jar`) | Local Prism libraries | Vanilla tier values and attack/speed baselines | Primary decompiled game classes |
+| Pack config files read for the Tools pages: `config/advancednetherite-common.toml`, `config/cyclic.toml`, `config/brandon3055/DraconicEvolution.cfg`, `config/Mekanism/gear.toml`, `config/Mekanism/tools.toml`, `config/pneumaticcraft-common.toml`, `config/jei/blacklist.json` | Local Prism instance | Perks and config values quoted on the Tools pages | Primary pack files |
+| [[Sentient tools]], [[Mana spending tools]], [[Tools and Gear]], [[Armor and weapon upgrades]] | Vault notes | Blood Magic, Botania, Actually Additions and upgrade-chain details | Internal cross-references |
+
+Specific tier classes read for **[[Tools]]**: `ModToolTiers` (Advanced Netherite, Re-Avaritia), `ToolTiers` (Allthemodium), `APToolProperties` / `APToolType` (ArmorPlus), `ThermalExtraTiers` / `ExtraTier`, `ModItemTier` (Mystical Agriculture, Mystical Adaptations, Mystical Agradditions), `BaseMekanismMaterial` and the material default classes, `GooTier`, `BotaniaAPIImpl$ItemTier`, `QuartzToolType$1` / `FluixToolType$1`, `DragonPicaxeItem$1`, `IFEUTiers`, `NEToolTier`, `ItemTierCoFH` / `ModItems` (Redstone Arsenal), `EnumMatterType`, `TwilightItemTier`, `Tooltier` (Cataclysm), `Tiers` (NuclearCraft), `ArmoryItems.DARK_STEEL_TIER`, `AetherTier`, `MaterialRegistry$ToolMats` (Cyclic), `EquipCfg` (Draconic Evolution), `BMItemTier`.
+
 ## Not yet checked
 
 - Potion Brewer + AE2 subnet build in a running world — the Potion Brewer state machine, timing, face filters, blocking-mode behaviour, output Import Bus filter rule and pattern order come from the installed jars, the mods' source and the AE2/ExtendedAE in-game guides; no Potion Brewer or subnet build was placed or run in a world.
@@ -1132,3 +1144,4 @@ Specific files and classes read for **[[Draconic Evolution]]**:
 - Bosses in a running world — the spawn triggers, health/attack multipliers, loot tables, the Void Lords weapon gate and the Warden of the Void's missing cathedral come from the 0.0.53.3 jars, config, KubeJS files and CFR decompiles; none of the 30 fights was played, and the multiplied health and attack figures are arithmetic on the base attributes and the config multipliers.
 - Hostile Neural Networks and LP per interval in a running world — the 65 loaded data models, entity conditions, prediction and fabricator drops, and the LP-per-interval ranking come from the 0.0.53.3 jars and pack files, the mod source and bytecode; no model was trained, no simulation or fabrication run and no Virtual Sacrificer cycle measured in game.
 - Draconic Evolution in a running world — Draconium worldgen, loot, recipes, config values, Fusion Crafting tiers, Energy Core tiers, the Chaos Altar and the pack's recipe changes come from the Draconic Evolution 3.1.2.621 jar, the add-on jars, the 0.0.53.3 pack files and the quest chapter; no Fusion Crafting craft, Energy Core tier, reactor run or Chaos Guardian fight was performed in game.
+- Tools in a running world — every tier, constructor baseline, ability list and tooltip on [[Tools]] and its 11 category pages comes from the 0.0.53.3 mod jars, lang files and pack configs, read with `javap -c` / `unzip`; no tool was swung, mined with or fired in game, so attack figures, attacks/s and range values are code readings, and the per-slot arithmetic is labelled My inference.

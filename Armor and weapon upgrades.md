@@ -39,6 +39,8 @@ Sets with no upgrade path are listed too, marked **None**.
 
 Nothing here was measured in a running world: recipes and tags come from the 0.0.53.3 pack's recipe dump on ForgeBase, the mod jars and mod source.
 
+For the per-category tool reference — tier stats, attack values and special abilities for swords, pickaxes, shovels, axes, hoes, paxels, hammers, sickles, drills, bows and wrenches — see [[Tools]]. The upgrade paths and scaling systems for the same gear are on this page.
+
 ## On this page
 
 - [[#Upgrade mechanisms at a glance]]

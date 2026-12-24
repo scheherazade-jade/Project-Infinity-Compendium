@@ -66,7 +66,7 @@ Every note opens with a one-line summary (also in its properties as `summary`), 
 | Area | Notes |
 |---|---|
 | Mobs, bosses and farming | [[NPCs]] ([[Hostile mobs]], [[Neutral mobs]], [[Enderman]]), [[Bosses]], [[Gateways]], [[Mob spawners]], [[Spawn eggs]], [[Experience farms]] |
-| Reference tables | [[Blocks by colour]], [[Light producing blocks]], [[Foods]], [[Honeycomb]], [[Armor and weapon upgrades]] |
+| Reference tables | [[Blocks by colour]], [[Light producing blocks]], [[Foods]], [[Honeycomb]], [[Armor and weapon upgrades]], [[Tools]] |
 | Blocks you mine | [[Resource blocks]] — [[Mineable blocks]] by world |
 | AE2 subnets and automation | [[Subnets]], [[Extended Pattern Provider]], [[Potion Brewer]] |
 

@@ -1,0 +1,298 @@
+---
+type: reference
+title: Axes
+summary: "Every axe in Project Infinity 0.1 by mod: durability, mining speed, attack stats and special abilities, including battle axes."
+keywords:
+  - axe
+  - axes
+  - battle axe
+  - tree feller
+  - tool stats
+pack: Project Infinity 0.1
+pack_version: 0.0.53.3
+verified: 2026-12-24
+tags:
+  - guide
+  - tools
+  - axe
+---
+
+# Axes
+
+> [!abstract] In one line
+> Every axe in Project Infinity 0.1 by mod: durability, mining speed, attack stats and special abilities, including battle axes.
+
+Conventions are on [[Tools#How to read a tool's stats]]. **Attack dmg** is the attribute modifier (`baseline + tier attack bonus`), the tooltip is **+1**, and **Attacks/s** = `4.0 + attack-speed modifier` (vanilla axe baselines vary by material; see the table). Tier rows are in [[Tools#Tier tables at a glance]]. Arithmetic from a baseline is **My inference**.
+
+## On this page
+
+- [[#Minecraft (vanilla)]]
+- [[#Advanced Netherite]]
+- [[#AE2]]
+- [[#Allthemodium]]
+- [[#ArmorPlus battle axes]]
+- [[#Blood Magic]]
+- [[#Botania and MythicBotany]]
+- [[#Cyclic]]
+- [[#Draconic Evolution]]
+- [[#Ender Dragon Loot and ifeu]]
+- [[#Just Dire Things]]
+- [[#Mekanism Tools]]
+- [[#Mystical Agriculture and Mystical Adaptations]]
+- [[#NeoECOAE]]
+- [[#ProjectE]]
+- [[#Re-Avaritia]]
+- [[#Redstone Arsenal]]
+- [[#Thermal Extra]]
+- [[#Twilight Forest and Cataclysm]]
+- [[#Sources]]
+
+## Minecraft (vanilla)
+
+Axe baselines are per material (damage, speed modifier) from `Items`.
+
+| Axe | Baseline | Bonus | Attack dmg | Tooltip | Attacks/s | Durability | Mining speed |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Wooden Axe | 6.0 / −3.2 | 0.0 | 6.0 | 7.0 | 0.8 | 59 | 2.0 |
+| Stone Axe | 7.0 / −3.2 | 1.0 | 8.0 | 9.0 | 0.8 | 131 | 4.0 |
+| Iron Axe | 6.0 / −3.1 | 2.0 | 8.0 | 9.0 | 0.9 | 250 | 6.0 |
+| Diamond Axe | 5.0 / −3.0 | 3.0 | 8.0 | 9.0 | 1.0 | 1561 | 8.0 |
+| Golden Axe | 6.0 / −3.0 | 0.0 | 6.0 | 7.0 | 1.0 | 32 | 12.0 |
+| Netherite Axe | 5.0 / −3.0 | 4.0 | 9.0 | 10.0 | 1.0 | 2031 | 9.0 |
+
+## Advanced Netherite
+
+Axe baselines: Netherite-Iron 5.0, Netherite-Gold 6.0, Netherite-Emerald 6.0, Netherite-Diamond 7.0; speed **−3.0**; bonuses 4/4/5/5.
+
+| Axe | Attack dmg | Tooltip | Mining speed (×factor) | Durability | Enchant |
+|---|---:|---:|---:|---:|---:|
+| Netherite-Iron Axe | 9.0 | 10.0 | 1.0 × 12 | 2281 | 15 |
+| Netherite-Gold Axe | 10.0 | 11.0 | 1.0 × 20 | 2313 | 25 |
+| Netherite-Emerald Axe | 11.0 | 12.0 | 1.0 × 29 | 2651 | 20 |
+| Netherite-Diamond Axe | 12.0 | 13.0 | 1.0 × 39 | 3092 | 15 |
+
+Axes also take part in the additional-drops perk when the config option is on.
+
+> [!info] Sourced
+> `advancednetherite-forge-2.1.3-1.20.1.jar`: `ModItems` (`AdvancedAxeItem`), `ModToolTiers`, `Config$ToolProperties`, `config/advancednetherite-common.toml`.
+
+## AE2
+
+Quartz Axe: `AxeItem(tier, 6.0, −3.1)` (Iron tier, bonus 2.0) → 8.0 (tooltip 9.0), 0.9/s. Fluix Axe: same baseline, bonus 2.4 → 8.4 (9.4), 0.9/s; durability 750, speed 7.2.
+
+> [!info] Sourced
+> `appliedenergistics2-forge-15.4.12.jar`: `QuartzAxeItem`, `FluixAxeItem` (AxeItem 6.0, −3.1), `QuartzToolType$1`, `FluixToolType$1`.
+
+## Allthemodium
+
+All tiers: harvest 5, durability 15000, speed 10.0, bonus 11.0, enchant 85.
+
+| Axe | Baseline | Attack dmg | Tooltip | Attacks/s (code figure) |
+|---|---:|---:|---:|---:|
+| Allthemodium Axe | 6.0 | 17.0 | 18.0 | 5.0 |
+| Vibranium Axe | 11.0 | 22.0 | 23.0 | 5.0 |
+| Unobtainium Axe | 20.0 | 31.0 | 32.0 | 5.4 |
+| Allthemodium Alloy Axe | 39.0 | 50.0 | 51.0 | 9.0 |
+
+> [!info] Sourced
+> `allthemodium-1.20.1-47.1.25-2.5.8.jar`: `ToolTiers`, `ModRegistry` axe lambdas (Allthemodium 6.0/1.0, Vibranium 11.0/1.0, Unobtainium 20.0/1.4, Alloy 39.0/5.0).
+
+## ArmorPlus battle axes
+
+ArmorPlus has no plain axe; its axe-type tool is the **Battle Axe** (`APToolType.BATTLE_AXE`: damage **4.0**, speed **−3.0**). The constructor passes `tier.getAttackDamageBonus() + 4.0` to `AxeItem`, which adds the tier bonus again → `2 × bonus + 4.0` (**My inference**).
+
+| Battle Axe | Bonus | Attack dmg | Tooltip | Durability | Mining speed | Enchant |
+|---|---:|---:|---:|---:|---:|---:|
+| Coal Battle Axe | 0.0 | 4.0 | 5.0 | 60 | 2.0 | 10 |
+| Redstone Battle Axe | 1.0 | 6.0 | 7.0 | 250 | 6.0 | 60 |
+| Lapis Battle Axe | 1.0 | 6.0 | 7.0 | 250 | 6.0 | 60 |
+| Emerald Battle Axe | 3.0 | 10.0 | 11.0 | 1561 | 8.0 | 60 |
+| Enriched Obsidian Battle Axe | 2.0 | 8.0 | 9.0 | 5200 | 6.0 | 30 |
+| Infused Lava Battle Axe | 3.0 | 10.0 | 11.0 | 3000 | 10.0 | 60 |
+| Guardian Battle Axe | 5.0 | 14.0 | 15.0 | 6000 | 14.0 | 70 |
+| Super Star Battle Axe | 5.0 | 14.0 | 15.0 | 6000 | 14.0 | 70 |
+| Ender Dragon Battle Axe | 5.0 | 14.0 | 15.0 | 6000 | 14.0 | 70 |
+| Slayer's Battle Axe | 7.0 | 18.0 | 19.0 | 9001 | 20.0 | 100 |
+
+All attack at **1.0/s**.
+
+> [!info] Sourced
+> `armorplus-1.20.1-20.2.3.jar`: `APBattleAxeItem`, `APToolType` (BATTLE_AXE 4.0 / −3.0), `APToolProperties`.
+
+## Blood Magic
+
+**Sentient Axe** (`bloodmagic:soulaxe`) — will-attuned; stats and the level 1–7 will tables are on [[Sentient tools]].
+
+> [!info] Sourced
+> [[Sentient tools]] — `ItemSentientAxe.java`, `BMItemTier.java`.
+
+## Botania and MythicBotany
+
+| Axe | Item id | Notes |
+|---|---|---|
+| Manasteel Axe | `botania:manasteel_axe` | Manasteel tier; 60 mana per durability |
+| Elementium Axe | `botania:elementium_axe` | Elementium tier; sidegrade |
+| Terra Truncator | `botania:terra_axe` | Terrasteel; fells whole trees (`TERRA_TRUNCATOR`) |
+| Alf Truncator | `mythicbotany:alfsteel_axe` | Alfsteel; 4,600 durability, 200 mana per durability |
+
+> [!info] Sourced
+> `Botania-1.20.1-456-FORGE.jar`: `BotaniaAPIImpl$ItemTier`, `TerraTruncatorItem`; `MythicBotany-1.20.1-4.0.4.jar` `AlfsteelAxe`; [[Mana spending tools]].
+
+## Cyclic
+
+Axe baselines in the registration: Sandstone, Crystal and Emerald **5.0 / −3.0**; Copper and Amethyst **6.0 / −3.1**. Attack modifier = baseline + tier bonus (**My inference**).
+
+| Axe | Baseline | Bonus | Attack dmg | Tooltip | Attacks/s | Durability |
+|---|---|---:|---:|---:|---:|---:|
+| Sandstone Axe | 5.0 / −3.0 | 0.5 | 5.5 | 6.5 | 1.0 | 151 |
+| Copper Axe | 6.0 / −3.1 | 1.5 | 7.5 | 8.5 | 0.9 | 190 |
+| Amethyst Axe | 6.0 / −3.1 | 2.1 | 8.1 | 9.1 | 0.9 | 255 |
+| Emerald Axe | 5.0 / −3.0 | 4.5 | 9.5 | 10.5 | 1.0 | 1593 |
+| Crystal Axe | 5.0 / −3.0 | 10.5 | 15.5 | 16.5 | 1.0 | 6244 |
+
+> [!info] Sourced
+> `Cyclic-1.20.1-1.13.7.jar`: `ItemRegistry` axe lambdas (`AxeItem(ToolMats.X, 5.0/−3.0 or 6.0/−3.1)`), `MaterialRegistry$ToolMats`.
+
+## Draconic Evolution
+
+Energy-powered, durability **0**. `EquipCfg` defaults: `axeDamageMultiplier` **9.0**, `axeSwingSpeedMultiplier` **1.0**; harvest speed base 10/15/25/50; energy harvest 256/block, energy attack 1024. Modules: [[Draconic Evolution]], [[Armor and weapon upgrades#Draconic Evolution]].
+
+> [!info] Sourced
+> `Draconic-Evolution-1.20.1-3.1.2.621-universal.jar`: `EquipCfg`, `ModularAxe`; `config/brandon3055/DraconicEvolution.cfg`.
+
+## Ender Dragon Loot and ifeu
+
+| Axe | Tier | Baseline | Attack dmg | Tooltip | Attacks/s | Durability |
+|---|---|---:|---:|---:|---:|---:|
+| Dragon Axe | Dragon (4/2785/11.0/5.0/20) | 1.0 / −2.8 | 6.0 | 7.0 | 1.2 | 2785 |
+| Dragon Star Axe | Dragon Star (5/4096/18.0/7.0/25) | 5.0 / −3.0 | 12.0 | 13.0 | 1.0 | 4096 |
+
+> [!info] Sourced
+> `ender_dragon_loot-1.20.1.jar`: `DragonAxeItem` (`AxeItem(tier, 1.0, −2.8)`), `DragonPicaxeItem$1`; `ifeu-1.20.1-2.5.000.jar`: `IFEUTiers.DRAGON_STAR`, `IFEUContents` lambda `static$12` (AxeItem, 5.0, −3.0).
+
+## Just Dire Things
+
+`BaseAxe(tier, 7.0, −2.5)` → attack modifier 7.0 + bonus, **1.5/s**, durability = tier uses.
+
+| Axe | Attack dmg | Tooltip | Durability | Abilities (registered) |
+|---|---:|---:|---:|---|
+| Ferricore Axe | 9.5 | 10.5 | 500 | Tree Feller, Leaf Breaker |
+| Blazegold Axe | 10.0 | 11.0 | 1440 | Tree Feller, Leaf Breaker, Auto Smelter, Lava Repair |
+| Celestigem Axe | 11.0 | 12.0 | 1561 | Tree Feller, Leaf Breaker, Auto Smelter, Drops Teleporter |
+| Eclipse Alloy Axe | 12.0 | 13.0 | 2561 | Tree Feller, Leaf Breaker, Auto Smelter, Drops Teleporter, Instant Break |
+
+> [!info] Sourced
+> `Forge-justdirethings-1.2.1.jar`: `FerricoreAxe`, `BlazegoldAxe`, `CelestigemAxe`, `EclipseAlloyAxe` constructors (`BaseAxe(GooTier, 7.0, −2.5)` + `registerAbility`), `GooTier`, lang `justdirethings.ability.*`.
+
+## Mekanism Tools
+
+Axe damage/speed per material from the material defaults; modifier = axe damage + tier bonus.
+
+| Axe | Baseline (dmg / speed) | Bonus | Attack dmg | Tooltip | Attacks/s | Durability |
+|---|---|---:|---:|---:|---:|---:|
+| Bronze Axe | 7.0 / −3.0 | 2.0 | 9.0 | 10.0 | 1.0 | 375 |
+| Lapis Lazuli Axe | 4.0 / −2.9 | 1.0 | 5.0 | 6.0 | 1.1 | 128 |
+| Osmium Axe | 8.0 / −3.3 | 4.0 | 12.0 | 13.0 | 0.7 | 1024 |
+| Refined Glowstone Axe | 6.0 / −2.9 | 2.0 | 8.0 | 9.0 | 1.1 | 384 |
+| Refined Obsidian Axe | 7.0 / −2.9 | 8.0 | 15.0 | 16.0 | 1.1 | 4096 |
+| Steel Axe | 7.0 / −3.0 | 3.0 | 10.0 | 11.0 | 1.0 | 500 |
+
+> [!info] Sourced
+> `MekanismTools-1.20.1-10.4.16.80.jar`: `BaseMekanismMaterial` (`getAxeDamage`, `getAxeAtkSpeed`), material defaults, `ItemMekanismAxe`.
+
+## Mystical Agriculture and Mystical Adaptations
+
+`BaseAxeItem(tier)` is `AxeItem(tier, 6.0, −3.0)` → 6.0 + bonus, 1.0/s.
+
+| Axe | Bonus | Attack dmg | Tooltip | Durability | Mining speed |
+|---|---:|---:|---:|---:|---:|
+| Inferium Axe | 4.0 | 10.0 | 11.0 | 2000 | 9.0 |
+| Prudentium Axe | 6.0 | 12.0 | 13.0 | 2800 | 11.0 |
+| Tertium Axe | 10.0 | 16.0 | 17.0 | 4000 | 14.0 |
+| Imperium Axe | 14.0 | 20.0 | 21.0 | 6000 | 19.0 |
+| Supremium Axe | 21.0 | 27.0 | 28.0 | unbreakable* | 25.0 |
+| Awakened Supremium Axe | 26.0 | 32.0 | 33.0 | unbreakable* | 30.0 |
+| Insanium Axe | 31.0 | 37.0 | 38.0 | unbreakable* | 35.0 |
+
+\*uses −1. See [[Armor and weapon upgrades#Mystical Agriculture and Mystical Adaptations]].
+
+> [!info] Sourced
+> `MysticalAgriculture-1.20.1-7.0.24.jar`: `ModItemTier`, `EssenceAxeItem`; `Cucumber-1.20.1-7.0.16.jar` `BaseAxeItem` (6.0, −3.0); `mysticaladaptations-1.20.1-1.0.1.jar` `ModItemTier.INSANIUM`.
+
+## NeoECOAE
+
+Axes are registered in `NEItems` on the `NEToolTier` tiers (Aluminum 2/250/6.0/2.0/14; Aluminum Alloy 2/500/6.0/2.0/14; Tungsten 3/1700/8.0/3.0/10; Black Tungsten Alloy 4/2500/9.9/4.0/15), with the vanilla axe constructor family. Exact constructor arguments were not re-read; use the tier table.
+
+> [!info] Sourced
+> `neoecoae-20.5.10.jar`: `NEToolTier`, `NEItems`.
+
+## ProjectE
+
+`PEAxe` baseline **5.0**, speed **−3.0** → DM 8.0 (tooltip 9.0), RM 9.0 (10.0); 1.0/s. Chargeable; charge modifiers 12 / 14; durability 0.
+
+> [!info] Sourced
+> `ProjectE-1.20.1-PE1.0.1.jar`: `EnumMatterType`, `PEAxe` (AxeItem 5.0, −3.0), `ToolHelper`.
+
+## Re-Avaritia
+
+Constructor baselines (attack, speed modifier): Blaze **10.0 / −10.0**, Crystal **25.0 / −25.0**, Infinity **100.0 / −50.0**; tier bonuses 25 / 50 / 100. The classes override attributes.
+
+| Axe | Item id | Attack dmg | Tooltip | Attacks/s (code figure) |
+|---|---|---:|---:|---:|
+| Blaze Bush Axe | `avaritia:blaze_axe` | 35.0 | 36.0 | −6.0 |
+| Crystal Axe | `avaritia:crystal_axe` | 75.0 | 76.0 | −21.0 |
+| Nature's Ruin (`infinity_axe`) | `avaritia:infinity_axe` | 200.0 | 201.0 | −46.0 |
+
+The Infinity Axe is **Nature's Ruin**, with a chain/range toggle (`ISwitchable`, `IFilterItem`) and config `axe_break_range`; the blaze axe is switchable.
+
+> [!info] Sourced
+> `Re-Avaritia-forge-1.20.1-1.4.5.jar`: `ModToolTiers`; `BlazeAxeItem`, `CrystalAxeItem`, `InfinityAxeItem` constructors; lang `infinity_axe` etc.
+
+## Redstone Arsenal
+
+**Flux Axe** (`redstone_arsenal:flux_axe`): `FluxAxeItem(tier, 6.5, −3.0)` → attack modifier 9.0 (tier bonus 2.5), tooltip 10.0, 1.0/s; durability 0, 800,000 FE, 10,000 FE/t; Quelled / Empowered modes.
+
+> [!info] Sourced
+> `redstone_arsenal-1.20.1-8.0.1.24.jar`: `ModItems` (`FluxAxeItem(tier, 6.5, −3.0)`), `FluxAxeItem` (`IMultiModeFluxItem`).
+
+## Thermal Extra
+
+Standard axe baseline **5.0 / −3.0** (`AxeItemCoFH(tier, 5.0, −3.0)` in `ToolSetObject`). Attack modifier = 5.0 + bonus (**My inference**).
+
+| Axe | Bonus | Attack dmg | Tooltip | Durability | Mining speed | Harvest |
+|---|---:|---:|---:|---:|---:|---:|
+| Signalum Axe | 3.5 | 8.5 | 9.5 | 1751 | 8.5 | 4 |
+| Lumium Axe | 3.5 | 8.5 | 9.5 | 1751 | 8.5 | 4 |
+| Enderium Axe | 4.5 | 9.5 | 10.5 | 1961 | 9.5 | 5 |
+| Soul Infused Axe | 3.5 | 8.5 | 9.5 | 1751 | 8.5 | 4 |
+| Twinite Axe | 5.0 | 10.0 | 11.0 | 2001 | 10.0 | 4 |
+| Shellite Axe | 5.5 | 10.5 | 11.5 | 2001 | 10.5 | 4 |
+| Dragonsteel Axe | 6.0 | 11.0 | 12.0 | 2001 | 11.0 | 4 |
+| Abyssal Axe | 6.5 | 11.5 | 12.5 | 2001 | 11.5 | 4 |
+
+> [!info] Sourced
+> `ThermalExtra-3.3.3-1.20.1.jar`: `ThermalExtraTiers`, `ExtraTier`, `ToolSetObject` (`lambda$new$0` AxeItemCoFH(tier, 5.0, −3.0)).
+
+## Twilight Forest and Cataclysm
+
+- **Twilight Forest** axes: Ironwood Axe, Steeleaf Axe, Knightmetal Axe ("Extra damage to unarmored targets"), Diamond Minotaur Axe and Gold Minotaur Axe (tooltip "Extra damage while charging"; `MinotaurAxeItem` uses `AxeItem`).
+- **Cataclysm** Black Steel Axe (`cataclysm:black_steel_axe`), Black Steel tier (3/750/8.0/2.0/25).
+
+> [!info] Sourced
+> `twilightforest-1.20.1-4.3.2508-universal.jar`: `twilightforest.item.MinotaurAxeItem`, lang `item.twilightforest.knightmetal_axe.desc`, `minotaur_axe.desc`; `L_Enders_Cataclysm-3.31.jar` `Tooltier`.
+
+## Sources
+
+| Source | What it supports | Trust |
+|---|---|---|
+| Local 0.0.53.3 `mods/` jars (24 Dec 2026) | Tiers, baselines, abilities | Primary mod files via `javap` / `unzip`; not measured in game |
+| `net.minecraft.world.item.Items`, `AxeItem`, `DiggerItem`, `Tiers` | Vanilla figures | Primary decompiled game classes |
+| `config/advancednetherite-common.toml`, `config/cyclic.toml`, `config/brandon3055/DraconicEvolution.cfg` | Pack config readings | Primary pack files |
+| [[Sentient tools]], [[Mana spending tools]], [[Armor and weapon upgrades]] | Blood Magic, Botania, upgrade chains | Vault notes |
+
+## Related
+
+- [[Tools]] · [[Swords]] · [[Pickaxes]] · [[Shovels]] · [[Hoes]] · [[Paxels and multi-tools]] · [[Hammers and excavators]] · [[Sickles and scythes]] · [[Drills]] · [[Ranged weapons]] · [[Wrenches and utility tools]]
+- [[Armor and weapon upgrades]]
+
+Back to [[Home]].
