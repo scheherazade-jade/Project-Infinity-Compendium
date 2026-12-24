@@ -53,6 +53,7 @@ Every source used in this vault, what it supports, and how far it can be trusted
 - [[#Allthemodium — The Other]]
 - [[#Industrial Foregoing — Ether Gas]]
 - [[#Industrial Foregoing — Stasis Chamber]]
+- [[#Industrial Foregoing — Big Dissolution Chamber]]
 - [[#Applied Energistics, Extended Pattern Provider and Potion Brewer]]
 - [[#Draconic Evolution]]
 - [[#Tools]]
@@ -1054,6 +1055,18 @@ Specific files and classes read for **[[Stasis Chamber]]**:
 - Collections of Optimizations jar: `MixinModuleMisc` bytecode and `PersistentKeys.lacks` bytecode.
 - Minecraft / Forge jars: `net.minecraft.world.entity.Entity`, `LivingEntity`, `Mob`; `WitherBoss`, `EnderDragon`; `MobEffects`; names via the Mojang 1.20.1 client mappings and Forge `joined.tsrg`.
 - Pack: `config/industrialforegoing/machine-misc.toml`; `config/ftbquests/quests/chapters/industrial_foregoing.snbt`; `kubejs/assets/ftbquestlocalizer/lang/en_us.json`; `config/collections_of_optimizations-common.toml`.
+
+## Industrial Foregoing — Big Dissolution Chamber
+
+| Source | Link | Supports | Trust |
+|---|---|---|---|
+| `ifeu-1.20.1-2.5.000.jar` (local 0.0.53.3 Prism instance) | Local Prism instance | `META-INF/mods.toml` (mod id `ifeu`, version 1.20.1-2.5.000, display name "Industrial Foregoing: Extra Upgrades"); `net/yxiao233/ifeu/common/block/BigDissolutionChamberBlock.class`; `net/yxiao233/ifeu/common/state/BigDissolutionChamberStructure.class`; `net/yxiao233/ifeu/common/block/entity/BigDissolutionChamberEntity.class`; `net/yxiao233/ifeu/common/config/machine/BigDissolutionChamberConfig.class`; `net/yxiao233/ifeu/api/block/entity/{EnumPropertyIndustrialProcessingTile,EnumPropertyIndustrialMachineTile,EnumPropertyMachineTile,IFEUAreaWorkingTile}.class`; `net/yxiao233/ifeu/api/item/{ModThreadAddonItem,IFEUAddonItem,IFEUAugmentTypes}.class`; `net/yxiao233/ifeu/common/utils/{AugmentInventoryHelper,InventoryComponentHelper}.class`; `net/yxiao233/ifeu/api/components/IFEULockableInventoryBundle.class`; `net/yxiao233/ifeu/common/block/entity/{SimulatedHydroponicBedEntity,PrecisionCraftingTableEntity}.class`; `net/yxiao233/ifeu/mixin/entity/{MixinHydroponicBedTile,MixinStasisChamberTile}.class`; `assets/ifeu/blockstates/big_dissolution_chamber.json`; `assets/ifeu/lang/en_us.json`; `data/ifeu/recipes/dissolution_chamber/thread_addon_{1..6}.json`; `data/ifeu/recipes/shaped/big_dissolution_chamber.json` | Primary mod jar, bytecode read with `javap -p -c` 24 Dec 2026. |
+| Local 0.0.53.3 Prism instance: pack files | Local Prism instance | `config/ifeu/machine.toml` (`[MachineConfig.BigDissolutionChamberConfig]`); `config/jei/blacklist.json` line 4316 (`ifeu:big_dissolution_chamber`); `kubejs/server_scripts/recipe_change/remove_recipes.js` line 581 (`ifeu:shaped/big_dissolution_chamber`); `kubejs/assets/kubejs/lang/ru_ru.json` lines 248–249 (`tooltip.ifeu.big_dissolution_chamber_warning_1/2`); search of `kubejs/` for `big_dissolution` and `thread_addon` | Primary pack files, read directly 24 Dec 2026. |
+
+Specific files and classes read for **[[Big Dissolution Chamber]]**:
+
+- IFEU jar: `META-INF/mods.toml`; `BigDissolutionChamberBlock`, `BigDissolutionChamberStructure`, `BigDissolutionChamberEntity`, `BigDissolutionChamberConfig`; `EnumPropertyIndustrialProcessingTile`, `EnumPropertyIndustrialMachineTile`, `EnumPropertyMachineTile`, `IFEUAreaWorkingTile`; `ModThreadAddonItem`, `IFEUAddonItem`, `IFEUAugmentTypes`; `AugmentInventoryHelper`, `InventoryComponentHelper`, `IFEULockableInventoryBundle`; `SimulatedHydroponicBedEntity`, `PrecisionCraftingTableEntity`; `MixinHydroponicBedTile`, `MixinStasisChamberTile`; `assets/ifeu/blockstates/big_dissolution_chamber.json`; `assets/ifeu/lang/en_us.json`; `data/ifeu/recipes/dissolution_chamber/thread_addon_{1..6}.json`; `data/ifeu/recipes/shaped/big_dissolution_chamber.json`.
+- Pack: `config/ifeu/machine.toml`; `config/jei/blacklist.json`; `kubejs/server_scripts/recipe_change/remove_recipes.js`; `kubejs/assets/kubejs/lang/ru_ru.json`; search of `kubejs/`.
 
 ## Applied Energistics, Extended Pattern Provider and Potion Brewer
 

@@ -174,6 +174,7 @@ Tools/
 └── Wrenches and utility tools.md
 
 Armor and weapon upgrades.md
+Big Dissolution Chamber.md
 Blocks by colour.md
 Crafting Core.md
 Editing rules.md
@@ -193,7 +194,7 @@ Tips.md
 Vault map.md
 ```
 
-`Sanguine Neural Networks.md`, `Crafting Core.md`, `Mutant Monsters.md` and `Mystical Agriculture.md` have no folder: one is a single block and a single item, one is the Crafting Core block from Extended Crafting, one is a mob-and-item mod and the last is a mod page started with one system, so none earns a tree. `Armor and weapon upgrades.md` is a cross-mod reference and has no folder either. `Tools/` is the cross-mod tool reference ([[Tools]]), one index plus one page per tool category, filed apart from the per-mod folders. `Honeycomb.md`, `Ether Gas.md` and `Stasis Chamber.md` are single-item or single-block guides and have no folder either. `Hostile Neural Networks.md` and `LP per interval.md` are cross-mod mob references and have no folder either. `Potion Brewer.md` is a single-machine guide (Industrial Foregoing) that includes its AE2 automation and has no folder either. `Vault map.md` and `Index for agents.md` are navigation notes and sit at the root beside `Home.md`.
+`Sanguine Neural Networks.md`, `Crafting Core.md`, `Mutant Monsters.md` and `Mystical Agriculture.md` have no folder: one is a single block and a single item, one is the Crafting Core block from Extended Crafting, one is a mob-and-item mod and the last is a mod page started with one system, so none earns a tree. `Armor and weapon upgrades.md` is a cross-mod reference and has no folder either. `Tools/` is the cross-mod tool reference ([[Tools]]), one index plus one page per tool category, filed apart from the per-mod folders. `Honeycomb.md`, `Ether Gas.md` and `Stasis Chamber.md` are single-item or single-block guides and have no folder either. `Hostile Neural Networks.md` and `LP per interval.md` are cross-mod mob references and have no folder either. `Potion Brewer.md` is a single-machine guide (Industrial Foregoing) that includes its AE2 automation and has no folder either. `Big Dissolution Chamber.md` is a single-multiblock guide (Industrial Foregoing: Extra Upgrades) and has no folder either. `Vault map.md` and `Index for agents.md` are navigation notes and sit at the root beside `Home.md`.
 
 Each block gets its own note, filed in the world folder where you get it.
 
@@ -238,6 +239,7 @@ Each block gets its own note, filed in the world folder where you get it.
 | Honeycomb | 1 reference | Written |
 | Ether Gas (Industrial Foregoing) | 1 reference | Written |
 | Stasis Chamber (Industrial Foregoing) | 1 block | Written |
+| Big Dissolution Chamber (Industrial Foregoing: Extra Upgrades) | 1 multiblock, 6 thread addon tiers | Written |
 | Apotheosis (enchanting) | 1 mod page, 1 guide, 1 block | Started |
 | Experience farms | 1 guide | Written |
 | Crafting Core (Extended Crafting) | 1 block | Written |
