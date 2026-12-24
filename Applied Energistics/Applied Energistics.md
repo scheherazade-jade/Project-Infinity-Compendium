@@ -1,7 +1,7 @@
 ---
 type: mod
 title: Applied Energistics
-summary: "Applied Energistics 2 in Project Infinity: networks, channels, subnets, pattern providers and the Extended Pattern Provider, with links to the guides."
+summary: "Applied Energistics 2 in Project Infinity: networks, channels, one-way power conversion, subnets, pattern providers and the Extended Pattern Provider, with links to the guides."
 keywords:
   - applied energistics
   - applied energistics 2
@@ -17,12 +17,16 @@ keywords:
   - storage bus
   - interface
   - autocrafting
+  - energy acceptor
+  - power conversion
+  - applied flux
+  - flux accessor
 mod: Applied Energistics 2
 mod_version: 15.4.12
 mod_id: ae2
 pack: Project Infinity 0.1
 pack_version: 0.0.53.3
-verified: 2026-12-23
+verified: 2026-12-24
 tags:
   - mod/ae2
   - automation
@@ -32,14 +36,15 @@ tags:
 # Applied Energistics
 
 > [!abstract] In one line
-> Applied Energistics 2 in Project Infinity: networks, channels, subnets, pattern providers and the Extended Pattern Provider, with links to the guides.
+> Applied Energistics 2 in Project Infinity: networks, channels, one-way power conversion, subnets, pattern providers and the Extended Pattern Provider, with links to the guides.
 
-Project Infinity 0.1 ships **Applied Energistics 2 (AE2) 15.4.12** (mod id `ae2`). This page is the hub for the AE2 notes in the vault: the network rules that matter when building automation, the [[Subnets|subnet guide]], the [[Extended Pattern Provider]] guide, and the [[Potion Brewer]] build that uses both.
+Project Infinity 0.1 ships **Applied Energistics 2 (AE2) 15.4.12** (mod id `ae2`). This page is the hub for the AE2 notes in the vault: the network rules that matter when building automation, one-way power conversion, the [[Subnets|subnet guide]], the [[Extended Pattern Provider]] guide, and the [[Potion Brewer]] build that uses both.
 
 ## On this page
 
 - [[#At a glance]]
 - [[#How an ME network fits together]]
+- [[#Power conversion]]
 - [[#Channels]]
 - [[#Subnets]]
 - [[#Pattern providers and the Extended Pattern Provider]]
@@ -57,10 +62,11 @@ Project Infinity 0.1 ships **Applied Energistics 2 (AE2) 15.4.12** (mod id `ae2`
 | Ad-hoc network (no controller) | up to **8** channel-using devices; above that the channel-using devices shut down until a controller is added or devices are removed |
 | Cable colour | stops cables connecting to each other; **not** a subnet and nothing to do with channels |
 | Power | the ME network needs AE power; a subnet can be powered over a quartz fiber without joining the two networks |
+| Power conversion | **one-way**: FE → AE (2 FE = 1 AE) via an Energy Acceptor or Controller; no AE → FE converter |
 | Extended pattern provider | from **ExtendedAE 1.20-1.4.22-forge** (mod id `expatternprovider`), not from AE2 itself — see [[Extended Pattern Provider]] |
 
 > [!info] Sourced
-> `appliedenergistics2-forge-15.4.12.jar` → `META-INF/mods.toml` (mod id `ae2`, version 15.4.12); in-game guide pages `assets/ae2/ae2guide/ae2-mechanics/{channels,subnetworks}.md`, `items-blocks-machines/{pattern_provider,interface,storage_bus,quartz_fiber}.md`, `example-setups/pipe-subnet.md`; `config/ae2/common.json` (`"channels": "default"`). `ExtendedAE-1.20-1.4.22-forge.jar` → `META-INF/mods.toml` (mod id `expatternprovider`, version `1.20-1.4.22-forge`). The channel numbers and the ad-hoc limit are from AE2's own Channels guide page in the jar.
+> `appliedenergistics2-forge-15.4.12.jar` → `META-INF/mods.toml` (mod id `ae2`, version 15.4.12); in-game guide pages `assets/ae2/ae2guide/ae2-mechanics/{channels,subnetworks,energy}.md`, `items-blocks-machines/{pattern_provider,interface,storage_bus,quartz_fiber,energy_acceptor}.md`, `example-setups/pipe-subnet.md`; `config/ae2/common.json` (`"channels": "default"`). `ExtendedAE-1.20-1.4.22-forge.jar` → `META-INF/mods.toml` (mod id `expatternprovider`, version `1.20-1.4.22-forge`). The channel numbers and the ad-hoc limit are from AE2's own Channels guide page in the jar; the one-way FE → AE rule is from AE2's Energy guide. AppliedFlux, MAE2 and Insane AE2 Addons details are in [[#Power conversion]].
 
 ## How an ME network fits together
 
@@ -72,6 +78,24 @@ Project Infinity 0.1 ships **Applied Energistics 2 (AE2) 15.4.12** (mod id `ae2`
 
 > [!info] Sourced
 > AE2 in-game guide: `ae2-mechanics/channels.md` (channel capacity, ad-hoc networks, routing, design, channel modes), `items-blocks-machines/pattern_provider.md` ("cables are not item pipes… providers will not push into them"), `items-blocks-machines/quartz_fiber.md`. Pack mode: `config/ae2/common.json` (`"channels": "default"`).
+
+## Power conversion
+
+**AE2 only converts power into AE, not out of it.** AE2's own guide says Forge Energy / TechReborn Energy conversion is **one-way**, at **2 FE = 1 AE**, and is done by **Energy Acceptors** and **Controllers**; both are power sinks. There is no AE2 block that takes AE and produces FE, RF, EU or another power form.
+
+| Device / system | What it actually does | AE → FE? |
+|---|---|---|
+| **Energy Acceptor** / **Controller** | Accepts FE and injects it into the network's AE pool (`funnelPowerIntoStorage` → `IEnergyService.injectPower`); cannot output FE | **No** — FE → AE only |
+| **Energy P2P Tunnel** (`ae2:fe_p2p_tunnel`) | Teleports FE between linked P2P endpoints through the ME network; it needs FE at the input and charges the network a **2.5% AE tax** on throughput | **No** — transports FE |
+| **MAE2 FE Multi P2P Tunnel** | Transports FE between linked tunnels, buffering and forwarding FE only | **No** — transports FE |
+| **AppliedFlux** (`appflux`) | Treats FE as an ME storage key in **ME FE Storage Cells**. The **Flux Accessor** exposes FE to external cables and accepts FE back into ME storage; an **Induction Card** in an ME Interface or Pattern Provider lets it push stored FE to adjacent machines (or charge the player's inventory from a Portable FE Cell) | **No** — moves stored FE; never makes FE from AE |
+| **Entropy Cradle** (Insane AE2 Addons) | Pulls AE from the network and stores it **internally** as FE at **1 AE → 2 FE** (600 million FE capacity, up to 10 million AE/t intake). The buffer is spent only by its redstone-triggered transmutation pulse; the block entity exposes no FE capability | **No** — internal buffer only, no output |
+| **Portable Penrose Sphere** (Insane AE2 Addons) | Generates FE from injected Singularities / black-hole mass; its controller, frames and ports expose that FE | **No** — matter → FE, not AE → FE |
+
+If you need FE, generate it with an FE generator (see [[Power Generation and Oil]]) and run FE machines directly, or route the FE through the ME network for storage with AppliedFlux. A **Flux Accessor** can take FE from a generator/cable into ME FE Storage Cells and give it back out; **Energy P2P** and **FE Multi P2P** can move FE between distant points; none of them converts AE into FE. The pack's `config/appflux-common.toml` sets `enable = false` and `enable_FE_pull = false`: `enable` is the optional Flux Accessor **FE → AE** network-charging mode, and `enable_FE_pull` lets an ME Import Bus pull FE into the network. Neither setting adds an AE → FE mode.
+
+> [!info] Sourced
+> `appliedenergistics2-forge-15.4.12.jar` → `assets/ae2/ae2guide/ae2-mechanics/energy.md` ("This conversion is one-way"; "2 FE = 1 AE"); `items-blocks-machines/{energy_acceptor,p2p_tunnels}.md`; `appeng/blockentity/networking/EnergyAcceptorBlockEntity.class` (`funnelPowerIntoStorage` calls `IEnergyService.injectPower`); `appeng/parts/p2p/FEP2PTunnelPart*.class` (`InputEnergyStorage.receiveEnergy` forwards FE to outputs and calls `deductEnergyCost`). `AppliedFlux-1.20-1.4.1-forge.jar` → `assets/appflux/lang/en_us.json`; `com/glodblock/github/appflux/common/caps/NetworkFEPower.class` (`receiveEnergy` / `extractEnergy` on the `FluxKey` FE key); `common/tileentities/TileFluxAccessor.class` (`distribute` extracts `FluxKey` FE to adjacent FE storage); `common/me/energy/EnergyHandler.class` (`chargeNetwork` is FE → AE); `mixins/{MixinInterfaceLogic,MixinPatternProviderLogic}.class` (Induction Card gate); `common/items/ItemPortableFECell.class`. `config/appflux-common.toml` (`io_limit = 0`, `enable = false`, `enable_FE_pull = false`). `mae2-2.1.0.jar` → `assets/mae2/lang/en_us.json` and `stone/mae2/parts/p2p/multi/FEMultiP2PTunnel*.class`. `insaneae2addons-3.2.5.jar` → `assets/insaneae2addons/ae2guide/insaneguide/{entropy_cradle,penrose_sphere}.md` ("1 AE to 2 FE"; 600 million FE; 10 million AE/t; FE from Singularities); `net/oktawia/insaneae2addons/entities/cradle/EntropyCradleControllerBE.class` (`chargeFromNetwork` extracts AE and adds `ceil(AE × 2)` to its internal `storedEnergy`; no FE capability); `config/insaneae2addons-common.toml` (`[features.entropyCradle] capacity = 600000000`, `chargingSpeed = 10000000`; `[features.penroseSphere] feOutputEnabled = true`).
 
 ## Channels
 
@@ -119,9 +143,12 @@ Step-by-step build, pattern recipes, the exact filters and the pitfalls are on *
 
 | Source | Supports |
 |---|---|
-| `appliedenergistics2-forge-15.4.12.jar` (local 0.0.53.3 Prism instance) | `META-INF/mods.toml`; in-game guide `assets/ae2/ae2guide/ae2-mechanics/{channels,subnetworks,autocrafting}.md`, `items-blocks-machines/{pattern_provider,interface,storage_bus,quartz_fiber,level_emitter}.md`, `example-setups/pipe-subnet.md` |
+| `appliedenergistics2-forge-15.4.12.jar` (local 0.0.53.3 Prism instance) | `META-INF/mods.toml`; in-game guide `assets/ae2/ae2guide/ae2-mechanics/{channels,subnetworks,autocrafting,energy}.md`, `items-blocks-machines/{pattern_provider,interface,storage_bus,quartz_fiber,level_emitter,energy_acceptor,p2p_tunnels}.md`, `example-setups/pipe-subnet.md`; `EnergyAcceptorBlockEntity` (`injectPower` only) and `FEP2PTunnelPart*` (FE forwarding + AE cost) |
 | `config/ae2/common.json` (local instance) | `"channels": "default"` |
 | `ExtendedAE-1.20-1.4.22-forge.jar` (local instance) | `META-INF/mods.toml`, mod id `expatternprovider`, version `1.20-1.4.22-forge` |
+| `AppliedFlux-1.20-1.4.1-forge.jar` (local instance) | `assets/appflux/lang/en_us.json`; `NetworkFEPower` (FE key insert/extract), `TileFluxAccessor` (outputs stored FE), `EnergyHandler` (`chargeNetwork` is FE → AE), `MixinInterfaceLogic` / `MixinPatternProviderLogic` (Induction Card), `ItemPortableFECell`; `config/appflux-common.toml` (`enable = false`, `enable_FE_pull = false`) |
+| `mae2-2.1.0.jar` (local instance) | `assets/mae2/lang/en_us.json`; `FEMultiP2PTunnel` handlers (FE transport only) |
+| `insaneae2addons-3.2.5.jar` (local instance) | guides `entropy_cradle.md`, `penrose_sphere.md`; `EntropyCradleControllerBE.chargeFromNetwork` (AE → internal FE buffer; no FE capability); `config/insaneae2addons-common.toml` (`entropyCradle`, `penroseSphere.feOutputEnabled`) |
 | AE2 source, branch `forge/1.20.1` (`github.com/AppliedEnergistics/Applied-Energistics-2`) | `PatternProviderLogic`, `PatternProviderTargetCache`, `AEProcessingPattern`, `InterfaceLogic`, `StorageBusPart`, `MEInventoryHandler`, `CraftingCpuLogic`, `CraftingServiceStorage` — read to check push order, interface storage exposure, blocking and crafting-output handling |
 
 ## Related
@@ -129,6 +156,7 @@ Step-by-step build, pattern recipes, the exact filters and the pitfalls are on *
 - [[Subnets]] — how to build and power an AE2 subnet
 - [[Extended Pattern Provider]] — how to use the 36-slot Extended Pattern Provider
 - [[Potion Brewer]] — Industrial Foregoing's Potion Brewer and the subnet + Extended Pattern Provider build
+- [[Power Generation and Oil]] — FE generators in the pack (the ME network stores FE but does not generate it)
 - [[Index for agents]] — where answers live in the vault
 - [[Sources]] — every source used in the vault
 - [[Home]] — the vault index and house style
