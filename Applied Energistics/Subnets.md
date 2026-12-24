@@ -21,7 +21,7 @@ mod_version: 15.4.12
 mod_id: ae2
 pack: Project Infinity 0.1
 pack_version: 0.0.53.3
-verified: 2026-12-23
+verified: 2026-12-24
 tags:
   - mod/ae2
   - automation
@@ -34,6 +34,9 @@ tags:
 > How to set up an Applied Energistics 2 subnet: what keeps two ME networks apart, the interface and storage-bus special interactions, powering with quartz fiber, the 8-device ad-hoc limit and a step-by-step build.
 
 An AE2 **subnet** (the guide calls them *subnetworks*) is a second ME network that supports the main network or does one small task. This note explains what makes it separate, how the two networks are allowed to talk to each other, and how to build and power one. The worked example is the [[Potion Brewer]] build.
+
+> [!tip] The short version
+> Lay a second cable run in a different colour so it cannot join the main network. On the main side, put a **directional or flat pattern provider** (to push patterns in) or a **storage bus** (to see the subnet's storage) facing an **unconfigured interface** on the subnet. Power the subnet with a **quartz fiber**, and keep it to 8 channel-using devices or fewer unless it has a controller. The full walk-through is under [[#Building one — step by step]].
 
 ## On this page
 
@@ -55,10 +58,18 @@ AE2's own definition is loose: a subnet is any network that supports the main ne
 1. **Restrict what devices can see.** A device on a subnet only sees that subnet's storage, not the main network's. (Example: an import bus on a "pipe" subnet must not see the main storage, or it will put the items in the main storage instead of the destination.)
 2. **Save channels on the main network.** One pattern provider outputting into an interface that feeds several storage buses on several machines uses 1 channel on the main network instead of a pattern provider per machine.
 
+Other jobs the guide lists for a subnet:
+
+- **An item or fluid pipe.** An import bus pulls from a source inventory and a storage bus is the subnet's only storage, so the items or fluid go straight into the destination inventory instead of your main storage. The reverse pair (storage bus on the source, export bus on the destination) does the same job the other way, and a pipe subnet can also return a craft's result to a pattern provider.
+- **A filtered annihilation plane.** An annihilation plane and a storage bus, so the storage bus is the only place the plane can put what it breaks — which is how the plane is filtered.
+- **A formation plane subnet.** An interface and a formation plane, so whatever is put into the interface is pushed to the formation plane and placed or dropped in the world.
+- **An automatic certus quartz farm.** A small setup whose production is regulated and controlled by a level emitter on the main network.
+- **Specialised local storage.** A subnet that holds a farm's output and is visible from the main network through the storage-bus-on-unconfigured-interface interaction, so the output cannot overflow into your main storage.
+
 Cable colour has nothing to do with making a subnet — different cable colours simply stop cables connecting. A separate network is created by the **devices and their connection rules** below, and by not letting the two cable runs join.
 
 > [!info] Sourced
-> `appliedenergistics2-forge-15.4.12.jar` → `assets/ae2/ae2guide/ae2-mechanics/subnetworks.md` ("Subnetwork is a rather loosely-defined term…", the two main uses, "Cables with different colors have nothing to do with making a subnetwork other than that they won't connect to each other").
+> `appliedenergistics2-forge-15.4.12.jar` → `assets/ae2/ae2guide/ae2-mechanics/subnetworks.md` ("Subnetwork is a rather loosely-defined term…", the two main uses, the example subnetworks list, "Cables with different colors have nothing to do with making a subnetwork other than that they won't connect to each other"); `example-setups/pipe-subnet.md` (pipe pairings and "returning the result of a craft to a pattern provider").
 
 ## What keeps two networks apart
 
@@ -73,7 +84,7 @@ An AE2 network is a grid of connected devices. Two grids stay separate when noth
 | **Storage bus / import bus / export bus** facing a machine or an interface | **No** — they read/write the block they face but do not connect grids through their working face | AE2 Storage Bus guide (cable subparts) |
 | **Two cables touching** of the same colour | **Yes** — they join into one grid | AE2 Channels guide |
 | **Quartz fiber** between two networks | **No** — it transfers **power** between the grids without connecting them | AE2 Quartz Fiber guide |
-| Profile: two cables of **different colours** placed side by side | **No** — the colours stop them connecting | AE2 Subnetworks guide |
+| Two cables of **different colours** placed side by side | **No** — the colours stop them connecting | AE2 Subnetworks guide |
 
 The AE2 guide's own reminder for the pattern-provider–interface setup: *"Make sure the provider is in directional or flat subpart mode and/or the interface is in flat subpart mode, so the two don't form a network connection."*
 
