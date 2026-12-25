@@ -109,6 +109,7 @@ This note is for an agent (or a person in a hurry) starting from a question. For
 | How do I use an Extended Pattern Provider, and how many patterns does it hold? | [[Extended Pattern Provider#At a glance]] and [[Extended Pattern Provider#Getting one]] |
 | What is different about the Extended Pattern Provider vs AE2's Pattern Provider? | [[Extended Pattern Provider#Extended Pattern Provider vs AE2 Pattern Provider]] |
 | How do I upgrade placed ME Drives to ME Extended Drives? | [[ME Drives and bulk storage#Upgrading ME Drives to ME Extended Drives]] |
+| How do I replace 4,752 empty ME Drives with Extended Drives in bulk? | [[ME Drives and bulk storage#Replacing empty drives in bulk with Building Gadgets 2's Exchanging Gadget]] |
 | Can a storage bus or hopper put cells into an ME Extended Drive? | [[ME Drives and bulk storage#Cells through a Storage Bus]] |
 | Do MEGA bulk cells auto-lock to the first item, and which bulk cell does? | [[ME Drives and bulk storage#Bulk storage cells]] |
 | How many unique items does the pack have? | [[ME Drives and bulk storage#How many unique items the pack has]] |

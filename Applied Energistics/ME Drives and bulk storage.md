@@ -24,6 +24,9 @@ keywords:
   - partition
   - cell workbench
   - idle drain
+  - exchanging gadget
+  - building gadgets 2
+  - affect block entities
   - unique items
   - item count
   - ae2
@@ -63,7 +66,7 @@ Nothing on this page was measured in a running world. The numbers come from the 
 
 | Question | Short answer |
 |---|---|
-| Upgrade placed ME Drives to ME Extended Drives in place? | **Yes** — ExtendedAE's **Drive Upgrade** (`expatternprovider:drive_upgrade`). **Sneak + right-click** each ME Drive; it becomes an ME Extended Drive and keeps its settings and all its cells. One upgrade item is consumed per drive. The general block-swapping tools in the pack do not handle block entities. |
+| Upgrade placed ME Drives to ME Extended Drives in place? | **Yes**, two routes. **One at a time, keeps cells and settings:** ExtendedAE's **Drive Upgrade** (`expatternprovider:drive_upgrade`), **sneak + right-click** each ME Drive; one upgrade item per drive. **In bulk, empty drives only:** Building Gadgets 2's **Exchanging Gadget** with **Affect Block Entities** turned on swaps ME Drives for a sampled ME Extended Drive state in a shape; it copies only the block state (no cells, no priority) — see [[#Replacing empty drives in bulk with Building Gadgets 2's Exchanging Gadget]]. |
 | Slots per drive | **ME Drive** (`ae2:drive`): **10**. **ME Extended Drive** (`expatternprovider:ex_drive`): **20** (`TileExDrive.getCellCount()` returns 20). |
 | Insert cells into an Extended Drive through a Storage Bus? | **Yes**, the same as a normal ME Drive. Both expose their cell slots as a Forge item handler, and the Storage Bus wraps that handler; the Extended Drive simply has 20 slots. The bus sees the **cell items**, not the items stored inside the cells. |
 | Does a MEGA Bulk Item Storage Cell auto-allocate to the first item? | **No.** It must be **partitioned** in a Cell Workbench first; an unpartitioned cell shows **Not Partitioned** and rejects every insert. It holds one item type per cell. |
@@ -94,13 +97,34 @@ The pack does not override either recipe: `kubejs/server_scripts/recipe_change/r
 - `ItemUpgrade.useOn` then shrinks the item stack by 1 — the upgrade is consumed, one per drive.
 - A right-click without sneaking opens the drive's GUI (`BlockBaseGui.onActivated` opens the menu), so the item never gets its `useOn`; when the player is in alternate-use mode (sneaking), the block returns `PASS` and the upgrade item runs. This matches the guide's **Sneak + Right-click**.
 
-**The general block-swapping tools in the pack do not preserve ME Drive block entities:**
+### Replacing empty drives in bulk with Building Gadgets 2's Exchanging Gadget
 
-- **Cyclic's Exchange Scepter** (`cyclic:replace_scepter`, "Building Scepter (exchange)") skips every position that has a block entity: `PacketSwapBlock` checks `level.getBlockEntity(pos) != null` and continues past it. It will not touch drives.
-- **Building Gadgets 2**'s paste mode has a **Replace Blocks (WARNING: Voids Drops)** toggle in its screen text; it is not an in-place upgrade and does not carry the old drive's cells.
+Once the drives are **empty**, the pack does have a bulk block swapper that works on block-entity blocks: **Building Gadgets 2's Exchanging Gadget** (`buildinggadgets2:gadget_exchanging`). It replaces blocks with a block state copied from a sample block, so it carries no cells or drive settings across — for empty ME Drives that is enough.
+
+- **Copy the target state first.** Sneak + right-click a placed **ME Extended Drive** with the Exchanging Gadget: `GadgetExchanger.onShiftAction` stores `cleanBlockState(state)` on the gadget (`GadgetUtils.setBlockState`). `cleanBlockState` keeps the block's properties including `facing` and `spin`; its deny list only strips properties such as `waterlogged`, `lit`, `open` and age counters. Right-click without sneaking is the exchange (`onAction`).
+- **Turn on "Affect Block Entities".** In the gadget's radial menu the setting `affecttiles` (**Affect Block Entities**, shown only for the Exchanging Gadget) defaults to off. `BaseMode.isExchangingValid` returns false for any block state where `hasBlockEntity()` is true unless that setting is on — and ME Drives and Extended Drives always have block entities. Without the toggle the gadget selects nothing.
+- **Leave "Fuzzy" off** (the default). With Fuzzy off, `isExchangingValid` only accepts a candidate whose block state equals the block state under your crosshair, so pointing at an ME Drive selects only ME Drives with that exact state (including `facing`/`spin`) in the shape; cables and other blocks are skipped. Fuzzy on selects every non-air replaceable block in the shape.
+- **What it costs and returns.** For each block, the exchange consumes the drops of the **new** state from your inventory (or bound inventory): the Extended Drive loot table gives 1× `expatternprovider:ex_drive`. It gives back the drops of the **old** state (`returnItems = true` for the Exchanging Gadget), so empty ME Drives come back as `ae2:drive` items. That is **4,752 Extended Drives** spent and **4,752 ME Drives** returned for 4,752 swaps (**My inference**).
+- **No block-entity data is copied.** `ServerTickHandler.exchange` first replaces the old block with a `RenderBlock` ghost; when `RenderBlockBE` finishes, `setRealBlock` runs `level.setBlock(pos, Block.updateFromNeighbourShapes(targetBlock, level, pos), 3)` and the level creates a fresh `TileExDrive`. Drive priority, custom name and any cells are not carried over — a Drive Upgrade is the only route that keeps them. All replaced drives take the `facing`/`spin` of the sampled Extended Drive; an AE2 Drive does not connect to cables on its front face (`DriveBlockEntity.getGridConnectableSides` excludes the front), so use a sample with the same `facing`/`spin` as the drives you are replacing.
+- **Shape and range.** The Exchanging Gadget's modes are **Surface**, **Vertical Column**, **Horizontal Row** and **Grid**. Surface builds a flat square on the face you click, with side `2 × (range ÷ 2) + 1`; the gadget range is clamped 1–15, so at range 14–15 one click covers a **15 × 15 = 225-block** square. 4,752 drives at 225 per click is at least **22 clicks** (**My inference**).
+- **Energy.** `config/buildinggadgets2-common.toml` sets the Exchanging Gadget `maxPower = 500000` and `baseCost = 100` FE per exchanged block. One full charge covers 5,000 blocks; 4,752 exchanges cost **475,200 FE**, so one full charge is enough (**My inference**).
+- **Linking to AE2.** Put the Exchanging Gadget in the link slot of an **ME Wireless Access Point** (`WirelessAccessPointMenu` calls the gadget's AE2 grid-linkable handler; `AE2Methods$LinkableHandler` stores the access point position as `boundPos`). With that link, `AE2Methods.checkAE2ForItems` pulls the Extended Drives from ME storage and `insertIntoAE2` inserts the returned ME Drives back into it — useful because 4,752 items do not fit in the player's 36 inventory slots.
+- **The swap is not instant.** Each old block becomes a `RenderBlock` ghost for roughly 40 ticks (~2 s) before `setRealBlock` places the Extended Drive, and a 225-block Surface click is queued at 5 blocks per tick (`ServerTickHandler`: `min(max(floor(size / 300), size < 60 ? 1 : 5), 50)` per tick). The drive is offline while it is a ghost (**My inference**).
+
+What still does **not** work on block entities:
+
+- **Cyclic's Exchange Scepter** (`cyclic:replace_scepter`, "Building Scepter (exchange)") skips every position that has a block entity: `PacketSwapBlock` checks `level.getBlockEntity(pos) != null` and continues past it. It will not touch drives even when they are empty.
+- **Building Gadgets 2 Copy/Paste**'s **Replace Blocks (WARNING: Voids Drops)** is a template paste, not the Exchanging Gadget's in-place swap.
 - **FTB Ultimine**'s right-click support in `ftbultimine-server.snbt` is limited to `right_click_axe`, `right_click_hoe`, `right_click_shovel` and `right_click_harvesting` (the last is `false`); it has no generic right-click-with-any-item mode, so it cannot apply Drive Upgrades in a batch.
+- Nothing in the pack removes the Exchanging Gadget's recipe (`buildinggadgets2:gadget_exchanging`: 4 iron ingots, 1 redstone, 2 diamonds, 2 lapis in `iri` / `dld` / `ili`; the pack's `buildinggadgets2:deny` tag adds no AE2 or ExtendedAE blocks).
 
-So the practical route is **4,752 sneak + right-clicks**. For that many drives the upgrade materials are **4,752 Capacity Cards, 9,504 fluix dust and 9,504 glass cables** (Recipe counts × 4,752 — **My inference**).
+If you use the one-at-a-time **Drive Upgrade** route instead, 4,752 drives need **4,752 sneak + right-clicks** and the materials are **4,752 Capacity Cards, 9,504 fluix dust and 9,504 glass cables** (Recipe counts × 4,752 — **My inference**).
+
+> [!warning] Correction — 25 Dec 2026
+> This note first said no bulk block swapper in the pack handles block entities. That was incomplete: Building Gadgets 2's **Exchanging Gadget** does exchange block-entity blocks once **Affect Block Entities** is enabled, but it copies only the block state, so it is an option for **empty** drives only. The Cyclic Exchange Scepter and FTB Ultimine checks above are unchanged.
+
+> [!info] Sourced — Exchanging Gadget
+> `buildinggadgets2-1.0.8.jar` → `assets/buildinggadgets2/lang/en_us.json` (`gadget_exchanging`, `buildinggadgets2.screen.affecttiles`, `Replace Blocks (WARNING: Voids Drops)`); `data/buildinggadgets2/recipes/gadget_exchanging.json`; `data/buildinggadgets2/tags/blocks/deny.json`; `common/items/{GadgetExchanger,BaseGadget}.class` (`onShiftAction` copies state; `onAction` → `BuildingUtils.exchange(level, player, list, hitPos, stack, true, true)`); `util/BuildingUtils.class` (`exchange`, `removeStacksFromInventory`, `giveItemToPlayer`, AE2 checks via `AE2Methods`); `common/events/{ServerTickHandler,ServerBuildList}.class` (`exchange`: consumes new-state drops, returns old-state drops, places `RenderBlock`, `setBlock(..., 3)`); `common/blockentities/RenderBlockBE.class` (`tickServer` → `setRealBlock`); `util/modes/BaseMode.class` (`isExchangingValid`: `hasBlockEntity()` + `affecttiles`; Fuzzy off compares to looking-at state); `util/modes/Surface.class` (`getSquareArea`); `util/GadgetUtils.class` (`isValidBlockState`, `cleanBlockState`, `DENY_PROPERTIES`); `util/GadgetNBT.class` (`getToolRange` 1..15, `getSetting`); `client/screen/ModeRadialMenu.class` (`affecttiles` toggle for `GadgetExchanger`); `integration/AE2Methods*.class` (IWirelessAccessPoint ME storage extract/insert); `api/gadgets/GadgetModes$2.class` (Surface, VerticalColumn, HorizontalRow, Grid). `appliedenergistics2-forge-15.4.12.jar` → `appeng/menu/implementations/WirelessAccessPointMenu.class` (linkable in/out slot calls `GridLinkables.link`), `appeng/api/features/GridLinkables.class`. Pack: `config/buildinggadgets2-common.toml` (`exchanging_gadget maxPower = 500000`, `baseCost = 100`; `rayTraceRange = 32`); `kubejs/server_scripts/tags.js` (`buildinggadgets2:deny` has no AE2 or ExtendedAE drive); `kubejs/server_scripts/recipe_change/{remove_recipes,replace_items}.js` (gadget_exchanging recipe untouched).
 
 ## Cells through a Storage Bus
 
@@ -163,6 +187,7 @@ For sizing a bulk-cell wall, the useful bracket is therefore **≈30.8k item IDs
   - all 4,752 extended drives full of MEGA bulk cells: 4,752 × 2 + 95,040 × 5 = **484,704 AE/t**;
   - all 4,752 extended drives full of Universal Bulk Cells: 4,752 × 2 + 95,040 × 2,048 = **194,651,424 AE/t** (≈194.7 million AE/t).
 - **Channel load:** each drive is a channel-using device (`DriveBlockEntity` adds `GridFlags.REQUIRE_CHANNEL`), so 4,752 drives need 4,752 channels of controller capacity before any other device — this does not change when the drives are upgraded.
+- **Bulk swap cost (Exchanging Gadget):** 4,752 blocks × 100 FE = 475,200 FE (one full 500,000 FE charge) and 4,752 `expatternprovider:ex_drive` items consumed; 4,752 `ae2:drive` items returned; at least 22 clicks at the 15 × 15 Surface maximum (**My inference**).
 - The **self-allocating** part of the plan only applies to the Universal Bulk Storage Cell. With MEGA Bulk Item Storage Cells you would have to partition each of the 95,040 cells in a Cell Workbench to a chosen item first; an unpartitioned MEGA bulk cell stores nothing.
 
 > [!info] Sourced
@@ -176,7 +201,9 @@ For sizing a bulk-cell wall, the useful bracket is therefore **≈30.8k item IDs
 | `appliedenergistics2-forge-15.4.12.jar` (local instance) | `drive.md` (10 slots; hoppers / AE2 busses), `storage_bus.md`; `DriveBlockEntity.class` (`CellValidInventoryFilter`, `updateState`, `getIdleDrain` summing); `AEBaseInvBlockEntity.class` (`ITEM_HANDLER` → `toItemHandler`); `StorageBusPart.class` (MEStorage capability, then `ForgeExternalStorageStrategy.createItem`); `AEItemKey.class` |
 | `megacells-forge-2.4.6-1.20.1.jar` (local instance) | `BulkCellInventory.class`, `BulkCellItem.class`, lang tooltips, `bulk_item_cell.json` recipe |
 | `universalbulkcell-1.1.1-1.20.1.jar` (local instance) | `BulkCellInventory.class`, `BulkCellItem.class`, `UInt128.class`, lang tooltips, `mods.toml` |
-| Pack 0.0.53.3 files (local instance) | `config/expatternprovider-common.toml`; `kubejs/server_scripts/recipe_change/{replace_items,remove_recipes}.js`; `kubejs/server_scripts/mods_recipes/extendedcrafting/endgame_items/universal_bulk_storage_cell.js`; `defaultconfigs/ftbultimine/ftbultimine-server.snbt`; `Cyclic-1.20.1-1.13.7.jar` `PacketSwapBlock.class`; `buildinggadgets2-1.0.8.jar` lang (`Replace Blocks (WARNING: Voids Drops)`) |
+| `buildinggadgets2-1.0.8.jar` (local instance) | `GadgetExchanger`, `BaseGadget`, `BuildingUtils`, `ServerTickHandler`, `ServerBuildList`, `RenderBlockBE`, `BaseMode`, `Surface`, `GadgetUtils`, `GadgetNBT`, `ModeRadialMenu`, `AE2Methods`, `GadgetModes$2`; `gadget_exchanging.json`; lang (`Affect Block Entities`); `deny.json` |
+| `appliedenergistics2-forge-15.4.12.jar` — Wireless Access Point link slot | `WirelessAccessPointMenu.class` (linkable in/out slot → `GridLinkables.link`), `GridLinkables.class`, `RestrictedInputSlot$PlacableItemType` (`GRID_LINKABLE_ITEM`), lang (`ME Wireless Access Point`) |
+| Pack 0.0.53.3 files (local instance) | `config/expatternprovider-common.toml`; `config/buildinggadgets2-common.toml` (`exchanging_gadget maxPower = 500000`, `baseCost = 100`); `kubejs/server_scripts/recipe_change/{replace_items,remove_recipes}.js`; `kubejs/server_scripts/tags.js` (`buildinggadgets2:deny`); `kubejs/server_scripts/mods_recipes/extendedcrafting/endgame_items/universal_bulk_storage_cell.js`; `defaultconfigs/ftbultimine/ftbultimine-server.snbt`; `Cyclic-1.20.1-1.13.7.jar` `PacketSwapBlock.class`; `buildinggadgets2-1.0.8.jar` lang (`Replace Blocks (WARNING: Voids Drops)`) and Exchanging Gadget classes listed above |
 | ForgeBase — Project Infinity 0.1 items index | <https://forgebase.johnhalls.com/projectinfinity/items> — 53,867 rows, 32,217 unique IDs, 0.0.53.3, read 25 Dec 2026 |
 | Local instance `logs/latest.log` | Launch 25 Dec 2026: JEI 44,710 ingredients and the runtime removal counts |
 
