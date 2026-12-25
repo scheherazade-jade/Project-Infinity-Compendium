@@ -14,7 +14,7 @@ keywords:
   - tool stats
 pack: Project Infinity 0.1
 pack_version: 0.0.53.3
-verified: 2026-12-24
+verified: 2026-12-25
 tags:
   - guide
   - tools
@@ -74,6 +74,8 @@ The paxel extends `AxeItem`, so the tier attack bonus is added to the paxel dama
 | Diamond Paxel | 6.0 | 3.0 | 9.0 | 10.0 | 3122 | 8.0 |
 | Netherite Paxel | 6.0 | 4.0 | 10.0 | 11.0 | 4062 | 9.0 |
 
+**Special ability:** none beyond combining pickaxe, axe and shovel in one item (`PAXEL_ACTIONS`).
+
 > [!info] Sourced
 > `MekanismTools-1.20.1-10.4.16.80.jar`: `mekanism.tools.common.material.BaseMekanismMaterial` (`getPaxelDamage()` = `getAxeDamage() + 1`, `getPaxelMaxUses()` = `2 * getUses()`, `getPaxelEfficiency()` = `getSpeed()`, `getPaxelEnchantability()`), `material.VanillaPaxelMaterial`, `material.impl.vanilla.{Wood,Stone,Iron,Gold,Diamond,Netherite}PaxelMaterialDefaults` (`getPaxelDamage` returns 7 / 8 / 7 / 7 / 6 / 6), `mekanism.tools.common.item.ItemMekanismPaxel`.
 
@@ -86,24 +88,36 @@ The paxel extends `AxeItem`, so the tier attack bonus is added to the paxel dama
 | Celestigem Paxel | 4.0 | 5.0 | 6.0 | 1561 | Ore Scanner, Ore Miner, Sky Sweeper, Lawnmower, Tree Feller, Leaf Breaker, Auto Smelter, Hammer, Drops Teleporter |
 | Eclipse Alloy Paxel | 5.0 | 6.0 | 7.0 | 2561 | X-Ray, Ore Miner, Sky Sweeper, Lawnmower, Tree Feller, Leaf Breaker, Auto Smelter, Hammer, Drops Teleporter, Instant Break |
 
-**What makes them special:** these two carry the pickaxe, axe **and** shovel ability sets at once — Hammer (5×5 on Celestigem, 7×7 on Eclipse Alloy), Tree Feller + Leaf Breaker, Sky Sweeper + Lawnmower, Ore Miner (+ X-Ray on Eclipse Alloy), Auto Smelter, Drops Teleporter and Instant Break. See [[Pickaxes#Just Dire Things]] for what each ability does.
+**What makes them special:** these two carry the pickaxe, axe **and** shovel ability sets at once.
+
+- **Hammer** — area mining: up to 5×5 on Celestigem, up to 7×7 on Eclipse Alloy (size toggled in settings).
+- **Ore Miner** — vein-mines ore blocks connected to the one you break; **Ore Scanner** (Celestigem) marks nearby ores through blocks; **X-Ray** (Eclipse Alloy) replaces the scanner with a see-through ore view.
+- **Tree Feller + Leaf Breaker** — fells the tree / breaks adjacent leaf blocks.
+- **Sky Sweeper + Lawnmower** — clears gravity blocks above and cuts nearby grass and flowers.
+- **Auto Smelter** — mined blocks drop smelted products; **Drops Teleporter** — Shift-right-click an inventory to bind it and drops teleport there; **Instant Break** (Eclipse Alloy) — breaks blocks instantly at a hardness-scaled energy cost.
+
+Each is installed at a smithing table; Shift-right-click a held paxel to configure it and press **V** to toggle the tool. Full details: [[Pickaxes#Just Dire Things]].
 
 > [!info] Sourced
 > `Forge-justdirethings-1.2.1.jar`: `common.items.tools.CelestigemPaxel`, `EclipseAlloyPaxel` (constructor + `registerAbility` lists), `GooTier`.
 
 ## Mystical Agriculture paxels (Agradditions and Adaptations)
 
-Mystical Agradditions adds a **paxel** for each Mystical Agriculture tier (`mysticalagradditions:<tier>_paxel`): Inferium, Prudentium, Tertium, Imperium, Supremium, Awakened Supremium; Mystical Adaptations adds `mysticaladaptations:insanium_paxel`. They count as pickaxe, axe and shovel and share the tier values (bonus 4 / 6 / 10 / 14 / 21 / 26 / 31; durability 2000 / 2800 / 4000 / 6000 / −1 / −1 / −1; speeds 9 / 11 / 14 / 19 / 25 / 30 / 35). Augmentable at the Tinkering Table — [[Armor and weapon upgrades#Mystical Agriculture and Mystical Adaptations]].
+Mystical Agradditions adds a **paxel** for each Mystical Agriculture tier (`mysticalagradditions:<tier>_paxel`): Inferium, Prudentium, Tertium, Imperium, Supremium, Awakened Supremium; Mystical Adaptations adds `mysticaladaptations:insanium_paxel`. They count as pickaxe, axe and shovel and share the tier values (bonus 4 / 6 / 10 / 14 / 21 / 26 / 31; durability 2000 / 2800 / 4000 / 6000 / −1 / −1 / −1; speeds 9 / 11 / 14 / 19 / 25 / 30 / 35).
+
+**What makes them special:** `BasePaxelItem` acts as pickaxe, axe and shovel in one item, and its right-click **Use** tries the axe action first (stripping logs) and then the shovel action (paths/grass). **Supremium, Awakened Supremium and Insanium paxels have infinite durability**: the tier's `getUses()` is −1 → `maxDamage` −1 → `canBeDepleted()` false → cannot be damaged (see [[Tools#How to read a tool's stats]]). The paxel is `ITinkerable` with `TOOL`, `PICKAXE`, `SHOVEL` and `AXE` types: **1 slot** on Inferium–Supremium, **2 slots** on Awakened Supremium and Insanium. It can take **Mining AOE I–V** (3×3 → 11×11; sneak negates; V is tier 6 / Insanium only), **Pathing AOE I–IV** (3×3 → 9×9; sneaking), and the Insanium-only **Woodcutter** (tier 6, axe; fells a tree). Repair with the matching Essence Ingot.
 
 > [!info] Sourced
-> `MysticalAgradditions-1.20.1-7.0.12.jar`: lang/book entry for paxels, six paxel item models; `mysticaladaptations-1.20.1-1.0.1.jar`: `insanium_paxel`; tier values from each jar's `ModItemTier`.
+> `MysticalAgradditions-1.20.1-7.0.12.jar`: `EssencePaxelItem` (TYPES `TOOL`, `PICKAXE`, `SHOVEL`, `AXE`; slots 1, or 2 for Awakened Supremium), `ModItems` paxel registrations, `ModItemTier` (Supremium/Awakened Supremium uses −1), lang/book entry for paxels; `Cucumber-1.20.1-7.0.16.jar` `BasePaxelItem`; `mysticaladaptations-1.20.1-1.0.1.jar`: `insanium_paxel`, `ModItems` (slots 2, tinkerable tier 6), `ModItemTier.INSANIUM` (uses −1), `WoodcutterAugment`.
 
 ## Allthemodium Alloy Paxel
 
 `AlloyPaxel` is a `DiggerItem(33.0f, 5.0f, ALLOY_TIER, tag, properties)` → attack modifier **33 + 11 = 44** (tooltip 45), **9.0 attacks/s** (code figure); durability 15000, speed 10.0, harvest 5, enchant 85.
 
+**What makes it special:** it is **indestructible** — tooltip "Indestructible", `canBeDepleted()` returns false — and it is a true multi-tool: pickaxe, axe (including log stripping), shovel (including path creation), hoe (tilling) and **shears** (it handles `IForgeShearable` entities and returns `DEFAULT_SHEARS_ACTIONS` from `canPerformAction`). Its `getDestroySpeed` multiplies the tier speed by **1.4×** on pickaxe blocks, **1.8×** on axe and shovel blocks, **1.9×** on hoe blocks and **3.0×** on glass. It is enchantable; `isCorrectToolForDrops` covers pickaxe, axe, shovel and hoe blocks at the Allthemodium tier.
+
 > [!info] Sourced
-> `allthemodium-1.20.1-47.1.25-2.5.8.jar`: `ModRegistry` lambda `static$256` (`AlloyPaxel(33.0f, 5.0f, ALLOY_TIER, …)`), `ToolTiers.ALLOY_TIER`.
+> `allthemodium-1.20.1-47.1.25-2.5.8.jar`: `ModRegistry` lambda `static$256` (`AlloyPaxel(33.0f, 5.0f, ALLOY_TIER, …)`), `ToolTiers.ALLOY_TIER`, `AlloyPaxel` (`m_41465_` false, tooltip `indestructible`, `getDestroySpeed`, `canPerformAction`, `m_6225_`, `m_6880_`).
 
 ## Actually Additions AIOTs
 
@@ -140,24 +154,24 @@ Six crystal AIOTs also exist: `actuallyadditions:paxel_crystal_{red,blue,light_b
 
 ## NuclearCraft spaxels
 
-`spaxelhoe_thorium` (**Thorium Spaxel**) and `spaxelhoe_tough` (**Tough Spaxel**) use `PaxelItem` on the NuclearCraft `Tiers` enum: Thorium (harvest 7, durability 10000, speed 10.0, attack bonus 6.0, enchant 18), Tough (8, 10000, 12.0, 10.0, 22), QNP (9, 50000, 20.0, 14.0, 25).
+`spaxelhoe_thorium` (**Thorium Spaxel**) and `spaxelhoe_tough` (**Tough Spaxel**) use `PaxelItem` on the NuclearCraft `Tiers` enum: Thorium (harvest 7, durability 10000, speed 10.0, attack bonus 6.0, enchant 18), Tough (8, 10000, 12.0, 10.0, 22), QNP (9, 50000, 20.0, 14.0, 25). `PaxelItem.canPerformAction` exposes the pickaxe, axe and shovel actions; no other special ability.
 
 > [!info] Sourced
 > `NuclearCraft-1.20.1-1.2.40.jar`: `igentuman.nc.item.Tiers`, `PaxelItem`, item registration.
 
 ## Ender Dragon Loot Dragon Paxel
 
-`ender_dragon_loot:dragon_paxel` — a paxel built on the Dragon tier (harvest 4, durability 2785, speed 11.0, attack bonus 5.0, enchant 20). `DragonPaxelItem` is a `TieredItem` whose tool checks cover pickaxe, axe and shovel blocks.
+`ender_dragon_loot:dragon_paxel` — a paxel built on the Dragon tier (harvest 4, durability 2785, speed 11.0, attack bonus 5.0, enchant 20). `DragonPaxelItem` is a `TieredItem` whose tool checks cover pickaxe, axe and shovel blocks. **Special ability:** none beyond the three-tool behaviour and the flavour tooltip.
 
 > [!info] Sourced
 > `ender_dragon_loot-1.20.1.jar`: `DragonPaxelItem`, `DragonPaxelItem$1` (tier).
 
 ## Aether Dragon Salt Instrument
 
-`aether_dragon:saltinstrument` — the lang tooltip says it "Can function as an axe, hoe, shovel, pickaxe, and sword". Stats were not read from its class.
+`aether_dragon:saltinstrument` — the lang tooltip says it "Can function as an axe, hoe, shovel, pickaxe, and sword". **Stats (read 25 Dec 2026):** `AetherTier(300 uses, 4.0 speed, 2.0 attack bonus, harvest 4, enchant 2)`; the item adds its own **+3.0 attack damage** (tooltip **+4.0**) and **−3.0 attack speed** (**1.0/s**). **What makes it special:** `canPerformAction` accepts the axe, hoe, shovel, pickaxe **and sword** tool-action sets, and `isCorrectToolForDrops` is true for axe, hoe, shovel and pickaxe blocks at harvest level 4; its `getDestroySpeed` returns a flat **4.0** for every block (it does not use the tier's 4.0 as a multiplier).
 
 > [!info] Sourced
-> `aether_dragon-1.4.3.jar` lang `tooltip.aether_dragon.saltinstrument`; item registration.
+> `aether_dragon-1.4.3.jar`: `com.aetherdragon.item.SaltInstrumentItem` (`AetherTier(300, 4.0f, 2.0f, 4, 2)`, attribute modifiers +3.0 attack damage / −3.0 attack speed, `canPerformAction`, `isCorrectToolForDrops`, `getDestroySpeed` 4.0), lang `tooltip.aether_dragon.saltinstrument`.
 
 ## Sources
 

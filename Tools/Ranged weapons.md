@@ -13,7 +13,7 @@ keywords:
   - homing arrow
 pack: Project Infinity 0.1
 pack_version: 0.0.53.3
-verified: 2026-12-24
+verified: 2026-12-25
 tags:
   - guide
   - tools
@@ -100,10 +100,28 @@ Lang names: `POTIONARROW` "Potion Arrow" ("Insert a Potion Canister to apply eff
 
 ## Mystical Agriculture and Mystical Adaptations
 
-A **bow** and a **crossbow** for each tier (`mysticalagriculture:<tier>_bow`, `<tier>_crossbow`): Inferium, Prudentium, Tertium, Imperium, Supremium, Awakened Supremium, plus `mysticaladaptations:insanium_bow` / `insanium_crossbow`. They use the tier's enchantability and durability (2000 / 2800 / 4000 / 6000 / −1 / −1 / −1) and are augmentable at the Tinkering Table.
+A **bow** and a **crossbow** for each tier (`mysticalagriculture:<tier>_bow`, `<tier>_crossbow`): Inferium, Prudentium, Tertium, Imperium, Supremium, Awakened Supremium, plus `mysticaladaptations:insanium_bow` / `insanium_crossbow`. They use the tier's enchantability and durability (2000 / 2800 / 4000 / 6000 / −1 / −1 / −1).
+
+**What makes them special:**
+
+- **Infinite durability on Supremium, Awakened Supremium and Insanium** — `getUses()` is −1 → `maxDamage` −1 → `canBeDepleted()` false → the bow/crossbow cannot be damaged (no durability bar).
+- **Augments.** Bows and crossbows are `ITinkerable` (types `WEAPON` + `BOW`/`CROSSBOW`) with 1 slot, or 2 on Awakened Supremium and Insanium; **no augment in the pack accepts `BOW`, `CROSSBOW` or `WEAPON`**, so no Tinkering Table augment can be installed. They can be repaired in an Anvil with their Essence Ingot (mod guide).
+- **Tier bonuses.** Each bow/crossbow adds a **draw-speed multiplier** and **bonus arrow damage** (`EssenceBowItem`/`EssenceCrossbowItem`):
+
+| Tier | Augment slots | Draw-speed multiplier | Bonus damage |
+|---|---:|---:|---:|
+| Inferium | 1 | 1.1 | 1.0 |
+| Prudentium | 1 | 1.2 | 1.5 |
+| Tertium | 1 | 1.35 | 2.0 |
+| Imperium | 1 | 1.55 | 2.5 |
+| Supremium | 1 | 1.8 | 3.0 |
+| Awakened Supremium | 2 | 2.1 | 4.0 |
+| Insanium (Adaptations) | 2 | 2.0 | 3.5 |
+
+The multiplier scales how fast the shot charges (higher = faster draw); the bonus is added directly to the arrow's base damage. **Sourced** — `Cucumber` `BaseBowItem`/`BaseCrossbowItem` applies `getDrawSpeedMulti` to the draw progress and adds `getBonusDamage` to the arrow.
 
 > [!info] Sourced
-> `MysticalAgriculture-1.20.1-7.0.24.jar`: bow/crossbow item registration; `mysticaladaptations-1.20.1-1.0.1.jar`: insanium items; tier classes.
+> `MysticalAgriculture-1.20.1-7.0.24.jar`: `ModItemTier` (SUPREMIUM/AWAKENED_SUPREMIUM uses −1), `ModItems` bow/crossbow registrations (slots 1 or 2; multipliers and bonus damage listed above), `EssenceBowItem`/`EssenceCrossbowItem` (TYPES `WEAPON` + `BOW`/`CROSSBOW`, `getDrawSpeedMulti`, `getBonusDamage`); `Cucumber-1.20.1-7.0.16.jar`: `BaseBowItem`/`BaseCrossbowItem` (draw multiplier and added arrow damage); `mysticaladaptations-1.20.1-1.0.1.jar`: `insanium_bow`/`insanium_crossbow` (`ModItems$8`/`$9`: slots 2, tinkerable tier 6, multiplier 2.0, bonus 3.5), `ModItemTier.INSANIUM` (uses −1); augment type lists from the augment classes in both jars.
 
 ## Twilight Forest
 
@@ -119,7 +137,7 @@ A **bow** and a **crossbow** for each tier (`mysticalagriculture:<tier>_bow`, `<
 
 ## ArmorPlus
 
-Bows on the ArmorPlus tiers (`armorplus:coal_bow`, `emerald_bow`, `infused_lava_bow`, `lapis_bow`, `obsidian_bow`, `redstone_bow`, `super_star_bow` "Skeletal King's Bow", plus base items). Stats use the `APToolProperties` tiers (see [[Tools#Tier tables at a glance]]).
+Bows on the ArmorPlus tiers (`armorplus:coal_bow`, `emerald_bow`, `infused_lava_bow`, `lapis_bow`, `obsidian_bow`, `redstone_bow`, `super_star_bow` "Skeletal King's Bow", plus base items). Stats use the `APToolProperties` tiers (see [[Tools#Tier tables at a glance]]). **Special ability:** none beyond the tier stats.
 
 > [!info] Sourced
 > `armorplus-1.20.1-20.2.3.jar` item/lang registrations (`*_bow`, `*_bow_base`), `APToolProperties`.
@@ -135,6 +153,8 @@ Bows on the ArmorPlus tiers (`armorplus:coal_bow`, `emerald_bow`, `infused_lava_
 | Trident of the Sea Abyss (`avaritia:infinity_trident`) | Re-Avaritia | infinity trident; modes **Normal**, **Loyalty** and **Riptide** (`infinity_trident_normal/loyalty/riptide`) |
 | Blaze Bow (`avaritia_expand:blaze_bow`) | Avaritia Expand | separate low-tier bow |
 | Crystal Matrix Bow (`avaritia_expand:crystal_bow`) | Avaritia Expand | separate crystal-tier bow |
+
+**Indestructible Infinity tier:** the Longbow of the Heavens, Crossbow of the Inferno and Trident of the Sea Abyss all implement `IUndamageable`; Re-Avaritia's `ItemStackMixin` cancels `hurtAndBreak` for any such item, so they cannot be damaged.
 
 > [!info] Sourced
 > `Re-Avaritia-forge-1.20.1-1.4.5.jar` item registration/lang (`blaze_bow`, `crystal_bow`, `infinity_bow` "Longbow of the Heavens", `infinity_crossbow`, `infinity_trident`; mode labels `tooltip.avaritia.tool.*`); `avaritia_expand-*.jar` item/lang.
@@ -157,16 +177,18 @@ Bows on the ArmorPlus tiers (`armorplus:coal_bow`, `emerald_bow`, `infused_lava_
 | Energy per arrow | 120 J |
 | Energy per fire arrow | 1,200 J |
 
+**Special ability:** the bow is energy-powered (Joules): each arrow costs 120 J and each fire arrow 1,200 J; charge rate 600 J/t. It also has a fire mode (`setFireState`/`getFireState`, toggled through `IModeItem`).
+
 > [!info] Sourced
 > `config/Mekanism/gear.toml` `[gear.electric_bow]`; `mekanism:electric_bow` item.
 
 ## ProjectE and Project Extended
 
 - **Dark Matter Shears / Red Matter Shears** are the ProjectE cutting tools (not ranged).
-- **Project Extended** adds **Dark Matter Trident** (`projectextended:dark_matter_trident`) and **Red Matter Trident** (`projectextended:red_matter_trident`).
+- **Project Extended** adds **Dark Matter Trident** (`projectextended:dark_matter_trident`) and **Red Matter Trident** (`projectextended:red_matter_trident`). `PETrident` extends `TridentItem` and is **chargeable** (`IItemCharge`, charge bar like the other ProjectE tools) with four modes (`IItemMode`): **Normal**, **Channeling**, **Riptide** and **Shockwave**.
 
 > [!info] Sourced
-> `ProjectExtended-*.jar` item/lang registration; `ProjectE-1.20.1-PE1.0.1.jar` items.
+> `ProjectExtended-1.20.1-1.5.0.jar`: `gg.galaxygaming.projectextended.common.items.PETrident` (`TridentItem`, `IItemCharge`, `IItemMode`; constants `NORMAL`, `CHANNELING`, `RIPTIDE`, `SHOCKWAVE`), lang `mode.projectextended.trident.1–4`; `ProjectE-1.20.1-PE1.0.1.jar` items.
 
 ## Industrial Foregoing
 

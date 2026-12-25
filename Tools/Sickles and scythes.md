@@ -12,7 +12,7 @@ keywords:
   - tool stats
 pack: Project Infinity 0.1
 pack_version: 0.0.53.3
-verified: 2026-12-24
+verified: 2026-12-25
 tags:
   - guide
   - tools
@@ -45,7 +45,7 @@ Each tier has a **scythe** and a **sickle** (`mysticalagriculture:<tier>_scythe`
 - Registered **ranges**: Inferium 3, Prudentium 4, Tertium 5, Imperium 6, Supremium 7, Awakened Supremium 8.
 - Attack modifier = 4.0 + tier bonus.
 
-**What makes them special:** the scythe and sickle are area harvesters. Each has a **range** — 3 at Inferium rising to 8 at Awakened Supremium — and higher tiers have a greater area of effect. Using the scythe (right-click) or sickle on a crop harvests every fully grown crop in the area around it; the scythe leaves the crops in the ground, and it is also a sword-shaped weapon with an increased attack AOE (1.2/s, a `SwordItem`). The sickle is the digger-shaped one (1.0/s). Each Essence tool has one augment slot at the Tinkering Table; the area augments widen the sweep. The area is shown by the `ModTooltips.TOOL_AREA` tooltip.
+**What makes them special:** the scythe and sickle are area harvesters. Each has a **range** — 3 at Inferium rising to 8 at Awakened Supremium and 9 at Insanium — and higher tiers have a greater area of effect. Using the scythe (right-click) or sickle on a crop harvests every fully grown crop in the area around it; the scythe leaves the crops in the ground, and it is also a sword-shaped weapon with an increased attack AOE (1.2/s, a `SwordItem`). The sickle is the digger-shaped one (1.0/s). Augments do not change the sweep: no augment in the pack targets SICKLE or SCYTHE (slots and evidence are under the table). The area is shown by the `ModTooltips.TOOL_AREA` tooltip.
 
 | Scythe / Sickle | Tier | Bonus | Attack dmg | Tooltip | Scythe attacks/s | Sickle attacks/s | Range |
 |---|---|---:|---:|---:|---:|---:|---:|
@@ -56,24 +56,28 @@ Each tier has a **scythe** and a **sickle** (`mysticalagriculture:<tier>_scythe`
 | Supremium | −1 / 25.0 / 5 | 21.0 | 25.0 | 26.0 | 1.2 | 1.0 | 7 |
 | Awakened Supremium | −1 / 30.0 / 5 | 26.0 | 30.0 | 31.0 | 1.2 | 1.0 | 8 |
 
-`EssenceScytheItem` implements `ITinkerable` (augmentable at the Tinkering Table) and shows the `ModTooltips.TOOL_AREA` area tooltip; augments include harvesting areas — see [[Armor and weapon upgrades#Mystical Agriculture and Mystical Adaptations]].
+The Supremium, Awakened Supremium and Insanium rows have tier uses **−1** → `maxDamage` −1 → `canBeDepleted()` false: those scythes and sickles have **infinite durability** and cannot be damaged (see [[Tools#How to read a tool's stats]]). **Sourced** — the same −1 tier value and vanilla checks as the other Essence tools.
+
+**Augment slots.** Scythes and sickles implement `ITinkerable` and accept the `TOOL`/`WEAPON`/`SICKLE` or `SCYTHE` augment types, with **1 slot** on Inferium–Supremium and **2 slots** on Awakened Supremium and Insanium; however no augment in Mystical Agriculture or Mystical Adaptations targets `SICKLE` or `SCYTHE` (the AOE augments are pickaxe/axe/shovel, hoe- and sword-only), so the sweep is fixed by the item's built-in range. `ModTooltips.TOOL_AREA` shows that range. The scythe's right-click harvests every fully grown crop in the range and leaves the crops in the ground; the sickle is the digger-shaped version.
 
 > [!info] Sourced
-> `MysticalAgriculture-1.20.1-7.0.24.jar`: `lib.ModItemTier`, `common.items.tools.EssenceScytheItem` / `EssenceSickleItem`, `ModItems` scythe/sickle registrations (range int), lang `item.mysticalagriculture.*_scythe`; `Cucumber-1.20.1-7.0.16.jar`: `BaseScytheItem` (extends `SwordItem`, 4.0 / −2.8, `attackDamage` 4.0), `BaseSickleItem` (extends `DiggerItem`, 4.0 / −3.0, `ModTags.MINEABLE_WITH_SICKLE`), `ITinkerable`, guide text `book.mysticalagriculture.entry.{scythes,sickles}`.
+> `MysticalAgriculture-1.20.1-7.0.24.jar`: `lib.ModItemTier` (SUPREMIUM/AWAKENED_SUPREMIUM uses −1), `common.items.tools.EssenceScytheItem` / `EssenceSickleItem` (TYPES include `SICKLE`/`SCYTHE`), `ModItems` scythe/sickle registrations (range 3–8; slots 1, or 2 for Awakened Supremium), lang `item.mysticalagriculture.*_scythe`; `Cucumber-1.20.1-7.0.16.jar`: `BaseScytheItem` (extends `SwordItem`, 4.0 / −2.8, `attackDamage` 4.0), `BaseSickleItem` (extends `DiggerItem`, 4.0 / −3.0, `ModTags.MINEABLE_WITH_SICKLE`), `ITinkerable`, guide text `book.mysticalagriculture.entry.{scythes,sickles}`; augment type lists from every `com/blakebr0/mysticalagriculture/augment/*` class and Mystical Adaptations `ModAugments`.
 
 ## Mystical Adaptations
 
-Adds **Insanium Sickle** and **Insanium Scythe** (`mysticaladaptations:insanium_sickle`, `insanium_scythe`) on the Insanium tier (harvest 6, uses −1, speed 35.0, attack bonus 30.0, enchant 24) → attack modifier 4.0 + 30.0 = 34.0 (tooltip 35.0). Same 1.2 / 1.0 attacks/s as the base classes.
+Adds **Insanium Sickle** and **Insanium Scythe** (`mysticaladaptations:insanium_sickle`, `insanium_scythe`) on the Insanium tier (harvest 6, uses −1, speed 35.0, attack bonus 30.0, enchant 24) → attack modifier 4.0 + 30.0 = 34.0 (tooltip 35.0). Same 1.2 / 1.0 attacks/s as the base classes, **range 9**, tinkerable tier 6 with **2 augment slots**, and **infinite durability** (uses −1 → `maxDamage` −1 → cannot be damaged).
 
 > [!info] Sourced
-> `mysticaladaptations-1.20.1-1.0.1.jar`: `ModItemTier.INSANIUM`, item registration, item lang.
+> `mysticaladaptations-1.20.1-1.0.1.jar`: `ModItemTier.INSANIUM`, `ModItems$12`/`ModItems$13` (sickle/scythe: range 9, tinkerable tier 6, 2 slots), item registration, item lang.
 
 ## Thermal Extra
 
-One **sickle** per metal: `thermal_extra:<metal>_sickle` for Signalum, Lumium, Enderium, Soul Infused, Twinite, Shellite, Dragonsteel, Abyssal, on the `ExtraTier` tiers (values in [[Tools#Tier tables at a glance]]). Built from CoFH's `SickleItem`-family class (`ToolSetObject` registers a sickle per material). Attack baseline not re-read.
+One **sickle** per metal: `thermal_extra:<metal>_sickle` for Signalum, Lumium, Enderium, Soul Infused, Twinite, Shellite, Dragonsteel, Abyssal, on the `ExtraTier` tiers (values in [[Tools#Tier tables at a glance]]). Built from CoFH's `SickleItem` class (the `(Tier, Properties)` constructor).
+
+**What makes it special:** a CoFH **area sickle** — `AreaEffectMiningItemWrapper` type `SICKLE` with `radius` 2 and `height` 0 (a 5×5 harvest area around the block), working on the `cofh:MINEABLE_WITH_SICKLE` tag. It has **4× the tier's durability** (`tier.getUses() × 4`; e.g. Signalum = 7,004) and a baseline of **2.5** attack damage / **−2.6** speed (**1.4/s**).
 
 > [!info] Sourced
-> `ThermalExtra-3.3.3-1.20.1.jar`: `ToolSetObject` (registers sickle per material), `ThermalExtraTiers`, `ExtraTier`.
+> `ThermalExtra-3.3.3-1.20.1.jar`: `ToolSetObject` (`SickleItem(Tier, Properties)`), `ThermalExtraTiers`, `ExtraTier`; `cofh_core` `SickleItem` (uses ×4, defaults 2.5 / −2.6, radius 2, `AreaEffectMiningItemWrapper.Type.SICKLE`).
 
 ## Redstone Arsenal Flux Sickle
 

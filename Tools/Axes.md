@@ -10,7 +10,7 @@ keywords:
   - tool stats
 pack: Project Infinity 0.1
 pack_version: 0.0.53.3
-verified: 2026-12-24
+verified: 2026-12-25
 tags:
   - guide
   - tools
@@ -60,6 +60,8 @@ Axe baselines are per material (damage, speed modifier) from `Items`.
 | Golden Axe | 6.0 / −3.0 | 0.0 | 6.0 | 7.0 | 1.0 | 32 | 12.0 |
 | Netherite Axe | 5.0 / −3.0 | 4.0 | 9.0 | 10.0 | 1.0 | 2031 | 9.0 |
 
+Every vanilla axe has the standard shield-disabling hit; none has another special ability.
+
 ## Advanced Netherite
 
 Axe baselines: Netherite-Iron 5.0, Netherite-Gold 6.0, Netherite-Emerald 6.0, Netherite-Diamond 7.0; speed **−3.0**; bonuses 4/4/5/5.
@@ -71,7 +73,7 @@ Axe baselines: Netherite-Iron 5.0, Netherite-Gold 6.0, Netherite-Emerald 6.0, Ne
 | Netherite-Emerald Axe | 11.0 | 12.0 | 1.0 × 29 | 2651 | 20 |
 | Netherite-Diamond Axe | 12.0 | 13.0 | 1.0 × 39 | 3092 | 15 |
 
-Axes also take part in the additional-drops perk when the config option is on.
+**Correction (2026-12-25):** an earlier revision said axes take part in the additional-drops perk when the config option is on. They do not: `config/advancednetherite-common.toml` defines additional drops only for hoes (crop drops), pickaxes (ore drops) and swords (mob drops), and `AdvancedAxeItem.addTooltips` is empty. **Special ability:** none — Advanced Netherite axes have stats only.
 
 > [!info] Sourced
 > `advancednetherite-forge-2.1.3-1.20.1.jar`: `ModItems` (`AdvancedAxeItem`), `ModToolTiers`, `Config$ToolProperties`, `config/advancednetherite-common.toml`.
@@ -79,6 +81,8 @@ Axes also take part in the additional-drops perk when the config option is on.
 ## AE2
 
 Quartz Axe: `AxeItem(tier, 6.0, −3.1)` (Iron tier, bonus 2.0) → 8.0 (tooltip 9.0), 0.9/s. Fluix Axe: same baseline, bonus 2.4 → 8.4 (9.4), 0.9/s; durability 750, speed 7.2.
+
+**Special ability:** none beyond the tier stats.
 
 > [!info] Sourced
 > `appliedenergistics2-forge-15.4.12.jar`: `QuartzAxeItem`, `FluixAxeItem` (AxeItem 6.0, −3.1), `QuartzToolType$1`, `FluixToolType$1`.
@@ -93,6 +97,8 @@ All tiers: harvest 5, durability 15000, speed 10.0, bonus 11.0, enchant 85.
 | Vibranium Axe | 11.0 | 22.0 | 23.0 | 5.0 |
 | Unobtainium Axe | 20.0 | 31.0 | 32.0 | 5.4 |
 | Allthemodium Alloy Axe | 39.0 | 50.0 | 51.0 | 9.0 |
+
+**What makes it special:** the **Allthemodium Alloy Axe** is **indestructible** — its tooltip reads "Indestructible" and `canBeDepleted()` returns false. The Allthemodium, Vibranium and Unobtainium axes have no special ability besides their stats.
 
 > [!info] Sourced
 > `allthemodium-1.20.1-47.1.25-2.5.8.jar`: `ToolTiers`, `ModRegistry` axe lambdas (Allthemodium 6.0/1.0, Vibranium 11.0/1.0, Unobtainium 20.0/1.4, Alloy 39.0/5.0).
@@ -114,7 +120,7 @@ ArmorPlus has no plain axe; its axe-type tool is the **Battle Axe** (`APToolType
 | Ender Dragon Battle Axe | 5.0 | 14.0 | 15.0 | 6000 | 14.0 | 70 |
 | Slayer's Battle Axe | 7.0 | 18.0 | 19.0 | 9001 | 20.0 | 100 |
 
-All attack at **1.0/s**.
+All attack at **1.0/s**. **Special ability:** none — the battle axes have stats only.
 
 > [!info] Sourced
 > `armorplus-1.20.1-20.2.3.jar`: `APBattleAxeItem`, `APToolType` (BATTLE_AXE 4.0 / −3.0), `APToolProperties`.
@@ -140,7 +146,7 @@ All attack at **1.0/s**.
 - **Terra Truncator** — fells a whole tree from the log you break: a breadth-first search up to **32 blocks**, with leaves limited to **3 steps** from the trunk, breaking **10 blocks per tick**. It stops while you are sneaking or carrying an active **Stone of Temperance**. There is no separate mana cost: each log or leaf costs durability, paid at 100 mana per point when you carry mana. With a **Ring of Loki** cursor set, sneaking also makes it break at every stored cursor.
 - **Elementium Axe** — decapitates: a finishing blow on a Zombie or Skeleton variant, Creeper, Piglin or player can leave a head or skull. Unlike ordinary axes it accepts **Looting**, which raises the chance.
 - **Manasteel Axe** — right-click places a sapling from your inventory.
-- **Alf Truncator** — MythicBotany's tier above the Terra Truncator (4,600 durability, 200 mana per durability point).
+- **Alf Truncator** — MythicBotany's tier above the Terra Truncator (4,600 durability, 200 mana per durability point). It extends `TerraTruncatorItem`, so it keeps the same whole-tree felling ability and rules (sneaking or an active Stone of Temperance stops it).
 
 > [!info] Sourced
 > `Botania-1.20.1-456-FORGE.jar`: `BotaniaAPIImpl$ItemTier`, `TerraTruncatorItem`, lexicon `entries/tools/{terra_axe,elf_gear,mana_gear}.json` and lang `botania.page.*`; `MythicBotany-1.20.1-4.0.4.jar` `AlfsteelAxe`; [[Mana spending tools]].
@@ -156,6 +162,8 @@ Axe baselines in the registration: Sandstone, Crystal and Emerald **5.0 / −3.0
 | Amethyst Axe | 6.0 / −3.1 | 2.1 | 8.1 | 9.1 | 0.9 | 255 |
 | Emerald Axe | 5.0 / −3.0 | 4.5 | 9.5 | 10.5 | 1.0 | 1593 |
 | Crystal Axe | 5.0 / −3.0 | 10.5 | 15.5 | 16.5 | 1.0 | 6244 |
+
+**Special ability:** none — Cyclic axes have stats only.
 
 > [!info] Sourced
 > `Cyclic-1.20.1-1.13.7.jar`: `ItemRegistry` axe lambdas (`AxeItem(ToolMats.X, 5.0/−3.0 or 6.0/−3.1)`), `MaterialRegistry$ToolMats`.
@@ -173,6 +181,8 @@ Energy-powered, durability **0**. `EquipCfg` defaults: `axeDamageMultiplier` **9
 |---|---|---:|---:|---:|---:|---:|
 | Dragon Axe | Dragon (4/2785/11.0/5.0/20) | 1.0 / −2.8 | 6.0 | 7.0 | 1.2 | 2785 |
 | Dragon Star Axe | Dragon Star (5/4096/18.0/7.0/25) | 5.0 / −3.0 | 12.0 | 13.0 | 1.0 | 4096 |
+
+**Special ability:** none — the Dragon and Dragon Star axes add only the flavour tooltip ("A powerful axe resonating with void power.").
 
 > [!info] Sourced
 > `ender_dragon_loot-1.20.1.jar`: `DragonAxeItem` (`AxeItem(tier, 1.0, −2.8)`), `DragonPicaxeItem$1`; `ifeu-1.20.1-2.5.000.jar`: `IFEUTiers.DRAGON_STAR`, `IFEUContents` lambda `static$12` (AxeItem, 5.0, −3.0).
@@ -211,6 +221,8 @@ Axe damage/speed per material from the material defaults; modifier = axe damage 
 | Refined Obsidian Axe | 7.0 / −2.9 | 8.0 | 15.0 | 16.0 | 1.1 | 4096 |
 | Steel Axe | 7.0 / −3.0 | 3.0 | 10.0 | 11.0 | 1.0 | 500 |
 
+**Special ability:** none beyond the tier stats.
+
 > [!info] Sourced
 > `MekanismTools-1.20.1-10.4.16.80.jar`: `BaseMekanismMaterial` (`getAxeDamage`, `getAxeAtkSpeed`), material defaults, `ItemMekanismAxe`.
 
@@ -224,25 +236,32 @@ Axe damage/speed per material from the material defaults; modifier = axe damage 
 | Prudentium Axe | 6.0 | 12.0 | 13.0 | 2800 | 11.0 |
 | Tertium Axe | 10.0 | 16.0 | 17.0 | 4000 | 14.0 |
 | Imperium Axe | 14.0 | 20.0 | 21.0 | 6000 | 19.0 |
-| Supremium Axe | 21.0 | 27.0 | 28.0 | unbreakable* | 25.0 |
-| Awakened Supremium Axe | 26.0 | 32.0 | 33.0 | unbreakable* | 30.0 |
-| Insanium Axe | 31.0 | 37.0 | 38.0 | unbreakable* | 35.0 |
+| Supremium Axe | 21.0 | 27.0 | 28.0 | infinite* | 25.0 |
+| Awakened Supremium Axe | 26.0 | 32.0 | 33.0 | infinite* | 30.0 |
+| Insanium Axe | 31.0 | 37.0 | 38.0 | infinite* | 35.0 |
 
-\*uses −1. See [[Armor and weapon upgrades#Mystical Agriculture and Mystical Adaptations]].
+\* **Infinite durability** on Supremium, Awakened Supremium and Insanium: tier uses −1 → `maxDamage` −1 → `canBeDepleted()` false → the axe can never take damage (see [[Tools#How to read a tool's stats]]).
+
+**What makes them special:**
+
+- **Infinite durability (Supremium, Awakened Supremium, Insanium).** The tier's `getUses()` is −1, so the item's `maxDamage` is −1 and vanilla `ItemStack.hurt` returns false; no durability bar and no Unbreakable enchantment needed. Inferium–Imperium use 2000 / 2800 / 4000 / 6000 durability. **Sourced.**
+- **Augments at the Tinkering Table.** Each Essence axe is `ITinkerable` and accepts the `TOOL` and `AXE` augment types; **1 slot** on Inferium–Supremium, **2 slots** on Awakened Supremium and Insanium. **Mining AOE I–V** applies to axes as well as pickaxes and shovels — 3×3 at I up to 11×11 at V, min gear tiers 2 / 3 / 4 / 5 / 6, and sneaking negates it; Mining AOE V (11×11) is Mystical Adaptations and needs **Insanium** (tinkerable tier 6).
+- **Woodcutter** (Mystical Adaptations, GEAR TIER 6, axe type) — **Insanium axe only**: breaks an entire tree (lang: "Breaks an entire tree."; `WoodcutterAugment.onBlockStartBreak`).
+- **Repair.** Essence tools can be repaired in an Anvil with their Essence Ingot (mod guide).
 
 > [!info] Sourced
-> `MysticalAgriculture-1.20.1-7.0.24.jar`: `ModItemTier`, `EssenceAxeItem`; `Cucumber-1.20.1-7.0.16.jar` `BaseAxeItem` (6.0, −3.0); `mysticaladaptations-1.20.1-1.0.1.jar` `ModItemTier.INSANIUM`.
+> `MysticalAgriculture-1.20.1-7.0.24.jar`: `ModItemTier` (SUPREMIUM/AWAKENED_SUPREMIUM uses −1), `ModItems` (slots 1, or 2 for Awakened Supremium), `EssenceAxeItem` (TYPES `TOOL`, `AXE`), `ModAugments` (`MiningAOEAugment` tiers 2–5, ranges 1–4), guide text `book.mysticalagriculture.entry.mining_aoe_augment`; `Cucumber-1.20.1-7.0.16.jar` `BaseAxeItem` (6.0, −3.0); `mysticaladaptations-1.20.1-1.0.1.jar` `ModItemTier.INSANIUM` (uses −1), `ModItems` (Insanium axe slots 2, tinkerable tier 6), `WoodcutterAugment` (tier 6, `AugmentType.AXE`), `ModAugments` (Mining AOE V, tier 6, range 5), lang `augment.mysticaladaptations.woodcutter.description`.
 
 ## NeoECOAE
 
-Axes are registered in `NEItems` on the `NEToolTier` tiers (Aluminum 2/250/6.0/2.0/14; Aluminum Alloy 2/500/6.0/2.0/14; Tungsten 3/1700/8.0/3.0/10; Black Tungsten Alloy 4/2500/9.9/4.0/15), with the vanilla axe constructor family. Exact constructor arguments were not re-read; use the tier table.
+Axes are registered in `NEItems` on the `NEToolTier` tiers (Aluminum 2/250/6.0/2.0/14; Aluminum Alloy 2/500/6.0/2.0/14; Tungsten 3/1700/8.0/3.0/10; Black Tungsten Alloy 4/2500/9.9/4.0/15), with the vanilla axe constructor family. Exact constructor arguments were not re-read; use the tier table. **Special ability:** none beyond the tier stats.
 
 > [!info] Sourced
 > `neoecoae-20.5.10.jar`: `NEToolTier`, `NEItems`.
 
 ## ProjectE
 
-`PEAxe` baseline **5.0**, speed **−3.0** → DM 8.0 (tooltip 9.0), RM 9.0 (10.0); 1.0/s. Chargeable; charge modifiers 12 / 14; durability 0.
+`PEAxe` baseline **5.0**, speed **−3.0** → DM 8.0 (tooltip 9.0), RM 9.0 (10.0); 1.0/s. Chargeable; charge modifiers 12 / 14; durability 0 (never takes damage). **Right-click** calls `ToolHelper.stripLogsAOE`, stripping logs in an area around the clicked block that grows with the current charge (`WorldHelper.getBroadBox(pos, direction, charge)`); charge also adds to mining speed.
 
 > [!info] Sourced
 > `ProjectE-1.20.1-PE1.0.1.jar`: `EnumMatterType`, `PEAxe` (AxeItem 5.0, −3.0), `ToolHelper`.
@@ -259,16 +278,16 @@ Constructor baselines (attack, speed modifier): Blaze **10.0 / −10.0**, Crysta
 
 **What makes them special:**
 
-- **Nature's Ruin** (`infinity_axe`) — right-click toggles its **Range Break** mode (lang `tooltip.avaritia.tool.infinity_axe_range = Range Break`); the reach is set by the `axe_break_range` config. Its lang description is "Desolate nature!".
-- **Blaze Bush Axe** — the item description reads "Burn the forest, and the wood turns into charcoal."; JEI tells you to use the Blaze Bush Axe on logs to obtain Refined Coal. It is switchable (`ISwitchable`).
-- **Crystal Axe** — "Breaks rocks, shatters shields." in the description.
+- **Nature's Ruin** (`infinity_axe`) — **indestructible** (`IUndamageable`; `isDamageable` returns false). **Sneak-right-click** toggles its **Range Break** mode (lang `tooltip.avaritia.tool.infinity_axe_range = Range Break`); while active, mining calls `ToolUtils.destroyTree` (fells the tree) within the `axe_break_range` config. Its lang description is "Desolate nature!".
+- **Blaze Bush Axe** — sneak-right-click toggles **Smelt**; while active, breaking a log drops a piece of **Refined Coal** instead of the log. The item description reads "Burn the forest, and the wood turns into charcoal." It is switchable (`ISwitchable`).
+- **Crystal Axe** — hitting a player who is blocking with a shield disables the shield (event 30) and damages it by 2, with a use cooldown. Description: "Breaks rocks, shatters shields."
 
 > [!info] Sourced
 > `Re-Avaritia-forge-1.20.1-1.4.5.jar`: `ModToolTiers`; `BlazeAxeItem`, `CrystalAxeItem`, `InfinityAxeItem` constructors; lang `infinity_axe` etc.
 
 ## Redstone Arsenal
 
-**Flux Axe** (`redstone_arsenal:flux_axe`): `FluxAxeItem(tier, 6.5, −3.0)` → attack modifier 9.0 (tier bonus 2.5), tooltip 10.0, 1.0/s; durability 0, 800,000 FE, 10,000 FE/t; Quelled / Empowered modes.
+**Flux Axe** (`redstone_arsenal:flux_axe`): `FluxAxeItem(tier, 6.5, −3.0)` → attack modifier 9.0 (tier bonus 2.5), tooltip 10.0, 1.0/s; durability 0, 800,000 FE, 10,000 FE/t; Quelled / Empowered modes. Its attack damage applies only while it has FE (`hasEnergy`); Quelled / Empowered is the FE mode switch (`IMultiModeFluxItem`).
 
 > [!info] Sourced
 > `redstone_arsenal-1.20.1-8.0.1.24.jar`: `ModItems` (`FluxAxeItem(tier, 6.5, −3.0)`), `FluxAxeItem` (`IMultiModeFluxItem`).
@@ -288,6 +307,8 @@ Standard axe baseline **5.0 / −3.0** (`AxeItemCoFH(tier, 5.0, −3.0)` in `Too
 | Dragonsteel Axe | 6.0 | 11.0 | 12.0 | 2001 | 11.0 | 4 |
 | Abyssal Axe | 6.5 | 11.5 | 12.5 | 2001 | 11.5 | 4 |
 
+**Special ability:** none — the Thermal Extra axes have stats only.
+
 > [!info] Sourced
 > `ThermalExtra-3.3.3-1.20.1.jar`: `ThermalExtraTiers`, `ExtraTier`, `ToolSetObject` (`lambda$new$0` AxeItemCoFH(tier, 5.0, −3.0)).
 
@@ -295,6 +316,8 @@ Standard axe baseline **5.0 / −3.0** (`AxeItemCoFH(tier, 5.0, −3.0)` in `Too
 
 - **Twilight Forest** axes: Ironwood Axe, Steeleaf Axe, Knightmetal Axe ("Extra damage to unarmored targets"), Diamond Minotaur Axe and Gold Minotaur Axe (tooltip "Extra damage while charging"; `MinotaurAxeItem` uses `AxeItem`).
 - **Cataclysm** Black Steel Axe (`cataclysm:black_steel_axe`), Black Steel tier (3/750/8.0/2.0/25).
+
+**Special ability:** none — the plain Ironwood, Steeleaf and Black Steel axes have stats only (the Minotaur axes' tooltips are in the list above).
 
 > [!info] Sourced
 > `twilightforest-1.20.1-4.3.2508-universal.jar`: `twilightforest.item.MinotaurAxeItem`, lang `item.twilightforest.knightmetal_axe.desc`, `minotaur_axe.desc`; `L_Enders_Cataclysm-3.31.jar` `Tooltier`.

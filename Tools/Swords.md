@@ -15,7 +15,7 @@ keywords:
   - infinity sword
 pack: Project Infinity 0.1
 pack_version: 0.0.53.3
-verified: 2026-12-24
+verified: 2026-12-25
 tags:
   - guide
   - tools
@@ -68,7 +68,7 @@ Vanilla sword baseline **3** and speed modifier **−2.4** (`SwordItem`); every 
 | Golden Sword | 0 | 3 | 4 | 32 | 22 |
 | Netherite Sword | 4 | 7 | 8 | 2031 | 15 |
 
-All vanilla swords attack at **1.6/s**. Netherite is a smithing upgrade of diamond (see [[Armor and weapon upgrades#Minecraft (vanilla)]]).
+All vanilla swords attack at **1.6/s**. Netherite is a smithing upgrade of diamond (see [[Armor and weapon upgrades#Minecraft (vanilla)]]). No vanilla sword has a special ability beyond the standard sweep attack.
 
 ## Advanced Netherite
 
@@ -119,7 +119,7 @@ All four Allthemodium tiers share the same `ForgeTier` values: harvest level **5
 | Unobtainium Sword | 16 | 27 | 28 | 7.2 |
 | Allthemodium Alloy Blade (`alloy_sword`) | 35 | 46 | 47 | 9.0 |
 
-Atk speed figures are the raw `4.0 + modifier`; see the tier table note — these are extreme values from the code. Allthemodium tools also carry custom `isCorrectToolForDrops`/`getDestroySpeed` overrides for their tiers.
+Atk speed figures are the raw `4.0 + modifier`; see the tier table note — these are extreme values from the code. Allthemodium tools also carry custom `isCorrectToolForDrops`/`getDestroySpeed` overrides for their tiers. **What makes it special:** the **Allthemodium Alloy Blade** (`AlloySword`) is **indestructible** — its tooltip reads "Indestructible" and `canBeDepleted()` returns false. The other Allthemodium swords have no special ability.
 
 > [!info] Sourced
 > `allthemodium-1.20.1-47.1.25-2.5.8.jar`: `com.thevortex.allthemodium.material.ToolTiers` (ForgeTier(5,15000,10.0,11.0,85) for all four); `com.thevortex.allthemodium.registry.ModRegistry` lambdas for `allthemodium_sword` (4, 1.5), `vibranium_sword` (10, 2.8), `unobtainium_sword` (16, 3.2), `alloy_sword` (35, 5.0); `AlloySword`.
@@ -134,7 +134,7 @@ The quartz tools use the **Iron** tier exactly; Fluix multiplies Iron's uses by 
 | Nether Quartz Sword | 2.0 | 5 | 6 | 250 | 1.6 |
 | Fluix Sword | 2.4 | 5.4 | 6.4 | 750 | 1.6 |
 
-The quartz swords are smithing-upgraded to Fluix (`quartz_sword` tag → Fluix Block + Fluix Upgrade Template); see [[Armor and weapon upgrades#Smaller sets and single items]].
+The quartz swords are smithing-upgraded to Fluix (`quartz_sword` tag → Fluix Block + Fluix Upgrade Template); see [[Armor and weapon upgrades#Smaller sets and single items]]. **Special ability:** none beyond the tier stats.
 
 > [!info] Sourced
 > `appliedenergistics2-forge-15.4.12.jar`: `appeng.items.tools.quartz.QuartzToolType$1` (delegates every method to `Tiers.IRON`), `appeng.items.tools.fluix.FluixToolType$1` (uses ×3, speed ×1.2, bonus ×1.2), `QuartzSwordItem` (3, −2.4), `FluixSwordItem` (3, −2.4).
@@ -202,7 +202,7 @@ Six material swords (`amethyst`, `copper`, `crystal`, `emerald`, `netherbrick`, 
 | Emerald Sword | 4.5 | 7.5 | 8.5 | 1593 |
 | Crystal Sword (`crystal_sword`) | 10.5 | 13.5 | 14.5 | 6244 |
 
-Three special swords are unique items: **Sword of Evasion** (`cyclic:sword_ender`) — unbreakable, block to fire an Ender Pearl; **Sword of Decay** (`cyclic:sword_slowness`) — unbreakable, block to fire a Slowness splash potion; **Sword of Atrophy** (`cyclic:sword_weakness`) — unbreakable, block to fire a Weakness splash potion.
+Three special swords are unique items: **Sword of Evasion** (`cyclic:sword_ender`) — unbreakable, block to fire an Ender Pearl; **Sword of Decay** (`cyclic:sword_slowness`) — unbreakable, block to fire a Slowness splash potion; **Sword of Atrophy** (`cyclic:sword_weakness`) — unbreakable, block to fire a Weakness splash potion. The six plain material swords have no special ability.
 
 > [!info] Sourced
 > `Cyclic-1.20.1-1.13.7.jar`: `MaterialRegistry$ToolMats` (computed ForgeTier definitions), `ItemRegistry` lambdas (`SwordItem(tier, 3, −2.4)`), lang `item.cyclic.sword_*.guide`/`.tooltip`.
@@ -230,14 +230,14 @@ The sword's damage and swing speed are the base values × the multipliers (confi
 | Dragon Sword (`ender_dragon_loot:dragon_sword`) | Dragon (4/2785/11.0/5.0/20) | 5.0 | 3 / −2.8 | 8 | 9 | 1.2 | 2785 |
 | Dragon Star Sword (`ifeu:dragon_star_sword`) | Dragon Star (5/4096/18.0/7.0/25) | 7.0 | 3 / −2.4 | 10 | 11 | 1.6 | 4096 |
 
-The Dragon Sword is slower than a vanilla sword (−2.8 rather than −2.4). Both are smithing/crafting upgrades of the vanilla sword chain — see [[Armor and weapon upgrades#Ender Dragon Loot]].
+The Dragon Sword is slower than a vanilla sword (−2.8 rather than −2.4). Both are smithing/crafting upgrades of the vanilla sword chain — see [[Armor and weapon upgrades#Ender Dragon Loot]]. **Special ability:** none — the Dragon and Dragon Star swords add only the flavour tooltip ("A powerful blade resonating with void power.").
 
 > [!info] Sourced
 > `ender_dragon_loot-1.20.1.jar`: `DragonSwordItem` (constructor passes 3, −2.8), `DragonPicaxeItem$1` (tier: 2785 uses, 11.0 speed, 5.0 bonus, level 4, enchant 20); `ifeu-1.20.1-2.5.000.jar`: `IFEUTiers.DRAGON_STAR` (5/4096/18.0/7.0/25), `IFEUContents` lambda `static$15` (SwordItem, 3, −2.4).
 
 ## EnderIO
 
-**The Ender** (`enderio:dark_steel_sword`) uses the Dark Steel tier (3/2000/8.0/3.0/25); constructor `SwordItem(tier, 3, −2.4)` → attack modifier 6, tooltip 7, 1.6 attacks/s, durability 2000.
+**The Ender** (`enderio:dark_steel_sword`) uses the Dark Steel tier (3/2000/8.0/3.0/25); constructor `SwordItem(tier, 3, −2.4)` → attack modifier 6, tooltip 7, 1.6 attacks/s, durability 2000. **What makes it special:** it has a **7% chance on kill** to drop the victim's head as a skull (`DarkSteelSwordItem.hurtEnemy` → `getSkull`; a killed player drops a player head carrying their SkullOwner name).
 
 > [!info] Sourced
 > `EnderIO-1.20.1-6.2.18-beta-all.jar`: `com.enderio.armory.common.init.ArmoryItems` (DARK_STEEL_TIER ForgeTier(3, 2000, 8.0, 3.0, 25); `dark_steel_sword` lang "The Ender"), `DarkSteelSwordItem` (3, −2.4).
@@ -280,7 +280,7 @@ Sword baseline from `BaseMekanismMaterial`: damage **3.0**, speed **−2.4**; `S
 | Refined Obsidian Sword | 8.0 | 11 | 12 | 4096 | 18 |
 | Steel Sword | 3.0 | 6 | 7 | 500 | 16 |
 
-All attack at **1.6/s**. Paxes are in [[Paxels and multi-tools]].
+All attack at **1.6/s**. **Special ability:** none beyond the tier stats. Paxes are in [[Paxels and multi-tools]].
 
 > [!info] Sourced
 > `MekanismTools-1.20.1-10.4.16.80.jar`: `mekanism.tools.common.material.BaseMekanismMaterial` (`getSwordDamage()` 3.0, `getSwordAtkSpeed()` −2.4), material defaults (`BronzeMaterialDefaults` etc. via `m_6609_`/`m_6624_`/`m_6631_`/`m_6604_`/`getCommonEnchantability`), `ItemMekanismSword`.
@@ -295,14 +295,22 @@ Cucumber's `BaseSwordItem(tier)` is `SwordItem(tier, 3, −2.4)` → attack modi
 | Prudentium Sword | Prudentium | 6.0 | 9 | 10 | 2800 | 14 |
 | Tertium Sword | Tertium | 9.0 | 12 | 13 | 4000 | 16 |
 | Imperium Sword | Imperium | 13.0 | 16 | 17 | 6000 | 18 |
-| Supremium Sword | Supremium | 20.0 | 23 | 24 | unbreakable* | 20 |
-| Awakened Supremium Sword | Awakened Supremium | 25.0 | 28 | 29 | unbreakable* | 22 |
-| Insanium Sword | Insanium (Adaptations) | 30.0 | 33 | 34 | unbreakable* | 24 |
+| Supremium Sword | Supremium | 20.0 | 23 | 24 | infinite* | 20 |
+| Awakened Supremium Sword | Awakened Supremium | 25.0 | 28 | 29 | infinite* | 22 |
+| Insanium Sword | Insanium (Adaptations) | 30.0 | 33 | 34 | infinite* | 24 |
 
-\*uses field is −1; **My inference** that the item cannot be damaged. Essence tools are augmentable at the Tinkering Table — see [[Armor and weapon upgrades#Mystical Agriculture and Mystical Adaptations]].
+\* **Infinite durability** on Supremium, Awakened Supremium and Insanium: the tier's `getUses()` is **−1**, so `maxDamage` is −1, `canBeDepleted()` is false and the sword can never take damage (see [[Tools#How to read a tool's stats]]). **Sourced** — not an inference.
+
+**What makes them special:**
+
+- **Infinite durability (Supremium, Awakened Supremium, Insanium).** Tier uses −1 → `maxDamage` −1 → vanilla `ItemStack.hurt` returns false; no durability bar, no Unbreakable enchantment needed. Inferium–Imperium use 2000 / 2800 / 4000 / 6000 durability.
+- **Augments at the Tinkering Table.** Each Essence sword is `ITinkerable` and accepts the `WEAPON` and `SWORD` augment types; **1 slot** on Inferium–Supremium, **2 slots** on Awakened Supremium and Insanium. Applicable augments:
+  - **Attack AOE I–IV** — 3×3 (I, minimum gear tier 3), 5×5 (II, tier 4), 7×7 (III, tier 5), 9×9 (IV, tier 6; Mystical Adaptations, so **Insanium** only); the mod guide describes the Attack AOE augment as increasing the sword's attack radius by up to 6 blocks.
+  - **Strength I–IV** — Strength I (tier 3), II (tier 4), III (tier 5; Strength III is the highest in Mystical Agriculture), IV (tier 6; Mystical Adaptations). Gives the mob-effect Strength.
+- **Repair.** Essence tools can be repaired in an Anvil with their Essence Ingot (mod guide).
 
 > [!info] Sourced
-> `MysticalAgriculture-1.20.1-7.0.24.jar`: `com.blakebr0.mysticalagriculture.lib.ModItemTier` (enum values), `mysticaladaptations-1.20.1-1.0.1.jar` `ModItemTier.INSANIUM` (6, −1, 35.0, 30.0, 24); `Cucumber-1.20.1-7.0.16.jar` `BaseSwordItem` (3, −2.4); `EssenceSwordItem`.
+> `MysticalAgriculture-1.20.1-7.0.24.jar`: `com.blakebr0.mysticalagriculture.lib.ModItemTier` (SUPREMIUM/AWAKENED_SUPREMIUM uses −1), `ModItems` (slots 1, or 2 for Awakened Supremium), `EssenceSwordItem` (TYPES `WEAPON`, `SWORD`), `ModAugments` (`AttackAOEAugment` tiers 3–5 ranges 1–3; `StrengthAugment` tiers 3–5), guide text `book.mysticalagriculture.entry.{attack_aoe_augment,essence_tools}`; `Cucumber-1.20.1-7.0.16.jar` `BaseSwordItem` (3, −2.4); `mysticaladaptations-1.20.1-1.0.1.jar` `ModItemTier.INSANIUM` (6, −1, 35.0, 30.0, 24), `ModItems` (Insanium slots 2, tinkerable tier 6), `ModAugments` (`attack_aoe_iv` tier 6 range 4; `strength_iv` tier 6), lang `augment.mysticaladaptations.{attack_aoe_iv,strength_iv}.description`.
 
 ## NeoECOAE
 
@@ -314,6 +322,8 @@ Cucumber's `BaseSwordItem(tier)` is `SwordItem(tier, 3, −2.4)` → attack modi
 | Aluminum Alloy Sword | Aluminum Alloy | 2.0 | 5 | 6 | 500 | 1.6 |
 | Tungsten Sword | Tungsten | 3.0 | 6 | 7 | 1700 | 1.6 |
 | Black Tungsten Alloy Sword | Black Tungsten Alloy | 4.0 | 7 | 8 | 2500 | 1.6 |
+
+**Special ability:** none — the NeoECOAE swords have stats only.
 
 > [!info] Sourced
 > `neoecoae-20.5.10.jar`: `cn.dancingsnow.neoecoae.all.NEToolTier` (tier values), `NEItems` lambdas (SwordItem, 3, −2.4).
@@ -346,7 +356,7 @@ Re-Avaritia's tools pass extreme constructor baselines; each class also override
 
 - **Blaze Skull Sword** — right-click fires a fireball (`Fire Ball`); the item description reads "Beheads skeletons and scorches them black."
 - **Crystal Sword** — right-click fires **Blade Slash**, an `avaritia:blade_slash` entity; `blade_slash_radius` and `blade_slash_damage` set its reach and damage. Description: "Blades cut through, shadows vanquish foes."
-- **Sword of the Cosmos** — the endgame sword. Left-click sweeps an area (`ToolUtils.sweepAttack`); right-click toggles **Slaughter** (lang `infinity_sword_kill`), whose tooltip reads "Kill all you can see." The config sets the sweep: `isSwordAttackEndless`, `sword_attack_range`, `sword_range_damage`, `is_sword_attack_lightning`, `is_sword_attack_explode`.
+- **Sword of the Cosmos** — the endgame sword, **indestructible** (`IUndamageable`; `isDamageable` returns false). Left-click sweeps an area (`ToolUtils.sweepAttack`); sneak-right-click toggles **Slaughter** (lang `infinity_sword_kill`), whose tooltip reads "Kill all you can see." The config sets the sweep: `isSwordAttackEndless`, `sword_attack_range`, `sword_range_damage`, `is_sword_attack_lightning`, `is_sword_attack_explode`.
 
 > [!info] Sourced
 > `Re-Avaritia-forge-1.20.1-1.4.5.jar`: `committee.nova.mods.avaritia.init.registry.ModToolTiers` (BLAZE/CRYSTAL/INFINITY ForgeTier values), `common.item.tools.blaze.BlazeSwordItem` (SwordItem(BLAZE, 0, 0.0), `fire_ball`), `crystal.CrystalSwordItem` (SwordItem(CRYSTAL, 0, 0.0), `blade_slash`), `infinity.InfinitySwordItem` (SwordItem(INFINITY, 900, 0.0), `onLeftClickEntity`, `infinity_sword_kill`), `InfinityPickaxeItem.getAttributeModifiers` ("Weapon modifier"); lang `tooltip.avaritia.*`, config keys `avaritia.*`.
@@ -372,6 +382,8 @@ Eight metals — Signalum, Lumium, Enderium, Soul Infused, Twinite, Shellite, Dr
 | Shellite Sword | 5.5 | 8.5 | 9.5 | 2001 / 10.5 / 4 / 16 |
 | Dragonsteel Sword | 6.0 | 9 | 10 | 2001 / 11.0 / 4 / 16 |
 | Abyssal Sword | 6.5 | 9.5 | 10.5 | 2001 / 11.5 / 4 / 16 |
+
+**Special ability:** none — the Thermal Extra swords have stats only.
 
 > [!info] Sourced
 > `ThermalExtra-3.3.3-1.20.1.jar`: `mrthomas20121.thermal_extra.init.ThermalExtraTiers` (static register calls), `util.ExtraTier` (fields level, uses, speed, attackDamageBonus, enchantmentValue), `item.ToolSetObject` (`lambda$new$4` SwordItemCoFH(tier, int 3, float)), lang items.

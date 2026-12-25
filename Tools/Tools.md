@@ -21,7 +21,7 @@ keywords:
   - durability
 pack: Project Infinity 0.1
 pack_version: 0.0.53.3
-verified: 2026-12-24
+verified: 2026-12-25
 tags:
   - guide
   - tools
@@ -33,7 +33,7 @@ tags:
 > [!abstract] In one line
 > Every tool category in Project Infinity 0.1, one page per category: stats by mod, attack values and special abilities.
 
-This is the cross-mod tool reference for Project Infinity 0.1 (0.0.53.3). Each **tool category** has its own page: what the category is, which mods add tools to it, the stats of each tool and the special abilities it carries. The numbers were read from the mod jars in the local 0.0.53.3 instance (`mods/`), the pack's config files and the mods' own code; nothing here was measured in a running world. Arithmetic (attack values worked out from a constructor baseline plus the tier bonus) is marked **My inference**.
+This is the cross-mod tool reference for Project Infinity 0.1 (0.0.53.3). Each **tool category** has its own page: what the category is, which mods add tools to it, the stats of each tool and the special abilities it carries. The numbers were read from the mod jars in the local 0.0.53.3 instance (`mods/`), the pack's config files and the mods' own code; nothing here was measured in a running world. Arithmetic (attack values worked out from a constructor baseline plus the tier bonus) is marked **My inference**. Every tool entry states its features and special abilities; a tool with none beyond its stats says so.
 
 ## On this page
 
@@ -80,9 +80,10 @@ Most tools are stats. These are the named ones whose behaviour is something othe
 | Meka-Tool | [[Drills#Mekanism Meka-Tool]] | Modules: Vein Mining (with Extended mode), Blasting (area), Excavation Escalation, Silk Touch, Attack Amplification, Teleportation, Energy |
 | Just Dire Things tools | [[Pickaxes#Just Dire Things]] and the Just Dire Things section on each category page | Installable abilities in a smithing table: Hammer 3×3 → 7×7, Tree Feller, Ore Miner, Ore Scanner / X-Ray, Auto Smelter, Drops Teleporter, Sky Sweeper, Lawnmower, Instant Break, Lava Repair |
 | Draconic Evolution tools | [[Pickaxes#Draconic Evolution]] and the Draconic Evolution section on each category page | OP-energy powered (durability 0); modules — AOE, Damage, Energy, Mining Stabilizer, Tree Harvester |
-| Re-Avaritia tools | [[Swords#Re-Avaritia]], [[Pickaxes#Re-Avaritia]], [[Shovels#Re-Avaritia]], [[Axes#Re-Avaritia]], [[Hoes#Re-Avaritia]], [[Ranged weapons#Re-Avaritia and Avaritia Expand]] | Mode toggles: **Slaughter** (Sword of the Cosmos), **Range Dig** (World Breaker), **Range/Endest Pearl Attack** (Planet Eater), **Range Break** (Nature's Ruin), **Range** (Eternal Fertility), **Smelt**, **Fortune X / Silk Touch**; the Crystal Pickaxe mines Bedrock |
+| Re-Avaritia tools | [[Swords#Re-Avaritia]], [[Pickaxes#Re-Avaritia]], [[Shovels#Re-Avaritia]], [[Axes#Re-Avaritia]], [[Hoes#Re-Avaritia]], [[Ranged weapons#Re-Avaritia and Avaritia Expand]] | Mode toggles: **Slaughter** (Sword of the Cosmos), **Range Dig** (World Breaker), **Range/Endest Pearl Attack** (Planet Eater), **Range Break** (Nature's Ruin), **Range** (Eternal Fertility), **Smelt**, **Fortune X / Silk Touch**; the Crystal Pickaxe mines Bedrock; Infinity-tier tools are **indestructible** (`IUndamageable`; Re-Avaritia's `ItemStackMixin` cancels `hurtAndBreak`) |
 | ProjectE tools | [[Swords#ProjectE]], [[Pickaxes#ProjectE]], [[Shovels#ProjectE]], [[Hammers and excavators#ProjectE]], [[Hoes#ProjectE]] | No durability; a **Charge** bar adds to mining speed (and sword damage and sweep); the Extra Function key runs an area attack; modes include Slay Hostile / Slay All and 3x Tallshot / Wideshot / Longshot |
-| Mystical Agriculture Essence tools | [[Pickaxes#Mystical Agriculture and Mystical Adaptations]] and the Mystical Agriculture section on each category page | One augment slot at the Tinkering Table: **Mining AOE** up to 9×9, **Attack AOE**, **Tilling AOE**, **Pathing AOE** |
+| Allthemodium Alloy tools | [[Shovels#Allthemodium]], [[Pickaxes#Allthemodium]], [[Axes#Allthemodium]], [[Swords#Allthemodium]], [[Paxels and multi-tools#Allthemodium Alloy Paxel]] | **Indestructible** (tooltip "Indestructible"; `canBeDepleted()` returns false). The Alloy Paxel is also a hoe and shears, with 1.4× / 1.8× / 1.9× / 3.0× speed multipliers |
+| Mystical Agriculture Essence tools | [[Pickaxes#Mystical Agriculture and Mystical Adaptations]] and the Mystical Agriculture section on each category page | **Supremium, Awakened Supremium and Insanium tools have infinite durability** (tier uses −1 → cannot be damaged). Augments at the Tinkering Table: 1 slot on Inferium–Supremium, **2 slots on Awakened Supremium and Insanium**; **Mining AOE I–V** (3×3 → 11×11; pickaxe/axe/shovel/paxel), **Pathing AOE I–IV** (3×3 → 9×9; shovel/paxel), **Tilling AOE I–V** (3×3 → 11×11; hoe), **Attack AOE I–IV** (3×3 → 9×9; sword), **Woodcutter** (Insanium axe, fells a tree), Strength I–IV (sword) |
 | Redstone Arsenal Flux tools | [[Hammers and excavators#Redstone Arsenal]] and the Redstone Arsenal section on each category page | FE-powered (800,000 FE); Quelled / Empowered mode — Empowered spends FE for the flux effect (Flux Slash, Shockwave, Flux Arrow) |
 | Cyclic mattocks, scythes and swords | [[Paxels and multi-tools#Cyclic mattocks]], [[Sickles and scythes#Cyclic scythes]], [[Swords#Cyclic]] | Mattocks mine 3×3 (Netherite 5×3) across dirt and stone; special swords shoot an Ender Pearl or a slowness / weakness splash; scythes harvest areas by block tag |
 | Cataclysm weapons | [[Swords#Cataclysm]], [[Pickaxes#Cataclysm]] | Right-click abilities: Infernal Forge AOE, Void Forge rune fan, Incinerator charged flame strike, Soul Render phantom halberds, Annihilator charged AOE |
@@ -91,7 +92,7 @@ Most tools are stats. These are the named ones whose behaviour is something othe
 
 ## How to read a tool's stats
 
-- **Durability** is the tier's `getUses()`. A usage value of **−1** (Mystical Agriculture's Supremium/Awakened Supremium/Insanium tiers) gives no positive max damage; **My inference**: such an item cannot be damaged.
+- **Durability** is the tier's `getUses()`. A usage value of **−1** (Mystical Agriculture's Supremium, Awakened Supremium and Insanium tiers) gives the item `maxDamage` **−1**. Vanilla `Item.canBeDepleted()` is `maxDamage > 0`, so it is false; `ItemStack.isDamageableItem()` is false and `ItemStack.hurt` returns false without changing the item. The tool has **infinite durability** — no durability bar, no damage, and no Unbreakable enchantment needed. **Sourced** — `ModItemTier.SUPREMIUM`/`AWAKENED_SUPREMIUM` and Mystical Adaptations `ModItemTier.INSANIUM` return −1; `TieredItem` passes tier uses to `Item.Properties.defaultDurability`, and the vanilla checks are in `Item`/`ItemStack` (Forge 47.4.29). A mod can also make a tool indestructible by overriding those checks: Allthemodium's Alloy tools return false from `canBeDepleted()` and show "Indestructible"; Re-Avaritia's Infinity-tier tools implement `IUndamageable`, for which the mod's `ItemStackMixin` cancels `hurtAndBreak` (several also return false from `isDamageable()`).
 - **Harvest level** is the tier's `getLevel()`: vanilla **0** wood/gold, **1** stone, **2** iron, **3** diamond, **4** netherite; modded tiers go to **5** and above. Forge sorts modded tiers with `TierSortingRegistry`.
 - **Mining speed** is the tier's `getSpeed()` and is the speed multiplier against blocks the tool is correct for. A few mods multiply it again in the item class (Advanced Netherite does; see its section).
 - **Attack damage** in the tables is the vanilla **attack-damage modifier**: `item baseline + tier.getAttackDamageBonus()`. The in-game tooltip adds the player's **1** base attack damage, so the number on screen is the table value **+ 1**. Where a mod's tool is not a plain vanilla constructor, the baseline is given and the arithmetic is marked **My inference**.
@@ -148,10 +149,10 @@ From `net.minecraft.world.item.Tiers` in the 1.20.1 game jar.
 | | Prudentium | 3 | 2800 | 11.0 | 6.0 | 14 | |
 | | Tertium | 4 | 4000 | 14.0 | 9.0 | 16 | |
 | | Imperium | 4 | 6000 | 19.0 | 13.0 | 18 | |
-| | Supremium | 5 | −1 | 25.0 | 20.0 | 20 | unbreakable (**My inference**) |
-| | Awakened Supremium | 5 | −1 | 30.0 | 25.0 | 22 | |
+| | Supremium | 5 | −1 | 25.0 | 20.0 | 20 | **infinite durability** (uses −1) |
+| | Awakened Supremium | 5 | −1 | 30.0 | 25.0 | 22 | **infinite durability** |
 | | Soulium | 0 | 400 | 5.0 | 3.0 | 15 | |
-| **Mystical Adaptations** | Insanium | 6 | −1 | 35.0 | 30.0 | 24 | |
+| **Mystical Adaptations** | Insanium | 6 | −1 | 35.0 | 30.0 | 24 | **infinite durability** |
 | **Mekanism Tools** | Bronze | 2 | 375 | 7.0 | 2.0 | 10 | axe 7.0 / −3.0 |
 | | Lapis Lazuli | 1 | 128 | 9.0 | 1.0 | 32 | axe 4.0 / −2.9 |
 | | Osmium | 2 | 1024 | 4.0 | 4.0 | 14 | axe 8.0 / −3.3 |
@@ -214,7 +215,7 @@ From `net.minecraft.world.item.Tiers` in the 1.20.1 game jar.
 | Draconic Evolution | **Modules** (AOE, Damage, Energy, Mining Stabilizer, Tree Harvest, etc.) on Wyvern/Draconic/Chaotic tools | [[Draconic Evolution]] and [[Armor and weapon upgrades#Draconic Evolution]] |
 | Botania / MythicBotany | Tools spend **mana** from carried mana items instead of only durability; Terra Shatterer ranks D–SS widen its area | [[Mana spending tools]] |
 | Blood Magic | **Sentient** tools attune to Demon Will; levels 1–7 change damage, speed and effects | [[Sentient tools]] |
-| Mystical Agriculture | **Augments** installed at the Tinkering Table; scythes and sickles have an area range | [[Armor and weapon upgrades#Mystical Agriculture and Mystical Adaptations]] |
+| Mystical Agriculture | **Infinite durability** from Supremium up (tier uses −1); **augments** installed at the Tinkering Table (1 slot, 2 on Awakened Supremium and Insanium); scythes and sickles have a fixed area range | [[Armor and weapon upgrades#Mystical Agriculture and Mystical Adaptations]] |
 | Mekanism | MekaSuit-style **modules** on the Meka-Tool; Atomic Disassembler modes | [[Mekanism]] and [[Drills]] |
 | ProjectE | **Charge** bar (adds to mining speed and damage) and **modes** (Standard / 3x Tallshot / 3x Wideshot / 3x Longshot) | [[Swords]], [[Pickaxes]] |
 | Redstone Arsenal | **Quelled / Empowered** mode; FE-powered tools | [[Swords]], [[Pickaxes]], [[Hammers and excavators]] |
@@ -231,6 +232,8 @@ From `net.minecraft.world.item.Tiers` in the 1.20.1 game jar.
 | Pack files in the instance: `config/cyclic.toml`, `config/Mekanism/gear.toml`, `config/pneumaticcraft-common.toml`, `config/brandon3055/DraconicEvolution.cfg`, `config/advancednetherite-common.toml` | Config readings | Primary pack files |
 | Mod lang files in the jars (`assets/<mod>/lang/en_us.json`) | Display names and tooltip texts | Primary mod files |
 | Existing vault notes: [[Mana spending tools]], [[Sentient tools]], [[Tools and Gear]], [[Armor and weapon upgrades]] | Botania, Blood Magic and Actually Additions tool detail | Vault notes, already verified |
+| `MysticalAgriculture-1.20.1-7.0.24.jar` `ModItems`, `ModAugments`, `Essence*Item`, augment classes; `MysticalAdaptations-1.20.1-1.0.1.jar` `ModItems`, `ModAugments`, `ModItemTier` | Tool augment slots (1 / 2), tinkerable tiers and AOE augment sizes; infinite durability of Supremium+ | Primary mod files, `javap` (25 Dec 2026) |
+| `allthemodium-1.20.1-47.1.25-2.5.8.jar` Alloy tool classes; `Re-Avaritia-forge-1.20.1-1.4.5.jar` Infinity tool classes + `IUndamageable` | Indestructible tools and Alloy Paxel behaviour | Primary mod files, `javap` (25 Dec 2026) |
 | [Minecraft Wiki — Tool](https://minecraft.wiki/w/Tool) | Vanilla attack-speed and attack-damage conventions | Community wiki |
 
 ## Related

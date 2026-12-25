@@ -12,7 +12,7 @@ keywords:
   - tool stats
 pack: Project Infinity 0.1
 pack_version: 0.0.53.3
-verified: 2026-12-24
+verified: 2026-12-25
 tags:
   - guide
   - tools
@@ -41,7 +41,7 @@ Conventions are on [[Tools#How to read a tool's stats]]. **Attack dmg** = `basel
 
 Every Thermal Extra metal has a **hammer** (3×3 mining) and an **excavator** (3×3 digging): `thermal_extra:<metal>_hammer` and `thermal_extra:<metal>_excavator`, for Signalum, Lumium, Enderium, Soul Infused, Twinite, Shellite, Dragonsteel, Abyssal. They use CoFH's `HammerItem` / `ExcavatorItem` classes on the `ExtraTier` tiers.
 
-**What makes them special:** the hammer breaks a 3×3 plane of blocks around the one you mine, and the excavator digs a 3×3 area — the area-digging counterparts of the pickaxe and shovel, one pair per metal in the same tier progression as the rest of Thermal Extra.
+**What makes them special:** the hammer breaks a **3×3** plane of blocks around the one you mine (CoFH `AreaEffectMiningItemWrapper` radius 1) and its attacks **disable shields** (`canDisableShield` true); the excavator digs a **3×3** area (radius 1) — the area-digging counterparts of the pickaxe and shovel, one pair per metal in the same tier progression as the rest of Thermal Extra. Both have **4× the tier's durability** (`tier.getUses() × 4`), so e.g. Signalum/Lumium/Soul Infused = 7,004, Enderium = 7,844 and Twinite–Abyssal = 8,004. Attack baselines: hammer **4.0** damage / **−3.4** speed (**0.6/s**), excavator **2.0** damage / **−3.2** speed (**0.8/s**).
 
 | Metal | Tier (harvest / durability / speed / bonus / enchant) |
 |---|---|
@@ -54,10 +54,10 @@ Every Thermal Extra metal has a **hammer** (3×3 mining) and an **excavator** (3
 | Dragonsteel | 4 / 2001 / 11.0 / 6.0 / 16 |
 | Abyssal | 4 / 2001 / 11.5 / 6.5 / 16 |
 
-Attack baselines for the hammer/excavator constructors were not re-read; they are the CoFH tool classes, same family as the Thermal Extra axe (5.0 / −3.0) and pickaxe (1 / −2.8).
+The durability column above is the **tier** durability; the CoFH hammer/excavator item multiplies it by 4.
 
 > [!info] Sourced
-> `ThermalExtra-3.3.3-1.20.1.jar`: `init.ThermalExtraTiers`, `util.ExtraTier`, `item.ToolSetObject` (registers axe, pickaxe, hoe, shovel, sword, excavator, hammer, knife, sickle per material).
+> `ThermalExtra-3.3.3-1.20.1.jar`: `init.ThermalExtraTiers`, `util.ExtraTier`, `item.ToolSetObject` (registers axe, pickaxe, hoe, shovel, sword, excavator, hammer, knife, sickle per material; selects the `(Tier, Properties)` constructors of CoFH `HammerItem`/`ExcavatorItem`); `cofh_core` `HammerItem` (uses ×4, defaults 4.0 / −3.4, radius 1, `canDisableShield` true, `AreaEffectMiningItemWrapper.Type.HAMMER`) and `ExcavatorItem` (uses ×4, defaults 2.0 / −3.2, radius 1, `Type.EXCAVATOR`).
 
 ## Redstone Arsenal
 
@@ -125,9 +125,9 @@ Abilities from the Patchouli book (`entries/tools/infinity_hammer.json`): area-o
 
 | Item | Mod | Note |
 |---|---|---|
-| Hulk Hammer | Mutant Monsters | `mutantmonsters:hulk_hammer` melee weapon |
-| Stygian Hammer | Woot Revived | `woot_revived:stygian_hammer` |
-| Framed Hammer | FramedBlocks | `framedblocks:framed_hammer` — building/camo tool |
+| Hulk Hammer | Mutant Monsters | `mutantmonsters:hulk_hammer` — right-click on the top face of a block sends a **seismic wave** in the direction you face (up to 8 blocks; 25-tick cooldown, 1 durability). Breaking a block costs 2 durability and hits cost 1. It is a weapon/tool item, not a pickaxe, axe or shovel. |
+| Stygian Hammer | Woot Revived | `woot_revived:stygian_hammer` — a **crafting hammer**: it extends `Item` (not a miner) and returns itself as a crafting remainder (`hasCraftingRemainingItem` / `getCraftingRemainingItem`), so it stays in the grid as a reusable tool. |
+| Framed Hammer | FramedBlocks | `framedblocks:framed_hammer` — building/camo tool; hitting a FramedBlocks prism with it toggles the prism offset (lang message). |
 
 > [!info] Sourced
 > Local instance lang files (`mutantmonsters`, `woot_revived`, `framedblocks`).

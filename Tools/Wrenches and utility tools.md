@@ -12,7 +12,7 @@ keywords:
   - tool stats
 pack: Project Infinity 0.1
 pack_version: 0.0.53.3
-verified: 2026-12-24
+verified: 2026-12-25
 tags:
   - guide
   - tools
@@ -70,14 +70,14 @@ The listed item ids are from the local instance's lang keys; the functional note
 |---|---|---|---|
 | Flint Shears | `cyclic:shears_flint` | Cyclic | "break more quickly than regular shears, but easier to craft in the early-game" |
 | Obsidian Shears | `cyclic:shears_obsidian` | Cyclic | "like regular shears... but they last longer. A lot longer." |
-| Manasteel Shears / Elementium Shears | `botania:manasteel_shears`, `botania:elementium_shears` | Botania | mana-powered shears on the Botania tiers |
-| Essence Shears | `mysticalagriculture:<tier>_shears` (Inferium → Awakened Supremium) | Mystical Agriculture | six tiers, plus `mysticaladaptations:insanium_shears` |
-| Dark Matter Shears / Red Matter Shears | `projecte:dm_shears`, `projecte:rm_shears` | ProjectE | chargeable shears (see [[Swords#ProjectE]]) |
+| Manasteel Shears / Elementium Shears | `botania:manasteel_shears`, `botania:elementium_shears` | Botania | **Manasteel Shears** — 30 mana per durability point (`MANA_PER_DAMAGE = 30`), otherwise vanilla shears. **Elementium Shears** — while holding right-click, every 5 ticks shears every `Shearable` entity within **12 blocks** of the player (area shearing). |
+| Essence Shears | `mysticalagriculture:<tier>_shears` (Inferium → Awakened Supremium) | Mystical Agriculture | six tiers plus `mysticaladaptations:insanium_shears`. **Infinite durability** on Supremium, Awakened Supremium and Insanium (tier uses −1 → `maxDamage` −1 → `canBeDepleted()` false; cannot be damaged). They are `ITinkerable` (1 slot; 2 on Awakened Supremium and Insanium) with `TOOL`/`SHEARS` types, but no augment accepts `SHEARS` or `TOOL`, so none can be installed. Otherwise vanilla shears behaviour. |
+| Dark Matter Shears / Red Matter Shears | `projecte:dm_shears`, `projecte:rm_shears` | ProjectE | no durability; **chargeable** (see [[Swords#ProjectE]]). **Right-click** shears entities in a charge-scaled AOE (`ToolHelper.shearEntityAOE`), and use-on clears a block tag in an AOE (`clearTagAOE`); breaking a block goes through `ToolHelper.shearBlock`. |
 | Neutronium Shears | `avaritia_expand:neutron_shears` | Avaritia Expand | endgame shears |
 | Shears | `minecraft:shears` | Minecraft | vanilla |
 
 > [!info] Sourced
-> `Cyclic-1.20.1-1.13.7.jar` lang `item.cyclic.shears_*.guide`; Mystical Agriculture item registration; ProjectE `PEItems`; `avaritia_expand` lang; `Botania` item registration.
+> `Cyclic-1.20.1-1.13.7.jar` lang `item.cyclic.shears_*.guide`; `MysticalAgriculture-1.20.1-7.0.24.jar` `ModItemTier`, `EssenceShearsItem` (uses −1 tiers, `TOOL`/`SHEARS`, slots), `ModItems` shears registrations, `MysticalAdaptations-1.20.1-1.0.1.jar` `insanium_shears` (`ModItems$10`: slots 2, tier 6); `ProjectE-1.20.1-PE1.0.1.jar` `PEShears` (`shearEntityAOE`, `clearTagAOE`, `shearBlock`); `Botania-1.20.1-456-FORGE.jar` `ManasteelShearsItem` (`MANA_PER_DAMAGE` 30), `ElementiumShearsItem` (`onUseTick`: every 5 ticks, ±12-block `Shearable` search); `avaritia_expand` lang; `Botania` item registration.
 
 ## Other utility tools
 

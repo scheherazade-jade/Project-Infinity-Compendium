@@ -11,7 +11,7 @@ keywords:
   - tool stats
 pack: Project Infinity 0.1
 pack_version: 0.0.53.3
-verified: 2026-12-24
+verified: 2026-12-25
 tags:
   - guide
   - tools
@@ -57,9 +57,11 @@ Each vanilla hoe passes its own damage baseline so that the tier bonus cancels i
 | Golden Hoe | 0.0 / −3.0 | 0 | 1 | 1.0 | 32 | 12.0 |
 | Netherite Hoe | −4.0 / 0.0 | 0 | 1 | 4.0 | 2031 | 9.0 |
 
+No vanilla hoe has a special ability.
+
 ## Advanced Netherite
 
-Hoe baselines: Netherite-Iron −4, Netherite-Gold −4, Netherite-Emerald −5, Netherite-Diamond −5; speed modifier 0.0; bonuses 4/4/5/5 → attack modifier 0 for all four (tooltip 1), **4.0 attacks/s**. Extra crop drops: `additional_drops.enableAdditionalCropDrops` is true in `config/advancednetherite-common.toml`.
+Hoe baselines: Netherite-Iron −4, Netherite-Gold −4, Netherite-Emerald −5, Netherite-Diamond −5; speed modifier 0.0; bonuses 4/4/5/5 → attack modifier 0 for all four (tooltip 1), **4.0 attacks/s**. **Special ability — additional crop drops:** `additional_drops.enableAdditionalCropDrops` is true in `config/advancednetherite-common.toml`; the tooltip reads "+ Chance of dropping additional crop drops while harvesting grown crops".
 
 | Hoe | Durability | Enchant | Mining speed (×factor) |
 |---|---:|---:|---:|
@@ -75,6 +77,8 @@ Hoe baselines: Netherite-Iron −4, Netherite-Gold −4, Netherite-Emerald −5,
 
 Quartz Hoe and Fluix Hoe: `HoeItem(tier, −2, −1.0)` → 3.0/s. Quartz tier bonus 2.0 → modifier 0 (tooltip 1); Fluix bonus 2.4 → modifier 0.4 (tooltip 1.4).
 
+**Special ability:** none beyond the tier stats.
+
 > [!info] Sourced
 > `appliedenergistics2-forge-15.4.12.jar`: `QuartzHoeItem`, `FluixHoeItem` (HoeItem(tier, −2, −1.0)).
 
@@ -87,6 +91,8 @@ All tiers: harvest 5, durability 15000, speed 10.0, bonus 11.0, enchant 85.
 | Allthemodium Hoe | 0 | 11 | 12 | 5.5 |
 | Vibranium Hoe | 1 | 12 | 13 | 5.5 |
 | Unobtainium Hoe | 2 | 13 | 14 | 5.5 |
+
+**Special ability:** none — Allthemodium hoes have stats only.
 
 > [!info] Sourced
 > `allthemodium-1.20.1-47.1.25-2.5.8.jar`: `ToolTiers`, `ModRegistry` hoe lambdas (Allthemodium 0/1.5, Vibranium 1/1.5, Unobtainium 2/1.5).
@@ -104,6 +110,8 @@ All tiers: harvest 5, durability 15000, speed 10.0, bonus 11.0, enchant 85.
 | Emerald Hoe | 4.5 | 0.5 | 1.5 | 1593 | 16.0 |
 | Crystal Hoe | 10.5 | 6.5 | 7.5 | 6244 | 32.0 |
 
+**Special ability:** none — Cyclic hoes have stats only.
+
 > [!info] Sourced
 > `Cyclic-1.20.1-1.13.7.jar`: `ItemRegistry` hoe lambdas (`HoeItem(ToolMats.X, −4, 0.0)`), `MaterialRegistry$ToolMats`.
 
@@ -113,6 +121,8 @@ All tiers: harvest 5, durability 15000, speed 10.0, bonus 11.0, enchant 85.
 |---|---|---:|---:|---:|---:|
 | Dragon Hoe | Dragon (4/2785/11.0/5.0/20) | 0 / −2.8 | 5 | 6 | 1.2 |
 | Dragon Star Hoe | Dragon Star (5/4096/18.0/7.0/25) | −4 / 0.0 | 3 | 4 | 4.0 |
+
+**Special ability:** none — the Dragon and Dragon Star hoes add only the flavour tooltip ("A powerful hoe resonating with void power.").
 
 > [!info] Sourced
 > `ender_dragon_loot-1.20.1.jar`: `DragonHoeItem` (`HoeItem(tier, 0, −2.8)`); `ifeu-1.20.1-2.5.000.jar`: `IFEUTiers.DRAGON_STAR`, `IFEUContents` lambda `static$13` (`HoeItem(tier, −4, 0.0)`).
@@ -146,6 +156,8 @@ All tiers: harvest 5, durability 15000, speed 10.0, bonus 11.0, enchant 85.
 | Refined Obsidian Hoe | 8.0 | 0 | 1 | 9.0 | 4096 |
 | Steel Hoe | 3.0 | 0 | 1 | 4.0 | 500 |
 
+**Special ability:** none beyond the tier stats.
+
 > [!info] Sourced
 > `MekanismTools-1.20.1-10.4.16.80.jar`: `BaseMekanismMaterial` (`getHoeDamage()`, `getHoeAtkSpeed()`), material defaults, `ItemMekanismHoe`.
 
@@ -159,14 +171,20 @@ Cucumber `BaseHoeItem(tier)` is `HoeItem(tier, −1, −2.0)` → 2.0/s; modifie
 | Prudentium Hoe | 6.0 | 5.0 | 6.0 | 2800 | 11.0 |
 | Tertium Hoe | 10.0 | 9.0 | 10.0 | 4000 | 14.0 |
 | Imperium Hoe | 14.0 | 13.0 | 14.0 | 6000 | 19.0 |
-| Supremium Hoe | 21.0 | 20.0 | 21.0 | unbreakable* | 25.0 |
-| Awakened Supremium Hoe | 26.0 | 25.0 | 26.0 | unbreakable* | 30.0 |
-| Insanium Hoe | 31.0 | 30.0 | 31.0 | unbreakable* | 35.0 |
+| Supremium Hoe | 21.0 | 20.0 | 21.0 | infinite* | 25.0 |
+| Awakened Supremium Hoe | 26.0 | 25.0 | 26.0 | infinite* | 30.0 |
+| Insanium Hoe | 31.0 | 30.0 | 31.0 | infinite* | 35.0 |
 
-\*uses −1. Each Essence hoe has one augment slot; the **Tilling AOE** augments widen the farmland area it creates (up to 9×9; sneak while using it negates the area) — see [[Armor and weapon upgrades#Mystical Agriculture and Mystical Adaptations]].
+\* **Infinite durability** on Supremium, Awakened Supremium and Insanium: tier uses −1 → `maxDamage` −1 → `canBeDepleted()` false → the hoe can never take damage (see [[Tools#How to read a tool's stats]]).
+
+**What makes them special:**
+
+- **Infinite durability (Supremium, Awakened Supremium, Insanium).** Tier `getUses()` is −1, so `maxDamage` is −1 and vanilla `ItemStack.hurt` returns false; no durability bar, no Unbreakable enchantment. Inferium–Imperium use 2000 / 2800 / 4000 / 6000 durability. **Sourced.**
+- **Augments at the Tinkering Table.** Each Essence hoe is `ITinkerable` and accepts the `TOOL` and `HOE` augment types; **1 slot** on Inferium–Supremium, **2 slots** on Awakened Supremium and Insanium. The **Tilling AOE** augments widen the farmland area: I 3×3 (min gear tier 2), II 5×5 (tier 3), III 7×7 (tier 4), IV 9×9 (tier 5), V 11×11 (tier 6; Mystical Adaptations, Insanium only). The AOE is active while sneaking.
+- **Repair.** Essence tools can be repaired in an Anvil with their Essence Ingot (mod guide).
 
 > [!info] Sourced
-> `MysticalAgriculture-1.20.1-7.0.24.jar`: `ModItemTier`, `EssenceHoeItem`, guide text `book.mysticalagriculture.entry.tilling_aoe_augment`; `Cucumber-1.20.1-7.0.16.jar` `BaseHoeItem` (HoeItem(tier, −1, −2.0)); `mysticaladaptations-1.20.1-1.0.1.jar` `ModItemTier.INSANIUM`.
+> `MysticalAgriculture-1.20.1-7.0.24.jar`: `ModItemTier` (SUPREMIUM/AWAKENED_SUPREMIUM uses −1), `ModItems` (slots 1, or 2 for Awakened Supremium), `EssenceHoeItem` (TYPES `TOOL`, `HOE`), `ModAugments` (`TillingAOEAugment` tiers 2–5, ranges 1–4), guide text `book.mysticalagriculture.entry.tilling_aoe_augment`; `Cucumber-1.20.1-7.0.16.jar` `BaseHoeItem` (HoeItem(tier, −1, −2.0)); `mysticaladaptations-1.20.1-1.0.1.jar` `ModItemTier.INSANIUM` (uses −1), `ModItems` (Insanium slots 2, tinkerable tier 6), `ModAugments` (Tilling AOE V, tier 6, range 5).
 
 ## NeoECOAE
 
@@ -179,12 +197,14 @@ Cucumber `BaseHoeItem(tier)` is `HoeItem(tier, −1, −2.0)` → 2.0/s; modifie
 | Tungsten Hoe | 3.0 | 3 | 4 | 1700 | 8.0 |
 | Black Tungsten Alloy Hoe | 4.0 | 4 | 5 | 2500 | 9.9 |
 
+**Special ability:** none — the NeoECOAE hoes have stats only.
+
 > [!info] Sourced
 > `neoecoae-20.5.10.jar`: `NEToolTier`, `NEItems` hoe lambdas.
 
 ## ProjectE
 
-`PEHoe`: `HoeItem(matter, (int) −matter.getAttackDamageBonus(), matter.getMatterTier())` → attack modifier 0 (tooltip 1); attack-speed modifier = matter tier (Dark Matter 0, Red Matter 1) → **4.0 / 5.0 attacks/s**. Chargeable; durability 0.
+`PEHoe`: `HoeItem(matter, (int) −matter.getAttackDamageBonus(), matter.getMatterTier())` → attack modifier 0 (tooltip 1); attack-speed modifier = matter tier (Dark Matter 0, Red Matter 1) → **4.0 / 5.0 attacks/s**. Chargeable; durability 0 (never takes damage). **Right-click** calls `ToolHelper.tillAOE`, tilling farmland in an area whose radius is the current charge (±charge blocks on each horizontal side).
 
 > [!info] Sourced
 > `ProjectE-1.20.1-PE1.0.1.jar`: `PEHoe` constructor, `EnumMatterType` (`getMatterTier()` returns `ordinal()`), `ToolHelper`.
@@ -201,23 +221,23 @@ The Infinity Hoe is **Eternal Fertility** (`ISwitchable`, `IUndamageable`).
 
 **What makes them special:**
 
-- **Eternal Fertility** (`infinity_hoe`) — right-click toggles its **Range** mode (lang `tooltip.avaritia.tool.infinity_hoe_sow`); switchable (`ISwitchable`) and indestructible (`IUndamageable`). Description: "Earth Resurrection!"
-- **Soul Hoe** (Blaze) — description "Power of soul, all things grow."
-- **Crystal Hoe** — description "One swing, life blooms; another, time flows."
+- **Eternal Fertility** (`infinity_hoe`) — **indestructible** (`IUndamageable`; `isDamageable` returns false). Sneak-right-click toggles its **Range** mode (lang `tooltip.avaritia.tool.infinity_hoe_sow`); description "Earth Resurrection!".
+- **Soul Hoe** (Blaze) — sneak-right-click toggles **Smelt** mode; while active, tilling advances farmland to Avaritia's **Soul Farmland** (and dirt/grass to farmland first) instead of ordinary tilling. Description: "Power of soul, all things grow."
+- **Crystal Hoe** — right-click on dirt/grass tills a **3×3** patch into farmland; on farmland sets its moisture to **7**; on a bone-mealable crop applies one bone-meal growth tick. Description: "One swing, life blooms; another, time flows."
 
 > [!info] Sourced
 > `Re-Avaritia-forge-1.20.1-1.4.5.jar`: `ModToolTiers`; `BlazeHoeItem`, `CrystalHoeItem`, `InfinityHoeItem` constructors; lang `infinity_hoe`, `tooltip.avaritia.*`.
 
 ## Redstone Arsenal
 
-**Flux Hoe** (`redstone_arsenal:flux_hoe`): `FluxHoeItem(tier, 2.5?, …, 800000, 10000)` — constructor passes −3 (damage baseline) to `HoeItemCoFH`; durability 0 (FE tool), 800,000 FE buffer, 10,000 FE/t; Quelled / Empowered modes.
+**Flux Hoe** (`redstone_arsenal:flux_hoe`): `FluxHoeItem(tier, 2.5?, …, 800000, 10000)` — constructor passes −3 (damage baseline) to `HoeItemCoFH`; durability 0 (FE tool), 800,000 FE buffer, 10,000 FE/t; Quelled / Empowered modes. Its attack damage is applied only while it has FE (`hasEnergy`).
 
 > [!info] Sourced
 > `redstone_arsenal-1.20.1-8.0.1.24.jar`: `ModItems` flux_hoe registration, `FluxHoeItem` (`IMultiModeFluxItem`), lang `info.redstone_arsenal.mode.0/1`.
 
 ## Thermal Extra
 
-Hoe for each of the eight metals (`thermal_extra:<metal>_hoe`), on the `ExtraTier` tiers (Signalum 4/1751/8.5/3.5/14; Lumium same; Enderium 5/1961/9.5/4.5/15; Soul Infused 4/1751/8.5/3.5/14; Twinite 4/2001/10.0/5.0/16; Shellite 4/2001/10.5/5.5/16; Dragonsteel 4/2001/11.0/6.0/16; Abyssal 4/2001/11.5/6.5/16). Built from CoFH's `HoeItemCoFH`; exact baseline not re-read.
+Hoe for each of the eight metals (`thermal_extra:<metal>_hoe`), on the `ExtraTier` tiers (Signalum 4/1751/8.5/3.5/14; Lumium same; Enderium 5/1961/9.5/4.5/15; Soul Infused 4/1751/8.5/3.5/14; Twinite 4/2001/10.0/5.0/16; Shellite 4/2001/10.5/5.5/16; Dragonsteel 4/2001/11.0/6.0/16; Abyssal 4/2001/11.5/6.5/16). Built from CoFH's `HoeItemCoFH`; exact baseline not re-read. **Special ability:** none beyond the tier stats.
 
 > [!info] Sourced
 > `ThermalExtra-3.3.3-1.20.1.jar`: `ThermalExtraTiers`, `ToolSetObject` hoe registration.

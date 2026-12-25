@@ -11,7 +11,7 @@ keywords:
   - tool stats
 pack: Project Infinity 0.1
 pack_version: 0.0.53.3
-verified: 2026-12-24
+verified: 2026-12-25
 tags:
   - guide
   - tools
@@ -62,7 +62,7 @@ Vanilla pickaxe baseline **1** and speed modifier **−2.8**.
 | Golden Pickaxe | 1 | 2 | 12.0 | 0 | 32 | 22 |
 | Netherite Pickaxe | 5 | 6 | 9.0 | 4 | 2031 | 15 |
 
-All vanilla pickaxes attack at **1.2/s**.
+All vanilla pickaxes attack at **1.2/s**. No vanilla pickaxe has a special ability.
 
 ## Advanced Netherite
 
@@ -90,6 +90,8 @@ Quartz tools use `Tiers.IRON` exactly; Fluix = Iron uses ×3, speed ×1.2, bonus
 | Nether Quartz Pickaxe | 2.0 | 3 | 4 | 250 | 6.0 | 1.2 |
 | Fluix Pickaxe | 2.4 | 3.4 | 4.4 | 750 | 7.2 | 1.2 |
 
+**Special ability:** none beyond the tier stats.
+
 > [!info] Sourced
 > `appliedenergistics2-forge-15.4.12.jar`: `QuartzToolType$1`, `FluixToolType$1`, `QuartzPickaxeItem` (1, −2.8), `FluixPickaxeItem` (1, −2.8).
 
@@ -104,7 +106,7 @@ All four tiers share harvest 5, durability 15000, mining speed 10.0, **attack bo
 | Unobtainium Pickaxe | 12 | 23 | 24 | 8.0 |
 | Allthemodium Alloy Pickaxe (`alloy_pickaxe`) | 15 | 26 | 27 | 9.0 |
 
-The Allthemodium `PickaxeItem` subclasses override `isCorrectToolForDrops`/`getDestroySpeed` (the alloy pick returns true for its tool check). These huge attack and attack-speed figures are the raw constructor arguments.
+**What makes it special:** the **Allthemodium Alloy Pickaxe** (`AlloyPick`) is **indestructible** — its tooltip reads "Indestructible" and `canBeDepleted()` returns false. It overrides `isCorrectToolForDrops` to accept pickaxe blocks and the allthemodium tool tag at Alloy tier. The Allthemodium, Vibranium and Unobtainium pickaxes have no special ability besides their stats. These huge attack and attack-speed figures are the raw constructor arguments.
 
 > [!info] Sourced
 > `allthemodium-1.20.1-47.1.25-2.5.8.jar`: `ToolTiers` (ForgeTier 5/15000/10.0/11.0/85), `ModRegistry` lambdas for `allthemodium_pickaxe` (2, 1.0), `vibranium_pickaxe` (7, 2.0), `unobtainium_pickaxe` (12, 4.0), `AlloyPick` (15, 5.0), `AlloyPick.m_8120_`; `AlloyPickaxe`.
@@ -126,7 +128,7 @@ ArmorPlus pickaxe constructor passes `(int)(tier.getAttackDamageBonus() + APTool
 | Ender Dragon Pickaxe | 5.0 | 10 | 11 | 6000 | 14.0 | 70 |
 | Slayer's Pickaxe | 7.0 | 14 | 15 | 9001 | 20.0 | 100 |
 
-All attack at **1.2/s**.
+All attack at **1.2/s**. **Special ability:** none — ArmorPlus pickaxes have stats only.
 
 > [!info] Sourced
 > `armorplus-1.20.1-20.2.3.jar`: `com.sofodev.armorplus.registry.item.tool.APPickaxeItem` (baseline = tier bonus + `APToolType.PICKAXE.getDmg()`, f2i), `APToolType.PICKAXE` (0.5, −2.8), `APToolProperties` (tier table), lang item names.
@@ -204,6 +206,8 @@ Cyclic's pickaxes (`PickaxeItem(tier, 1, −2.8)`) use the computed Cyclic tiers
 | Emerald Pickaxe | 4.5 | 5.5 | 6.5 | 1593 | 16.0 |
 | Crystal Pickaxe (`crystal_pickaxe`) | 10.5 | 11.5 | 12.5 | 6244 | 32.0 |
 
+**Special ability:** none — Cyclic pickaxes have stats only.
+
 > [!info] Sourced
 > `Cyclic-1.20.1-1.13.7.jar`: `MaterialRegistry$ToolMats`, `ItemRegistry` pickaxe lambdas (`PickaxeItem(ToolMats.X, 1, −2.8)`), `config/cyclic.toml`.
 
@@ -230,7 +234,7 @@ Durability **0**: the pickaxe runs on OP energy (256 per block harvested) and ta
 | Dragon Pickaxe (`ender_dragon_loot:dragon_pickaxe`) | Dragon (4/2785/11.0/5.0/20) | 6 | 7 | 2785 | 11.0 | 4 |
 | Dragon Star Pickaxe (`ifeu:dragon_star_pickaxe`) | Dragon Star (5/4096/18.0/7.0/25) | 8 | 9 | 4096 | 18.0 | 5 |
 
-Both use the vanilla pickaxe baseline 1 / −2.8.
+Both use the vanilla pickaxe baseline 1 / −2.8. **Special ability:** none — the Dragon and Dragon Star pickaxes add only the flavour tooltip ("A powerful picaxe resonating with void power.").
 
 > [!info] Sourced
 > `ender_dragon_loot-1.20.1.jar`: `DragonPicaxeItem$1` (tier), `DragonPicaxeItem` (1, −2.8); `ifeu-1.20.1-2.5.000.jar`: `IFEUTiers.DRAGON_STAR`, `IFEUContents` lambda `static$11` (PickaxeItem, 1, −2.8).
@@ -273,7 +277,7 @@ Pickaxe baseline **1.0**, speed **−2.8** from `BaseMekanismMaterial`; attack m
 | Refined Obsidian Pickaxe | 8.0 | 9 | 10 | 4096 | 12.0 | 18 |
 | Steel Pickaxe | 3.0 | 4 | 5 | 500 | 8.0 | 16 |
 
-All attack at **1.2/s**.
+All attack at **1.2/s**. **Special ability:** none beyond the tier stats.
 
 > [!info] Sourced
 > `MekanismTools-1.20.1-10.4.16.80.jar`: `BaseMekanismMaterial` (`getPickaxeDamage()` 1.0, `getPickaxeAtkSpeed()` −2.8), material defaults, `ItemMekanismPickaxe`.
@@ -288,14 +292,20 @@ Cucumber `BasePickaxeItem(tier)` is `PickaxeItem(tier, 1, −2.8)` → attack mo
 | Prudentium Pickaxe | 6.0 | 7 | 8 | 2800 | 11.0 |
 | Tertium Pickaxe | 10.0 | 11 | 12 | 4000 | 14.0 |
 | Imperium Pickaxe | 14.0 | 15 | 16 | 6000 | 19.0 |
-| Supremium Pickaxe | 21.0 | 22 | 23 | unbreakable* | 25.0 |
-| Awakened Supremium Pickaxe | 26.0 | 27 | 28 | unbreakable* | 30.0 |
-| Insanium Pickaxe | 31.0 | 32 | 33 | unbreakable* | 35.0 |
+| Supremium Pickaxe | 21.0 | 22 | 23 | infinite* | 25.0 |
+| Awakened Supremium Pickaxe | 26.0 | 27 | 28 | infinite* | 30.0 |
+| Insanium Pickaxe | 31.0 | 32 | 33 | infinite* | 35.0 |
 
-\*uses −1. Each Essence tool has **one augment slot** at the Tinkering Table; the **Mining AOE** augments widen the area the pickaxe breaks (up to 9×9, sneak to turn the area off). Other tool augments (e.g. **Attack AOE** for swords) are listed on [[Armor and weapon upgrades#Mystical Agriculture and Mystical Adaptations]].
+\* **Infinite durability** on Supremium, Awakened Supremium and Insanium: tier uses −1 → `maxDamage` −1 → `canBeDepleted()` false → the pickaxe can never take damage (see [[Tools#How to read a tool's stats]]).
+
+**What makes them special:**
+
+- **Infinite durability (Supremium, Awakened Supremium, Insanium).** The tier's `getUses()` is −1, so the item's `maxDamage` is −1 and vanilla `ItemStack.hurt` returns false; no durability bar and no Unbreakable enchantment needed. Inferium–Imperium use 2000 / 2800 / 4000 / 6000 durability. **Sourced.**
+- **Augments at the Tinkering Table.** Each Essence pickaxe is `ITinkerable` and accepts the `TOOL` and `PICKAXE` augment types; **1 slot** on Inferium–Supremium, **2 slots** on Awakened Supremium and Insanium. The **Mining AOE** augments widen the break area: I 3×3 (min gear tier 2), II 5×5 (tier 3), III 7×7 (tier 4), IV 9×9 (tier 5), V 11×11 (tier 6; Mystical Adaptations, so Insanium only). Sneaking while breaking negates the AOE.
+- **Repair.** Essence tools can be repaired in an Anvil with their Essence Ingot (mod guide).
 
 > [!info] Sourced
-> `MysticalAgriculture-1.20.1-7.0.24.jar`: `com.blakebr0.mysticalagriculture.lib.ModItemTier`, `EssencePickaxeItem`, guide text `book.mysticalagriculture.entry.{mining_aoe_augment,essence_tools}`; `Cucumber-1.20.1-7.0.16.jar` `BasePickaxeItem` (1, −2.8); `mysticaladaptations-1.20.1-1.0.1.jar` `ModItemTier.INSANIUM`.
+> `MysticalAgriculture-1.20.1-7.0.24.jar`: `com.blakebr0.mysticalagriculture.lib.ModItemTier` (SUPREMIUM/AWAKENED_SUPREMIUM uses −1), `ModItems` (slots 1, or 2 for Awakened Supremium), `EssencePickaxeItem` (TYPES `TOOL`, `PICKAXE`), `ModAugments` (`MiningAOEAugment` tiers 2–5, ranges 1–4), guide text `book.mysticalagriculture.entry.{mining_aoe_augment,essence_tools}`; `Cucumber-1.20.1-7.0.16.jar` `BasePickaxeItem` (1, −2.8); `mysticaladaptations-1.20.1-1.0.1.jar` `ModItemTier.INSANIUM` (uses −1), `ModItems` (Insanium slots 2, tinkerable tier 6), `ModAugments` (Mining AOE V, tier 6, range 5).
 
 ## NeoECOAE
 
@@ -307,6 +317,8 @@ Cucumber `BasePickaxeItem(tier)` is `PickaxeItem(tier, 1, −2.8)` → attack mo
 | Aluminum Alloy Pickaxe | 2.0 | 3 | 4 | 500 | 6.0 | 2 |
 | Tungsten Pickaxe | 3.0 | 4 | 5 | 1700 | 8.0 | 3 |
 | Black Tungsten Alloy Pickaxe | 4.0 | 5 | 6 | 2500 | 9.9 | 4 |
+
+**Special ability:** none — the NeoECOAE pickaxes have stats only.
 
 > [!info] Sourced
 > `neoecoae-20.5.10.jar`: `NEToolTier`, `NEItems` pickaxe lambdas (PickaxeItem(tier, 1, −2.8)).
@@ -337,16 +349,16 @@ Pickaxes pass extreme constructor baselines; the tool classes override `getAttri
 
 **What makes them special:**
 
-- **Blaze Lava Pickaxe** — right-click toggles **Smelt**; the description reads "Molten mountain hot smelted."
-- **Crystal Pickaxe** — can mine **Bedrock** (`getDestroySpeed` 100.0; JEI says "This tool can mine Bedrock"); right-click switches it between **Fortune X** and **Silk Touch**.
-- **World Breaker** — right-click toggles its **Range Dig** (Hammer) mode: `getDestroySpeed` is 8888.0 in Hammer mode and 9999.0 normally, and the `pickaxe_break_range` config sets the area.
+- **Blaze Lava Pickaxe** — sneak-right-click toggles **Smelt**; the description reads "Molten mountain hot smelted."
+- **Crystal Pickaxe** — can mine **Bedrock** (`getDestroySpeed` 100.0; JEI says "This tool can mine Bedrock"); **sneak-right-click** switches it between **Fortune III** and **Silk Touch** (chat messages `tooltip.avaritia.tool.crystal_pickaxe.enchant_1/2`).
+- **World Breaker** (`infinity_pickaxe`) — **indestructible** (`IUndamageable`; `isDamageable` returns false). **Sneak-right-click** toggles its **Range Dig** (Hammer) mode: `getDestroySpeed` is 8888.0 in Hammer mode and 9999.0 normally, and the `pickaxe_break_range` config sets the area. A plain **right-click** without sneaking toggles the built-in **Fortune X / Silk Touch** enchantment (chat messages `tooltip.infinity_pickaxe.enchant_1/2`).
 
 > [!info] Sourced
 > `Re-Avaritia-forge-1.20.1-1.4.5.jar`: `ModToolTiers` (BLAZE/CRYSTAL/INFINITY), `common.item.tools.blaze.BlazePickaxeItem` (PickaxeItem(BLAZE, −10, 0.0), `smelt`), `crystal.CrystalPickaxeItem` (PickaxeItem(CRYSTAL, −25, 0.0), `getDestroySpeed` 100.0, lang `tooltip.avaritia.crystal_pickaxe` "This tool can mine Bedrock"), `infinity.InfinityPickaxeItem` (PickaxeItem(INFINITY, −50, 0.0), `getAttributeModifiers`, `getDestroySpeed`, hammer toggle); lang `infinity_pickaxe_hammer`, `enchant_*`.
 
 ## Redstone Arsenal
 
-**Flux Pickaxe** (`redstone_arsenal:flux_pickaxe`): Flux-Infused tier (harvest 4, durability 0, speed 8.0, bonus 2.5, enchant 18); `FluxPickaxeItem(tier, 2, −2.8)` → attack modifier 4.5, tooltip 5.5, 1.2/s. 800,000 FE buffer, 10,000 FE/t transfer, FE-powered. Modes **Quelled** (0) / **Empowered** (1); the class declares `LOW_LIGHT_THRESHOLD = 5` and `REMOVE_RADIUS = 10`.
+**Flux Pickaxe** (`redstone_arsenal:flux_pickaxe`): Flux-Infused tier (harvest 4, durability 0, speed 8.0, bonus 2.5, enchant 18); `FluxPickaxeItem(tier, 2, −2.8)` → attack modifier 4.5, tooltip 5.5, 1.2/s. 800,000 FE buffer, 10,000 FE/t transfer, FE-powered. Modes **Quelled** (0) / **Empowered** (1). **What makes it special:** while **Empowered**, every 8 ticks in light level ≤ 5 (`LOW_LIGHT_THRESHOLD = 5`) it spends FE and places a **Flux Glow Air** light block at the player's position, with dust particles; `REMOVE_RADIUS = 10` is the light-removal radius.
 
 > [!info] Sourced
 > `redstone_arsenal-1.20.1-8.0.1.24.jar`: `ModItems` (MATERIAL_FLUX_METAL ItemTierCoFH(4, 0, 8.0, 2.5, 18); `FluxPickaxeItem(tier, 2, −2.8)`, 800000 / 10000), `common.item.FluxPickaxeItem` (constructor constants, `IMultiModeFluxItem`), lang `info.redstone_arsenal.mode.0/1`.
@@ -366,6 +378,8 @@ Pickaxe baseline **1**, speed **−2.8** (`PickaxeItemCoFH(tier, 1, −2.8)` in 
 | Dragonsteel Pickaxe | 6.0 | 7.0 | 8.0 | 2001 | 11.0 | 4 | 16 |
 | Abyssal Pickaxe | 6.5 | 7.5 | 8.5 | 2001 | 11.5 | 4 | 16 |
 
+**Special ability:** none — the Thermal Extra pickaxes have stats only.
+
 > [!info] Sourced
 > `ThermalExtra-3.3.3-1.20.1.jar`: `ThermalExtraTiers`, `ExtraTier`, `ToolSetObject` (`lambda$new$1` PickaxeItemCoFH(tier, 1, −2.8)).
 
@@ -380,7 +394,7 @@ Pickaxe baseline **1**, speed **−2.8** (`PickaxeItemCoFH(tier, 1, −2.8)` in 
 | Giant's Pickaxe (`giant_pickaxe`) | Giant (1024/4.0/1.0/8→1) | 9 | 10 | PickaxeItem(tier, 8, −3.5); `getDestroySpeed` has a 64.0 constant |
 | Mazebreaker | Labyrinth reward | — | — | PickaxeItem(tier, 1, −2.8); `getDestroySpeed` has a 16.0 constant |
 
-`GiantPickItem` implements the `GiantItem` marker interface; its baseline 8 with the Giant bonus 1 gives 9. All attack at 1.2/s except the Giant's Pickaxe (0.5/s).
+`GiantPickItem` implements the `GiantItem` marker interface; its baseline 8 with the Giant bonus 1 gives 9. All attack at 1.2/s except the Giant's Pickaxe (0.5/s). **What makes them special:** the **Giant's Pickaxe** gets **64×** mining speed on Giant Obsidian and any `GiantBlock`; the **Mazebreaker** gets **16×** on blocks tagged `MAZEBREAKER_ACCELERATED`. The other Twilight Forest pickaxes have no special ability.
 
 > [!info] Sourced
 > `twilightforest-1.20.1-4.3.2508-universal.jar`: `twilightforest.util.TwilightItemTier`, `item.GiantPickItem` (constructor PickaxeItem(tier, 8, −3.5); `getDestroySpeed`), `item.MazebreakerPickItem` (PickaxeItem(tier, 1, −2.8)), lang `item.twilightforest.knightmetal_pickaxe.desc`.
