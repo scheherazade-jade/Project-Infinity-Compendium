@@ -26,7 +26,7 @@ mod_version: 15.4.12
 mod_id: ae2
 pack: Project Infinity 0.1
 pack_version: 0.0.53.3
-verified: 2026-12-24
+verified: 2026-12-25
 tags:
   - mod/ae2
   - automation
@@ -38,7 +38,7 @@ tags:
 > [!abstract] In one line
 > Applied Energistics 2 in Project Infinity: networks, channels, one-way power conversion, subnets, pattern providers and the Extended Pattern Provider, with links to the guides.
 
-Project Infinity 0.1 ships **Applied Energistics 2 (AE2) 15.4.12** (mod id `ae2`). This page is the hub for the AE2 notes in the vault: the network rules that matter when building automation, one-way power conversion, the [[Subnets|subnet guide]], the [[Extended Pattern Provider]] guide, and the [[Potion Brewer]] build that uses both.
+Project Infinity 0.1 ships **Applied Energistics 2 (AE2) 15.4.12** (mod id `ae2`). This page is the hub for the AE2 notes in the vault: the network rules that matter when building automation, one-way power conversion, the [[Subnets|subnet guide]], the [[Extended Pattern Provider]] guide, the [[ME Drives and bulk storage]] guide, and the [[Potion Brewer]] build that uses both.
 
 ## On this page
 
@@ -49,6 +49,7 @@ Project Infinity 0.1 ships **Applied Energistics 2 (AE2) 15.4.12** (mod id `ae2`
 - [[#Subnets]]
 - [[#Pattern providers and the Extended Pattern Provider]]
 - [[#A programmable potion brewer]]
+- [[#ME Drives and bulk storage]]
 - [[#Sources]]
 - [[#Related]]
 
@@ -139,6 +140,10 @@ The worked example that uses all of the above is Industrial Foregoing's **Potion
 
 Step-by-step build, pattern recipes, the exact filters and the pitfalls are on **[[Potion Brewer]]**.
 
+## ME Drives and bulk storage
+
+**ME Extended Drives** are ExtendedAE's 20-slot version of the ME Drive (`expatternprovider:ex_drive`). A placed ME Drive can be upgraded in place with a **Drive Upgrade** (sneak + right-click; the cells and settings are kept). Cells move in and out of either drive through the same item-handler capability, so hoppers and Storage Buses work the same — the extended drive just has 20 slots instead of 10. Of the pack's two bulk cells, **MEGA Bulk Item Storage Cell** must be partitioned before it accepts anything, while the **Universal Bulk Storage Cell** locks onto the first key inserted. The full guide, the unique-item counts and the 4,752-drive arithmetic (including idle drain) are on **[[ME Drives and bulk storage]]**.
+
 ## Sources
 
 | Source | Supports |
@@ -155,6 +160,7 @@ Step-by-step build, pattern recipes, the exact filters and the pitfalls are on *
 
 - [[Subnets]] — how to build and power an AE2 subnet
 - [[Extended Pattern Provider]] — how to use the 36-slot Extended Pattern Provider
+- [[ME Drives and bulk storage]] — ME Extended Drives, storage buses on drives, bulk storage cells and unique-item counts
 - [[Potion Brewer]] — Industrial Foregoing's Potion Brewer and the subnet + Extended Pattern Provider build
 - [[Power Generation and Oil]] — FE generators in the pack (the ME network stores FE but does not generate it)
 - [[Index for agents]] — where answers live in the vault

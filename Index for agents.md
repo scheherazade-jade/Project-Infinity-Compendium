@@ -108,6 +108,10 @@ This note is for an agent (or a person in a hurry) starting from a question. For
 | Why won't my crafting CPU accept a result that is visible through a storage bus? | [[Subnets#The result must enter the network]] |
 | How do I use an Extended Pattern Provider, and how many patterns does it hold? | [[Extended Pattern Provider#At a glance]] and [[Extended Pattern Provider#Getting one]] |
 | What is different about the Extended Pattern Provider vs AE2's Pattern Provider? | [[Extended Pattern Provider#Extended Pattern Provider vs AE2 Pattern Provider]] |
+| How do I upgrade placed ME Drives to ME Extended Drives? | [[ME Drives and bulk storage#Upgrading ME Drives to ME Extended Drives]] |
+| Can a storage bus or hopper put cells into an ME Extended Drive? | [[ME Drives and bulk storage#Cells through a Storage Bus]] |
+| Do MEGA bulk cells auto-lock to the first item, and which bulk cell does? | [[ME Drives and bulk storage#Bulk storage cells]] |
+| How many unique items does the pack have? | [[ME Drives and bulk storage#How many unique items the pack has]] |
 | Can AE2 power be converted to FE or another power type? | [[Applied Energistics#Power conversion]] |
 | How do I make a programmable potion brewer? | [[Potion Brewer#The subnet and Extended Pattern Provider build]] |
 | How does Industrial Foregoing's Potion Brewer work, and in what order does it brew? | [[Potion Brewer#How the brewer works]] |

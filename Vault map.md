@@ -33,7 +33,8 @@ Resource blocks/
 Applied Energistics/
 ├── Applied Energistics.md
 ├── Subnets.md
-└── Extended Pattern Provider.md
+├── Extended Pattern Provider.md
+└── ME Drives and bulk storage.md
 
 Blood Magic/
 ├── Blood Magic.md
@@ -257,7 +258,7 @@ Each block gets its own note, filed in the world folder where you get it.
 | Ancient Factory (L_Ender's Cataclysm) | 1 structure | Written |
 | Ancient Remnant (L_Ender's Cataclysm) | 1 boss | Written |
 | Draconic Evolution | 1 mod page | Started |
-| Applied Energistics 2 | 1 mod page, 1 subnet guide, 1 Extended Pattern Provider guide | Started |
+| Applied Energistics 2 | 1 mod page, 1 subnet guide, 1 Extended Pattern Provider guide, 1 drive and bulk storage guide | Started |
 | Potion Brewer (Industrial Foregoing) | 1 block + AE2 automation guide | Written |
 | Start Here (quest log) | 1 guide | Written |
 | Everything else | 0 | Not started |
