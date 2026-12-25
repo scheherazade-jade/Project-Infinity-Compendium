@@ -45,7 +45,7 @@ Every note opens with a one-line summary (also in its properties as `summary`), 
 |---|---|
 | Actually Additions | [[Actually Additions]] — [[Getting Started]], [[In-game Manual]], [[Crystals and Lenses]], [[Empowerer]], [[Power Generation and Oil]], [[Machines and Automation]], [[Laser Relays]], [[Phantomfaces]], [[Tools and Gear]], [[Crops and Food]], [[Project Infinity Changes]] |
 | Apotheosis | [[Apotheosis]] — [[Enchanting progression]], [[Enchantment Library]] |
-| Applied Energistics 2 | [[Applied Energistics]] — [[Subnets]], [[Extended Pattern Provider]], [[ME Drives and bulk storage]], [[Channels and large networks]], [[CrazyAE2Addons Wormhole]], [[NeoECOAE ECO Storage System]] |
+| Applied Energistics 2 | [[Applied Energistics]] — [[Subnets]], [[Extended Pattern Provider]], [[ME Drives and bulk storage]], [[Channels and large networks]], [[CrazyAE2Addons Wormhole]], [[NeoECOAE ECO Storage System]], [[Tianshu Pattern Router]] |
 | Blood Magic | [[Blood Magic]] — [[Soul network]], [[Generating blood]], [[Runes]], [[Alchemy arrays]], [[Alchemical Reaction Chamber]], [[Divination sigil]], [[Demon Will crystals]], [[Tartaric gems]], [[Routing nodes]], [[Sentient tools]], [[Tau Fruit]]; rituals: [[Rituals]], [[Building and activating rituals]], [[Well of Suffering]], [[Inscription tools]], [[Ritual will upgrades]] |
 | Botania | [[Elven Gateway Core]], [[Mana generation]], [[Mana spending tools]]; flowers: [[Flowers]] — [[Generating Flowers]] ([[Gourmaryllis]], [[Kekimurus]], [[Narslimmus]], [[Rosa Arcana]], [[Spectrolus]]) and [[Producing Flowers]] ([[Pollidisiac]]); sparks: [[Spark Augments]] ([[Dispersive]], [[Dominant]], [[Recessive]], [[Isolated]]) and [[Spark Varieties]] ([[Base Spark]], [[Malachite Spark]], [[Saffron Spark]], [[Shadow Spark]], [[Crimson Spark]], [[Aureate Spark]], [[Mazarine Spark]]) |
 | Botanical Machinery | [[Botanical Machinery]] — [[Mechanical Apothecary]] |
@@ -69,7 +69,7 @@ Every note opens with a one-line summary (also in its properties as `summary`), 
 | Mobs, bosses and farming | [[NPCs]] ([[Hostile mobs]], [[Neutral mobs]], [[Enderman]]), [[Bosses]], [[Gateways]], [[Mob spawners]], [[Spawn eggs]], [[Experience farms]] |
 | Reference tables | [[Blocks by colour]], [[Light producing blocks]], [[Foods]], [[Honeycomb]], [[Armor and weapon upgrades]], [[Tools]] |
 | Blocks you mine | [[Resource blocks]] — [[Mineable blocks]] by world |
-| AE2 subnets and automation | [[Subnets]], [[Extended Pattern Provider]], [[ME Drives and bulk storage]], [[Channels and large networks]], [[CrazyAE2Addons Wormhole]], [[NeoECOAE ECO Storage System]], [[Potion Brewer]] |
+| AE2 subnets and automation | [[Subnets]], [[Extended Pattern Provider]], [[ME Drives and bulk storage]], [[Channels and large networks]], [[CrazyAE2Addons Wormhole]], [[NeoECOAE ECO Storage System]], [[Tianshu Pattern Router]], [[Potion Brewer]] |
 
 ## House style
 

@@ -53,6 +53,7 @@ Project Infinity 0.1 ships **Applied Energistics 2 (AE2) 15.4.12** (mod id `ae2`
 - [[#Channels and large networks]]
 - [[#CrazyAE2Addons Wormhole]]
 - [[#NeoECOAE ECO Storage System]]
+- [[#Tianshu Pattern Router]]
 - [[#Sources]]
 - [[#Related]]
 
@@ -159,6 +160,10 @@ The single-network side of channels: 4,752 ME Drives take **4,752 channels** (1 
 
 The **ECO Storage System** is Neo ECO AE Extension's scalable storage multiblock; the **L9** tier uses `neoecoae:storage_system_l9` ("ECO - L9 Extensible Storage Subsystem Controller") and supports **256 MiB cells** with **1,000,000,000 AE** L9 Energy Cells. Build it from Storage Casing, ECO Drives (one cell each), matching Energy Cells, Heat Sinks and a Storage Interface; it exposes its contents to the ME network and the whole multiblock is **1 channel** (NeoECOAE blocks use `MULTIBLOCK` + `REQUIRE_CHANNEL`). L9 hosts can also migrate to the infinite storage domain with 12 eligible L9 matrices and 64 Infinite Storage Components. Full guide: **[[NeoECOAE ECO Storage System]]**.
 
+## Tianshu Pattern Router
+
+**Tianshu** is the **Tianshu Pattern Router** (`aeallpattern:tianshu_pattern_selector`) from **AE All Pattern** (`aeallpattern` 0.2.8-beta.1): a block on the ME network that chooses between competing patterns/routes for the same item. It is not a crafting CPU, Pattern Provider or machine; keep your ordinary AE2 crafting setup. Right-click it to edit the network's default **Tianshu route preferences**; the crafting confirmation screen offers temporary preferences for the current order (controls require an online Router on the network). Full guide: **[[Tianshu Pattern Router]]**.
+
 ## Sources
 
 | Source | Supports |
@@ -179,6 +184,7 @@ The **ECO Storage System** is Neo ECO AE Extension's scalable storage multiblock
 - [[Channels and large networks]] — 4,752-drive channel arithmetic, controller/dense-cable sizing, P2P limits, wireless options and subnets
 - [[CrazyAE2Addons Wormhole]] — universal P2P tunnel: capability proxy, merged outputs, remote interaction, teleport and channels
 - [[NeoECOAE ECO Storage System]] — L4/L6/L9 storage multiblock, 256 MiB cells, 1B AE energy cells and 1-channel multiblock storage
+- [[Tianshu Pattern Router]] — AE All Pattern's route-preference block for competing crafting patterns
 - [[Potion Brewer]] — Industrial Foregoing's Potion Brewer and the subnet + Extended Pattern Provider build
 - [[Power Generation and Oil]] — FE generators in the pack (the ME network stores FE but does not generate it)
 - [[Index for agents]] — where answers live in the vault
