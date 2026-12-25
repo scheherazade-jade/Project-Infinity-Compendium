@@ -151,9 +151,11 @@ This note answers two questions for a very large single AE2 network in Project I
 
 ### NeoECOAE ECO Storage System — one channel for the whole multiblock
 
+Full guide: [[NeoECOAE ECO Storage System]].
+
 - The NeoECOAE **ECO Storage System** is an extensible multiblock: a storage controller (`storage_system_l4/l6/l9`), `eco_drive`s in a row, a `storage_interface`, energy cells, heat sinks and casing. The guide lists cells by tier with base capacities **16 MiB** (L4), **64 MiB** (L6) and **256 MiB** (L9) per cell, and cells exist for items plus other key types.
 - Every one of those blocks' entities extends `NEBlockEntity`, whose mandatory node flags are **`MULTIBLOCK` + `REQUIRE_CHANNEL`** and which registers an `IGridMultiblock` service. AE2's `PathingCalculation` skips extra channel checks for nodes in `multiblocksWithChannel` once a `MULTIBLOCK` node has been given one channel, so a formed ECO storage system costs **1 channel** however many drives it contains (**My inference** from the code; this is AE2's normal multiblock behaviour).
-- This is the big channel-saving lever if you are willing to replace the 4,752 ME Drives with ECO drives/cells: one channel for the whole storage system versus 4,752 for the drives.
+- This is the big channel-saving lever if you are willing to replace the 4,752 ME Drives with ECO drives/cells: one channel for the whole storage system versus 4,752 for the drives. The L9 tier is the top controller (256 MiB cells, 1,000,000,000 AE energy cells, infinite storage domain); see [[NeoECOAE ECO Storage System]].
 
 ### Channel modes (config choice, not an item)
 

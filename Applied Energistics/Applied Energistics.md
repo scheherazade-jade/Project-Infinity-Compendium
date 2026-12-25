@@ -52,6 +52,7 @@ Project Infinity 0.1 ships **Applied Energistics 2 (AE2) 15.4.12** (mod id `ae2`
 - [[#ME Drives and bulk storage]]
 - [[#Channels and large networks]]
 - [[#CrazyAE2Addons Wormhole]]
+- [[#NeoECOAE ECO Storage System]]
 - [[#Sources]]
 - [[#Related]]
 
@@ -154,6 +155,10 @@ The single-network side of channels: 4,752 ME Drives take **4,752 channels** (1 
 
 **Crazy AE2 Addons' Wormhole** (`crazyae2addons:wormhole`) is a universal P2P tunnel: it proxies the block in front of one side (items, fluids, FE, EU and other Forge capabilities) to its paired sides, merges multiple outputs, opens remote GUIs and teleports you with an Ender Pearl. Pairing is still Memory Card-based (right-click the input, then every output with the same card; normal P2P cards are refused), it needs 1 channel and 2.0/t, and channel-wise it has the same 32-channel outer node / 1-channel main node split as an ME P2P tunnel (nested P2P off by default). It is in the pack, enabled in config, and its Recipe Fabricator recipe is intact. Full guide: **[[CrazyAE2Addons Wormhole]]**.
 
+## NeoECOAE ECO Storage System
+
+The **ECO Storage System** is Neo ECO AE Extension's scalable storage multiblock; the **L9** tier uses `neoecoae:storage_system_l9` ("ECO - L9 Extensible Storage Subsystem Controller") and supports **256 MiB cells** with **1,000,000,000 AE** L9 Energy Cells. Build it from Storage Casing, ECO Drives (one cell each), matching Energy Cells, Heat Sinks and a Storage Interface; it exposes its contents to the ME network and the whole multiblock is **1 channel** (NeoECOAE blocks use `MULTIBLOCK` + `REQUIRE_CHANNEL`). L9 hosts can also migrate to the infinite storage domain with 12 eligible L9 matrices and 64 Infinite Storage Components. Full guide: **[[NeoECOAE ECO Storage System]]**.
+
 ## Sources
 
 | Source | Supports |
@@ -173,6 +178,7 @@ The single-network side of channels: 4,752 ME Drives take **4,752 channels** (1 
 - [[ME Drives and bulk storage]] — ME Extended Drives, storage buses on drives, bulk storage cells and unique-item counts
 - [[Channels and large networks]] — 4,752-drive channel arithmetic, controller/dense-cable sizing, P2P limits, wireless options and subnets
 - [[CrazyAE2Addons Wormhole]] — universal P2P tunnel: capability proxy, merged outputs, remote interaction, teleport and channels
+- [[NeoECOAE ECO Storage System]] — L4/L6/L9 storage multiblock, 256 MiB cells, 1B AE energy cells and 1-channel multiblock storage
 - [[Potion Brewer]] — Industrial Foregoing's Potion Brewer and the subnet + Extended Pattern Provider build
 - [[Power Generation and Oil]] — FE generators in the pack (the ME network stores FE but does not generate it)
 - [[Index for agents]] — where answers live in the vault
