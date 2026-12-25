@@ -38,7 +38,7 @@ tags:
 > [!abstract] In one line
 > Applied Energistics 2 in Project Infinity: networks, channels, one-way power conversion, subnets, pattern providers and the Extended Pattern Provider, with links to the guides.
 
-Project Infinity 0.1 ships **Applied Energistics 2 (AE2) 15.4.12** (mod id `ae2`). This page is the hub for the AE2 notes in the vault: the network rules that matter when building automation, one-way power conversion, the [[Subnets|subnet guide]], the [[Extended Pattern Provider]] guide, the [[ME Drives and bulk storage]] guide, and the [[Potion Brewer]] build that uses both.
+Project Infinity 0.1 ships **Applied Energistics 2 (AE2) 15.4.12** (mod id `ae2`). This page is the hub for the AE2 notes in the vault: the network rules that matter when building automation, one-way power conversion, the [[Subnets|subnet guide]], the [[Extended Pattern Provider]] guide, the [[ME Drives and bulk storage]] guide, the [[Channels and large networks]] guide, and the [[Potion Brewer]] build that uses both.
 
 ## On this page
 
@@ -50,6 +50,7 @@ Project Infinity 0.1 ships **Applied Energistics 2 (AE2) 15.4.12** (mod id `ae2`
 - [[#Pattern providers and the Extended Pattern Provider]]
 - [[#A programmable potion brewer]]
 - [[#ME Drives and bulk storage]]
+- [[#Channels and large networks]]
 - [[#Sources]]
 - [[#Related]]
 
@@ -144,6 +145,10 @@ Step-by-step build, pattern recipes, the exact filters and the pitfalls are on *
 
 **ME Extended Drives** are ExtendedAE's 20-slot version of the ME Drive (`expatternprovider:ex_drive`). A placed ME Drive can be upgraded in place with a **Drive Upgrade** (sneak + right-click; the cells and settings are kept). Cells move in and out of either drive through the same item-handler capability, so hoppers and Storage Buses work the same — the extended drive just has 20 slots instead of 10. Of the pack's two bulk cells, **MEGA Bulk Item Storage Cell** must be partitioned before it accepts anything, while the **Universal Bulk Storage Cell** locks onto the first key inserted. The full guide, the unique-item counts and the 4,752-drive arithmetic (including idle drain) are on **[[ME Drives and bulk storage]]**.
 
+## Channels and large networks
+
+The single-network side of channels: 4,752 ME Drives take **4,752 channels** (1 each), so at the pack's **default** channel mode you need **149 dense-cable links** (32 channels each; 149 × 32 = 4,768) and a controller with enough exposed faces — **32 channels per face**. P2P tunnels are a transport/compression tool (32 channels per tunnel, 1 channel at each end, no nesting), not the only option: a large controller + dense-cable tree needs no P2P and no subnet; **Wireless Transceiver / Labeled Wireless Transceiver** (ExtendedAE Plus) give 32-channel wireless dense links; **ME Wireless Connector/Hub** (ExtendedAE) and the **Quantum Network Bridge** carry 32 channels over distance; **Channel Card** makes interfaces, buses and pattern providers wireless; and NeoECOAE's **ECO Storage System** multiblock costs just **1 channel** for the whole multiblock. Subnets are optional — they restrict which devices see which storage or save channels, but are not required. The arithmetic, the worked controller example and the caveats are on **[[Channels and large networks]]**.
+
 ## Sources
 
 | Source | Supports |
@@ -161,6 +166,7 @@ Step-by-step build, pattern recipes, the exact filters and the pitfalls are on *
 - [[Subnets]] — how to build and power an AE2 subnet
 - [[Extended Pattern Provider]] — how to use the 36-slot Extended Pattern Provider
 - [[ME Drives and bulk storage]] — ME Extended Drives, storage buses on drives, bulk storage cells and unique-item counts
+- [[Channels and large networks]] — 4,752-drive channel arithmetic, controller/dense-cable sizing, P2P limits, wireless options and subnets
 - [[Potion Brewer]] — Industrial Foregoing's Potion Brewer and the subnet + Extended Pattern Provider build
 - [[Power Generation and Oil]] — FE generators in the pack (the ME network stores FE but does not generate it)
 - [[Index for agents]] — where answers live in the vault

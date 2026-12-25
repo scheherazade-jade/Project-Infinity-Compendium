@@ -113,6 +113,10 @@ This note is for an agent (or a person in a hurry) starting from a question. For
 | Can a storage bus or hopper put cells into an ME Extended Drive? | [[ME Drives and bulk storage#Cells through a Storage Bus]] |
 | Do MEGA bulk cells auto-lock to the first item, and which bulk cell does? | [[ME Drives and bulk storage#Bulk storage cells]] |
 | How many unique items does the pack have? | [[ME Drives and bulk storage#How many unique items the pack has]] |
+| How many channels do 4,752 ME Drives need, and how do I supply them? | [[Channels and large networks#The channel arithmetic for 4,752 drives]] |
+| Are ME P2P tunnels the only way to run thousands of devices on one AE2 network? | [[Channels and large networks#At a glance]] and [[Channels and large networks#Single-network designs without P2P]] |
+| What wireless alternatives to P2P does the pack have? | [[Channels and large networks#Wireless and channel-saving options in this pack]] |
+| Will I be forced to use subnets for a large AE2 network? | [[Channels and large networks#Are subnets required?]] |
 | Can AE2 power be converted to FE or another power type? | [[Applied Energistics#Power conversion]] |
 | How do I make a programmable potion brewer? | [[Potion Brewer#The subnet and Extended Pattern Provider build]] |
 | How does Industrial Foregoing's Potion Brewer work, and in what order does it brew? | [[Potion Brewer#How the brewer works]] |
