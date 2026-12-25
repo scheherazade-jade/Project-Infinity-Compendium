@@ -84,7 +84,8 @@ Ex Deorum/
 └── Porcelain Crucible.md
 
 PneumaticCraft/
-└── Pressure Chamber.md
+├── Pressure Chamber.md
+└── Refinery.md
 
 Flowline/
 ├── Flowline.md
@@ -231,7 +232,7 @@ Each block gets its own note, filed in the world folder where you get it.
 | Botanical Machinery | 1 mod page, 1 machine | Started |
 | Mekanism | 1 mod page, 1 machine | Started |
 | Ex Deorum | 1 block | Started |
-| PneumaticCraft | 1 multiblock | Started |
+| PneumaticCraft | 2 multiblocks | Started |
 | Flowline | 1 index, 5 pipe notes | Written |
 | Tips | 1 page | Started |
 | Sanguine Neural Networks | 1 block, 1 item, 2 recipe types | Written |

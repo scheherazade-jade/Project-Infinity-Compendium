@@ -60,7 +60,7 @@ Every note opens with a one-line summary (also in its properties as `summary`), 
 | Mekanism | [[Mekanism]] |
 | Mystical Agriculture | [[Mystical Agriculture]] |
 | Mutant Monsters | [[Mutant Monsters]] |
-| PneumaticCraft | [[Pressure Chamber]] |
+| PneumaticCraft | [[Pressure Chamber]], [[Refinery]] |
 
 ## Guides and systems
 

@@ -136,6 +136,7 @@ This note is for an agent (or a person in a hurry) starting from a question. For
 | Question | Where the answer is |
 |---|---|
 | How do I build and run a Pressure Chamber? | [[Pressure Chamber#How to build it]] |
+| Which heat sources work with the Refinery Controller? | [[Refinery#Heat sources in Project Infinity]] |
 | How does Combination Crafting (Crafting Core) work? | [[Crafting Core#Building the setup]] |
 | How do Multiblock controllers, ports and methods work? | [[Masterful Machinery#How a machine works]] |
 | How do I build the Fire Attuned multiblock? | [[Fire Attuned#Tier 1 layout]] |

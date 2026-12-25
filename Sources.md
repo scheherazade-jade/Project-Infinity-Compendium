@@ -36,6 +36,7 @@ Every source used in this vault, what it supports, and how far it can be trusted
 - [[#Ex Deorum — Porcelain Crucible]]
 - [[#NPCs — Enderman]]
 - [[#PneumaticCraft — Pressure Chamber]]
+- [[#PneumaticCraft — Refinery]]
 - [[#Foods]]
 - [[#Flowline]]
 - [[#Mob spawners]]
@@ -748,6 +749,20 @@ Specific files read for **[[Pressure Chamber]]**:
 - PneumaticCraft 6.0.23 (`1.20.1` branch, commit `2639a983eb9e3352517aed6dc03994a50e84883f`): `common/block/entity/PressureChamberValveBlockEntity.java`, `PressureChamberWallBlockEntity.java`, `PressureChamberInterfaceBlockEntity.java`; `common/block/PressureChamberValveBlock.java`, `PressureChamberInterfaceBlock.java`, `PressureChamberWallBlock.java`, `PressureChamberGlassBlock.java`, `AbstractPressureWallBlock.java`, `AbstractPneumaticCraftBlock.java`; `common/inventory/PressureChamberValveMenu.java`, `PressureChamberInterfaceMenu.java`, `slot/UntouchableSlot.java`; `common/recipes/machine/PressureChamberRecipeImpl.java`, `PressureEnchantingRecipe.java`, `PressureDisenchantingRecipe.java`; `common/capabilities/BasicAirHandler.java`, `MachineAirHandler.java`; `common/block/entity/AbstractAirHandlingBlockEntity.java`; `lib/PneumaticValues.java`; `api/pressure/PressureTier.java`, `PressureHelper.java`; generated `recipes/pressure_chamber/*.json` (17 files) and `pressure_chamber_*.json`, `reinforced_stone.json`, `reinforced_bricks.json`, `pressure_tube.json`; `assets/pneumaticcraft/patchouli_books/book/en_us/entries/manufacturing/pressure_chamber.json`; `assets/pneumaticcraft/lang/en_us.json`; `client/gui/PressureChamberScreen.java`, `PressureChamberInterfaceScreen.java`; `JEIPressureChamberRecipeCategory.java`.
 - Pack 0.0.53.3: `overrides/kubejs/server_scripts/mods_recipes/pneumaticcraft/add_pressure_chamber.js`; `overrides/config/pneumaticcraft-common.toml`; `overrides/config/ftbquests/quests/chapters/pneumatic_craft.snbt`; `overrides/kubejs/assets/ftbquestlocalizer/lang/en_us.json`.
 
+## PneumaticCraft — Refinery
+
+| Source | Link | Supports | Trust |
+|---|---|---|---|
+| PneumaticCraft: Repressurized source, branch `1.20.1`, commit `2639a983eb9e3352517aed6dc03994a50e84883f` | <https://github.com/TeamPneumatic/pnc-repressurized/tree/2639a983eb9e3352517aed6dc03994a50e84883f> | Refinery multiblock, heat-exchange rules, Vortex Tube, block heat properties, fluid defaults, Patchouli entries | Primary source (6.0.23+mc1.20.1). |
+| Installed `pneumaticcraft-repressurized-6.0.23+mc1.20.1.jar` | Local Prism instance `mods/` | Refinery recipes (`oil_2/3/4`), 33 block heat-property recipes, Patchouli `heat_sources`/`heat`/`refinery`/`vortex_tube`/`heat_pipe`/`heat_sink` entries, lang, and block-entity/heat classes | Primary mod jar, read directly 25 Dec 2026. |
+| Project Infinity 0.1 0.0.53.3 pack files | Local instance | `kubejs/server_scripts/recipe_change/remove_recipes.js` (`'pneumaticcraft:heat_properties'` at line 700; `event.remove({ type: item })` at line 717); `config/pneumaticcraft-common.toml` (`mek_thermal_resistance_factor` line 251, `mek_thermal_conversion_efficiency = 0` line 254, `addDefaultFluidEntries = true` line 309); `logs/kubejs/server.log` | Primary pack files, read directly 25 Dec 2026. |
+| Forge `1.20.1-47.4.29` universal jar | Local Prism libraries | `net/minecraftforge/common/ForgeMod` `LAVA_TYPE` temperature 1300 K | Official Forge jar, read 25 Dec 2026. |
+
+Specific files read for **[[Refinery]]**:
+
+- PneumaticCraft 6.0.23 (`1.20.1` branch, commit `2639a983eb9e3352517aed6dc03994a50e84883f`): `common/block/entity/RefineryControllerBlockEntity.java`, `RefineryOutputBlockEntity.java`, `VortexTubeBlockEntity.java`, `HeatPipeBlockEntity.java`, `CompressedIronBlockBlockEntity.java`, `AdvancedAirCompressorBlockEntity.java`, `AdvancedLiquidCompressorBlockEntity.java`, `FluxCompressorBlockEntity.java`, `SolarCompressorBlockEntity.java`, `ThermopneumaticProcessingPlantBlockEntity.java`, `AbstractPneumaticCraftBlockEntity.java`; `common/heat/BlockHeatProperties.java`, `HeatExchangerManager.java`, `HeatExchangerLogicTicking.java`; `common/core/ModRecipeTypes.java`, `ModRecipeSerializers.java`; `data/pneumaticcraft/recipes/refinery/oil_2.json`, `oil_3.json`, `oil_4.json`; `data/pneumaticcraft/recipes/block_heat_properties/**` (33 files); `assets/pneumaticcraft/patchouli_books/book/en_us/entries/base_concepts/heat_sources.json`, `base_concepts/heat.json`, `manufacturing/refinery.json`, `machines/vortex_tube.json`, `machines/heat_pipe.json`, `machines/heat_sink.json`; `assets/pneumaticcraft/lang/en_us.json`.
+- Pack 0.0.53.3: `overrides/kubejs/server_scripts/recipe_change/remove_recipes.js`; `overrides/config/pneumaticcraft-common.toml`; `logs/kubejs/server.log`.
+
 ## Foods
 
 | Source | Link | Supports | Trust |
@@ -1219,6 +1234,7 @@ Specific files and classes read for **[[Start Here]]**:
 - Enderman in a running world — vanilla behaviour and numbers come from the Minecraft Wiki (community wiki, 12 July 2023 revision and current page), not from decompiled vanilla source or in-game tests; Vinculotus mechanics and the pack's model, tier and config values come from the Botania source and pack files, not from a running world.
 - Flower planting in a running world — Botania's allowed floors, the Rechiseled top-face exclusion (farmland, mud, Uberous Soil, bottom slabs and stairs) and Mystical Agriculture's `FarmBlock`-only list come from the 0.0.53.3 jars, mod source and mixins, and vanilla class files/shape tests, not from placing flowers in game.
 - Pressure Chamber in a running world — the build rules, volumes, pressure/danger values, interface transfer costs, recipe matching and recipes come from the PneumaticCraft 6.0.23 source, Patchouli data, ForgeBase and the 0.0.53.3 pack files, not from in-game measurements; shell counts, air-per-bar figures and the 64,000 mL pressure-drop examples are arithmetic on those constants.
+- Refinery in a running world — the working heat sources (Vortex Tube, lava and other hot fluids, waste heat from PNC machines) and the disabled block heat properties come from the 0.0.53.3 pack's `remove_recipes.js` and `pneumaticcraft-common.toml`, the PneumaticCraft 6.0.23 jar/source and Forge's `LAVA_TYPE`; no Refinery, Vortex Tube or lava setup was placed in game. The speed progression and the lava-still-works conclusion are code readings / inference.
 - Foods in a running world — hunger values come from decompiling the 0.0.53.3 mod jars and the 1.20.1 vanilla client classes, not from eating each item in game; the excluded items come from the pack's JEI blacklist and recipe-removal scripts, and item names from language files.
 - Pollidisiac in a running world — the feeding rules, mana costs, range, item delay, mode toggle and recipe-chain values come from the Botania source, the 0.0.53.3 pack files and ForgeBase; none were measured or crafted in game.
 - Sentient tools in a running world — the bracket values, aspect bonuses, attunement quirk, anvil repair amounts and wear rates come from the 3.3.8-50 jar/source, vanilla 1.20.1 source and pack files; none were measured in game.
