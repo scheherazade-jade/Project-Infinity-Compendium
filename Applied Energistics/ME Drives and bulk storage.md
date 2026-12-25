@@ -57,6 +57,7 @@ Nothing on this page was measured in a running world. The numbers come from the 
 - [[#Upgrading ME Drives to ME Extended Drives]]
 - [[#Cells through a Storage Bus]]
 - [[#Bulk storage cells]]
+- [[#Partitioning a fluid cell]]
 - [[#How many unique items the pack has]]
 - [[#Filling 4,752 drives — the arithmetic]]
 - [[#Sources]]
@@ -70,6 +71,7 @@ Nothing on this page was measured in a running world. The numbers come from the 
 | Slots per drive | **ME Drive** (`ae2:drive`): **10**. **ME Extended Drive** (`expatternprovider:ex_drive`): **20** (`TileExDrive.getCellCount()` returns 20). |
 | Insert cells into an Extended Drive through a Storage Bus? | **Yes**, the same as a normal ME Drive. Both expose their cell slots as a Forge item handler, and the Storage Bus wraps that handler; the Extended Drive simply has 20 slots. The bus sees the **cell items**, not the items stored inside the cells. |
 | Does a MEGA Bulk Item Storage Cell auto-allocate to the first item? | **No.** It must be **partitioned** in a Cell Workbench first; an unpartitioned cell shows **Not Partitioned** and rejects every insert. It holds one item type per cell. |
+| Do I need to fill all 63 Cell Workbench slots to partition a fluid cell? | **No.** A fluid cell holds up to 5 fluid types; one configured fluid slot is a full whitelist for that fluid (empty slots do not allow other fluids). The 63-slot grid is just the shared cell config UI. |
 | Which cell *does* auto-allocate? | **Universal Bulk Storage Cell** (`universalbulkcell:universal_bulk_cell`) — unpartitioned, it locks onto the first key inserted and holds one key type, with a 128-bit counter. |
 | Unique items in the pack | **≈30.8k item IDs** (ForgeBase 0.0.53.3 index: 32,217 unique item/block IDs, of which 21,647 are block items listed twice and ≈1.4k are fluid-only blocks; **My inference** for the item-only figure). JEI registered **44,710** item + fluid ingredients before the pack hid duplicates; after that line it logs 25,820 ItemStack and 252 FluidStack ingredients removed (plus 5 ItemStacks removed a few seconds earlier). |
 | 4,752 drives | **47,520** cell slots at 10 per drive; **95,040** at 20 per drive. Both exceed 32,217; only the extended drives leave comfortable room above the 44,710 JEI ingredient count (My inference). |
@@ -177,6 +179,18 @@ Both cells sit in a normal drive slot (they register cell handlers) and are moun
 
 > [!info] Sourced
 > `megacells-forge-2.4.6-1.20.1.jar` → `gripe/_90/megacells/item/cell/BulkCellInventory.class` (`insert` returns 0 when `filterItem == null`; `storedItem = filterItem` on first modulating insert; non-compression inserts require `key.equals(filterItem)`; `STACK_LIMIT = Math.pow(2, 42)`; `getIdleDrain() = 5.0`; `getStatus`/tooltip logic), `BulkCellItem.class` (`getConfigInventory` 1 slot; tooltip strings), `assets/megacells/lang/en_us.json` (`Not Partitioned`, `Partitioned for`, `A lot.`), `data/megacells/recipes/cells/standard/bulk_item_cell.json`. `universalbulkcell-1.1.1-1.20.1.jar` → `assets/universalbulkcell/lang/en_us.json` (*"Unpartitioned - will lock onto the first thing inserted"*), `com/KYO297/UniversalBulkCell/Cell/BulkCellInventory.class` (`insert` sets `storageKey`/`filterKey` to the inserted key when empty; `getIdleDrain() = 2048.0`; `getAvailableStacks` uses `UInt128.longValue()`), `UInt128.class` (`insert`/`extract`/`isFull`/`longValue` returns `Long.MAX_VALUE` when not a long), `META-INF/mods.toml` (version 1.1.1). Pack: `kubejs/server_scripts/recipe_change/replace_items.js` (`megacells:bulk_item_cell`: `megacells:bulk_cell_component` → `megacells:cell_component_1m`), `kubejs/server_scripts/mods_recipes/extendedcrafting/endgame_items/universal_bulk_storage_cell.js`, `kubejs/server_scripts/recipe_change/remove_recipes.js` (neither bulk cell is removed).
+
+## Partitioning a fluid cell
+
+**You do not need to fill all 63 Cell Workbench slots.** A **64k ME Fluid Storage Cell** can hold up to **5 distinct fluid types** (the AE2 guide's fluid-cell limit; item cells are the ones with 63), and the Cell Workbench's 63-slot grid is just AE2's fixed config inventory shared by all cell types (`CellConfig.create` always makes 63 slots; the cell's `BasicCellInventory` clamps `maxItemTypes` to `getTotalTypes()` = 5).
+
+- **Set one slot to the fluid and stop.** The partition filter is built from the **non-empty** config slots (`configInventory.keySet()`), and `BasicCellInventory.insert` calls `partitionList.matchesFilter(key, WHITELIST)`. Once at least one key is configured, the list is non-empty and any key not listed is rejected (`IPartitionList.matchesFilter` returns false for unlisted keys when the list is non-empty); empty slots are **not wildcards** and do not allow other fluids. Leaving the other 62 slots empty is the normal way to partition a fluid cell to one liquid.
+- **How to put the fluid in the slot:** drag the fluid from JEI/REI, or **right-click the slot with a fluid container** (bucket/tank) — the workbench sets the fluid as the filter rather than the bucket/tank item. (The guide documents both.)
+- **Capacity note:** a 64k fluid cell is 65,536 bytes; the guide's ratio is 8 buckets per byte, so it holds on the order of **524,288 buckets** of one fluid before type overhead (**My inference** from the guide's bytes/types rule). If "not too much" truly means small, the 1k/4k/16k fluid cells are the smaller tiers.
+- **Alternative if you do not want a partitioned cell at all:** use a Storage Bus with a fluid filter on whatever fluid storage you prefer; but for a cell that only accepts your liquid, the one-slot Cell Workbench partition is already sufficient. (Fuzzy cards are not available on fluid cells per the guide.)
+
+> [!info] Sourced — fluid cell partitioning
+> `appliedenergistics2-forge-15.4.12.jar` → guides `assets/ae2/ae2guide/items-blocks-machines/{cell_workbench,storage_cells}.md` ("Fluid storage cells can hold up to 5 distinct types of fluids"; "Right-click with a fluid container … to set that fluid as a filter"; drag from JEI/REI); `appeng/items/storage/BasicStorageCell.class` (`getConfigInventory` → `CellConfig.create(keyType.filter(), stack)`); `appeng/items/contents/CellConfig.class` (`create` always uses 63 config slots); `appeng/me/cells/BasicCellInventory.class` (ctor builds partition list from `configInventory.keySet()`; `insert` rejects keys failing `partitionList.matchesFilter(key, WHITELIST)`; `maxItemTypes` = `min(getTotalTypes, 63)`); `appeng/util/prioritylist/IPartitionList.class` (`matchesFilter`: empty list → match; non-empty whitelist → only listed keys); `assets/ae2/ae2guide/ae2-mechanics/bytes-and-types.md` (8 buckets per byte for fluids).
 
 ## How many unique items the pack has
 
