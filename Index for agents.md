@@ -118,6 +118,8 @@ This note is for an agent (or a person in a hurry) starting from a question. For
 | What wireless alternatives to P2P does the pack have? | [[Channels and large networks#Wireless and channel-saving options in this pack]] |
 | Will I be forced to use subnets for a large AE2 network? | [[Channels and large networks#Are subnets required?]] |
 | How do I use every ME Controller face without wasting channels? | [[Channels and large networks#Controller faces and P2P]] |
+| What does the CrazyAE2Addons Wormhole do, and how do I pair it? | [[CrazyAE2Addons Wormhole#At a glance]] |
+| Does the Wormhole replace AE2 P2P for high machine counts? | [[CrazyAE2Addons Wormhole#Does it help with high machine counts?]] |
 | Can AE2 power be converted to FE or another power type? | [[Applied Energistics#Power conversion]] |
 | How do I make a programmable potion brewer? | [[Potion Brewer#The subnet and Extended Pattern Provider build]] |
 | How does Industrial Foregoing's Potion Brewer work, and in what order does it brew? | [[Potion Brewer#How the brewer works]] |

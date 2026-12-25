@@ -38,7 +38,7 @@ tags:
 > [!abstract] In one line
 > Applied Energistics 2 in Project Infinity: networks, channels, one-way power conversion, subnets, pattern providers and the Extended Pattern Provider, with links to the guides.
 
-Project Infinity 0.1 ships **Applied Energistics 2 (AE2) 15.4.12** (mod id `ae2`). This page is the hub for the AE2 notes in the vault: the network rules that matter when building automation, one-way power conversion, the [[Subnets|subnet guide]], the [[Extended Pattern Provider]] guide, the [[ME Drives and bulk storage]] guide, the [[Channels and large networks]] guide, and the [[Potion Brewer]] build that uses both.
+Project Infinity 0.1 ships **Applied Energistics 2 (AE2) 15.4.12** (mod id `ae2`). This page is the hub for the AE2 notes in the vault: the network rules that matter when building automation, one-way power conversion, the [[Subnets|subnet guide]], the [[Extended Pattern Provider]] guide, the [[ME Drives and bulk storage]] guide, the [[Channels and large networks]] guide, the [[CrazyAE2Addons Wormhole]] guide, and the [[Potion Brewer]] build that uses both.
 
 ## On this page
 
@@ -51,6 +51,7 @@ Project Infinity 0.1 ships **Applied Energistics 2 (AE2) 15.4.12** (mod id `ae2`
 - [[#A programmable potion brewer]]
 - [[#ME Drives and bulk storage]]
 - [[#Channels and large networks]]
+- [[#CrazyAE2Addons Wormhole]]
 - [[#Sources]]
 - [[#Related]]
 
@@ -149,6 +150,10 @@ Step-by-step build, pattern recipes, the exact filters and the pitfalls are on *
 
 The single-network side of channels: 4,752 ME Drives take **4,752 channels** (1 each), so at the pack's **default** channel mode you need **149 dense-cable links** (32 channels each; 149 × 32 = 4,768) and a controller with enough exposed faces — **32 channels per face**. P2P tunnels are a transport/compression tool (32 channels per tunnel, 1 channel at each end, no nesting), not the only option: a large controller + dense-cable tree needs no P2P and no subnet; **Wireless Transceiver / Labeled Wireless Transceiver** (ExtendedAE Plus) give 32-channel wireless dense links; **ME Wireless Connector/Hub** (ExtendedAE) and the **Quantum Network Bridge** carry 32 channels over distance; **Channel Card** makes interfaces, buses and pattern providers wireless; and NeoECOAE's **ECO Storage System** multiblock costs just **1 channel** for the whole multiblock. Subnets are optional — they restrict which devices see which storage or save channels, but are not required. For maximising controller faces per cable: each face needs its own dense-capacity connection; an ME P2P tunnel is the only part with a 32-channel outer node against the controller face and a 1-channel main node on the cable, so 8 P2P inputs on one normal cable harvest 8 faces × 32 = 256 channels — see [[Channels and large networks#Controller faces and P2P]]. The arithmetic, the worked controller example and the caveats are on **[[Channels and large networks]]**.
 
+## CrazyAE2Addons Wormhole
+
+**Crazy AE2 Addons' Wormhole** (`crazyae2addons:wormhole`) is a universal P2P tunnel: it proxies the block in front of one side (items, fluids, FE, EU and other Forge capabilities) to its paired sides, merges multiple outputs, opens remote GUIs and teleports you with an Ender Pearl. Pairing is still Memory Card-based (right-click the input, then every output with the same card; normal P2P cards are refused), it needs 1 channel and 2.0/t, and channel-wise it has the same 32-channel outer node / 1-channel main node split as an ME P2P tunnel (nested P2P off by default). It is in the pack, enabled in config, and its Recipe Fabricator recipe is intact. Full guide: **[[CrazyAE2Addons Wormhole]]**.
+
 ## Sources
 
 | Source | Supports |
@@ -167,6 +172,7 @@ The single-network side of channels: 4,752 ME Drives take **4,752 channels** (1 
 - [[Extended Pattern Provider]] — how to use the 36-slot Extended Pattern Provider
 - [[ME Drives and bulk storage]] — ME Extended Drives, storage buses on drives, bulk storage cells and unique-item counts
 - [[Channels and large networks]] — 4,752-drive channel arithmetic, controller/dense-cable sizing, P2P limits, wireless options and subnets
+- [[CrazyAE2Addons Wormhole]] — universal P2P tunnel: capability proxy, merged outputs, remote interaction, teleport and channels
 - [[Potion Brewer]] — Industrial Foregoing's Potion Brewer and the subnet + Extended Pattern Provider build
 - [[Power Generation and Oil]] — FE generators in the pack (the ME network stores FE but does not generate it)
 - [[Index for agents]] — where answers live in the vault
