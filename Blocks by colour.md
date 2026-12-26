@@ -72,6 +72,7 @@ A colour index of the non-station blocks Project Infinity shows in JEI. Every bl
 ## On this page
 
 - [[#Counts]]
+- [[#Light-emitting blocks]]
 - [[#Primary colours]]
 - [[#Secondary colours]]
 - [[#Tertiary colours]]
@@ -88,6 +89,81 @@ A colour index of the non-station blocks Project Infinity shows in JEI. Every bl
 | **Total listed** | **1,001** | **514** | **487** |
 
 Each colour is split into a **Lighter** and a **Darker** subsection at the section's median texture lightness, then grouped by mod; blocks are grouped by family within each mod, and a family row lists every block in the family and its id. Colours in the group order: primary — red, yellow, blue; secondary — orange, green, purple; tertiary — lime, cyan, light blue, magenta, pink; neutral — white, light gray, gray, black, brown.
+
+## Light-emitting blocks
+
+Blocks on this page that emit block light, with the level they emit on Minecraft's 0–15 scale. This is a cross-cut of the colour tables below — the same blocks also appear under their colour — and gives only the light values; how to make each block and the other light sources in the pack are on [[Light producing blocks]].
+
+**299 of the 1,001 blocks listed on this page can emit light** (counted from their IDs — **My inference**, not a pack statement). The table covers 301 blocks: the other two are Silent's Gems' unlit lamp blocks (`white_diamond_lamp_inverted` and `black_diamond_lamp_inverted`). Where the light depends on a block state (lit/unlit, redstone power, candle count), every state is given.
+
+| Mod | Block family | IDs | Light | Notes |
+|---|---|---|---:|---|
+| Minecraft | Candles (16 colours) | `minecraft:<colour>_candle` | 3 / 6 / 9 / 12 lit (1–4 candles), 0 unlit | Placed unlit; light with flint and steel, a fire charge or a flaming projectile. Up to four candles share one block, each adding 3 light. |
+| Minecraft | Candle Cakes (16 colours) | `minecraft:<colour>_candle_cake` | 3 lit, 0 unlit | Behaves as one lit candle. |
+| Actually Additions | Coloured Lamps (16 colours) | `actuallyadditions:lamp_<colour>` | 15 lit, 0 unlit | Placed unlit; right-click with an empty hand toggles it. |
+| Actually Additions | Crystal Clusters (6) | `actuallyadditions:enori_crystal_cluster`, `restonia_crystal_cluster`, `palis_crystal_cluster`, `diamatine_crystal_cluster`, `void_crystal_cluster`, `emeradic_crystal_cluster` | 7 | All six use `CrystalClusterBlock`, whose properties set light 7. |
+| BetterBlockZ | Cyber Light full-block forms | `betterblockz:cyberlight_blockz_0`, `betterblockz:cyberlight_alt_blockz_0` | 15 lit, 0 while powered | Placed lit (`LIT=true`). A redstone update turns them off while powered and back on when unpowered (`CyberLightRedstoneControlBlock`). |
+| BetterBlockZ | Cyber Light thin, panel and bar forms | `betterblockz:cyberlight_thin_0`, `betterblockz:cyberlight_thin_alt_0`, `betterblockz:cyberlight_bar_0`, `betterblockz:cyberlight_bar_vertical_0` | 15 | Fixed light 15; these forms have no `LIT` property and redstone does not turn them off. |
+| BetterBlockZ | Zeon bases (16 colours) | `betterblockz:zeon_<colour>_blockz_0` | 15 lit, 0 while powered | `GlowingBlock`: placed lit (`LIT=true`); a redstone update turns it off while powered and back on when unpowered. |
+| Botania | Glimmering flowers and their potted forms (16 each) | `botania:<colour>_shiny_flower`, `botania:potted_<colour>_shiny_flower` | 15 | The potted block is given the same light level as the flower. |
+| Botania | Floating flowers (16) | `botania:<colour>_floating_flower` | 15 | |
+| Botania | Buried petals (16) | `botania:<colour>_buried_petals` | 4 | The buried petal block emits light 4. |
+| Botania | Shimmering mushrooms and their potted forms (16 each) | `botania:<colour>_mushroom`, `botania:potted_<colour>_mushroom` | 3 | The potted block is given the same light level as the mushroom. |
+| Endless Biomes | Radon Lamps (16 colours) | `endlessbiomes:<colour>_radon_lamp` | 15 | |
+| PneumaticCraft: Repressurized | Wall Lamps (16 colours) | `pneumaticcraft:wall_lamp_<colour>` | 15 lit, 0 off | Lit when no redstone signal is present. |
+| PneumaticCraft: Repressurized | Inverted Wall Lamps (16 colours) | `pneumaticcraft:wall_lamp_inverted_<colour>` | 15 lit, 0 off | Lit while powered by redstone. |
+| ProjectE | Red Matter Block | `projecte:red_matter_block` | 14 | ProjectE registers every matter block with light 14. |
+| ProjectExpansion | Advanced Alchemical Chests (16 colours) | `projectexpansion:<colour>_advanced_alchemical_chest` | 10 | Every colour uses the same light 10. |
+| ProjectExpansion | Matter-tier machines and blocks (11 colours) | `projectexpansion:<colour>_collector`, `projectexpansion:<colour>_emc_link`, `projectexpansion:<colour>_power_flower`, `projectexpansion:<colour>_relay`, and for 10 colours (not red) `projectexpansion:<colour>_matter_block` | see table below | Light is `min(matter.ordinal(), 15)` — one less than the MK number in the block's name. |
+| Silent's Gems | White and Black Diamond Gem Lamps | `silentgems:white_diamond_lamp_on`, `silentgems:black_diamond_lamp_on`, `silentgems:white_diamond_lamp_inverted`, `silentgems:black_diamond_lamp_inverted` | `_lamp_on`: 15; `_lamp_inverted`: 0 | A normal lamp swaps to its `_lamp_on` block (15) while powered. The inverted lamp's unlit block `_lamp_inverted` (0) is on this page; its lit block `_lamp_inverted_on` (15) is hidden by the pack's JEI script. |
+| Silent's Gems | Potted Glowroses | `silentgems:potted_white_diamond_glowrose`, `silentgems:potted_black_diamond_glowrose` | 15 | Pack config `overrides/config/silentgems-common.toml` sets `[block.glowrose] pottedLight = 15`; the hidden free-standing glowrose has `normalLight = 10`. |
+| The Twilight Forest | Force Fields | `twilightforest:blue_force_field`, `twilightforest:green_force_field`, `twilightforest:orange_force_field`, `twilightforest:pink_force_field` | 2 | Every `ForceFieldBlock` colour on this page emits 2. |
+
+### ProjectExpansion matter-tier light by colour
+
+| Colour | MK | Collector, EMC Link, Power Flower, Relay | Matter Block |
+|---|---:|---:|---:|
+| Red | MK 3 | 2 | — (no `projectexpansion:red_matter_block`; ProjectE's Red Matter Block is the red matter block, 14) |
+| Magenta | MK 4 | 3 | 3 |
+| Pink | MK 5 | 4 | 4 |
+| Purple | MK 6 | 5 | 5 |
+| Blue | MK 8 | 7 | 7 |
+| Cyan | MK 9 | 8 | 8 |
+| Green | MK 10 | 9 | 9 |
+| Lime | MK 11 | 10 | 10 |
+| Yellow | MK 12 | 11 | 11 |
+| Orange | MK 13 | 12 | 12 |
+| White | MK 14 | 13 | 13 |
+
+Violet (MK 7, light 6) is not on this page because `violet` is not one of the 16 dye colour words.
+
+**Checked and not emitting:** colour-named blocks on this page whose registered light level is 0:
+
+- **BetterBlockZ** — `zeno_<colour>_blockz_0` and `zome_<colour>_blockz_0` (16 each): only names starting `zeon` get the light-15 property. The other colour-named BetterBlockZ families on this page (`agon_blockz_0`, `lablink_19_blockz_0`, `myst_blockz_0`, `number_blockz_0`, `reactor_1_blockz_0`, `reactor_7_blockz_0`, `tintedglass_blockz_0`, `zenohex_blockz_0`, `zoea_0_blockz_0`–`zoea_3_blockz_0`) use the default properties with no light.
+- **Chisel Chipped Integration** — `futura_cyan_screen`, `futura_gray_screen`, `futura_purple_me_controller`, `factory_blue_framed_circuit` and `factory_blue_wireframe` set no light; the purple ME controller's light lambda returns 0 for every `BLOCKSTATE`.
+- **EnderIO** — `clear_glass_<colour>` and `fused_quartz_<colour>` are the plain non-emitting glass variants (`GlassLighting.NONE`, light 0).
+- **ElevatorID** — the colour elevators have no fixed light level; `ElevatorBlock.getLightEmission` returns the light emission of the block state the elevator holds (`tile.getHeldState()`), so an elevator emits nothing of its own unless it is set to hold a light-emitting block.
+- **Botania** — Mystical flowers, Tall Mystical flowers, petal blocks, pavements, red quartz and the red-string blocks have no light property.
+- **ProjectExpansion** — the colour fuel blocks (`<colour>_fuel_block`) are plain blocks with no light.
+- **Others** — the remaining blocks on the page (terracotta, wool, concrete, glass, beds, banners, carpets, shulker boxes, alabaster, shield templates, ores, plants and so on) have no light property.
+
+> [!warning] Conflict — [[Light producing blocks]] BetterBlockZ row
+> [[Light producing blocks]] gives every Cyber Light form "15 while lit, 0 when switched off". In `betterblockz-0.2.10-1.20.1-forge.jar`, only the full block, `cyberlight_alt`, `cyberlight_secret` and `cyberlight_cycle` families use the `LIT` property; `cyberlight_thin_<0-15>`, `cyberlight_thin_alt_<0-15>`, `cyberlight_bar_<0-15>` and `cyberlight_bar_vertical_<0-15>` are built with a fixed light 15 and no `LIT` property (`ModBlocks`, `WallOrFloorLightBlock`, `LightPanelBlock`, `FlatBarLightBlock`, `FlatBarLightVerticalBlock`). This section states the jar values; the row on [[Light producing blocks]] still reads the old wording.
+
+> [!info] Sourced — light levels
+> Light values were read on 26 Dec 2026 from the mod jars named in the shipped Project Infinity 0.1 0.0.53.3 `manifest.json`, downloaded from the CurseForge CDN by manifest file ID:
+> - **Actually Additions blocks** — `ActuallySubtractions-1.20.1-1.2.14.20+mc1.20.1.jar` (mod id `actuallyadditions`, display name Actually Subtractions): `BlockColoredLamp.getLightEmission` (15 when `LIT`, else 0) and `CrystalClusterBlock` properties (light 7).
+> - **BetterBlockZ 0.2.10** — `betterblockz-0.2.10-1.20.1-forge.jar`: `ModBlocks.getProps` (light 15 for names starting `zeon`; `LIT ? 15 : 0` for `cyberlight` and `cyberlight_alt`) and `ModBlocks` `m_60953_` lambdas (fixed 15 on `cyberlight_thin_`, `cyberlight_thin_alt_`, `cyberlight_bar_`, `cyberlight_bar_vertical_`), `GlowingBlock` (15 lit / 0 unlit), `CyberLightRedstoneControlBlock` (placed lit, redstone update toggles `LIT`), `WallOrFloorLightBlock`, `LightPanelBlock`, `FlatBarLightBlock`, `FlatBarLightVerticalBlock`.
+> - **Botania 1.20.1-456-FORGE** — `Botania-1.20.1-456-FORGE.jar`: `BotaniaBlocks` (shiny flowers 15, potted shiny flowers 15 via `flowerPot(..., 15)`, floating flowers 15 via `FLOATING_PROPS`, buried petals 4, mushrooms 3, potted mushrooms 3 via `flowerPot(..., 3)`; mystical flowers, tall mystical flowers, petal blocks and the other colour blocks carry no light property).
+> - **Endless Biomes 1.6.1** — `EndlessBiomes 1.6.1 - 1.20.1.jar`: the sixteen `*RadonLampBlock` constructors (`lightLevel` 15).
+> - **PneumaticCraft: Repressurized 6.0.23** — `pneumaticcraft-repressurized-6.0.23+mc1.20.1.jar`: `WallLampBlock.getLightValue` (15 when lit, else 0) and `shouldLight` (`inverted != hasNeighborSignal`); `ModBlocks` registers all 16 `wall_lamp_<colour>` and 16 `wall_lamp_inverted_<colour>`, and the plastic bricks without light.
+> - **ProjectE PE1.0.1** — `ProjectE-1.20.1-PE1.0.1.jar`: `PEBlocks.registerMatterBlock` (light 14).
+> - **ProjectExpansion 1.1.3** — `projectexpansion-1.20.1-1.1.3.jar`: `BlockCollector`, `BlockEMCLink`, `BlockMatter`, `BlockPowerFlower` and `BlockRelay` (`Math.min(matter.ordinal(), 15)`), `BlockAdvancedAlchemicalChest` (light 10), the `Matter` enum declaration order (ordinal), and `Fuel` (fuel blocks registered as plain `Block` with no light property).
+> - **Silent's Gems 4.7.0** — `silents-gems-1.20.1-4.7.0.jar`: `Gems.registerLamp` (15 when `state.lit()`, else 0), `GemLampBlock.State` (`_lamp_on` is ON, lit; `_lamp_inverted` is INVERTED_OFF, unlit), `Gems` glowrose properties (`normalLight` default 10) and potted glowrose properties (`pottedLight` default 15); pack `overrides/config/silentgems-common.toml` sets `[block.glowrose] pottedLight = 15`.
+> - **The Twilight Forest 4.3.2508** — `twilightforest-1.20.1-4.3.2508-universal.jar`: `TFBlocks` (`*_FORCE_FIELD` entries use `lightLevel` 2; castle doors, castle rune bricks, thorns, `red_thread` and `potted_green_thorn` carry no light property).
+> - **Minecraft candles and candle cakes** — Minecraft Wiki [Candle](https://minecraft.wiki/w/Candle) and [Light](https://minecraft.wiki/w/Light); the same values are on [[Light producing blocks]].
+>
+> Every other mod jar behind this page's blocks (Chipped, Chisel Chipped Integration, Cyclic, EnderIO, ElevatorID, EnviroMats, L_Ender's Cataclysm, aether_dragon, ExtendedCrafting, insaneae2addons, NeoECOAE, Waystones, Ex Deorum, Snad, Thermal Foundation, Industrial Foregoing, KubeJS, RFTools Builder and Rechiseled) was scanned the same way for `lightLevel`/`getLightEmission`; none of their colour-named blocks on this page has a fixed non-zero light level (the ElevatorID elevator's dynamic held-state light is noted above).
 
 ## Primary colours
 
