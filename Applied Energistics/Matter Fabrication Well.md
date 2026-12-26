@@ -95,6 +95,7 @@ The Pattern Assembly is a pattern provider with a custom buffer. When an AE2 req
 
 - [[Applied Energistics]] — the AE2 hub note for this pack
 - [[Extended Pattern Provider]] — AE2 pattern providers, the mechanism Pattern Assemblies extend
+- [[Soul Laser Base]] — where the Warden Souls required by the pack's Infinity Cell and Singularity matter fabrication recipes come from, and how to get them into AE2
 - [[Index for agents]] — where answers live in the vault
 - [[Sources]] — every source used in the vault
 - [[Home]] — the vault index and house style

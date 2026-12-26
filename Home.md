@@ -55,7 +55,7 @@ Every note opens with a one-line summary (also in its properties as `summary`), 
 | Extended Crafting | [[Crafting Core]] |
 | Flowline | [[Flowline]] — [[Item Pipe]], [[Fluid Pipe]], [[Energy Pipe]], [[Chemical Pipe]], [[Universal Pipe]] |
 | Hostile Neural Networks | [[Hostile Neural Networks]], [[Sanguine Neural Networks]], [[LP per interval]] |
-| Industrial Foregoing | [[Big Dissolution Chamber]], [[Ether Gas]], [[Fluid Laser Base]], [[Liquid Sculk Matter]], [[Stasis Chamber]], [[Potion Brewer]] |
+| Industrial Foregoing | [[Big Dissolution Chamber]], [[Ether Gas]], [[Fluid Laser Base]], [[Liquid Sculk Matter]], [[Potion Brewer]], [[Soul Laser Base]], [[Stasis Chamber]] |
 | Masterful Machinery | [[Masterful Machinery]] — [[Structures]] ([[Mechanical Empowerer]], [[Fire Attuned]]) and [[Methods]] ([[Lava Crystals]], [[Blood from Terrasteel]]) |
 | Mekanism | [[Mekanism]] |
 | Mystical Agriculture | [[Mystical Agriculture]] |

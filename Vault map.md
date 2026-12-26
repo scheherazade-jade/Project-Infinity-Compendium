@@ -198,13 +198,14 @@ Mystical Agriculture.md
 Mutant Monsters.md
 Potion Brewer.md
 Sanguine Neural Networks.md
+Soul Laser Base.md
 Start Here.md
 Stasis Chamber.md
 Tips.md
 Vault map.md
 ```
 
-`Sanguine Neural Networks.md`, `Crafting Core.md`, `Mutant Monsters.md` and `Mystical Agriculture.md` have no folder: one is a single block and a single item, one is the Crafting Core block from Extended Crafting, one is a mob-and-item mod and the last is a mod page started with one system, so none earns a tree. `Armor and weapon upgrades.md` is a cross-mod reference and has no folder either. `Tools/` is the cross-mod tool reference ([[Tools]]), one index plus one page per tool category, filed apart from the per-mod folders. `Honeycomb.md`, `Ether Gas.md` and `Stasis Chamber.md` are single-item or single-block guides and have no folder either. `Hostile Neural Networks.md` and `LP per interval.md` are cross-mod mob references and have no folder either. `Potion Brewer.md` is a single-machine guide (Industrial Foregoing) that includes its AE2 automation and has no folder either. `Big Dissolution Chamber.md` is a single-multiblock guide (Industrial Foregoing: Extra Upgrades) and has no folder either. `Fluid Laser Base.md` is a single-machine guide (Industrial Foregoing) and has no folder either. `Liquid Sculk Matter.md` is a single-fluid guide (Industrial Foregoing: Extra Upgrades) and has no folder either. `Start Here.md` is the quest-log guide and sits at the root beside `Home.md`; `Vault map.md` and `Index for agents.md` are navigation notes and also sit at the root beside `Home.md`.
+`Sanguine Neural Networks.md`, `Crafting Core.md`, `Mutant Monsters.md` and `Mystical Agriculture.md` have no folder: one is a single block and a single item, one is the Crafting Core block from Extended Crafting, one is a mob-and-item mod and the last is a mod page started with one system, so none earns a tree. `Armor and weapon upgrades.md` is a cross-mod reference and has no folder either. `Tools/` is the cross-mod tool reference ([[Tools]]), one index plus one page per tool category, filed apart from the per-mod folders. `Honeycomb.md`, `Ether Gas.md` and `Stasis Chamber.md` are single-item or single-block guides and have no folder either. `Hostile Neural Networks.md` and `LP per interval.md` are cross-mod mob references and have no folder either. `Potion Brewer.md` is a single-machine guide (Industrial Foregoing) that includes its AE2 automation and has no folder either. `Big Dissolution Chamber.md` is a single-multiblock guide (Industrial Foregoing: Extra Upgrades) and has no folder either. `Fluid Laser Base.md` is a single-machine guide (Industrial Foregoing) and has no folder either. `Soul Laser Base.md` is a single-machine guide (Industrial Foregoing: Souls) and has no folder either. `Liquid Sculk Matter.md` is a single-fluid guide (Industrial Foregoing: Extra Upgrades) and has no folder either. `Start Here.md` is the quest-log guide and sits at the root beside `Home.md`; `Vault map.md` and `Index for agents.md` are navigation notes and also sit at the root beside `Home.md`.
 
 Each block gets its own note, filed in the world folder where you get it.
 
@@ -251,6 +252,7 @@ Each block gets its own note, filed in the world folder where you get it.
 | Stasis Chamber (Industrial Foregoing) | 1 block | Written |
 | Big Dissolution Chamber (Industrial Foregoing: Extra Upgrades) | 1 multiblock, 6 thread addon tiers | Written |
 | Fluid Laser Base (Industrial Foregoing) | 1 machine, addon/throughput guide | Written |
+| Soul Laser Base (Industrial Foregoing: Souls) | 1 machine, soul transport / AE2 / addon guide | Written |
 | Liquid Sculk Matter (Industrial Foregoing: Extra Upgrades) | 1 fluid | Written |
 | Apotheosis (enchanting) | 1 mod page, 1 guide, 1 block | Started |
 | Experience farms | 1 guide | Written |
