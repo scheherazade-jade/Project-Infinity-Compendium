@@ -139,6 +139,11 @@ This note is for an agent (or a person in a hurry) starting from a question. For
 | How many channels does the NeoECOAE storage multiblock use? | [[NeoECOAE ECO Storage System#Storage Interface and channels]] |
 | What is Tianshu, and what are the Tianshu route preferences? | [[Tianshu Pattern Router#At a glance]] and [[Tianshu Pattern Router#The Tianshu route preferences]] |
 | How do I see the crafting queue of a Matter Fabrication Well? | [[Matter Fabrication Well#Seeing the crafting queue]] |
+| How does the Wireless Crafting Terminal's trash can work, and what happens to the items in it? | [[Wireless Crafting Terminal#Trash can]] |
+| What do the Wireless Crafting Terminal's terminal settings do? | [[Wireless Crafting Terminal#Terminal settings]] |
+| How do Enable Pick Block, Craft if Missing and Restock work? | [[Wireless Crafting Terminal#Terminal settings]] |
+| How do the Magnet Card, its filters and Pickup to ME System work? | [[Wireless Crafting Terminal#Magnet Card, filters and the magnet modes]] |
+| How do I get a Wireless Crafting Terminal, and how is it linked and powered? | [[Wireless Crafting Terminal#Getting one and opening it]] and [[Wireless Crafting Terminal#Upgrades, range and power]] |
 | Can AE2 power be converted to FE or another power type? | [[Applied Energistics#Power conversion]] |
 | How do I make a programmable potion brewer? | [[Potion Brewer#The subnet and Extended Pattern Provider build]] |
 | How does Industrial Foregoing's Potion Brewer work, and in what order does it brew? | [[Potion Brewer#How the brewer works]] |

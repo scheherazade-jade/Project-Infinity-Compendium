@@ -61,7 +61,8 @@ Applied Energistics/
 ├── CrazyAE2Addons Wormhole.md
 ├── NeoECOAE ECO Storage System.md
 ├── Tianshu Pattern Router.md
-└── Matter Fabrication Well.md
+├── Matter Fabrication Well.md
+└── Wireless Crafting Terminal.md
 
 Blood Magic/
 ├── Blood Magic.md
@@ -296,7 +297,7 @@ Mob notes are filed by behaviour first and by mod second. `Bestiary/` holds the 
 | Ancient Factory (L_Ender's Cataclysm) | 1 structure | Written |
 | Ancient Remnant (L_Ender's Cataclysm) | 1 boss | Written |
 | Draconic Evolution | 1 mod page | Started |
-| Applied Energistics 2 | 1 mod page, 1 subnet guide, 1 Extended Pattern Provider guide, 1 drive and bulk storage guide, 1 channel and large-network guide, 1 Wormhole guide, 1 NeoECOAE storage guide, 1 Tianshu router guide, 1 Matter Fabrication Well queue guide | Started |
+| Applied Energistics 2 | 1 mod page, 1 subnet guide, 1 Extended Pattern Provider guide, 1 drive and bulk storage guide, 1 channel and large-network guide, 1 Wormhole guide, 1 NeoECOAE storage guide, 1 Tianshu router guide, 1 Matter Fabrication Well queue guide, 1 Wireless Crafting Terminal guide | Started |
 | Potion Brewer (Industrial Foregoing) | 1 block + AE2 automation guide | Written |
 | Start Here (quest log) | 1 guide | Written |
 | Everything else | 0 | Not started |

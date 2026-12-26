@@ -21,6 +21,8 @@ keywords:
   - power conversion
   - applied flux
   - flux accessor
+  - wireless crafting terminal
+  - ae2wtlib
 mod: Applied Energistics 2
 mod_version: 15.4.12
 mod_id: ae2
@@ -38,7 +40,7 @@ tags:
 > [!abstract] In one line
 > Applied Energistics 2 in Project Infinity: networks, channels, one-way power conversion, subnets, pattern providers and the Extended Pattern Provider, with links to the guides.
 
-Project Infinity 0.1 ships **Applied Energistics 2 (AE2) 15.4.12** (mod id `ae2`). This page is the hub for the AE2 notes in the vault: the network rules that matter when building automation, one-way power conversion, the [[Subnets|subnet guide]], the [[Extended Pattern Provider]] guide, the [[ME Drives and bulk storage]] guide, the [[Channels and large networks]] guide, the [[CrazyAE2Addons Wormhole]] guide, the [[Matter Fabrication Well]] queue guide, and the [[Potion Brewer]] build that uses both.
+Project Infinity 0.1 ships **Applied Energistics 2 (AE2) 15.4.12** (mod id `ae2`). This page is the hub for the AE2 notes in the vault: the network rules that matter when building automation, one-way power conversion, the [[Subnets|subnet guide]], the [[Extended Pattern Provider]] guide, the [[ME Drives and bulk storage]] guide, the [[Channels and large networks]] guide, the [[CrazyAE2Addons Wormhole]] guide, the [[Matter Fabrication Well]] queue guide, the [[Wireless Crafting Terminal]] guide, and the [[Potion Brewer]] build that uses both.
 
 ## On this page
 
@@ -55,6 +57,7 @@ Project Infinity 0.1 ships **Applied Energistics 2 (AE2) 15.4.12** (mod id `ae2`
 - [[#NeoECOAE ECO Storage System]]
 - [[#Tianshu Pattern Router]]
 - [[#Matter Fabrication Well]]
+- [[#Wireless Crafting Terminal]]
 - [[#Sources]]
 - [[#Related]]
 
@@ -70,6 +73,7 @@ Project Infinity 0.1 ships **Applied Energistics 2 (AE2) 15.4.12** (mod id `ae2`
 | Power | the ME network needs AE power; a subnet can be powered over a quartz fiber without joining the two networks |
 | Power conversion | **one-way**: FE → AE (2 FE = 1 AE) via an Energy Acceptor or Controller; no AE → FE converter |
 | Extended pattern provider | from **ExtendedAE 1.20-1.4.22-forge** (mod id `expatternprovider`), not from AE2 itself — see [[Extended Pattern Provider]] |
+| Wireless Crafting Terminal | `ae2:wireless_crafting_terminal` (AE2 15.4.12) with the **AE2WTLib 15.3.3-forge** screen: **Trash** (27-slot delete screen) and **Wireless Terminal Settings** — see [[Wireless Crafting Terminal]] |
 
 > [!info] Sourced
 > `appliedenergistics2-forge-15.4.12.jar` → `META-INF/mods.toml` (mod id `ae2`, version 15.4.12); in-game guide pages `assets/ae2/ae2guide/ae2-mechanics/{channels,subnetworks,energy}.md`, `items-blocks-machines/{pattern_provider,interface,storage_bus,quartz_fiber,energy_acceptor}.md`, `example-setups/pipe-subnet.md`; `config/ae2/common.json` (`"channels": "default"`). `ExtendedAE-1.20-1.4.22-forge.jar` → `META-INF/mods.toml` (mod id `expatternprovider`, version `1.20-1.4.22-forge`). The channel numbers and the ad-hoc limit are from AE2's own Channels guide page in the jar; the one-way FE → AE rule is from AE2's Energy guide. AppliedFlux, MAE2 and Insane AE2 Addons details are in [[#Power conversion]].
@@ -169,11 +173,16 @@ The **ECO Storage System** is Neo ECO AE Extension's scalable storage multiblock
 
 The **Matter Fabrication Well** is the multiblock from **OmniSequence: Transfinite** (`molecularmanipulator` 2.1.2-forge). Its **Fabrication Pattern Assembly** adds ME autocrafting on top of the well; each assembly buffers accepted work in an internal queue. There is **no itemised queue window**: the assembly's **Patterns** tab shows only **Queued batches: N**, and its **Inputs** and **Outputs** tabs list the aggregate buffered materials. The controller shows status, power and progress only. Full guide: **[[Matter Fabrication Well]]**.
 
+## Wireless Crafting Terminal
+
+The **Wireless Crafting Terminal** (`ae2:wireless_crafting_terminal`) is AE2's portable Crafting Terminal. The item and its two recipes come from AE2; the screen in Project Infinity — including its **Trash** button (a 27-slot delete screen whose contents vanish when it closes) and its **Wireless Terminal Settings** button (Enable Pick Block, Craft if Missing, Restock, Magnet, Pickup to ME System) — comes from **AE2WTLib 15.3.3-forge** (`ae2wtlib`). The full guide, including the Magnet Card, its filters and the terminal's two upgrade slots, is on **[[Wireless Crafting Terminal]]**.
+
 ## Sources
 
 | Source | Supports |
 |---|---|
 | `appliedenergistics2-forge-15.4.12.jar` (local 0.0.53.3 Prism instance) | `META-INF/mods.toml`; in-game guide `assets/ae2/ae2guide/ae2-mechanics/{channels,subnetworks,autocrafting,energy}.md`, `items-blocks-machines/{pattern_provider,interface,storage_bus,quartz_fiber,level_emitter,energy_acceptor,p2p_tunnels}.md`, `example-setups/pipe-subnet.md`; `EnergyAcceptorBlockEntity` (`injectPower` only) and `FEP2PTunnelPart*` (FE forwarding + AE cost) |
+| `ae2wtlib-15.3.3-forge.jar` (local 0.0.53.3 Prism instance) | `META-INF/mods.toml` (mod id `ae2wtlib`, version `15.3.3-forge`, display "AE2WTLib"); screen JSON `assets/ae2/screens/wtlib/{wireless_crafting_terminal,trash,wireless_terminal_settings,magnet}.json`; `assets/ae2wtlib/lang/en_us.json`; `de/mari_023/ae2wtlib/wct/*` and `.../magnet_card/*` classes; recipes `data/ae2wtlib/recipes/{magnet_card,quantum_bridge_card}.json`; AE2WTLib source tag `15.3.3-forge` — see [[Wireless Crafting Terminal]] |
 | `config/ae2/common.json` (local instance) | `"channels": "default"` |
 | `ExtendedAE-1.20-1.4.22-forge.jar` (local instance) | `META-INF/mods.toml`, mod id `expatternprovider`, version `1.20-1.4.22-forge` |
 | `AppliedFlux-1.20-1.4.1-forge.jar` (local instance) | `assets/appflux/lang/en_us.json`; `NetworkFEPower` (FE key insert/extract), `TileFluxAccessor` (outputs stored FE), `EnergyHandler` (`chargeNetwork` is FE → AE), `MixinInterfaceLogic` / `MixinPatternProviderLogic` (Induction Card), `ItemPortableFECell`; `config/appflux-common.toml` (`enable = false`, `enable_FE_pull = false`) |
@@ -192,6 +201,7 @@ The **Matter Fabrication Well** is the multiblock from **OmniSequence: Transfini
 - [[NeoECOAE ECO Storage System]] — L4/L6/L9 storage multiblock, 256 MiB cells, 1B AE energy cells and 1-channel multiblock storage
 - [[Tianshu Pattern Router]] — AE All Pattern's route-preference block for competing crafting patterns
 - [[Matter Fabrication Well]] — OmniSequence: Transfinite's fabrication multiblock and what its assembly queue shows
+- [[Wireless Crafting Terminal]] — the WCT: its Trash screen, Wireless Terminal Settings, Magnet Card and filters
 - [[Potion Brewer]] — Industrial Foregoing's Potion Brewer and the subnet + Extended Pattern Provider build
 - [[Power Generation and Oil]] — FE generators in the pack (the ME network stores FE but does not generate it)
 - [[Index for agents]] — where answers live in the vault
