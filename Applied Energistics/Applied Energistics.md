@@ -38,7 +38,7 @@ tags:
 > [!abstract] In one line
 > Applied Energistics 2 in Project Infinity: networks, channels, one-way power conversion, subnets, pattern providers and the Extended Pattern Provider, with links to the guides.
 
-Project Infinity 0.1 ships **Applied Energistics 2 (AE2) 15.4.12** (mod id `ae2`). This page is the hub for the AE2 notes in the vault: the network rules that matter when building automation, one-way power conversion, the [[Subnets|subnet guide]], the [[Extended Pattern Provider]] guide, the [[ME Drives and bulk storage]] guide, the [[Channels and large networks]] guide, the [[CrazyAE2Addons Wormhole]] guide, and the [[Potion Brewer]] build that uses both.
+Project Infinity 0.1 ships **Applied Energistics 2 (AE2) 15.4.12** (mod id `ae2`). This page is the hub for the AE2 notes in the vault: the network rules that matter when building automation, one-way power conversion, the [[Subnets|subnet guide]], the [[Extended Pattern Provider]] guide, the [[ME Drives and bulk storage]] guide, the [[Channels and large networks]] guide, the [[CrazyAE2Addons Wormhole]] guide, the [[Matter Fabrication Well]] queue guide, and the [[Potion Brewer]] build that uses both.
 
 ## On this page
 
@@ -54,6 +54,7 @@ Project Infinity 0.1 ships **Applied Energistics 2 (AE2) 15.4.12** (mod id `ae2`
 - [[#CrazyAE2Addons Wormhole]]
 - [[#NeoECOAE ECO Storage System]]
 - [[#Tianshu Pattern Router]]
+- [[#Matter Fabrication Well]]
 - [[#Sources]]
 - [[#Related]]
 
@@ -164,6 +165,10 @@ The **ECO Storage System** is Neo ECO AE Extension's scalable storage multiblock
 
 **Tianshu** is the **Tianshu Pattern Router** (`aeallpattern:tianshu_pattern_selector`) from **AE All Pattern** (`aeallpattern` 0.2.8-beta.1): a block on the ME network that chooses between competing patterns/routes for the same item. It is not a crafting CPU, Pattern Provider or machine; keep your ordinary AE2 crafting setup. Right-click it to edit the network's default **Tianshu route preferences**; the crafting confirmation screen offers temporary preferences for the current order (controls require an online Router on the network). Full guide: **[[Tianshu Pattern Router]]**.
 
+## Matter Fabrication Well
+
+The **Matter Fabrication Well** is the multiblock from **OmniSequence: Transfinite** (`molecularmanipulator` 2.1.2-forge). Its **Fabrication Pattern Assembly** adds ME autocrafting on top of the well; each assembly buffers accepted work in an internal queue. There is **no itemised queue window**: the assembly's **Patterns** tab shows only **Queued batches: N**, and its **Inputs** and **Outputs** tabs list the aggregate buffered materials. The controller shows status, power and progress only. Full guide: **[[Matter Fabrication Well]]**.
+
 ## Sources
 
 | Source | Supports |
@@ -174,6 +179,7 @@ The **ECO Storage System** is Neo ECO AE Extension's scalable storage multiblock
 | `AppliedFlux-1.20-1.4.1-forge.jar` (local instance) | `assets/appflux/lang/en_us.json`; `NetworkFEPower` (FE key insert/extract), `TileFluxAccessor` (outputs stored FE), `EnergyHandler` (`chargeNetwork` is FE → AE), `MixinInterfaceLogic` / `MixinPatternProviderLogic` (Induction Card), `ItemPortableFECell`; `config/appflux-common.toml` (`enable = false`, `enable_FE_pull = false`) |
 | `mae2-2.1.0.jar` (local instance) | `assets/mae2/lang/en_us.json`; `FEMultiP2PTunnel` handlers (FE transport only) |
 | `insaneae2addons-3.2.5.jar` (local instance) | guides `entropy_cradle.md`, `penrose_sphere.md`; `EntropyCradleControllerBE.chargeFromNetwork` (AE → internal FE buffer; no FE capability); `config/insaneae2addons-common.toml` (`entropyCradle`, `penroseSphere.feOutputEnabled`) |
+| `omnisequence-transfinite-2.1.2-forge.jar` (local instance) | `META-INF/mods.toml` (mod id `molecularmanipulator`, version `2.1.2-forge`); guide `assets/molecularmanipulator/ae2guide/items-blocks-machines/matter_fabrication_pattern_assembly.md`; `MatterFabricationPatternAssemblyScreen`, `MatterFabricationPatternAssemblyMenu`, `MatterPatternBufferMenuState`, `MatterPatternBuffer` — queued-batch count only, no per-batch queue list |
 | AE2 source, branch `forge/1.20.1` (`github.com/AppliedEnergistics/Applied-Energistics-2`) | `PatternProviderLogic`, `PatternProviderTargetCache`, `AEProcessingPattern`, `InterfaceLogic`, `StorageBusPart`, `MEInventoryHandler`, `CraftingCpuLogic`, `CraftingServiceStorage` — read to check push order, interface storage exposure, blocking and crafting-output handling |
 
 ## Related
@@ -185,6 +191,7 @@ The **ECO Storage System** is Neo ECO AE Extension's scalable storage multiblock
 - [[CrazyAE2Addons Wormhole]] — universal P2P tunnel: capability proxy, merged outputs, remote interaction, teleport and channels
 - [[NeoECOAE ECO Storage System]] — L4/L6/L9 storage multiblock, 256 MiB cells, 1B AE energy cells and 1-channel multiblock storage
 - [[Tianshu Pattern Router]] — AE All Pattern's route-preference block for competing crafting patterns
+- [[Matter Fabrication Well]] — OmniSequence: Transfinite's fabrication multiblock and what its assembly queue shows
 - [[Potion Brewer]] — Industrial Foregoing's Potion Brewer and the subnet + Extended Pattern Provider build
 - [[Power Generation and Oil]] — FE generators in the pack (the ME network stores FE but does not generate it)
 - [[Index for agents]] — where answers live in the vault

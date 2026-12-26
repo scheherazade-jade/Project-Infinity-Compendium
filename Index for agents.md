@@ -127,6 +127,7 @@ This note is for an agent (or a person in a hurry) starting from a question. For
 | What is NeoECOAE's L9 ECO Storage System multiblock? | [[NeoECOAE ECO Storage System#At a glance]] |
 | How many channels does the NeoECOAE storage multiblock use? | [[NeoECOAE ECO Storage System#Storage Interface and channels]] |
 | What is Tianshu, and what are the Tianshu route preferences? | [[Tianshu Pattern Router#At a glance]] and [[Tianshu Pattern Router#The Tianshu route preferences]] |
+| How do I see the crafting queue of a Matter Fabrication Well? | [[Matter Fabrication Well#Seeing the crafting queue]] |
 | Can AE2 power be converted to FE or another power type? | [[Applied Energistics#Power conversion]] |
 | How do I make a programmable potion brewer? | [[Potion Brewer#The subnet and Extended Pattern Provider build]] |
 | How does Industrial Foregoing's Potion Brewer work, and in what order does it brew? | [[Potion Brewer#How the brewer works]] |
