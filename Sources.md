@@ -131,6 +131,7 @@ Specific files read:
 | Blood Magic source, branch `1.20.1` | <https://github.com/WayofTime/BloodMagic/tree/1.20.1> | The 32 ritual classes, activation costs, crystal levels, will types, Tartaric Gem and Sentient tool behaviour, guide text, rune types and multipliers | Primary source. Its `gradle.properties` says `mod_version=3.3.8-50` — the exact build this pack ships. |
 | Minecraft 1.20.1 decompiled source (Mojang mappings), external mirror | <https://github.com/MCFireworkDev/MinecraftDeobfuscated-Mojang/tree/1.20.1> | Vanilla anvil material repair (25% per material), combine (+12%), repair-cost growth, `Item.Properties.defaultDurability`, `TieredItem` repair/enchant hooks, `SwordItem`/`DiggerItem`/`HoeItem` durability costs and `HoeItem` being a `DiggerItem` | Unofficial decompiled mirror of the vanilla 1.20.1 classes; used only for the vanilla mechanics the mod relies on. |
 | Guide: Blood Runes | <https://github.com/WayofTime/BloodMagic/tree/1.20.1/src/main/resources/assets/bloodmagic/patchouli_books/guide/en_us/entries/altar/blood_rune> | The nine functional rune descriptions, their per-rune effects, and the reinforced doubles | Primary source (the mod's own guide). |
+| Guide: The Blood Altar | <https://github.com/WayofTime/BloodMagic/blob/1.20.1/src/main/resources/assets/bloodmagic/patchouli_books/guide/en_us/entries/altar/blood_altar.json> | The tier structure wording (5/7/13 runes per edge, pillars, caps, one-block gap), the 8/28/56/108 rune counts, the Tier-2 cardinal rule and the "any non-air block" pillar note | Primary source (the mod's own guide). |
 | Guide: Routing Nodes | <https://github.com/WayofTime/BloodMagic/tree/1.20.1/src/main/resources/assets/bloodmagic/patchouli_books/guide/en_us/entries/demon_will/item_routing> | The four node types, the one-Master rule, the Node Router's 16-block link, the node GUI and filters | Primary source (the mod's own guide). |
 
 Specific files read for the ritual pages:
@@ -252,10 +253,12 @@ Files read for **[[Alchemical Reaction Chamber]]**:
 Files read for **[[Runes]]**:
 
 - `block/enums/BloodRuneType.java`, `common/block/BlockBloodRune.java`, `BloodMagicBlocks.java` — the ten rune types, block ids, the reinforced `getRuneCount` of 2, and the unused EFFICIENCY type.
-- `altar/AltarTier.java`, `AltarUtil.java`, `AltarUpgrade.java`, `BloodAltar.java` — rune positions and upgrade slots, tier counting, capacity/speed/sacrifice/displacement/orb/acceleration/charging multipliers (L269-L292, L335-L385, L476-L489, L515-L527).
-- `impl/BloodMagicCorePlugin.java` — the commented-out Tier 6 crystal capstone, which makes the sixth tier unreachable.
+- `altar/AltarTier.java`, `AltarUtil.java`, `AltarUpgrade.java`, `BloodAltar.java` — the exact tier offsets and upgrade slots, the cumulative tier check (`getTier` tests every tier in order), per-type level sums, when the structure is re-checked (`startCycle`/`update` every 100 ticks/`checkTier`, plus the Tier 1 reset and LP clamp), capacity/speed/sacrifice/displacement/orb/acceleration/charging multipliers (L269-L292, L335-L385, L476-L489, L515-L527).
+- `common/tile/TileAltar.java`, `common/block/BlockAltar.java` — the altar tick calls `update()`; right-clicking an item into the altar calls `startCycle()`.
+- `common/item/sigil/ItemSigilDivination.java` — aiming the Divination/Seer's Sigil at the altar reads tier and capacity before calling `checkTier()`.
+- `impl/BloodMagicCorePlugin.java` — the accepted block for each altar component (Glowstone, Sea Lantern, Shroomlight and the three froglights; Bloodstone Brick and Large Bloodstone Brick; the five Hellforged blocks; all ten rune blocks and the nine Reinforced ones) and the commented-out Tier 6 crystal capstone, which makes the sixth tier unreachable.
 - `common/item/ItemBloodOrb.java` — `getCraftingRemainingItem` returns the orb, so it is a tier gate, not a consumed ingredient.
-- `patchouli_books/guide/en_us/entries/altar/blood_rune/` — all nine rune entries; `entries/altar/blood_altar.json` for the tier counts and the Tier-2 cardinal rule.
+- `patchouli_books/guide/en_us/entries/altar/blood_rune/` — all nine rune entries; `entries/altar/blood_altar.json` for the tier counts, the step-by-step tier placement wording, the Tier-2 cardinal rule and the "any non-air block" pillar note.
 - Generated recipes `blood_rune_*.json` and `blood_rune_*_2.json` — every base and reinforced recipe.
 - `ritual/EnumRuneType.java`, `common/item/ItemRitualDiviner.java` — the seven ritual runes and what the Diviner can paint.
 - Pack `overrides/kubejs/server_scripts/mods_recipes/blood_magic/add.js`, `config/ftbquests/quests/chapters/blood_magic.snbt`, `kubejs/assets/ftbquestlocalizer/lang/en_us.json` — the recycling recipes and the Tier 2 / Tier 3 rune quests.

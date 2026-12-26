@@ -154,8 +154,10 @@ The pack's LP prices:
 
 ## Blood Altar and runes
 
-- The altar converts blood into Life Essence and upgrades through tiers.
-- The altar's upgrade blocks are the **Blood Runes** — ten types plus reinforced versions, from Capacity and Speed to Sacrifice, Orb and Charging. Their effects, stacking, recipes and the Tier-2 corner rule are on [[Runes]].
+The altar is a single block: right-click it with an item to put the item in, and it spends its own **Life Essence reserve** to craft. Its **tier** (I–V) is not a GUI upgrade — it is a **structure check** on the rune blocks placed around the altar, and **Blood Runes** are what both make the tier and provide its upgrades.
+
+- **What runes do:** a Blood Rune is a **block placed in the altar's structure** — not an item in the altar's slot, and nothing to switch on. Every rune position of a tier pattern must hold any Blood Rune block (8 for Tier 2, 28 for Tier 3, 56 for Tier 4, 108 for Tier 5; Tier 6 cannot be completed in 3.3.8). In the positions that tier counts as **upgrade slots**, each rune adds its type's upgrade level (1, or 2 for a Reinforced rune): Capacity, Speed, Sacrifice, Self Sacrifice, Orb, Displacement, Acceleration and Charging. Their effects, stacking, recipes and the Tier-2 corner rule are on [[Runes]].
+- **How to use them:** craft the runes (shaped crafting), place them in the tier's exact pattern, and let the altar re-check — it re-runs the structure check at least every 5 s and immediately when an item is put in. Aiming the **Divination** or **Seer's Sigil** at the altar reads its tier. Breaking a rune, pillar or cap drops the altar to the highest tier that still passes; at Tier 1 the upgrades switch off, the tank falls back to 10,000 LP with its stored LP clamped to that, and the Charging buffer is cleared. Full offsets and layouts: [[Runes#Using runes in a Blood Altar]].
 - The **Seer's Sigil** reads tier, stored blood, capacity, crafting progress, LP per tick and charging-rune storage; the **Divination Sigil** gives a simpler readout.
 - For item automation around the altar — feeding ingredients and pulling the crafted item — see [[Routing nodes]].
 - The pack makes **Blank Slate** at the altar from anything in the stone tag (upgrade level 0, 1,000 LP syphon, rate 10). It also adds altar recipes of its own, including **Compressed Slate** (level 1, 9,000 LP) and **Zahraanite** (level 4, 20,000 LP).

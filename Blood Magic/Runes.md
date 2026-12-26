@@ -1,10 +1,13 @@
 ---
 type: reference
 title: Runes
-summary: "Blood Runes around the altar: ten types plus reinforced versions, effects, stacking, recipes and the Tier-2 corner rule."
+summary: "Blood Runes in the Blood Altar: what they do, the tier-by-tier placement patterns, ten types plus reinforced versions, effects, stacking and recipes."
 keywords:
   - blood rune
   - altar upgrade
+  - rune placement
+  - altar structure
+  - tier layout
   - capacity
   - speed
   - sacrifice
@@ -26,14 +29,14 @@ tags:
 # Runes
 
 > [!abstract] In one line
-> Blood Runes around the altar: ten types plus reinforced versions, effects, stacking, recipes and the Tier-2 corner rule.
+> Blood Runes in the Blood Altar: what they do, the tier-by-tier placement patterns, ten types plus reinforced versions, effects, stacking and recipes.
 
 Blood Magic uses the word **rune** for two unrelated things, and they are not interchangeable:
 
 | | **Blood Runes** | **Ritual runes** |
 |---|---|---|
-| What they are | Blocks placed around the Blood Altar | Ritual Stones painted with a rune type |
-| What they do | Upgrade the altar (capacity, speed, LP gain, …) | Define a ritual's pattern |
+| What they are | Blocks placed in the Blood Altar's tier structure — not items in the altar's slot | Ritual Stones painted with a rune type |
+| What they do | Two jobs: fill the altar's tier structure, and upgrade the altar's stats in the counted upgrade slots (capacity, speed, LP gain, …) | Define a ritual's pattern |
 | Where this page covers them | The whole page below | The last section |
 
 This page is about the **Blood Runes**, the altar-upgrade blocks. Botania's runes (Rune of Air, Rune of Spring, …) are a different mod's system and are not covered here.
@@ -43,7 +46,7 @@ This page is about the **Blood Runes**, the altar-upgrade blocks. Botania's rune
 - [[#The ten Blood Runes]]
 - [[#What each one does]]
 - [[#Making them]]
-- [[#Placing them: the altar tiers]]
+- [[#Using runes in a Blood Altar]]
 - [[#Stacking and caps]]
 - [[#In this pack]]
 - [[#Ritual runes (the other thing)]]
@@ -169,24 +172,68 @@ The result is the `...rune2` block. The base rune **is** consumed here; the four
 > [!info] Sourced
 > All base and reinforced recipes: the generated files [`blood_rune_*.json`](https://github.com/WayofTime/BloodMagic/tree/1.20.1/src/generated/resources/data/bloodmagic/recipes) — for example [`blood_rune_speed.json`](https://github.com/WayofTime/BloodMagic/blob/1.20.1/src/generated/resources/data/bloodmagic/recipes/blood_rune_speed.json), [`blood_rune_charging.json`](https://github.com/WayofTime/BloodMagic/blob/1.20.1/src/generated/resources/data/bloodmagic/recipes/blood_rune_charging.json) and [`blood_rune_speed_2.json`](https://github.com/WayofTime/BloodMagic/blob/1.20.1/src/generated/resources/data/bloodmagic/recipes/blood_rune_speed_2.json). The orb remainder is [`ItemBloodOrb.java` L94-L105](https://github.com/WayofTime/BloodMagic/blob/1.20.1/src/main/java/wayoftime/bloodmagic/common/item/ItemBloodOrb.java#L94-L105).
 
-## Placing them: the altar tiers
+## Using runes in a Blood Altar
 
-The altar's tier is a **structure check**, not a count in the altar's GUI. Runes go into the rune positions of that structure; the guide's tiers are:
+> [!abstract] The short version
+> Blood Runes are **blocks in the altar's structure**, not items put in the altar's slot. Every rune position of a tier pattern must hold any Blood Rune block — that is what sets the altar's **tier** — and in the positions that tier counts as **upgrade slots**, the altar adds up each rune's levels by type and uses the totals for its multipliers. There is no GUI, no right-click and no binding: place the blocks and the altar reads them on its next structure check.
 
-| Tier | Total rune positions | Positions that count as upgrades | New runes vs previous tier |
-|---|---:|---:|---:|
-| 1 | 0 | 0 | — |
-| 2 | **8** | **4** (the cardinals) | 8 |
-| 3 | **28** | **28** | +20 |
-| 4 | **56** | **56** | +28 |
-| 5 | **108** | **108** | +52 |
+### What the altar does with runes
 
-Two rules follow:
+- **They build the tier.** The altar's tier is a **structure check** (`AltarUtil.getTier`), not a count in a GUI. For each tier from I upward the altar tests that every required block is in place, and it reports the **highest tier that passes**. Each tier's pass also re-tests every lower tier, so a Tier IV altar must still have all the Tier II and Tier III blocks. Every rune position accepts **any** Blood Rune block — any of the ten types or a Reinforced version — because the structure only asks for a `BLOODRUNE` component; that is why Blank Runes work as cheap fillers.
+- **They upgrade the altar.** Only positions the current tier marks as **upgrade slots** count. For each rune block in one of them, the altar adds that rune's type and level (1, or 2 for a Reinforced rune) to its type's running total, then recomputes its multipliers from those totals — capacity, speed, sacrifice gain, orb capacity, displacement, acceleration and charging ([[#What each one does]]). There is no per-type limit; one position holds one rune block.
+- **A rune outside the current structure does nothing.** Runes on a layer the altar has not reached are ignored: the altar counts only the upgrade slots of its **current highest complete tier**.
 
-- **At Tier 2, only the four cardinal runes do anything.** The four corner runes are required for the tier but are ignored as upgrades; the guide says they cannot act as upgrade runes until Tier 3. Do not put expensive runes in the corners of a Tier 2 altar.
-- **Any Blood Rune satisfies a position.** The tier check only asks for a Blood Rune block; the **Blank Rune** is the cheap filler. A reinforced rune still occupies **one** position — it counts as two *levels* for the effect, not as two slots for the tier.
+### How to use them
 
-The guide documents **five** tiers. The code also contains an `AltarTier.SIX` with 184 rune positions, but the crystal capstone registration is commented out in [`BloodMagicCorePlugin.java`](https://github.com/WayofTime/BloodMagic/blob/1.20.1/src/main/java/wayoftime/bloodmagic/impl/BloodMagicCorePlugin.java#L81), so the sixth tier cannot be completed in 3.3.8. Treat **108** as the usable maximum.
+1. **Craft the runes** — shaped crafting, not altar crafts ([[#Making them]]).
+2. **Place them as blocks** around the altar at the offsets of the tier pattern you want ([[#The tier patterns]]). The altar itself is the block at the centre.
+3. **Fill the tier's other components too** — pillars, light caps, Bloodstone caps, Hellforged Blocks. A missing pillar or cap fails the tier just like a missing rune.
+4. **Let the altar re-check.** The altar runs the structure check at least every **5 seconds (100 ticks)**, and immediately when you right-click an item into it (a knife sacrifice triggers it too). There is nothing to switch on; the check reads the blocks as they stand.
+5. **Read the result.** Aim the **Divination Sigil** or **Seer's Sigil** at the altar for the tier line (chat: `Current Tier: <roman>`), or hold one while looking at the altar for the HUD panel ([[Divination sigil]]). The chat readout captures the numbers *before* the structure check it triggers, so a just-finished change can take one more click (or up to 5 s) to appear.
+6. **Change a rune by breaking it and placing another.** The next check recomputes tier and upgrades — see the warning first.
+
+> [!warning] Empty the altar before breaking its structure
+> If a check finds the structure incomplete, the altar drops to the highest tier that still passes and recomputes its upgrades from scratch (`BloodAltar.checkTier`). At **Tier I** every rune effect switches off, the capacity multiplier returns to 1, **stored LP is clamped to the 10,000 LP base tank**, and the **Charging Rune buffer is cleared**. Dropping from Tier V to Tier IV likewise clamps the tank to the smaller Tier IV capacity. Spend or move the LP before pulling a rune out of a large altar.
+
+### The tier patterns
+
+Offsets are relative to the **Blood Altar at (0, 0, 0)**: `y = −1` is the layer the altar sits on (the block directly under the altar is `(0, −1, 0)` and is never a rune).
+
+| Tier | Rune positions | Counted upgrade slots | What the tier adds |
+|---|---:|---:|---|
+| 1 | 0 | 0 | — (the altar alone) |
+| 2 | **8** | **4** | 8 Blood Runes in the 3×3 ring at `y = −1` |
+| 3 | **28** | **28** | +20 runes at `y = −2`, 4 corner pillars with light-block caps |
+| 4 | **56** | **56** | +28 runes at `y = −3`, 4 more corner pillars with Bloodstone caps |
+| 5 | **108** | **108** | +52 runes at `y = −4`, 4 Hellforged Blocks at the ring corners |
+
+**Tier 2 — 8 runes, 4 of which count.** One layer of runes at `y = −1`: every `(x, z)` in the 3×3 square `x, z ∈ {−1, 0, 1}` except `(0, 0)`.
+
+- **Upgrade slots: the four cardinal runes** — `(0, −1, −1)`, `(0, −1, 1)`, `(−1, −1, 0)` and `(1, −1, 0)`.
+- **The four corner runes** — `(±1, −1, ±1)` — are required for the tier but do not count: the guide says the corner runes "cannot act as upgrade runes until Tier 3". Put Blank Runes there.
+
+**Tier 3 — adds 20 runes and four lit pillars.** Everything above stays and is re-tested; add:
+
+- **20 Blood Runes at `y = −2`**: 5 per side on the lines `x = ±3` and `z = ±3`, the other coordinate ranging from `−2` to `2`. The four cells `(±3, −2, ±3)` are **not** runes — the pillars stand there.
+- **Four corner pillars at `(±3, ±3)`**: at each corner two blocks, at `y = −1` and `y = 0` (any non-air, non-liquid block; the guide shows Stone Bricks), capped at `y = +1` with a **light block**: Glowstone, Sea Lantern, Shroomlight, or an Ochre, Pearlescent or Verdant Froglight.
+- **All 28 runes now count**: the 8 of the Tier 2 ring (the corners count from this tier on) plus the 20 new ones.
+
+**Tier 4 — adds 28 runes and four Bloodstone-capped pillars.** Add:
+
+- **28 Blood Runes at `y = −3`**: 7 per side on the lines `x = ±5` and `z = ±5`, the other coordinate from `−3` to `3`; the four corners `(±5, −3, ±5)` are not runes.
+- **Four corner pillars at `(±5, ±5)`**: four blocks at each corner, `y = −2` to `y = 1` (any non-air, non-liquid block), capped at `y = +2` with a **Bloodstone Brick** or **Large Bloodstone Brick**.
+- All 28 new runes are upgrade slots — **56** counted in total.
+
+**Tier 5 — adds 52 runes and four Hellforged Blocks.** Add:
+
+- **52 Blood Runes at `y = −4`**: 13 per side on the lines `x = ±8` and `z = ±8`, the other coordinate from `−6` to `6` — a one-block gap at each end toward the corner.
+- **Four Hellforged Blocks at `(±8, −4, ±8)`**, level with the new rune ring: a plain **Hellforged Block**, or a **Corrosive**, **Destructive**, **Steadfast** or **Vengeful Hellforged Block**. The code's internal name for this component is `BEACON`, but a vanilla Beacon does not satisfy it.
+- All 52 new runes are upgrade slots — **108** counted in total.
+
+**Tier 6 — cannot be completed in 3.3.8.** `AltarTier.SIX` would add 76 more runes at `y = −5` (19 per side at `x = ±11` and `z = ±11`, other coordinate `−9` to `9`), corner pillars at `(±11, ±11)` from `y = −4` to `2`, and a `CRYSTAL` capstone at `(±11, 3, ±11)`. No block is registered for the `CRYSTAL` component — the registration is commented out in [`BloodMagicCorePlugin.java` L81](https://github.com/WayofTime/BloodMagic/blob/1.20.1/src/main/java/wayoftime/bloodmagic/impl/BloodMagicCorePlugin.java#L81) — so the check can never pass. Treat **108** as the usable maximum.
+
+> [!info] In the guide's words
+> Tier 3: *"place 5 Blood Runes one block down and two blocks away from the previous set of runes along each edge. Then place two blocks … in each corner, starting above the new ring of runes, and then cap each pillar with Glowstone Blocks."* Tier 4: *"place 7 Blood Runes one block down and two blocks away from the previous set of runes along each edge … four solid blocks in each corner … cap each pillar with Bloodstone Bricks and/or Large Bloodstone Bricks."* Tier 5: *"place 13 Blood Runes one block down and three blocks away from the previous set of runes along each edge. Leave a one-block gap on either end, then place a Hellforged Block at each corner."* The guide also notes that any non-air block can be used for the pillars below the Glowstone.
 
 ### How many of each rune
 
@@ -195,7 +242,7 @@ Every one of the ten Blood Runes has the **same** maximum: there is no per-type 
 | Tier | Rune positions (blocks) | Counted upgrade slots — the most of one rune type that counts | Max levels of one type (all Reinforced) |
 |---|---:|---:|---:|
 | 1 | 0 | **0** | 0 |
-| 2 | 8 | **4** (the cardinals; the corners are placed but never count) | 8 |
+| 2 | 8 | **4** (the cardinals; the corners are placed but do not count until Tier 3) | 8 |
 | 3 | 28 | **28** | 56 |
 | 4 | 56 | **56** | 112 |
 | 5 | 108 | **108** | 216 |
@@ -206,7 +253,9 @@ Every one of the ten Blood Runes has the **same** maximum: there is no per-type 
 - **The disabled Tier 6 (`AltarTier.SIX`) would have 184 counted slots** (184 blocks, 368 levels all Reinforced); it cannot be completed in 3.3.8.
 
 > [!info] Sourced
-> Tier structures and upgrade slots: [`AltarTier.java`](https://github.com/WayofTime/BloodMagic/blob/1.20.1/src/main/java/wayoftime/bloodmagic/altar/AltarTier.java); counting: [`AltarUtil.getUpgrades`](https://github.com/WayofTime/BloodMagic/blob/1.20.1/src/main/java/wayoftime/bloodmagic/altar/AltarUtil.java). Slot counts and the Tier-2 cardinal rule: the [Blood Altar guide](https://github.com/WayofTime/BloodMagic/blob/1.20.1/src/main/resources/assets/bloodmagic/patchouli_books/guide/en_us/entries/altar/blood_altar.json). Tier 6's disabled capstone: [`BloodMagicCorePlugin.java` L81](https://github.com/WayofTime/BloodMagic/blob/1.20.1/src/main/java/wayoftime/bloodmagic/impl/BloodMagicCorePlugin.java#L81).
+> Tier structures, the exact offsets and the upgrade slots: [`AltarTier.java`](https://github.com/WayofTime/BloodMagic/blob/1.20.1/src/main/java/wayoftime/bloodmagic/altar/AltarTier.java). The cumulative check (every tier is tested in order, and the last one that passes is the tier) and the per-slot reading: [`AltarUtil.getTier` / `getUpgrades`](https://github.com/WayofTime/BloodMagic/blob/1.20.1/src/main/java/wayoftime/bloodmagic/altar/AltarUtil.java). Which blocks satisfy each component — the glowstone family, Bloodstone Brick and Large Bloodstone Brick, the five Hellforged blocks, all ten rune blocks and the nine Reinforced ones — and the disabled Tier 6 capstone: [`BloodMagicCorePlugin.java` L64-L102](https://github.com/WayofTime/BloodMagic/blob/1.20.1/src/main/java/wayoftime/bloodmagic/impl/BloodMagicCorePlugin.java#L64-L102). When the altar re-checks and what breaking the structure does: [`BloodAltar.java`](https://github.com/WayofTime/BloodMagic/blob/1.20.1/src/main/java/wayoftime/bloodmagic/altar/BloodAltar.java) — `startCycle()` (L183-L188), `update()` (L229, every-100-tick call at L294), `checkTier()` with the Tier 1 reset and the LP clamp at L446-L497; [`BlockAltar.java` L123-L124](https://github.com/WayofTime/BloodMagic/blob/1.20.1/src/main/java/wayoftime/bloodmagic/common/block/BlockAltar.java#L123-L124); the sigil read: [`ItemSigilDivination.java` L78-L92](https://github.com/WayofTime/BloodMagic/blob/1.20.1/src/main/java/wayoftime/bloodmagic/common/item/sigil/ItemSigilDivination.java#L78-L92). The layouts in the mod's own words, the slot counts and the Tier-2 cardinal rule: [Blood Altar guide](https://github.com/WayofTime/BloodMagic/blob/1.20.1/src/main/resources/assets/bloodmagic/patchouli_books/guide/en_us/entries/altar/blood_altar.json).
+
+> [!info] Sourced
 > Per-type totals and the Acceleration floor: [`AltarUpgrade.java`](https://github.com/WayofTime/BloodMagic/blob/1.20.1/src/main/java/wayoftime/bloodmagic/altar/AltarUpgrade.java) sums levels per type with no cap; [`BloodAltar.java` L476-L489](https://github.com/WayofTime/BloodMagic/blob/1.20.1/src/main/java/wayoftime/bloodmagic/altar/BloodAltar.java#L476-L489) sets the multipliers and `Math.max(20 - accelerationUpgrades, 1)` at L487 (the same formula gates the transfer loop at [L269](https://github.com/WayofTime/BloodMagic/blob/1.20.1/src/main/java/wayoftime/bloodmagic/altar/BloodAltar.java#L269)).
 
 ## Stacking and caps
@@ -263,7 +312,9 @@ The **Ritual Diviner** paints them: the base Diviner places Blank, Air, Earth, F
 
 ## Pitfalls
 
-- **Tier 2 corners are dead weight.** The four corner runes are required for the tier but do not count as upgrades; use Blank Runes there.
+- **Tier 2 corners are dead weight — until Tier 3.** The four corner runes are required for Tier 2 but do not count as upgrades there; use Blank Runes. From Tier 3 on, all eight positions of that ring count.
+- **A rune only works inside the highest complete tier.** A rune on a layer above the tier the altar currently reaches — or one left behind after the structure breaks — is ignored until the whole tier is complete (all runes, pillars and caps).
+- **Breaking a rune, pillar or cap can cost LP.** The altar drops to the highest tier that still passes; at Tier 1 its stored LP is clamped to the 10,000 LP base tank, the Charging buffer is cleared and every rune effect switches off.
 - **A Reinforced rune is not two slots.** It counts as two levels for the effect; the altar tier still needs the full 8 / 28 / 56 / 108 positions.
 - **Speed Runes do not save LP.** They spend the same LP faster; the recipe's total cost is unchanged. They also make the altar lose progress faster when it runs dry.
 - **Acceleration is not crafting speed.** It only speeds the Charging and Displacement ticks.
@@ -279,9 +330,10 @@ The **Ritual Diviner** paints them: the base Diviner places Blank, Air, Earth, F
 | Source | Supports |
 |---|---|
 | [`BloodRuneType.java`](https://github.com/WayofTime/BloodMagic/blob/1.20.1/src/main/java/wayoftime/bloodmagic/block/enums/BloodRuneType.java) · [`BlockBloodRune.java`](https://github.com/WayofTime/BloodMagic/blob/1.20.1/src/main/java/wayoftime/bloodmagic/common/block/BlockBloodRune.java) · [`BloodMagicBlocks.java`](https://github.com/WayofTime/BloodMagic/blob/1.20.1/src/main/java/wayoftime/bloodmagic/common/block/BloodMagicBlocks.java#L42-L61) | The ten types, their block ids, and the reinforced count |
-| [`BloodAltar.java`](https://github.com/WayofTime/BloodMagic/blob/1.20.1/src/main/java/wayoftime/bloodmagic/altar/BloodAltar.java) | Every multiplier, the speed drain, sacrifice multipliers, displacement transfer, charging |
-| [`AltarTier.java`](https://github.com/WayofTime/BloodMagic/blob/1.20.1/src/main/java/wayoftime/bloodmagic/altar/AltarTier.java) · [`AltarUtil.java`](https://github.com/WayofTime/BloodMagic/blob/1.20.1/src/main/java/wayoftime/bloodmagic/altar/AltarUtil.java) | Rune positions, upgrade slots, tier counting, the disabled Tier 6 capstone |
-| The nine [guide entries](https://github.com/WayofTime/BloodMagic/tree/1.20.1/src/main/resources/assets/bloodmagic/patchouli_books/guide/en_us/entries/altar/blood_rune) | The mod's own per-rune descriptions and the Reinforced doubles |
+| [`BloodAltar.java`](https://github.com/WayofTime/BloodMagic/blob/1.20.1/src/main/java/wayoftime/bloodmagic/altar/BloodAltar.java) | Every multiplier, the speed drain, sacrifice multipliers, displacement transfer, charging; when the structure is re-checked and what a broken structure resets |
+| [`AltarTier.java`](https://github.com/WayofTime/BloodMagic/blob/1.20.1/src/main/java/wayoftime/bloodmagic/altar/AltarTier.java) · [`AltarUtil.java`](https://github.com/WayofTime/BloodMagic/blob/1.20.1/src/main/java/wayoftime/bloodmagic/altar/AltarUtil.java) · [`BloodMagicCorePlugin.java`](https://github.com/WayofTime/BloodMagic/blob/1.20.1/src/main/java/wayoftime/bloodmagic/impl/BloodMagicCorePlugin.java#L64-L102) | The exact tier layouts, rune positions, upgrade slots, which blocks satisfy each component, the cumulative tier check, the disabled Tier 6 capstone |
+| [`TileAltar.java`](https://github.com/WayofTime/BloodMagic/blob/1.20.1/src/main/java/wayoftime/bloodmagic/common/tile/TileAltar.java) · [`BlockAltar.java`](https://github.com/WayofTime/BloodMagic/blob/1.20.1/src/main/java/wayoftime/bloodmagic/common/block/BlockAltar.java#L123-L124) · [`ItemSigilDivination.java`](https://github.com/WayofTime/BloodMagic/blob/1.20.1/src/main/java/wayoftime/bloodmagic/common/item/sigil/ItemSigilDivination.java#L78-L92) | When the altar re-checks its structure, and what the sigil readout checks |
+| The nine [guide entries](https://github.com/WayofTime/BloodMagic/tree/1.20.1/src/main/resources/assets/bloodmagic/patchouli_books/guide/en_us/entries/altar/blood_rune) · [Blood Altar guide entry](https://github.com/WayofTime/BloodMagic/blob/1.20.1/src/main/resources/assets/bloodmagic/patchouli_books/guide/en_us/entries/altar/blood_altar.json) | The mod's own per-rune descriptions, the Reinforced doubles, the tier layout wording and the Tier-2 cardinal rule |
 | Generated recipes [`blood_rune_*.json`](https://github.com/WayofTime/BloodMagic/tree/1.20.1/src/generated/resources/data/bloodmagic/recipes) · [`ItemBloodOrb.java`](https://github.com/WayofTime/BloodMagic/blob/1.20.1/src/main/java/wayoftime/bloodmagic/common/item/ItemBloodOrb.java#L94-L105) | Every base and reinforced recipe, and the orb remainder |
 | [`EnumRuneType.java`](https://github.com/WayofTime/BloodMagic/blob/1.20.1/src/main/java/wayoftime/bloodmagic/ritual/EnumRuneType.java) · [`ItemRitualDiviner.java`](https://github.com/WayofTime/BloodMagic/blob/1.20.1/src/main/java/wayoftime/bloodmagic/common/item/ItemRitualDiviner.java#L582-L600) | The seven ritual runes and what the Diviner can paint |
 | [0.0.53.2 pack zip](https://mediafilez.forgecdn.net/files/10205/787/Project-Infinity-0.1-0.0.53.2.zip) | Rune recycling, the quest requirements and rewards, the meteor uses |

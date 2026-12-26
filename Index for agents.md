@@ -96,6 +96,10 @@ This note is for an agent (or a person in a hurry) starting from a question. For
 | How do I build and switch on a ritual? | [[Building and activating rituals#What you need]] |
 | How do I build the Well of Suffering? | [[Well of Suffering#Building it]] |
 | What does each Blood Rune do, and how do they stack? | [[Runes#What each one does]] |
+| How are Blood Runes used in a Blood Altar — what do they do, and where do they go? | [[Runes#Using runes in a Blood Altar]] |
+| What blocks does each Blood Altar tier (2–5) need, and which runes count? | [[Runes#The tier patterns]] |
+| What is the difference between Blood Runes and ritual runes? | [[Runes#Ritual runes (the other thing)]] |
+| How do I check my Blood Altar's tier? | [[Divination sigil#What it reads]] |
 | What does each Demon Will type change in a ritual? | [[Ritual will upgrades]] |
 | How do I store Demon Will? | [[Tartaric gems]] and [[Demon Will crystals#The crystal loop]] |
 | How do I automate the Alchemical Reaction Chamber? | [[Alchemical Reaction Chamber#Slot and face layout]] and [[Routing nodes#The rules]] |
