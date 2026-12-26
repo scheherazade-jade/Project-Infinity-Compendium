@@ -199,4 +199,5 @@ Place an item in the Enchantment Table and click the **question mark** in the to
 
 - [[Apotheosis]] — the mod page and which modules are on in this pack
 - [[Enchantment Library]] — where to bank the enchantments once you have them
+- [[Enchantments]] — every enchantment loaded in the pack, with what each one does and its max level
 - [[Mob spawners]] — the spawner module

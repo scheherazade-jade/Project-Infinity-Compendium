@@ -46,6 +46,7 @@ Every source used in this vault, what it supports, and how far it can be trusted
 - [[#Experience farms]]
 - [[#Actually Additions]]
 - [[#Apotheosis — enchanting]]
+- [[#Enchantments]]
 - [[#Armor and weapon upgrades]]
 - [[#Gateways]]
 - [[#Honeycomb]]
@@ -989,6 +990,17 @@ Specific files read for **[[Apotheosis]]**, **[[Enchanting progression]]** and *
 - Local 0.0.53.3 instance, pack: `config/apotheosis/{apotheosis,ench}.cfg`; `kubejs/server_scripts/recipe_change/replace_items.js`; `kubejs/assets/ftbquestlocalizer/lang/en_us.json`; `kubejs/assets/kubejs/lang/en_us.json`.
 - Source, branch `1.20` at version 7.4.8: `EnchLibraryTile.java`, `EnchLibraryContainer.java`, `EnchLibraryScreen.java`, `EnchLibraryBlock.java`, `EnchantingRecipe.java`, `EnchantingStatRegistry.java`, `ApothEnchantmentMenu.java`, `RealEnchantmentHelper.java`, `CandleBlockMixin.java`.
 - ForgeBase Apotheosis recipe-changes page and Deepshelf of Arcane Treasures item page (0.0.53.3 recipe dump).
+
+## Enchantments
+
+| Source | Link | Supports | Trust |
+|---|---|---|---|
+| Local 0.0.53.3 Prism instance | Local Prism instance (`Project Infinity 0.1-0.0.52.1`, `instance.cfg` `ManagedPackName=Project Infinity 0.1-0.0.53.3`) | `config/apotheosis/enchantments.cfg` (115 blocks; 106 registered ids after the 9 stale entries; `Max Level`, `Max Loot Level`, rarity, `Treasure`, `Discoverable`, `Lootable`, `Tradeable`, and the "originally N" comments); `config/universalenchants-server.toml`, `config/universalenchants-common.toml`, `config/universalenchants/<mod>/*.json`; `defaultconfigs/enchantlimiter-server.toml`; `config/enchantinginfuser-server.toml`; `config/brandon3055/DraconicEvolution.cfg` (`soulDropChance = 1000`, `passiveSoulDropChance = 800`, `allowBossSouls = false`); `config/armorplus-common.toml` (`drops.*.enableSoulDrops = true`) | Primary pack config files, read directly 26 Dec 2026. |
+| Local 0.0.53.3 Prism instance mod jars | Local Prism instance `mods/` | Names and descriptions from `assets/*/lang/en_us.json`: `Apotheosis-1.20.1-7.4.8.jar` (`enchantment.apotheosis.*`, `.desc`; guide entries under `apoth_chronicle/en_us/entries/enchanting/enchantments/*.json`, `entries/spawner/capturing.json`, `entries/enchanting/anvil/{splitting,obliteration}.json`), `Cyclic-1.20.1-1.13.7.jar` (`.desc` + `.guide`), `EnderIO-1.20.1-6.2.18-beta-all.jar`, `armorplus-1.20.1-20.2.3.jar`, `MysticalAgriculture-1.20.1-7.0.24.jar`, `MythicBotany-1.20.1-4.0.4.jar`, `twilightforest-1.20.1-4.3.2508-universal.jar`, `projectexpansion-1.20.1-1.1.3.jar`, `cofh_core-1.20.1-11.0.2.56.jar` (including vanilla `enchantment.minecraft.*.desc`) | Shipped mod jars, read directly 26 Dec 2026. |
+| Local 0.0.53.3 Prism instance mod jars — decompiled | Local Prism instance `mods/` (CFR 0.152) | Apotheosis `ench/enchantments/**` classes and `Ench$Enchantments`/`EnchModule`/`spawn/enchantment/CapturingEnchant`; Draconic Evolution `magic/EnchantmentReaper.class`, `handlers/LootEventHandler.class`; Endless Biomes `enchantment/{VwoopingEnchantment,SharedPainEnchantment}.class`, `procedures/{VwoopingEnchantmentActivatesProcedure,ShiftlingEntityIsHurtProcedure,SharedPainActivatesProcedure}.class`; ArmorPlus `registry/enchantment/*.class`, `events/{ModGlobalEvents,ModDropsEvents}.class`; CoFH Core `common/enchantment/HoldingEnchantment.class` and `init/CoreEnchantments.class`; Cyclic `registry/EnchantRegistry.class` | Primary mod bytecode, decompiled/read 26 Dec 2026. |
+| Minecraft Wiki — Soul Speed and Swift Sneak | <https://minecraft.wiki/w/Soul_Speed> · <https://minecraft.wiki/w/Swift_Sneak> | The two vanilla descriptions missing from `cofh_core`'s `.desc` strings (movement speed on soul sand/soul soil; sneaking and crawling speed +15% of walking speed per level) | Community wiki, pages opened 26 Dec 2026. |
+
+Specific files read for **[[Enchantments]]**: `config/apotheosis/enchantments.cfg`; `config/universalenchants-server.toml`, `config/universalenchants-common.toml`, `config/universalenchants/<mod>/*.json`; `defaultconfigs/enchantlimiter-server.toml`; `config/enchantinginfuser-server.toml`; `config/brandon3055/DraconicEvolution.cfg`; `config/armorplus-common.toml`; the jars, guide entries, language files and decompiled classes listed above.
 
 ## Armor and weapon upgrades
 

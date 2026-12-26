@@ -68,6 +68,10 @@ This note is for an agent (or a person in a hurry) starting from a question. For
 | How do I get enchantments past level 30, up to 100? | [[Enchanting progression#The shelf ladder]] |
 | What is Infusion Enchanting? | [[Enchanting progression#Infusion Enchanting]] |
 | How do I store and take out enchantments? | [[Enchantment Library]] |
+| What does each enchantment do, and what is its max level in this pack? | [[Enchantments#At a glance]] — then the mod section: [[Enchantments#Minecraft]], [[Enchantments#Apotheosis]], [[Enchantments#Cyclic]], [[Enchantments#EnderIO]], [[Enchantments#ArmorPlus]], [[Enchantments#Twilight Forest]], [[Enchantments#Mystical Agriculture]], [[Enchantments#MythicBotany]], [[Enchantments#Draconic Evolution]], [[Enchantments#Endless Biomes]], [[Enchantments#Project Expansion]], [[Enchantments#CoFH Core]] |
+| How many enchantments are loaded in the pack, and which mod adds each? | [[Enchantments#At a glance]] |
+| Why does the Apotheosis enchantment config list enchantments that are not in the pack? | [[Enchantments#Stale entries in the Apotheosis config]] |
+| What pack-wide rules change how enchantments behave (Universal Enchants, EnchantLimiter)? | [[Enchantments#Pack-wide enchantment rules]] |
 | Can this armour or weapon be upgraded, and how? | [[Armor and weapon upgrades#Upgrade mechanisms at a glance]] |
 | What are the stats and abilities of a modded sword, pickaxe, axe, shovel, hoe, paxel, hammer, drill or bow? | [[Tools#The categories]] |
 | What durability, mining speed and attack bonus does each tool tier have? | [[Tools#Tier tables at a glance]] |

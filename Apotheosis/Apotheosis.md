@@ -33,6 +33,7 @@ tags:
 |---|---|
 | [[Enchanting progression]] | The five table stats, the shelf ladder from level 30 to 100, Infusion Enchanting, and the utility blocks (filtering, treasure, tomes, anvils) |
 | [[Enchantment Library]] | `apotheosis:library` and its upgrade, the Library of Alexandria: storing enchantments as points |
+| [[Enchantments]] | Every loaded enchantment in the pack — what each one does, its max level, loot cap, rarity and flags |
 | [[Mob spawners]] | The spawner module: spawner stats, modifier items and the pack's other mob farms |
 
 ## Modules on in this pack

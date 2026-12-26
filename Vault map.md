@@ -207,31 +207,46 @@ Tools/
 ├── Ranged weapons.md
 └── Wrenches and utility tools.md
 
+Extended Crafting/
+└── Crafting Core.md
+
+Hostile Neural Networks/
+└── Hostile Neural Networks.md
+
+Industrial Foregoing/
+├── Big Dissolution Chamber.md
+├── Ether Gas.md
+├── Fluid Laser Base.md
+├── Liquid Sculk Matter.md
+├── Potion Brewer.md
+├── Soul Laser Base.md
+└── Stasis Chamber.md
+
+Mystical Agriculture/
+└── Mystical Agriculture.md
+
+Mutant Monsters/
+└── Mutant Monsters.md
+
+Sanguine Neural Networks/
+└── Sanguine Neural Networks.md
+
 Armor and weapon upgrades.md
-Big Dissolution Chamber.md
-Crafting Core.md
 Editing rules.md
-Ether Gas.md
+Enchantments.md
 Experience farms.md
-Fluid Laser Base.md
 Foods.md
+Home.md
 Honeycomb.md
-Hostile Neural Networks.md
 Index for agents.md
-Liquid Sculk Matter.md
 LP per interval.md
-Mystical Agriculture.md
-Mutant Monsters.md
-Potion Brewer.md
-Sanguine Neural Networks.md
-Soul Laser Base.md
+Sources.md
 Start Here.md
-Stasis Chamber.md
 Tips.md
 Vault map.md
 ```
 
-`Sanguine Neural Networks.md`, `Crafting Core.md`, `Mutant Monsters.md` and `Mystical Agriculture.md` have no folder: one is a single block and a single item, one is the Crafting Core block from Extended Crafting, one is a mob-and-item mod and the last is a mod page started with one system, so none earns a tree. `Armor and weapon upgrades.md` is a cross-mod reference and has no folder either. `Tools/` is the cross-mod tool reference ([[Tools]]), one index plus one page per tool category, filed apart from the per-mod folders. `Honeycomb.md`, `Ether Gas.md` and `Stasis Chamber.md` are single-item or single-block guides and have no folder either. `Hostile Neural Networks.md` and `LP per interval.md` are cross-mod mob references and have no folder either. `Potion Brewer.md` is a single-machine guide (Industrial Foregoing) that includes its AE2 automation and has no folder either. `Big Dissolution Chamber.md` is a single-multiblock guide (Industrial Foregoing: Extra Upgrades) and has no folder either. `Fluid Laser Base.md` is a single-machine guide (Industrial Foregoing) and has no folder either. `Soul Laser Base.md` is a single-machine guide (Industrial Foregoing: Souls) and has no folder either. `Liquid Sculk Matter.md` is a single-fluid guide (Industrial Foregoing: Extra Upgrades) and has no folder either. `Start Here.md` is the quest-log guide and sits at the root beside `Home.md`; `Vault map.md` and `Index for agents.md` are navigation notes and also sit at the root beside `Home.md`. `Blocks/` is the block-type tree: [[Blocks]] is its index and it holds [[Blocks by colour]], [[Light producing blocks]], [[Rope-like blocks]] and the [[Resource blocks]] branch.
+`Armor and weapon upgrades.md`, `Enchantments.md`, `Experience farms.md`, `Foods.md`, `Honeycomb.md`, `LP per interval.md` and `Tips.md` are the cross-mod references and guides at the root and have no folder — `Honeycomb.md` is a vanilla item guide, not tied to a mod. `Start Here.md` is the quest-log guide and sits at the root beside `Home.md`; `Vault map.md`, `Index for agents.md`, `Editing rules.md` and `Sources.md` are navigation and meta notes that also sit at the root. Mod pages and single-mod mechanics live in their own folders: `Industrial Foregoing/` holds the base mod's notes plus its Extra Upgrades and Souls addons' notes (`Big Dissolution Chamber.md`, `Ether Gas.md`, `Fluid Laser Base.md`, `Liquid Sculk Matter.md`, `Potion Brewer.md`, `Soul Laser Base.md`, `Stasis Chamber.md`); `Extended Crafting/` holds `Crafting Core.md`; `Hostile Neural Networks/`, `Mystical Agriculture/`, `Mutant Monsters/` and `Sanguine Neural Networks/` each hold their mod page. `Tools/` is the cross-mod tool reference ([[Tools]]), one index plus one page per tool category, filed apart from the per-mod folders. `Blocks/` is the block-type tree: [[Blocks]] is its index and it holds [[Blocks by colour]], [[Light producing blocks]], [[Rope-like blocks]] and the [[Resource blocks]] branch.
 
 Each resource block gets its own note, filed in the world folder where you get it; the block-type references live in [[Blocks]].
 
@@ -284,6 +299,7 @@ Mob notes are filed by behaviour first and by mod second. `Bestiary/` holds the 
 | Soul Laser Base (Industrial Foregoing: Souls) | 1 machine, soul transport / AE2 / addon guide | Written |
 | Liquid Sculk Matter (Industrial Foregoing: Extra Upgrades) | 1 fluid | Written |
 | Apotheosis (enchanting) | 1 mod page, 1 guide, 1 block | Started |
+| Enchantments | 1 reference, 106 loaded enchantments (12 sources) | Written |
 | Experience farms | 1 guide | Written |
 | Crafting Core (Extended Crafting) | 1 block | Written |
 | Blocks (folder) | 1 index; the colour, light, rope-like and resource-block references filed under it | Written |
