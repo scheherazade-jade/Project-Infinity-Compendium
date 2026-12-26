@@ -577,4 +577,4 @@ Not boss-bar fights, but the named Cataclysm mobs and the two vanilla guardians 
 > [!warning] Not observed in a running world
 > Every spawn trigger, health figure, loot roll and config toggle here was read from the 0.0.53.3 jars, the instance's `config/` and `kubejs/`, and CFR decompiles of the jars on 23 Dec 2026. **None of it was tested in a running fight.** In particular: the exact moment each Void Lords boss's health multiplier is applied, the Twilight Boss Plus phase skills, and the boss abilities' damage are code readings, not measurements. Where the multiplied health is my arithmetic it says **My inference**.
 
-Back to [[NPCs]] · [[Home]] · [[Sources]]
+Back to [[Bestiary]] · [[Home]] · [[Sources]]

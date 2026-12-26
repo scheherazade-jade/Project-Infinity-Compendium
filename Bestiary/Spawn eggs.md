@@ -194,9 +194,9 @@ Specific files read for this note are listed in [[Sources#Spawn eggs]].
 
 - [[Mob spawners]] — the spawners and farms the egg feeds, including Apotheosis spawner retyping
 - [[Bosses]] — the Naga and the other Twilight Forest bosses a swab can bring back
-- [[NPCs]] — the mob index; [[Hostile mobs]] and [[Neutral mobs]] — individual mob pages start there
+- [[Bestiary]] — the monster index; [[NPCs]] — the non-hostile NPC index; individual mob pages start there
 - [[Experience farms]] — where the XP for the feed comes from
 - [[Ether Gas]] — the Piglich's blue-lens route needs a live Piglich, since there is no spawn egg
 - [[Sources]] — every source used in the vault
 
-Back to [[NPCs]] · [[Home]] · [[Sources]]
+Back to [[Bestiary]] · [[Home]] · [[Sources]]

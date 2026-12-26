@@ -453,7 +453,7 @@ Specific files read for this note are listed in [[Sources#Mob spawners]]; the sp
 
 ## Related
 
-- [[NPCs]] — the mob index; [[Hostile mobs]] and [[Neutral mobs]] — individual mob pages start there
+- [[Bestiary]] — the monster index; [[NPCs]] — the non-hostile NPC index; individual mob pages start there
 - [[Spawn eggs]] — how to make spawn eggs with Capturing or the Mob Swab loop, and which mobs cannot give one
 - [[Sanguine Neural Networks]] — HNN model → Blood Altar LP, the other use for a trained model
 - [[Well of Suffering]] — the Blood Magic ritual that kills mobs for LP; its **21×21×21** damage box is a natural partner to a physical spawner

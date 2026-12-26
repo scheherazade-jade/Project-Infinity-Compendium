@@ -205,7 +205,7 @@ As a Blood Magic sacrifice target, an Enderman is worth **10 LP per HP** — **4
 
 ### Mutant Enderman
 
-Mutant Monsters adds a separate **hostile** mob, `mutantmonsters:mutant_enderman`, not a variant of this neutral entry. In the pack its spawn weight is **0.05%** of the vanilla Enderman weight (`mutant_enderman_spawn_weight = 0.05`), and the Mutant X potion converts a `minecraft:enderman` into it (`mutant_x_conversions`). See [[Mutant Monsters]] and [[Hostile mobs]].
+Mutant Monsters adds a separate **hostile** mob, `mutantmonsters:mutant_enderman`, not a variant of this neutral entry. In the pack its spawn weight is **0.05%** of the vanilla Enderman weight (`mutant_enderman_spawn_weight = 0.05`), and the Mutant X potion converts a `minecraft:enderman` into it (`mutant_x_conversions`). See [[Mutant Monsters]] and [[Bestiary]].
 
 > [!info] Sourced
 > `overrides/config/mutantmonsters-common.toml` (spawn weight 0.05) and `overrides/config/mutantmonsters-server.toml` (`mutant_x_conversions`) in the [0.0.53.3 pack zip](https://mediafilez.forgecdn.net/files/10248/230/Project-Infinity-0.1-0.0.53.3.zip).
@@ -221,8 +221,8 @@ Mutant Monsters adds a separate **hostile** mob, `mutantmonsters:mutant_enderman
 
 ## Related
 
-- [[Neutral mobs]] — the sub-section this note belongs to
-- [[NPCs]] — the section index
+- [[Minecraft Bestiary]] — the mod Bestiary this note belongs to
+- [[NPCs]] — the non-hostile NPC index
 - [[Producing Flowers]] — Botania's functional flowers, including the Vinculotus (no flower note yet)
 - [[Mutant Monsters]] — the hostile Mutant Enderman
 - [[Sanguine Neural Networks]] — turns the Enderman data model into LP

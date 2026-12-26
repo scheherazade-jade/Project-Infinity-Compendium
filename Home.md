@@ -50,6 +50,7 @@ Every note opens with a one-line summary (also in its properties as `summary`), 
 | Botania | [[Elven Gateway Core]], [[Mana generation]], [[Mana spending tools]]; flowers: [[Flowers]] — [[Generating Flowers]] ([[Gourmaryllis]], [[Kekimurus]], [[Narslimmus]], [[Rosa Arcana]], [[Spectrolus]]) and [[Producing Flowers]] ([[Pollidisiac]]); sparks: [[Spark Augments]] ([[Dispersive]], [[Dominant]], [[Recessive]], [[Isolated]]) and [[Spark Varieties]] ([[Base Spark]], [[Malachite Spark]], [[Saffron Spark]], [[Shadow Spark]], [[Crimson Spark]], [[Aureate Spark]], [[Mazarine Spark]]) |
 | Botanical Machinery | [[Botanical Machinery]] — [[Mechanical Apothecary]] |
 | Cataclysm | [[Ancient Factory]], [[Ancient Remnant]] |
+| Thermal Foundation | [[Blitz]] |
 | Draconic Evolution | [[Draconic Evolution]] |
 | Ex Deorum | [[Porcelain Crucible]] |
 | Extended Crafting | [[Crafting Core]] |
@@ -66,7 +67,7 @@ Every note opens with a one-line summary (also in its properties as `summary`), 
 
 | Area | Notes |
 |---|---|
-| Mobs, bosses and farming | [[NPCs]] ([[Hostile mobs]], [[Neutral mobs]], [[Enderman]]), [[Bosses]], [[Gateways]], [[Mob spawners]], [[Spawn eggs]], [[Experience farms]] |
+| Mobs, bosses and farming | [[Bestiary]] ([[Cataclysm Bestiary]], [[Thermal Bestiary]]), [[NPCs]] ([[Minecraft Bestiary]], [[Enderman]]), [[Bosses]], [[Gateways]], [[Mob spawners]], [[Spawn eggs]], [[Experience farms]] |
 | Reference tables | [[Blocks by colour]], [[Light producing blocks]], [[Foods]], [[Honeycomb]], [[Armor and weapon upgrades]], [[Tools]] |
 | Blocks you mine | [[Resource blocks]] — [[Mineable blocks]] by world |
 | AE2 subnets and automation | [[Subnets]], [[Extended Pattern Provider]], [[ME Drives and bulk storage]], [[Channels and large networks]], [[CrazyAE2Addons Wormhole]], [[NeoECOAE ECO Storage System]], [[Tianshu Pattern Router]], [[Matter Fabrication Well]], [[Potion Brewer]] |

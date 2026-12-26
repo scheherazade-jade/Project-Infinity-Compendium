@@ -134,17 +134,23 @@ Botania/
 Light producing blocks/
 └── Light producing blocks.md
 
+Bestiary/
+├── Bestiary.md
+├── Bosses.md
+├── Gateways.md
+├── Mob spawners.md
+├── Spawn eggs.md
+├── Cataclysm Bestiary/
+│   ├── Cataclysm Bestiary.md
+│   └── Ancient Remnant.md
+└── Thermal Bestiary/
+    ├── Thermal Bestiary.md
+    └── Blitz.md
+
 NPCs/
 ├── NPCs.md
-├── Mob spawners.md
-├── Gateways.md
-├── Bosses.md
-├── Spawn eggs.md
-├── Hostile mobs/
-│   ├── Hostile mobs.md
-│   └── Ancient Remnant.md
-└── Neutral mobs/
-    ├── Neutral mobs.md
+└── Minecraft Bestiary/
+    ├── Minecraft Bestiary.md
     └── Enderman.md
 
 Apotheosis/
@@ -209,6 +215,8 @@ Vault map.md
 
 Each block gets its own note, filed in the world folder where you get it.
 
+Mob notes are filed by behaviour first and by mod second. `Bestiary/` holds the monsters — hostile mobs — in per-mod `<Mod> Bestiary/` folders (`Cataclysm Bestiary/`, `Thermal Bestiary/`), beside the monster reference notes `Bosses.md`, `Gateways.md`, `Mob spawners.md` and `Spawn eggs.md`. `NPCs/` holds the non-hostile NPCs the same way, with `Minecraft Bestiary/` for Minecraft. Every mob folder carries `Bestiary` in its name.
+
 **Sorting rules**
 
 1. A naturally generated block is filed under the world where it generates.
@@ -242,7 +250,8 @@ Each block gets its own note, filed in the world folder where you get it.
 | LP per interval | 1 reference, 63 ranked mobs | Written |
 | Mutant Monsters | 1 mod page | Written |
 | Mystical Agriculture | 1 mod page | Started |
-| NPCs | 2 sub-sections, 2 mobs | Started |
+| Bestiary (monsters) | 1 index, 2 mod Bestiary folders, 2 mobs, 4 reference notes | Started |
+| NPCs (non-hostile NPCs) | 1 index, 1 mod Bestiary folder, 1 mob | Started |
 | Mob spawners | 1 guide | Written |
 | Spawn eggs | 1 guide | Written |
 | Gateways | 1 reference, 43 registered gates + 4 unloaded | Written |

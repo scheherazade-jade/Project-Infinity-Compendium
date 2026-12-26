@@ -34,6 +34,7 @@ Every source used in this vault, what it supports, and how far it can be trusted
 - [[#Extended Crafting — Crafting Core]]
 - [[#Blocks by colour]]
 - [[#Ex Deorum — Porcelain Crucible]]
+- [[#Bestiary — Blitz]]
 - [[#NPCs — Enderman]]
 - [[#PneumaticCraft — Pressure Chamber]]
 - [[#PneumaticCraft — Refinery]]
@@ -723,6 +724,23 @@ Files read for **[[Porcelain Crucible]]**:
 - `src/main/java/thedarkcolour/exdeorum/compat/kubejs/ExDeorumKubeJsBindings.java` — `setCrucibleHeatValue(Block, int)` builds a single-block predicate; `removeDefaultHeatSources()` removes `exdeorum`-namespace `crucible_heat_source` recipes.
 - Generated recipes `lava_crucible/{cobblestone,stone,gravel,netherrack}.json` (250/250/250/500 mB) and `{porcelain_clay_ball,unfired_porcelain_crucible,porcelain_crucible}.json`.
 - Pack 0.0.53.3: `overrides/kubejs/server_scripts/mods_recipes/exdeorum/exdeorum_heatValue.js`; `overrides/config/ftbquests/quests/chapters/welcome.snbt` (quest 15 "Crucible" → quest 16 "Heat"); `overrides/kubejs/assets/ftbquestlocalizer/lang/en_us.json` (`ftbquests.chapter.welcome.quest15.description1`, `quest16.subtitle`, `quest19.description1`); `overrides/config/exdeorum-common.toml`, `overrides/defaultconfigs/exdeorum-server.toml` (no heat tuning; `crucibles_collect_rain_water = true`).
+
+## Bestiary — Blitz
+
+| Source | Link | Supports | Trust |
+|---|---|---|---|
+| `thermal_foundation-1.20.1-11.0.6.70.jar` → nested `thermal_core-1.20.1-11.0.6.24.jar` (local 0.0.53.3 Prism instance) | Local Prism instance | `Blitz`, `Blitz$BlitzAttackGoal`, `BlitzProjectile`, `ElementalProjectile`, `TCoreEntities`, `ThermalCore`, `ThermalCoreConfig` (mob toggles), `ThermalFlags` (decompiled with CFR 0.152); `data/thermal/forge/biome_modifier/blitz_spawn_{badlands,sandy,savanna}.json`; `data/thermal/loot_tables/entities/blitz.json`; `data/thermal/damage_type/blitz_projectile.json`; `data/forge/tags/damage_type/is_earth.json`; `data/thermal/recipes/{blitz_powder,lightning_charge_3,lightning_charge/*}.json`; `assets/thermal/lang/en_us.json`; `assets/thermal/patchouli_books/guidebook/en_us/entries/world/mobs/blitz.json` | Primary mod jar, read directly 26 Dec 2026. |
+| `cofh_core-1.20.1-11.0.2.56.jar` (local instance) | Local Prism instance | `CoreMobEffects` (Shocked: `ATTACK_DAMAGE` −3.0 per level), `ShockedMobEffect` | Primary mod jar, decompiled with CFR 26 Dec 2026. |
+| Other local 0.0.53.3 Prism instance mods | Local Prism instance | `allthemodium-1.20.1-47.1.25-2.5.8.jar` (`worldgen/biome/{desert,desert_hills}.json`, `dimension/the_other.json`); `HostileNeuralNetworks-1.20.1-5.3.3.jar` (`data_models/thermal/blitz.json`); `GatewaysToEternity-1.20.1-4.2.6.jar` (`Reward$EntityLootReward`); `MysticalAgriculture-1.20.1-7.0.24.jar` (`ModCrops`, `ModMobSoulTypes`, `recipes/essence/thermal/blitz_rod.json`, `recipes/souls/blitz_rod.json`); `thermal_expansion-1.20.1-11.0.1.29.jar` (`pulverizer_blitz_rod.json`); `NuclearCraft-1.20.1-1.2.40.jar` (`manufactory/thermal_blitz_rod.json`); `lootjs-forge-1.20.1-2.13.1.jar` (`ExtendedEntityFlagsPredicate`); `OpenBlocksTrophies-1.20.1-5.1.5.jar` (`data/thermal/trophies/blitz.json`); `BotanyPots-Forge-1.20.1-13.0.0.jar`, `thermal_integration-1.20.1-11.0.1.27.jar` (Blitz Seed crop recipes) | Shipped mod jars, read directly 26 Dec 2026. |
+| Local 0.0.53.3 Prism instance: pack files | Local Prism instance | `kubejs/data/gateways/gateways/blitz_gate.json`; `kubejs/assets/gateways/lang/en_us.json`; `kubejs/server_scripts/mods_recipes/gateway/add.js`; `kubejs/server_scripts/mods_recipes/sanguine_networks/add_blood.js`; `kubejs/server_scripts/mods_recipes/masterfull_machinery/{loot_fabrication_plant/loot_fabrication_plant_recipe.js,loot_fabrication_plant/loot_fabrication_plant_recipe2.js,prediction_chamber/prediction_chamber_recipe.js,essenceforge/essenceforge_recipes_tier4.js}`; `kubejs/server_scripts/mods_recipes/botania/add_runic_altar_tier_3_seeds.js`; `kubejs/server_scripts/mods_recipes/extendedcrafting/{endgame_items/ult_misc_prediction.js,seed_crafting/essence_craft/tier3_super_essence.js}`; `kubejs/server_scripts/mods_recipes/nuclearcraft/{add_melter.js,add_fluid_infuser.js}`; `kubejs/startup_scripts/kubejs/add_fluids.js`; `kubejs/server_scripts/lootjs/lootjs_add.js`; `kubejs/server_scripts/recipe_change/remove_recipes.js`; `kubejs/client_scripts/jei/hide_spawn_eggs.js`; `kubejs/config/jei_config.json`; `config/jei/blacklist.json`; `config/mysticalagriculture-common.toml`; `config/ftbquests/quests/chapters/{endgame,hostile_neural_networks,mystical_agriculture}.snbt`; `kubejs/assets/ftbquestlocalizer/lang/en_us.json`; `defaultconfigs/thermal-server.toml`; `kubejs/changelog.md`; no `kubejs/data/thermal/forge/biome_modifier/` and no `kubejs/data/hostilenetworks/data_models/thermal/`; `kubejs/data/mob_grinding_utils/tags/entity_types/{no_spawn,no_dreadful_spawn}.json` | Primary pack files, read directly 26 Dec 2026. |
+| Minecraft 1.20.1 client jar `client-1.20.1-20230612.114412-srg.jar` (local Prism libraries) | Local Prism libraries | `Attributes` (attack_damage, movement_speed, flying_speed, follow_range), `Mob.doHurtTarget` and `xpReward`, `Monster.checkMonsterSpawnRules`, `Entity.isInWaterOrRain`/`isInvulnerableTo`, `Player.hurt` difficulty scaling, `MobEffect.getAttributeModifierValue`, `LootingEnchantFunction`, `SetItemCountFunction`, `DamageSource.scalesWithDifficulty` | Official Mojang jar, decompiled with CFR 26 Dec 2026. |
+
+Specific files read for **[[Blitz]]**:
+
+- Thermal: the files and classes in the first two rows.
+- Other jars: the files in the third row.
+- Pack: the files in the fourth row.
+- Vanilla: the classes in the fifth row.
 
 ## NPCs — Enderman
 

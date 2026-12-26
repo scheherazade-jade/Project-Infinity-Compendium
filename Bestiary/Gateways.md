@@ -691,7 +691,7 @@ More Gateways file — **not registered in 0.0.53.3** because its `forge:mod_loa
 
 ## Related
 
-- [[NPCs]] — the mob section index
+- [[Bestiary]] — the monster index
 - [[Mob spawners]] — physical, digital and simulated mob farms
 - [[Mutant Monsters]] — the mobs in [[#Gateway of the Mutant Monsters]]
 - [[Sources]] — the vault's full source list

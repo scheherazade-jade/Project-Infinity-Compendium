@@ -53,6 +53,7 @@ This note is for an agent (or a person in a hurry) starting from a question. For
 | How do I farm XP? | [[Experience farms#Which one to build?]] |
 | How do Hostile Neural Networks predictions and drops work? | [[Hostile Neural Networks#How a model works]] |
 | Which mob pays most LP per sacrificer interval? | [[LP per interval#Ranked mobs — least to most LP per interval]] |
+| What is the Blitz and how do I get or kill one? | [[Blitz]] |
 | How do I beat the Ancient Remnant? | [[Ancient Remnant#Strats]] |
 | How do I kill an Enderman without it teleporting? | [[Enderman#Strats]] |
 | How do I open the Ancient Factory's hidden loot room? | [[Ancient Factory#The bell-and-minecart puzzle]] |

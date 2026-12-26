@@ -238,8 +238,8 @@ The pack's `kubejs:ultimate_boss_prediction` recipe (`kubejs/server_scripts/mods
 
 ## Related
 
-- [[Hostile mobs]] — the sub-section this note belongs to
-- [[NPCs]] — the parent index
+- [[Cataclysm Bestiary]] — the mod Bestiary this note belongs to
+- [[Bestiary]] — the monster index
 - [[Gateways]] — the Gateway of the Ancient Remnant, wave by wave
 - [[Sanguine Neural Networks]] — its tier-4 blood model
 - [[Blood Magic]] — sacrifice values and the default 25 LP/HP
