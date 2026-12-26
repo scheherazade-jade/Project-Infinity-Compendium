@@ -19,16 +19,38 @@ Back to [[Home]].
 ## Folder tree
 
 ```
-Resource blocks/
-└── Mineable blocks/
-    ├── Overworld/
-    ├── Nether/
-    ├── The End/
-    ├── Hunting Dimension/
-    ├── Mining Dimension/
-    ├── The Other/
-    ├── Twilight Forest/
-    └── The Outer End/
+Blocks/
+├── Blocks.md
+├── Blocks by colour.md
+├── Rope-like blocks.md
+├── Light producing blocks/
+│   └── Light producing blocks.md
+└── Resource blocks/
+    ├── Resource blocks.md
+    └── Mineable blocks/
+        ├── Mineable blocks.md
+        ├── Overworld/
+        │   ├── Block of Infused Lava Crystal.md
+        │   ├── Block of Lava Crystal.md
+        │   ├── Compressed Infused Lava Crystal Block.md
+        │   ├── Compressed Lava Crystal Block.md
+        │   ├── Lava Crystal Depth Chart.svg
+        │   ├── Lava Crystal Ore.md
+        │   └── Overworld.md
+        ├── Nether/
+        │   └── Nether.md
+        ├── The End/
+        │   └── The End.md
+        ├── Hunting Dimension/
+        │   └── Hunting Dimension.md
+        ├── Mining Dimension/
+        │   └── Mining Dimension.md
+        ├── The Other/
+        │   └── The Other.md
+        ├── Twilight Forest/
+        │   └── Twilight Forest.md
+        └── The Outer End/
+            └── The Outer End.md
 
 Applied Energistics/
 ├── Applied Energistics.md
@@ -132,9 +154,6 @@ Botania/
         ├── Pollidisiac.md
         └── Marimorphosis.md
 
-Light producing blocks/
-└── Light producing blocks.md
-
 Bestiary/
 ├── Bestiary.md
 ├── Bosses.md
@@ -189,7 +208,6 @@ Tools/
 
 Armor and weapon upgrades.md
 Big Dissolution Chamber.md
-Blocks by colour.md
 Crafting Core.md
 Editing rules.md
 Ether Gas.md
@@ -212,9 +230,9 @@ Tips.md
 Vault map.md
 ```
 
-`Sanguine Neural Networks.md`, `Crafting Core.md`, `Mutant Monsters.md` and `Mystical Agriculture.md` have no folder: one is a single block and a single item, one is the Crafting Core block from Extended Crafting, one is a mob-and-item mod and the last is a mod page started with one system, so none earns a tree. `Armor and weapon upgrades.md` is a cross-mod reference and has no folder either. `Tools/` is the cross-mod tool reference ([[Tools]]), one index plus one page per tool category, filed apart from the per-mod folders. `Honeycomb.md`, `Ether Gas.md` and `Stasis Chamber.md` are single-item or single-block guides and have no folder either. `Hostile Neural Networks.md` and `LP per interval.md` are cross-mod mob references and have no folder either. `Potion Brewer.md` is a single-machine guide (Industrial Foregoing) that includes its AE2 automation and has no folder either. `Big Dissolution Chamber.md` is a single-multiblock guide (Industrial Foregoing: Extra Upgrades) and has no folder either. `Fluid Laser Base.md` is a single-machine guide (Industrial Foregoing) and has no folder either. `Soul Laser Base.md` is a single-machine guide (Industrial Foregoing: Souls) and has no folder either. `Liquid Sculk Matter.md` is a single-fluid guide (Industrial Foregoing: Extra Upgrades) and has no folder either. `Start Here.md` is the quest-log guide and sits at the root beside `Home.md`; `Vault map.md` and `Index for agents.md` are navigation notes and also sit at the root beside `Home.md`.
+`Sanguine Neural Networks.md`, `Crafting Core.md`, `Mutant Monsters.md` and `Mystical Agriculture.md` have no folder: one is a single block and a single item, one is the Crafting Core block from Extended Crafting, one is a mob-and-item mod and the last is a mod page started with one system, so none earns a tree. `Armor and weapon upgrades.md` is a cross-mod reference and has no folder either. `Tools/` is the cross-mod tool reference ([[Tools]]), one index plus one page per tool category, filed apart from the per-mod folders. `Honeycomb.md`, `Ether Gas.md` and `Stasis Chamber.md` are single-item or single-block guides and have no folder either. `Hostile Neural Networks.md` and `LP per interval.md` are cross-mod mob references and have no folder either. `Potion Brewer.md` is a single-machine guide (Industrial Foregoing) that includes its AE2 automation and has no folder either. `Big Dissolution Chamber.md` is a single-multiblock guide (Industrial Foregoing: Extra Upgrades) and has no folder either. `Fluid Laser Base.md` is a single-machine guide (Industrial Foregoing) and has no folder either. `Soul Laser Base.md` is a single-machine guide (Industrial Foregoing: Souls) and has no folder either. `Liquid Sculk Matter.md` is a single-fluid guide (Industrial Foregoing: Extra Upgrades) and has no folder either. `Start Here.md` is the quest-log guide and sits at the root beside `Home.md`; `Vault map.md` and `Index for agents.md` are navigation notes and also sit at the root beside `Home.md`. `Blocks/` is the block-type tree: [[Blocks]] is its index and it holds [[Blocks by colour]], [[Light producing blocks]], [[Rope-like blocks]] and the [[Resource blocks]] branch.
 
-Each block gets its own note, filed in the world folder where you get it.
+Each resource block gets its own note, filed in the world folder where you get it; the block-type references live in [[Blocks]].
 
 Mob notes are filed by behaviour first and by mod second. `Bestiary/` holds the monsters — hostile mobs — in per-mod `<Mod> Bestiary/` folders (`Cataclysm Bestiary/`, `Thermal Bestiary/`), beside the monster reference notes `Bosses.md`, `Gateways.md`, `Mob spawners.md` and `Spawn eggs.md`. `NPCs/` holds the non-hostile NPCs the same way, with `Minecraft Bestiary/` for Minecraft. Every mob folder carries `Bestiary` in its name.
 
@@ -267,6 +285,8 @@ Mob notes are filed by behaviour first and by mod second. `Bestiary/` holds the 
 | Apotheosis (enchanting) | 1 mod page, 1 guide, 1 block | Started |
 | Experience farms | 1 guide | Written |
 | Crafting Core (Extended Crafting) | 1 block | Written |
+| Blocks (folder) | 1 index; the colour, light, rope-like and resource-block references filed under it | Written |
+| Rope-like blocks | 1 reference, 26 placeable blocks, 5 non-block items | Written |
 | Light producing blocks | 1 reference, 19 mod groups | Written |
 | Blocks by colour | 1 reference, 1,770 blocks, 28 mod groups | Written |
 | Foods | 1 index, 133 foods, 4 excluded | Written |

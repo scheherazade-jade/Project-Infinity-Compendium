@@ -34,6 +34,8 @@ This note is for an agent (or a person in a hurry) starting from a question. For
 | Where is block X found or how do I get it? | [[Mineable blocks]] (by world) and [[Resource blocks]] |
 | Which blocks emit light, and at what level? | [[Light producing blocks]] |
 | Which blocks come in a colour? | [[Blocks by colour]] |
+| What block-type references exist, and where are they? | [[Blocks]] |
+| Which rope, chain, ladder, thread and root-strand blocks can I make and place, and how? | [[Rope-like blocks#At a glance]] |
 | Where does Lava Crystal Ore generate and what does it drop? | [[Lava Crystal Ore#Where it generates]] |
 | How much hunger does a food restore? | [[Foods#Summary]] |
 | How do I get honeycomb? | [[Honeycomb#At a glance]] |

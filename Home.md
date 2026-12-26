@@ -68,7 +68,7 @@ Every note opens with a one-line summary (also in its properties as `summary`), 
 | Area | Notes |
 |---|---|
 | Mobs, bosses and farming | [[Bestiary]] ([[Cataclysm Bestiary]], [[Thermal Bestiary]]), [[NPCs]] ([[Minecraft Bestiary]], [[Enderman]]), [[Bosses]], [[Gateways]], [[Mob spawners]], [[Spawn eggs]], [[Experience farms]] |
-| Reference tables | [[Blocks by colour]], [[Light producing blocks]], [[Foods]], [[Honeycomb]], [[Armor and weapon upgrades]], [[Tools]] |
+| Reference tables | [[Blocks]] — [[Blocks by colour]], [[Light producing blocks]], [[Rope-like blocks]] — plus [[Foods]], [[Honeycomb]], [[Armor and weapon upgrades]], [[Tools]] |
 | Blocks you mine | [[Resource blocks]] — [[Mineable blocks]] by world |
 | AE2 subnets and automation | [[Subnets]], [[Extended Pattern Provider]], [[ME Drives and bulk storage]], [[Channels and large networks]], [[CrazyAE2Addons Wormhole]], [[NeoECOAE ECO Storage System]], [[Tianshu Pattern Router]], [[Matter Fabrication Well]], [[Potion Brewer]] |
 

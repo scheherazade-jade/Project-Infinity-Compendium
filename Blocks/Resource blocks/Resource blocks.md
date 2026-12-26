@@ -13,7 +13,7 @@ keywords:
 > [!abstract] In one line
 > Top of the resource block tree: blocks you gather, process or store.
 
-Blocks you gather, process or store resources with. This is the top of the block tree; every block entry lives somewhere below it.
+Blocks you gather, process or store resources with. This is the resource-block branch of the block tree under [[Blocks]]; every resource-block entry lives somewhere below it.
 
 ## Categories
 
