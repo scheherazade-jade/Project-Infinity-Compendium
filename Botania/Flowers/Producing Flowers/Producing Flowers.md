@@ -12,7 +12,7 @@ mod: Botania
 mod_version: 1.20.1-456-FORGE
 pack: Project Infinity 0.1
 pack_version: 0.0.53.3
-verified: 2026-12-23
+verified: 2026-12-26
 tags:
   - mod/botania
   - flowers
@@ -26,7 +26,7 @@ tags:
 
 The flowers in this folder **spend mana to produce something** — a crop, an ore, a mob effect, a moved item. Botania's Lexica calls this chapter **"Functional Flowers"**, and its tagline is *"Flowers that use mana for beneficial powers"*; this vault files them as *Producing*, because that is the useful thing to sort on. Nothing here generates mana — that is [[Generating Flowers]].
 
-There are **29** of them in the shipped build, plus **chibi** variants of several, which do the same job over a smaller range. [[Pollidisiac]] is written up in full; the rest are the map so far.
+There are **29** of them in the shipped build, plus **chibi** variants of several, which do the same job over a smaller range. [[Pollidisiac]] and [[Marimorphosis]] are written up in full; the rest are the map so far.
 
 ## On this page
 
@@ -45,7 +45,7 @@ There are **29** of them in the shipped build, plus **chibi** variants of severa
 | [[Pollidisiac]] | Makes animals breed |
 | **Rannuncarpus** | Places blocks down |
 | **Clayconia** | Creates clay from sand |
-| **Marimorphosis** | Creates new stone types |
+| [[Marimorphosis]] | Creates new stone types |
 | **Orechid** | Creates ores from stone |
 | **Orechid Ignem** | Creates nether ores from netherrack |
 | **Pure Daisy** | Creator of Livingwood and Livingrock, among others |

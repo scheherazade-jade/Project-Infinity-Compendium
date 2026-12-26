@@ -129,7 +129,8 @@ Botania/
     │   └── Spectrolus.md
     └── Producing Flowers/
         ├── Producing Flowers.md
-        └── Pollidisiac.md
+        ├── Pollidisiac.md
+        └── Marimorphosis.md
 
 Light producing blocks/
 └── Light producing blocks.md
@@ -238,7 +239,7 @@ Mob notes are filed by behaviour first and by mod second. `Bestiary/` holds the 
 | Spark Augments (Botania) | 1 index, 4 augment notes | Written |
 | Spark Varieties (Botanical Extra Machinery Reforged) | 1 index, 7 spark notes | Written |
 | Spectrolus (Botania flower) | 1 block | Written |
-| Botania flowers | 2 category indexes, 6 flower notes, 1 mana guide | Partly written |
+| Botania flowers | 2 category indexes, 7 flower notes, 1 mana guide | Partly written |
 | Botanical Machinery | 1 mod page, 1 machine | Started |
 | Mekanism | 1 mod page, 1 machine | Started |
 | Ex Deorum | 1 block | Started |

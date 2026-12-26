@@ -79,7 +79,7 @@ Per elven trade the portal takes another **500 mana**, split the same way (250 p
 
 ## Using it
 
-Throw the trade items into the **3×3 opening**. The portal picks them up, checks the elven trade recipes, and after a moment pops the result out **at the core — in the portal's own plane, 1.5 blocks up, so it can sit hidden behind the portal face**. It does **not** transport players — items only.
+Throw the trade items into the **3×3 opening**. The portal picks them up, checks the elven trade recipes, and after a moment pops the result out **at the core — in the portal's own plane, 1.5 blocks up, so it can sit hidden behind the portal face**. On Botania alone it does **not** transport players — items only; this pack adds MythicBotany, whose hook turns the portal into a route to Alfheim (see the correction under [[#Project Infinity notes]]).
 
 Two hard rules:
 
@@ -111,6 +111,9 @@ Typical trades are Dreamwood, Elementium, Pixie Dust, Dragonstone, Elf Quartz an
 
 > [!warning] Correction — 2026-12-23
 > This line previously said the Botania chapter is 79 quests long (ForgeBase's count). The instance's `config/ftbquests/quests/chapters/botania.snbt` has 80 top-level quests.
+
+> [!warning] Correction — 2026-12-26
+> "Using it" previously said the portal "does **not** transport players — items only." That describes Botania on its own. In this pack **MythicBotany 1.20.1-4.0.4** (`mods/MythicBotany-1.20.1-4.0.4.jar`) hooks the same open portal to send players to the **Alfheim** dimension: in `EventListener.alfPortalUpdate` an Overworld portal that is open teleports any player in its box who has `KvasirKnowledge` (has drunk the **Mead of Kvasir**) after `AlfheimPortalHandler.setInPortal` has counted **120 ticks** in the portal; `AlfheimTeleporter.teleportToAlfheim` does the move. `config/mythicbotany.json5` has `enableAlfheim: true` and `lockAlfheim: true` (players in Alfheim without the Mead — e.g. arriving by another mod — get Blindness). Source: MythicBotany jar classes `mythicbotany/EventListener`, `mythicbotany/alfheim/teleporter/AlfheimPortalHandler`, `AlfheimTeleporter`; [noeppi-noeppi/MythicBotany](https://github.com/noeppi-noeppi/MythicBotany) branch `master` (1.20.1); `config/mythicbotany.json5`.
 
 > [!info] Sourced
 > **Game files (0.0.53.3 instance, checked 2026-12-23):** `mods/Botania-1.20.1-456-FORGE.jar` holds the `alfheim_portal`, `natura_pylon`, `mana_pylon`, `mana_pool`, `glimmering_livingwood_log` and `twig_wand` recipes and `AlfheimPortalBlockEntity`; no `kubejs` file in the instance touches the pylon or portal recipes; `config/ftbquests/quests/chapters/botania.snbt` and `endgame.snbt` each contain an `alfheim_portal` item task.

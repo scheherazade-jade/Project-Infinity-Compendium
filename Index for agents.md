@@ -78,6 +78,10 @@ This note is for an agent (or a person in a hurry) starting from a question. For
 | What limits a mana farm, and what do I build? | [[Mana generation#The transport ceiling]] |
 | What does each generating flower pay? | [[Generating Flowers#The 13]] |
 | What do producing flowers do? | [[Producing Flowers]] |
+| How do I make a Marimorphosis? | [[Marimorphosis#Getting one]] |
+| How does the Marimorphosis choose which stone it makes? | [[Marimorphosis#How it converts]] |
+| How do I get Rosy Talc, or any other metamorphic stone? | [[Marimorphosis#The eight metamorphic stones]] and [[Marimorphosis#Odds by biome]] |
+| What are the odds for a metamorphic stone in a given biome? | [[Marimorphosis#Odds by biome]] |
 | How do sparks move mana, and what do augments do? | [[Spark Augments#How sparks move mana]] |
 | Which spark tier gives how much mana per tick? | [[Spark Varieties#The seven]] |
 | How do I open an Alfheim portal? | [[Elven Gateway Core#What it needs]] |

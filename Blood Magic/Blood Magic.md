@@ -206,7 +206,7 @@ Source: [ForgeBase](https://forgebase.johnhalls.com/projectinfinity/mods/blood-m
 
 ## Meteors
 
-Three meteor recipes exist in this pack, each with its own syphon cost:
+The pack adds three meteor recipes of its own, each with its own syphon cost; Blood Magic's jar ships eleven more, of which eight load in this instance (see the correction below):
 
 | Meteor input | LP syphon |
 |---|---|
@@ -215,6 +215,13 @@ Three meteor recipes exist in this pack, each with its own syphon cost:
 | Compressed Hellforged parts | 10,000,000 |
 
 Source: [ForgeBase](https://forgebase.johnhalls.com/projectinfinity/mods/blood-magic), from the pack's `kubejs/data/bloodmagic/recipes/meteor/*.json`.
+
+> [!warning] Correction — 2026-12-26
+> This section previously said "Three meteor recipes exist in this pack". Three is what the pack **adds** (`kubejs/data/bloodmagic/recipes/meteor/{demonite,draconium,hellforged}.json`); Blood Magic's own jar ships **eleven** more in `data/bloodmagic/recipes/meteor/` (`ae2`, `create`, `diamond`, `ice_fire`, `immersive_engineering`, `iron`, `mekanism`, `myst_ag`, `nether`, `stone`, `thermal`). Five of those are `forge:conditional` on another mod's id: `ae2` and `mysticalagriculture` are loaded here, while `create` and `immersiveengineering` are not installed and no mod in 0.0.53.3 has the id `thermal` (Thermal Foundation's id is `thermal_foundation`). So **eight** of the jar's recipes load, and the instance has **11** meteor recipes in all.
+>
+> **No meteor recipe makes Rosy Talc or any other Botania block** — Mark of the Falling Tower consumes the offered item to pick a recipe and never uses it as an output block. The pack's three fill with Demonite/Draconium/Hellforged blocks and vanilla ores. The jar's eight active recipes fill with vanilla stone, cobblestone, ores, netherrack and nether ores, Mekanism's ores, AE2's quartz/sky-stone blocks and Mystical Agriculture's soul soil and inferium/prosperity/soulium ores. The one shared tag the mod defines for a shell, `minecraft:stone_unpolished`, holds only stone, andesite, diorite and granite, and no `forge:cobblestone*` tag in the pack names a Botania block.
+>
+> Source: `mods/BloodMagic-1.18-1.20.1-3.3.8-50.jar` — `data/bloodmagic/recipes/meteor/*.json`, `data/minecraft/tags/blocks/stone_unpolished.json`, `RecipeMeteor.spawnMeteorInWorld`, `BloodMagicRecipeRegistrar.getMeteor`; pack `kubejs/data/bloodmagic/recipes/meteor/*.json`; loaded mod ids from every `META-INF/mods.toml` in the 0.0.53.3 instance's `mods/`.
 
 ## Dungeons
 
