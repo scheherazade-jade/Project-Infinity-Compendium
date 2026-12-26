@@ -65,7 +65,7 @@ An **Alchemy Array** with **Redstone Dust** as the base and a **Blank Slate** as
 
 If the sigil is bound to **another player**, the network readout starts with `Peering into the soul of <name>.` — you are reading their network, not yours.
 
-**The main gotcha:** aiming at a Blood Altar is a *different* readout. For the network figure, aim at the sky, the ground, or any plain block.
+**The main gotcha:** aiming at a Blood Altar reads the altar's **Life Essence reserve**, not your **LP network**. For the network figure, aim at the sky, the ground, or any plain block. The two stores are compared on [[Blood Magic#The LP network and the Life Essence reserve]].
 
 ## If nothing appears
 

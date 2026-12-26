@@ -1,7 +1,7 @@
 ---
 type: reference
 title: Generating blood
-summary: "All LP sources: sacrificial knife self-damage, mob sacrifice values per entity, and the FE-to-blood machines."
+summary: "All LP sources: self-sacrifice, mob sacrifice, the FE-to-blood machines, and which store each fills — the Blood Altar's Life Essence reserve or the LP network (Soul Network)."
 keywords:
   - lp
   - generating blood
@@ -10,6 +10,9 @@ keywords:
   - sacrifice
   - mob values
   - blood altar
+  - life essence reserve
+  - soul network
+  - lp network
 mod: Blood Magic
 mod_version: 3.3.8-50
 pack: Project Infinity 0.1
@@ -24,9 +27,9 @@ tags:
 # Generating blood
 
 > [!abstract] In one line
-> All LP sources: sacrificial knife self-damage, mob sacrifice values per entity, and the FE-to-blood machines.
+> All LP sources: self-sacrifice, mob sacrifice, the FE-to-blood machines, and which store each fills — the Blood Altar's Life Essence reserve or the LP network (Soul Network).
 
-Blood Magic's LP comes from two kinds of health — yours and a mob's — plus, in this pack, machines that turn FE — or FE plus Terrasteel — into Life Essence fluid. Almost every method fills a **Blood Altar**; the altar then fills a **Blood Orb**, and the orb moves the LP into your **Soul Network**:
+Blood Magic's LP comes from two kinds of health — yours and a mob's — plus, in this pack, machines that turn FE — or FE plus Terrasteel — into Life Essence fluid. Almost every method fills a **Blood Altar** — the **Life Essence reserve**, a tank of Life Essence fluid where **1 mB = 1 LP** — and the altar then fills a **Blood Orb**, which moves the LP into your **Soul Network** (your **LP network**):
 
 ```
 your health ─┐
@@ -35,13 +38,14 @@ FE ──────────┘                                   │
                                                  └─ sigils, rituals, Alchemy Table
 ```
 
-One exception: a **Blood Orb right-click** puts 200 LP straight into the network, with no altar involved.
+One exception: a **Blood Orb right-click** puts 200 LP straight into the LP network, with no altar involved. Every other source charges the **reserve**; the bound orb in an altar is what moves LP from the reserve into the network ([[Soul network#Charging the network]]).
 
 The practical limit is usually not the source but the last step. The altar fills an orb at **2–50 LP/tick** depending on the orb tier, so generating more LP than the orb can move just leaves the altar full. The numbers are on [[Soul network]]; the runes that speed it up are on [[Runes]].
 
 ## On this page
 
 - [[#At a glance]]
+- [[#Charging the reserve and the network]]
 - [[#Self-sacrifice]]
 - [[#Mob sacrifice]]
 - [[#The pack's machines]]
@@ -56,18 +60,28 @@ The practical limit is usually not the source but the last step. The altar fills
 
 | Method | Fills | LP | Automation | Gate |
 |---|---|---|---|---|
-| **Sacrificial Knife** (normal) | Altar | **200 LP per 1 heart** (100 LP/HP) | Manual | Altar within 2 blocks of you |
-| **Ceremonial knife** | Altar | **90% of max health × 100 LP/HP × (1 + incense bonus)** — 1,800 at 20 HP, up to 7,200 at +300% | Manual | Incense Altar |
-| **Blood Orb right-click** | **Network** | **200 LP per 1 heart** | Manual | A bound orb |
-| **Dagger of Sacrifice** | Altar | **Sacrifice value × current HP** — 100 LP/HP for listed animals, 25/HP default | Manual | Altar within 2 blocks of the **mob** |
-| **Well of Suffering** | Altar | **Sacrifice value per 1 damage** (same per HP), once per 25 ticks per mob | **Mob farm** | Tier IV altar, 40,000 activation |
-| **Ritual of the Feathered Knife** | Altar | **100 LP × sacrificed HP × modifiers** | Attended player | Tier IV altar, 25,000 activation |
-| **Sanguine Neural Networks** | Altar | **10–300 LP per operation**, every 250 ticks | Machine | Trained HNN model + 15M FE |
-| **Fire Attuned (Terrasteel)** | Altar (as fluid) | **5,000 LP per Terrasteel Ingot** — 6 → 30,000 mB (T1) or 40 → 200,000 mB (T2) | Machine | [[Fire Attuned]] multiblock, Terrasteel + FE |
-| **BMAddon Blood Generator** | Life Essence fluid | **1,000,000 mB per tick** | Machine (endgame) | Extreme Crafting recipe + 2.14G FE/t |
+| **Sacrificial Knife** (normal) | Life Essence reserve | **200 LP per 1 heart** (100 LP/HP) | Manual | Altar within 2 blocks of you |
+| **Ceremonial knife** | Life Essence reserve | **90% of max health × 100 LP/HP × (1 + incense bonus)** — 1,800 at 20 HP, up to 7,200 at +300% | Manual | Incense Altar |
+| **Bound Blood Orb in an altar's orb slot** | **LP network**, from the reserve | **2–50 LP/tick**, up to the orb's 5,000–10,000,000 LP cap | Put a bound orb in the altar | Blood Altar with LP in its reserve |
+| **Blood Orb right-click** | **LP network** | **200 LP per 1 heart** | Manual | A bound orb |
+| **Dagger of Sacrifice** | Life Essence reserve | **Sacrifice value × current HP** — 100 LP/HP for listed animals, 25/HP default | Manual | Altar within 2 blocks of the **mob** |
+| **Well of Suffering** | Life Essence reserve | **Sacrifice value per 1 damage** (same per HP), once per 25 ticks per mob | **Mob farm** | Tier IV altar, 40,000 activation |
+| **Ritual of the Feathered Knife** | Life Essence reserve | **100 LP × sacrificed HP × modifiers** | Attended player | Tier IV altar, 25,000 activation |
+| **Sanguine Neural Networks** | Life Essence reserve | **10–300 LP per operation**, every 250 ticks | Machine | Trained HNN model + 15M FE |
+| **Fire Attuned (Terrasteel)** | Life Essence reserve (as fluid) | **5,000 LP per Terrasteel Ingot** — 6 → 30,000 mB (T1) or 40 → 200,000 mB (T2) | Machine | [[Fire Attuned]] multiblock, Terrasteel + FE |
+| **BMAddon Blood Generator** | Life Essence fluid (reserve once piped in) | **1,000,000 mB per tick** | Machine (endgame) | Extreme Crafting recipe + 2.14G FE/t |
 | **Incense Altar** | — | Multiplies self-sacrifice | Passive | Path structure |
 
 The Well of Suffering and Feathered Knife use **Dusk runes**, so they need the **Ritual Diviner [Dusk]** and a **Tier IV Blood Altar**; the Regeneration ritual uses Dusk runes as well. See [[Building and activating rituals]].
+
+## Charging the reserve and the network
+
+| Store | How it is charged |
+|---|---|
+| **Life Essence reserve** — the Blood Altar's tank, 1 mB = 1 LP, 10,000 LP base | **Self-sacrifice** (Sacrificial Knife: 200 LP/heart normal, or the ceremonial 90%-of-max-health mode), **mob sacrifice** (Dagger of Sacrifice, Well of Suffering, Feathered Knife), the **Sanguine Neural Networks** Virtual Sacrificer, or **piped Life Essence fluid** (Fire Attuned, BMAddon Blood Generator, a tank or ME storage). The altar buffers piped fluid at 10% of its tank and moves it in on its transfer tick — 1 LP/tick with no runes ([[Blood from Terrasteel#Getting the fluid into LP]]). |
+| **LP network** — the Soul Network, per player | **Only a bound Blood Orb**: (1) in an altar's orb slot, which drains the reserve into the network at the orb's **2–50 LP/tick** up to its **5,000–10,000,000 LP** cap — Speed Runes +20% rate per level, Runes of the Orb +2% cap per level while the orb is in that altar; or (2) right-clicked in the air for **200 LP per heart**. |
+
+The two stores connect **one way only** — reserve → bound orb → network. The network never refills an altar, and no sacrifice, ritual, machine or piped fluid writes to the network directly. Full comparison: [[Blood Magic#The LP network and the Life Essence reserve]] · setup: [[Soul network#Charging the network]].
 
 ## Self-sacrifice
 

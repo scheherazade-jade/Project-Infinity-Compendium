@@ -155,7 +155,7 @@ When `extrahnn` is installed and `extra_hnn_models_enabled` is on (both true her
 ## Traps
 
 - **A faulty model learns nothing here.** At the faulty tier the blood value is 0, and with `faulty_data = false` the model also gets no data per cycle. A brand-new model has to reach BASIC in an HNN Simulation Chamber first; the sacrificer only tops up a model that is already trained.
-- **The altar must be drained.** Output goes into the altar's main tank and the machine stops when it would overflow. Charging Runes are never used.
+- **The altar must be drained.** Output goes into the altar's main tank — the **Life Essence reserve**, not the Soul Network — and the machine stops when it would overflow. Charging Runes are never used. Put a bound Blood Orb in the altar to move that LP into the network ([[Soul network#Charging the network]]).
 - **Shift is required.** A plain right-click on the sacrificer opens its GUI, and a plain right-click on the Blood Altar is consumed by the altar itself. Only shift-right-click reaches the Wrench ([Forge's `MultiPlayerGameMode` patch](https://github.com/MinecraftForge/MinecraftForge/blob/1.20.x/patches/minecraft/net/minecraft/client/multiplayer/MultiPlayerGameMode.java.patch) skips the block's `use` when sneaking).
 - **The link is per-block NBT.** Breaking the sacrificer loses it; a moved altar needs re-linking. Another dimension is refused with *"Saved Blood Altar is missing, unloaded, or in another dimension"*.
 - **Changing the model resets progress.** Changing the catalyst does not.

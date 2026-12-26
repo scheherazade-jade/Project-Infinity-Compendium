@@ -87,6 +87,9 @@ This note is for an agent (or a person in a hurry) starting from a question. For
 | Question | Where the answer is |
 |---|---|
 | How do I get LP? | [[Generating blood#At a glance]] |
+| What is the difference between my LP network (Soul Network) and my Life Essence reserve? | [[Blood Magic#The LP network and the Life Essence reserve]] |
+| How do I charge my LP network (Soul Network)? | [[Soul network#Charging the network]] |
+| How do I charge the Blood Altar's Life Essence reserve? | [[Generating blood#Charging the reserve and the network]] |
 | How do I turn Terrasteel into LP? | [[Blood from Terrasteel#The recipe]] |
 | How does the Soul Network work and how large can it be? | [[Soul network#What you need]] |
 | Which ritual does what? | [[Rituals#How to use the list]] |

@@ -1,10 +1,12 @@
 ---
 type: reference
 title: Soul network
-summary: "Soul Network: per-player LP pool created by binding a Blood Orb, its capacity, tiers and how items draw from it."
+summary: "Soul Network (LP network): per-player LP pool created by binding a Blood Orb, distinct from the altar's Life Essence reserve — capacity, tiers, how to charge it and how items draw from it."
 keywords:
   - soul network
+  - lp network
   - lp
+  - life essence reserve
   - blood orb
   - capacity
   - binding
@@ -23,7 +25,7 @@ tags:
 # Soul network
 
 > [!abstract] In one line
-> Soul Network: per-player LP pool created by binding a Blood Orb, its capacity, tiers and how items draw from it.
+> Soul Network (LP network): per-player LP pool created by binding a Blood Orb, distinct from the altar's Life Essence reserve — capacity, tiers, how to charge it and how items draw from it.
 
 The **Soul Network** is not a block. It is a pool of **LP** stored per player in the world save, and the thing that connects every bound Blood Magic item to that pool: sigils, rituals, the Alchemy Table, Living Armour. You do not build it — you **create it by binding a Blood Orb**, then fill it.
 
@@ -37,6 +39,8 @@ health / mobs ──▶ Blood Altar (LP tank) ──▶ Blood Orb (bound to you)
 
 ## On this page
 
+- [[#LP network vs Life Essence reserve]]
+- [[#Charging the network]]
 - [[#What you need]]
 - [[#Setting it up]]
 - [[#The altar fills orbs; it does not drain them]]
@@ -48,6 +52,32 @@ health / mobs ──▶ Blood Altar (LP tank) ──▶ Blood Orb (bound to you)
 - [[#Pitfalls]]
 - [[#Sources]]
 - [[#Related]]
+
+## LP network vs Life Essence reserve
+
+The Soul Network is the **LP network**. It is not the **Life Essence reserve** — the tank of Life Essence fluid in a Blood Altar. Both are counted in LP (the fluid at **1 mB = 1 LP**) and the Divination Sigil calls both "Essence", but they are separate stores:
+
+| | **LP network (Soul Network)** | **Life Essence reserve** |
+|---|---|---|
+| What it is | Per-player LP pool saved with the player | Life Essence fluid in a Blood Altar's tank, or in a tank / ME storage it is piped to |
+| Created by | Binding a **Blood Orb** to yourself | A **Blood Altar** (10,000 LP base tank; Capacity and Augmented Capacity runes enlarge it) |
+| Capacity | The orb's capacity: 5,000–10,000,000 LP | The altar's tank capacity (10,000 LP base) |
+| Spent by | Sigils, rituals, Alchemy Table (orb in side slot), Living Armour, Activation Crystals | Blood Altar crafting and machine recipes that use Life Essence fluid |
+| Read with | Divination or Seer's Sigil aimed at air or a plain block (`Current Essence: N LP`); `/bloodmagic network <player> query` | Divination or Seer's Sigil aimed at the Blood Altar (`Current Essence` / `Current Capacity`) |
+| Charged by | A bound Blood Orb in an altar's orb slot, or a bound orb right-click | Self-sacrifice, mob sacrifice, Well of Suffering, Feathered Knife, Sanguine Neural Networks, piped Life Essence fluid |
+
+The link runs **one way only**: an altar with a bound orb in its orb slot drains its reserve into your network. The network never refills an altar. The full comparison is on [[Blood Magic#The LP network and the Life Essence reserve]].
+
+## Charging the network
+
+There are **two** ways to put LP into the Soul Network, and both need a **Blood Orb bound to you**:
+
+| Method | What it does | Needs |
+|---|---|---|
+| **Bound orb in a Blood Altar's orb slot** | The altar drains LP from its Life Essence reserve into your network at the orb's fill rate (**2–50 LP/tick**), up to the orb's capacity (**5,000–10,000,000 LP**). Speed Runes add +20% fill rate per level; Runes of the Orb add +2% to the capacity the altar fills to per level while the orb is in that altar. | A Blood Altar with Life Essence in its tank and the bound orb in its item slot |
+| **Right-click a bound orb in the air** | Adds **200 LP** to the network and costs **one heart** (2 damage). No altar, no rune bonus, and no 10% health floor — it can kill you. | A bound Blood Orb in your hand |
+
+Nothing else charges the network. Every sacrifice, ritual, machine or pipe on [[Generating blood]] fills the **Life Essence reserve** first; the altar→orb step is what turns it into network LP. The orb statistics are [[#The five orbs]] below, and the step-by-step setup is [[#Setting it up]].
 
 ## What you need
 
@@ -112,10 +142,13 @@ Filling from empty at the base rate:
 | Master | ~33 min |
 | Archmage's | ~2.8 h |
 
-Speed Runes cut all of that by 20% per level. **Runes of the Orb** are different: each adds **2%** to the capacity the altar fills the orb to. The full rune list — effects, stacking, recipes and which altar slots count — is on [[Runes]].
+Speed Runes raise the fill rate by **20% per level** (additive, so ×(1 + 0.2 × Speed levels)); each time above is divided by that multiplier. **Runes of the Orb** are different: each adds **2%** to the capacity the altar fills the orb to. The full rune list — effects, stacking, recipes and which altar slots count — is on [[Runes]].
 
 > [!info] Sourced
 > Tier, capacity and fill rate are the registrations in [`BloodMagicItems.java` L57-L61](https://github.com/WayofTime/BloodMagic/blob/1.20.1/src/main/java/wayoftime/bloodmagic/common/item/BloodMagicItems.java#L57-L61). The recipes, `upgradeLevel` and syphon values are the five `altar/*bloodorb.json` files. The two multipliers are [`BloodAltar.java` L431-L432](https://github.com/WayofTime/BloodMagic/blob/1.20.1/src/main/java/wayoftime/bloodmagic/altar/BloodAltar.java#L431-L432) and [L483-L486](https://github.com/WayofTime/BloodMagic/blob/1.20.1/src/main/java/wayoftime/bloodmagic/altar/BloodAltar.java#L483-L486).
+
+> [!warning] Correction — 2026-12-25
+> This section previously said "Speed Runes cut all of that by 20% per level." Speed Runes raise the fill rate by 20% per level (additive), so fill time is divided by that multiplier, not cut by a flat 20% per level.
 
 ## Upgrading
 

@@ -1,11 +1,14 @@
 ---
 type: mod
 title: Blood Magic
-summary: "Blood Magic 3.3.8-50 overview: the LP loop, feeding the network, sigils, Blood Altar, runes and the ritual folder."
+summary: "Blood Magic 3.3.8-50 overview: the Life Essence reserve and the LP network (Soul Network), how to charge each, sigils, Blood Altar, runes and the ritual folder."
 keywords:
   - blood magic
   - lp
   - life essence
+  - life essence reserve
+  - soul network
+  - lp network
   - blood altar
   - sigils
   - living armour
@@ -23,7 +26,7 @@ tags:
 # Blood Magic
 
 > [!abstract] In one line
-> Blood Magic 3.3.8-50 overview: the LP loop, feeding the network, sigils, Blood Altar, runes and the ritual folder.
+> Blood Magic 3.3.8-50 overview: the Life Essence reserve and the LP network (Soul Network), how to charge each, sigils, Blood Altar, runes and the ritual folder.
 
 Blood Magic turns your own health, and the health of everything around you, into **Life Essence (LP)**. LP pays for sigils, rituals, alchemy and Living Armour. In Project Infinity 0.1 the mod ships as **3.3.8-50**.
 
@@ -32,7 +35,9 @@ This page covers the systems. The rituals themselves have their own folder: **[[
 ## On this page
 
 - [[#The loop]]
-- [[#Feeding the network]]
+- [[#The LP network and the Life Essence reserve]]
+- [[#Charging the Life Essence reserve]]
+- [[#Charging the LP network]]
 - [[#Sigils]]
 - [[#Blood Altar and runes]]
 - [[#Alchemy Table]]
@@ -46,17 +51,39 @@ This page covers the systems. The rituals themselves have their own folder: **[[
 
 ## The loop
 
-1. **Sacrifice** health or mobs to fill a **Blood Altar**.
-2. A **Blood Orb** bound to you carries that LP in your **Soul Network** — see [[Soul network]].
-3. Spend LP on **sigils**, the **Alchemy Table**, **rituals** and **Living Armour**.
+Blood Magic keeps LP in **two separate stores** — the **Life Essence reserve** in a Blood Altar's tank and your **LP network** (the **Soul Network**) — and LP moves between them in one direction only:
+
+1. **Charge the Life Essence reserve.** Sacrifice health or mobs at a **Blood Altar**, or pipe Life Essence fluid from a machine into it. The altar's tank holds Life Essence fluid at **1 mB = 1 LP** (10,000 LP base).
+2. **Move the reserve into your LP network.** Put a **Blood Orb bound to you** in the altar's item slot; the altar drains its reserve into your **Soul Network** — see [[Soul network]].
+3. **Spend it.** Network LP pays for **sigils**, the **Alchemy Table**, **rituals** and **Living Armour**; the reserve pays directly for Blood Altar crafting.
 4. Grow the altar through its tiers to unlock better slates, runes and rituals.
 
 > [!info] Sourced
 > Sigils and rituals both draw LP from the Soul Network. The altar converts blood into Life Essence; orbs decide which network an Alchemy Table uses and which recipe tier it can run. Source: [ForgeBase — Blood Magic guide](https://forgebase.johnhalls.com/projectinfinity/mods/blood-magic), which reads the pack's config and the in-game guide.
 
-## Feeding the network
+## The LP network and the Life Essence reserve
 
-| Source | LP |
+The two stores are easy to mix up because the Divination Sigil calls both of them **Essence** and both are counted in **LP**. They are not the same thing:
+
+| | **Life Essence reserve** | **LP network (Soul Network)** |
+|---|---|---|
+| What it is | **Life Essence fluid** stored in a Blood Altar's tank — **1 mB = 1 LP** | A **per-player LP pool**; not a block and not a fluid |
+| Where it lives | A Blood Altar: **10,000 LP** base tank, raised by Capacity and Augmented Capacity runes. The fluid can also sit in pipes, a tank or ME storage | On you: created when you first right-click a **Blood Orb** to bind it to yourself |
+| Capacity and speed | The altar's tank capacity (10,000 LP base) | The orb's capacity **5,000–10,000,000 LP** and fill rate **2–50 LP/tick**; Speed Runes add +20% fill rate per level, and Runes of the Orb add +2% to the capacity the altar fills to per level while the orb is in that altar |
+| What spends it | Blood Altar crafting (slates, orbs, altar recipes); Life Essence fluid as a machine ingredient (e.g. 1,600 mB for [[Tau Fruit|Saturated Tau]]); ME-stored Life Essence for the Blood Altar Assembler | Bound **sigils**, **rituals**, the **Alchemy Table** (orb in its side slot), **Living Armour**, Activation Crystals |
+| How to read it | **Divination or Seer's Sigil aimed at the Blood Altar** → `Current Essence` and `Current Capacity` (chat and HUD) | **Divination or Seer's Sigil aimed at air or a plain block** → `Current Essence: N LP`; `/bloodmagic network <player> query` |
+| How to charge it | [[#Charging the Life Essence reserve]] | [[#Charging the LP network]] |
+
+The only link between them is the **bound Blood Orb in an altar's item slot**, which drains the reserve into the network. The direction never reverses: the altar cannot pull LP out of the network, and an orb cannot refill an altar.
+
+> [!info] Sourced
+> Altar tank, 1 mB = 1 LP, the 10% fluid input buffer and the transfer loop: [`BloodAltar.java`](https://github.com/WayofTime/BloodMagic/blob/1.20.1/src/main/java/wayoftime/bloodmagic/altar/BloodAltar.java) (`capacity = 1,000 × 10 × capacityMultiplier`, `bufferCapacity = 1,000 × capacityMultiplier`, `update()` L269-L289, L492-L493). The two sigil readouts: [[Divination sigil]]. Alchemy Table LP cost: [`TileAlchemyTable.java` L603-L619](https://github.com/WayofTime/BloodMagic/blob/1.20.1/src/main/java/wayoftime/bloodmagic/common/tile/TileAlchemyTable.java#L603-L619).
+
+## Charging the Life Essence reserve
+
+Everything in this section fills the **Blood Altar's tank** — the Life Essence reserve. None of it writes to the Soul Network directly; the reserve reaches the network only through a bound orb in the altar ([[#Charging the LP network]]).
+
+| Source | LP into the reserve |
 |---|---|
 | **Sacrificial Knife** (self, normal) | **200 LP per one heart** (100 LP/HP) |
 | **Dagger of Sacrifice** (mob) | sacrifice value × the mob's current HP |
@@ -71,6 +98,36 @@ This page covers the systems. The rituals themselves have their own folder: **[[
 
 > [!info] Sourced
 > Pack config `config/bloodmagic-common.toml`: `sacrificialDaggerConversion = 100`, `defaultSacrificeValue = 25`, and the per-entity `sacrificialValues` list above. A value of 0 blacklists the entity. [ForgeBase](https://forgebase.johnhalls.com/projectinfinity/mods/blood-magic) quotes the file.
+
+The reserve is also charged by the pack's automated and fluid routes — full numbers on [[Generating blood]]:
+
+- **Well of Suffering** — hits every non-player mob in a 21×21×21 box every 25 ticks for 1 damage and pays the mob's sacrifice value into an altar's reserve. It costs **2 LP per hit from your network** as upkeep.
+- **Ritual of the Feathered Knife** — drains players above 30% max health into a nearby altar; costs 20 LP per affected player per 20 ticks from the network.
+- **Sanguine Neural Networks** (Virtual Sacrificer) — FE + a trained Hostile Neural Networks model adds **10–300 LP per 250-tick operation** to the linked altar's main tank.
+- **Life Essence fluid** — **1 mB = 1 LP**. Pipe it from the [[Fire Attuned]] multiblock (Terrasteel → Life Essence, 5,000 LP per ingot) or the BMAddon Blood Generator (1,000,000 mB per tick), or from a tank / ME storage. The altar holds it in a **10% input buffer** and moves it into the tank on its transfer tick: **1 LP/t** with no runes, ×1.2 per Displacement Rune level, every 20 ticks − 1 per Acceleration Rune level ([[Blood from Terrasteel#Getting the fluid into LP]]).
+- **Capacity:** `10,000 × (1 + 0.20 × Capacity Runes) × 1.075^Augmented Capacity Runes` LP. The tank holds at most that much, and piped fluid then backs up into the 10% input buffer. Charging Runes do not create LP — while the altar is idle they bank tank LP into a charge buffer that the next craft spends first ([[Runes]]).
+
+## Charging the LP network
+
+Only two things put LP into the **Soul Network**, and both go through a **Blood Orb bound to you**:
+
+1. **Put the bound orb in a Blood Altar's orb slot — the main route.** With LP in the altar's reserve, place the bound orb in the altar's item slot. The altar drains its tank into your network at the orb's fill rate, up to the orb's capacity:
+
+   | Orb | Capacity | Fill rate |
+   |---|---:|---:|
+   | Weak Blood Orb | 5,000 | 2 LP/tick |
+   | Apprentice Blood Orb | 25,000 | 5 LP/tick |
+   | Magician's Blood Orb | 150,000 | 15 LP/tick |
+   | Master Blood Orb | 1,000,000 | 25 LP/tick |
+   | Archmage's Blood Orb | 10,000,000 | 50 LP/tick |
+
+   Speed Runes raise the fill rate by **20% per level** (additive); Runes of the Orb raise the capacity the altar fills the orb to by **2% per level** while the orb is in that altar. The transfer stops once your network reaches that cap. LP already in the network is unaffected; the orb you fill with sets the cap and speed for future LP. Fill times, upgrading and higher-orbs rules: [[Soul network#The five orbs]].
+2. **Right-click a bound orb in the air — the portable top-up.** Adds **200 LP** straight to the network and costs **one heart** (2 damage). No altar and no rune bonus; there is no 10% health floor, so it can kill you at low health.
+
+Nothing else charges the network. Sacrifices, the Well of Suffering, the Feathered Knife, the Sanguine Neural Networks machine and piped Life Essence all charge the **reserve** first; the orb then moves LP from the reserve to the network. Without a bound orb in its item slot, an altar cannot push LP into the network at all.
+
+> [!info] Sourced
+> Orb capacities and fill rates: the registrations in [`BloodMagicItems.java` L57-L61](https://github.com/WayofTime/BloodMagic/blob/1.20.1/src/main/java/wayoftime/bloodmagic/common/item/BloodMagicItems.java#L57-L61). Altar→network transfer, the Speed Rune multiplier and the Rune of the Orb cap: [`BloodAltar.java` L420-L433](https://github.com/WayofTime/BloodMagic/blob/1.20.1/src/main/java/wayoftime/bloodmagic/altar/BloodAltar.java#L420-L433) and L476-L489. Right-click: [`ItemBloodOrb.java`](https://github.com/WayofTime/BloodMagic/blob/1.20.1/src/main/java/wayoftime/bloodmagic/common/item/ItemBloodOrb.java). Fill cap: [`SoulNetwork.java`](https://github.com/WayofTime/BloodMagic/blob/1.20.1/src/main/java/wayoftime/bloodmagic/core/data/SoulNetwork.java) (`add` returns 0 once the network is at or above the maximum).
 
 ## Sigils
 

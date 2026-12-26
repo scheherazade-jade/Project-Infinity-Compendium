@@ -74,7 +74,7 @@ Tier 1 is `mm:blood_recipe1` on `mm:fire_attuned_structure1`; Tier 2 is `mm:bloo
 
 The recipe makes **fluid**, not network LP. The route from the machine to the Soul Network:
 
-1. **Pipe the fluid output port into a Blood Altar.** The altar's fluid handler accepts only `bloodmagic:life_essence_fluid`, and the stored amount *is* the altar's LP: `getCurrentBlood()` returns the tank's fluid amount, and filling adds the mB straight to the same tank that crafting and orbs draw from — **1 mB = 1 LP**. Any other fluid is refused.
+1. **Pipe the fluid output port into a Blood Altar.** The altar's fluid handler accepts only `bloodmagic:life_essence_fluid`, and the stored amount *is* the altar's LP (its **Life Essence reserve**): `getCurrentBlood()` returns the tank's fluid amount, and filling adds the mB straight to the same tank that crafting and orbs draw from — **1 mB = 1 LP**. Any other fluid is refused.
 2. **Put a bound Blood Orb in the altar.** The altar then moves LP from its tank to the orb and the orb fills your **Soul Network**; the orb fill rates are 2–50 LP/t and the network rules are on [[Soul network]].
 3. **Give the altar's intake room to work.** The altar's `fill` does not write to the main tank directly: it fills a small input buffer (`bufferCapacity` = 1,000 mB × capacity multiplier, **10% of the LP tank**), and `update()` moves fluid from that buffer into the tank only on its transfer tick:
 
