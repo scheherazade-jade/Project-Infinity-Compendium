@@ -199,6 +199,7 @@ This note is for an agent (or a person in a hurry) starting from a question. For
 | What do the Fission Reactor ports do, and how do I make Fissile Fuel? | [[02. Fission Reactor#Ports and logic adapter\|Fission Reactor#Ports and logic adapter]], [[02. Fission Reactor#Making Fissile Fuel\|Fission Reactor#Making Fissile Fuel]] |
 | How do I build and fill the Mekanism Industrial Turbine, and what are its limits? | [[03. Industrial Turbine#At a glance\|Industrial Turbine#At a glance]], [[03. Industrial Turbine#Blades, coils and output\|Industrial Turbine#Blades, coils and output]] |
 | How do the Fission Reactor and Industrial Turbine pair up (steam, water, burn rate)? | [[03. Industrial Turbine#Pairing it with the Fission Reactor\|Industrial Turbine#Pairing it with the Fission Reactor]] |
+| What is the most power a 7×7×7 Fission Reactor can make, and how? | [[02. Fission Reactor#The 7×7×7 build\|Fission Reactor#The 7×7×7 build]], [[02. Fission Reactor#More power from a 7×7×7\|Fission Reactor#More power from a 7×7×7]] |
 | How do I start Actually Additions? | [[02. Getting Started#The short order\|Getting Started#The short order]] |
 | Which crystals and lens conversions exist? | [[04. Crystals and Lenses#The six crystals\|Crystals and Lenses#The six crystals]] |
 | How is the Empowerer laid out? | [[05. Empowerer#Layout\|Empowerer#Layout]] |
