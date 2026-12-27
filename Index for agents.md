@@ -32,6 +32,9 @@ This note is for an agent (or a person in a hurry) starting from a question. For
 | Question | Where the answer is |
 |---|---|
 | Where is block X found or how do I get it? | [[Mineable blocks]] (by world) and [[Resource blocks]] |
+| Where do Allthemodium, Vibranium and Unobtainium ore generate? | [[Allthemodium#Where the ores generate]] |
+| Is there a sapling for Ancient Logs? | [[Allthemodium#Ancient trees and Ancient Logs]] |
+| How do I get to The Other, the Mining Dimension or the Beyond? | [[The Other#Where each pad sends you]] |
 | Which blocks emit light, and at what level? | [[Light producing blocks]] |
 | Which blocks come in a colour? | [[Blocks by colour]] |
 | What block-type references exist, and where are they? | [[Blocks]] |

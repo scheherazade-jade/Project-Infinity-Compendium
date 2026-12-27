@@ -44,6 +44,7 @@ Every note opens with a one-line summary (also in its properties as `summary`), 
 | Mod / set | Notes |
 |---|---|
 | Actually Additions | [[Actually Additions]] — [[Getting Started]], [[In-game Manual]], [[Crystals and Lenses]], [[Empowerer]], [[Power Generation and Oil]], [[Machines and Automation]], [[Laser Relays]], [[Phantomfaces]], [[Tools and Gear]], [[Crops and Food]], [[Project Infinity Changes]] |
+| Allthemodium | [[Allthemodium]] — the three metals and their ores, the Teleport Pad and its dimensions, the Ancient Trees (no sapling exists) and the Piglich |
 | Apotheosis | [[Apotheosis]] — [[Enchanting progression]], [[Enchantment Library]], [[Enchantments]] |
 | Applied Energistics 2 | [[Applied Energistics]] — [[Subnets]], [[Extended Pattern Provider]], [[ME Drives and bulk storage]], [[Channels and large networks]], [[CrazyAE2Addons Wormhole]], [[NeoECOAE ECO Storage System]], [[Tianshu Pattern Router]], [[Matter Fabrication Well]], [[Wireless Crafting Terminal]] |
 | Blood Magic | [[Blood Magic]] — [[Soul network]], [[Generating blood]], [[Runes]], [[Alchemy arrays]], [[Alchemical Reaction Chamber]], [[Divination sigil]], [[Demon Will crystals]], [[Tartaric gems]], [[Routing nodes]], [[Sentient tools]], [[Tau Fruit]]; rituals: [[Rituals]], [[Building and activating rituals]], [[Well of Suffering]], [[Inscription tools]], [[Ritual will upgrades]] |
