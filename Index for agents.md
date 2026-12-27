@@ -200,6 +200,7 @@ This note is for an agent (or a person in a hurry) starting from a question. For
 | How do I build and fill the Mekanism Industrial Turbine, and what are its limits? | [[03. Industrial Turbine#At a glance\|Industrial Turbine#At a glance]], [[03. Industrial Turbine#Blades, coils and output\|Industrial Turbine#Blades, coils and output]] |
 | How do the Fission Reactor and Industrial Turbine pair up (steam, water, burn rate)? | [[03. Industrial Turbine#Pairing it with the Fission Reactor\|Industrial Turbine#Pairing it with the Fission Reactor]] |
 | What is the most power a 7×7×7 Fission Reactor can make, and how? | [[02. Fission Reactor#The 7×7×7 build\|Fission Reactor#The 7×7×7 build]], [[02. Fission Reactor#More power from a 7×7×7\|Fission Reactor#More power from a 7×7×7]] |
+| What is the smallest turbine for the 7×7×7 reactor, and how is it built? | [[03. Industrial Turbine#Compact 11×18×11 turbine for the 7×7×7 reactor\|Industrial Turbine#Compact 11×18×11 turbine for the 7×7×7 reactor]] |
 | Is Sodium a fuel or a coolant in the Fission Reactor, and what do I fill a 7×7×7 with for max power? | [[02. Fission Reactor#The 7×7×7 build\|Fission Reactor#The 7×7×7 build]], [[02. Fission Reactor#Sodium and the Thermoelectric Boiler\|Fission Reactor#Sodium and the Thermoelectric Boiler]] |
 | How do I start Actually Additions? | [[02. Getting Started#The short order\|Getting Started#The short order]] |
 | Which crystals and lens conversions exist? | [[04. Crystals and Lenses#The six crystals\|Crystals and Lenses#The six crystals]] |
