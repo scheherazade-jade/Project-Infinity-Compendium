@@ -15,13 +15,17 @@ keywords:
   - ad-hoc network
   - channels
   - pipe subnet
+  - fluid pipe subnet
+  - storage bus access mode
+  - insert only
+  - extract only
   - separate network
 mod: Applied Energistics 2
 mod_version: 15.4.12
 mod_id: ae2
 pack: Project Infinity 0.1
 pack_version: 0.0.53.3
-verified: 2026-12-26
+verified: 2026-12-27
 tags:
   - mod/ae2
   - automation
@@ -45,6 +49,7 @@ An AE2 **subnet** (the guide calls them *subnetworks*) is a second ME network th
 - [[#The three ways a subnet talks to the main network]]
 - [[#Powering a subnet]]
 - [[#Channel budget]]
+- [[#Pipe subnet throughput and storage bus access modes]]
 - [[#Building one — step by step]]
 - [[#Common mistakes]]
 - [[#Worked example — the potion brewer subnet]]
@@ -140,6 +145,38 @@ A **quartz fiber** is a cable subpart placed between two networks. It shares **p
 > [!info] Sourced
 > AE2 guide `ae2-mechanics/channels.md` (Ad-Hoc Networks: "can support up to 8 channel using devices. Once you exceed 8 devices the network's channel using devices will shutdown"; smart cables on ad-hoc networks show network-wide usage); `items-blocks-machines/level_emitter.md` ("Unlike other devices, level emitters *do not* require a channel").
 
+## Pipe subnet throughput and storage bus access modes
+
+A **storage bus** is passive: it exposes the inventory it faces as network storage and lets *other* devices insert into or extract from it. In AE2 15.4.12 its GUI has an access mode (`StorageBusMenu.rwMode`, `AccessRestriction`):
+
+| GUI setting (`gui.tooltips.ae2.*`) | Enum (`AccessRestriction`) | What the network may do with the attached inventory |
+|---|---|---|
+| **Bi-Directional** | `READ_WRITE` (default) | Insert into and extract from it |
+| **Insert Only** | `WRITE` | Insert into it only — the network cannot pull anything back out |
+| **Extract Only** | `READ` | Extract from it only — the network cannot push anything in |
+
+**Two storage buses on one subnet are not a pipe by themselves.** Each storage bus only makes its tank part of that subnet's network storage, and a network of two storage buses has no device that calls *insert* or *extract* on that storage — so no fluid or item moves, whichever one is set Insert Only and whichever is set Extract Only. One end has to be a device that moves resources. The guide's two pipe pairings:
+
+- **Import Bus → Storage Bus** — the Import Bus (facing the source) pulls fluid and inserts it into subnet storage; the Storage Bus (facing the destination) is the subnet's only storage, so the fluid lands in the destination.
+- **Storage Bus → Export Bus** — the Storage Bus (facing the source) is the subnet's only storage; the Export Bus (facing the destination, filtered) pulls from subnet storage and pushes it into the destination.
+
+The access mode is still useful on those builds: set the destination Storage Bus to **Insert Only** (so nothing can pull the fluid back out of the destination), or the source Storage Bus to **Extract Only** (so nothing can be pushed back into the source). An **Interface** can also be the mover instead of the Import or Export Bus: an unstocked interface pushes what is inserted into it to network storage, and stocking a fluid makes it pull that fluid from network storage.
+
+**Throughput.** Each bus work cycle can move up to `getOperationsPerTick()` **operations**; while it keeps working, the bus ticks at its minimum interval (`ImportBusMin` / `ExportBusMin` = **5 ticks** in `config/ae2/common.json`), i.e. **4 cycles per second** (the guide's "full speed (4 operations per second)"). An idle bus backs off to `ImportBusMax` 40 ticks / `ExportBusMax` 60 ticks and speeds back up after it moves something. One operation moves `AEKeyType.getAmountPerOperation()`: **1 item** (the `AEKeyType` default) or **125 mB** of fluid (`AEFluidKeys`; 1,000 mB = 8 operations).
+
+| Speed Cards | Operations per cycle (`IOBusPart.getOperationsPerTick`) | Fluid per cycle | Max fluid per second at 4 cycles/s — **My inference** |
+|---|---:|---:|---:|
+| 0 | 1 | 125 mB | 500 mB/s |
+| 1 | 8 | 1,000 mB | 4,000 mB/s (4 B/s) |
+| 2 | 32 | 4,000 mB | 16,000 mB/s (16 B/s) |
+| 3 | 64 | 8,000 mB | 32,000 mB/s (32 B/s) |
+| 4 | 96 | 12,000 mB | 48,000 mB/s (48 B/s) |
+
+The Import/Export bus has **5 upgrade slots**, but the speed card table stops at **4 cards (96 operations)**. **48,000 mB/s is 2,400 mB/t averaged** — **My inference** from 96 × 125 mB × 4 cycles/s. That is the sending bus's (Import or Export) own ceiling; the receiving Storage Bus adds no separate per-tick cap because its inserts happen in the caller's operation. Parallel pairs on the same subnet scale linearly (for example 4 × Import Bus with 4 Speed Cards = 192,000 mB/s — **My inference**), limited by the ad-hoc **8 channel-device** budget and by the source/destination tanks' own transfer limits. For comparison the pack's Flowline **[[Fluid Pipe]]** moves up to **1,024,000 mB per operation** at a 1-tick interval with six Knozy Upgrades ([[Fluid Pipe#Effects on the Fluid Pipe]]), so an AE2 bus pipe is convenient but far from the pack's highest-throughput fluid transport.
+
+> [!info] Sourced
+> AE2 guide `items-blocks-machines/{storage_bus,import_bus,export_bus}.md` (storage bus Settings: "The bus can be bi-directional, insert-only, or extract-only"; import/export bus "full speed (4 operations per second)" and speed table 1 / 8 / 32 / 64 / 96), `example-setups/pipe-subnet.md` (Import Bus → Storage Bus, Storage Bus → Export Bus; interface push/pull). Jar: `appeng/parts/storagebus/StorageBusPart.class` (`Settings.ACCESS`, `findExternalStorages`, `mountInventories`), `appeng/menu/implementations/StorageBusMenu.class` (`rwMode`), `appeng/api/config/AccessRestriction.class` (`READ` = extract only, `WRITE` = insert only, `READ_WRITE` = bi-directional), `appeng/parts/automation/IOBusPart.class` (`getOperationsPerTick` 1 / 8 / 32 / 64 / 96, `getUpgradeSlots() = 5`), `appeng/parts/automation/ImportBusPart.class` (`StackTransferContextImpl` with `getOperationsPerTick()`), `appeng/parts/automation/StorageImportStrategy.class` (budget = `operationsRemaining × getAmountPerOperation()`), `appeng/api/stacks/AEFluidKeys.class` (`getAmountPerOperation() = 125`), `appeng/api/stacks/AEKeyType.class` (default `getAmountPerOperation() = 1`); lang `gui.tooltips.ae2.{Read,Write,ReadWrite}`; pack `config/ae2/common.json` `tickRates` (`ImportBusMin` 5, `ImportBusMax` 40, `ExportBusMin` 5, `ExportBusMax` 60, `StorageBusMin` 5, `StorageBusMax` 60). The per-second and mB/t figures are the arithmetic marked **My inference**; [[Fluid Pipe]]'s 1,024,000 mB/op and 1-tick interval are from that note, not re-read here.
+
 ## Building one — step by step
 
 1. **Write down the job and the device list.** Which devices are on the subnet, and does anything need to see the subnet's storage or push into it? Count the channel-using devices — 8 or fewer for an ad-hoc subnet.
@@ -159,6 +196,7 @@ A **quartz fiber** is a cable subpart placed between two networks. It shares **p
 - **Configuring the interface.** Putting items in the interface's stock slots turns off both special interactions: the pattern provider no longer bypasses it, and a storage bus sees only the interface's local slots.
 - **A pattern provider cannot split one pattern.** If a machine needs the pattern's ingredients on different faces (or different inventories), put an interface + subnet storage buses in front of it — do not expect one provider facing one face to route them.
 - **Putting a subnet import/export bus pair on its own.** Import bus → export bus with **no storage** on that subnet does nothing: there is nowhere to import to and nothing to export from. A pipe subnet pairs an import bus with a storage bus, or a storage bus with an export bus.
+- **Two storage buses on one subnet.** Two storage buses — even one set Insert Only and one set Extract Only — only make both tanks part of the subnet's storage; nothing moves until an Import Bus, Export Bus or Interface drives the transfer. See [[#Pipe subnet throughput and storage bus access modes]].
 - **An import bus and an export bus with the same item on one network loop.** The import bus puts what it pulls into the network's storage; the export bus takes from that same storage and pushes it into the inventory it faces. AE2 has no loop guard between the two (`ImportBusPart` imports into network storage, `ExportBusPart` exports from network storage), so with the same item in both filters the export bus sends back out what the import bus just collected and the item looks as if it was never imported. A common place to meet this is a [[Crafter|RFTools Utility Crafter]]: the spent infusion crystal pulled from the Crafter's output buffer is pushed straight back into its input buffer. Keep the recycled item out of the export bus filter, or keep the feed and the collection on different networks.
 - **Forgetting the subnet's channel budget.** An ad-hoc subnet that grows past 8 channel-using devices shuts its devices down; add a controller or trim the device count.
 - **Expecting a storage bus to feed a crafting CPU its result.** A storage bus only makes items visible; a crafting CPU needs the result inserted into the network. See below.
@@ -186,9 +224,9 @@ See [[Potion Brewer#The subnet and Extended Pattern Provider build]] for the ful
 
 | Source | Supports |
 |---|---|
-| `appliedenergistics2-forge-15.4.12.jar` (local 0.0.53.3 Prism instance) | In-game guide: `assets/ae2/ae2guide/ae2-mechanics/{subnetworks,channels,autocrafting}.md`, `items-blocks-machines/{pattern_provider,interface,storage_bus,quartz_fiber,level_emitter}.md`, `example-setups/pipe-subnet.md` |
+| `appliedenergistics2-forge-15.4.12.jar` (local 0.0.53.3 Prism instance) | In-game guide: `assets/ae2/ae2guide/ae2-mechanics/{subnetworks,channels,autocrafting}.md`, `items-blocks-machines/{pattern_provider,interface,storage_bus,import_bus,export_bus,quartz_fiber,level_emitter}.md`, `example-setups/pipe-subnet.md`; classes `StorageBusPart`, `StorageBusMenu` (`rwMode`, `AccessRestriction`), `AccessRestriction`, `IOBusPart` (`getOperationsPerTick`, `getUpgradeSlots`), `ImportBusPart`, `StorageImportStrategy`, `AEFluidKeys`, `AEKeyType`; lang `gui.tooltips.ae2.{Read,Write,ReadWrite}` |
 | AE2 source, branch `forge/1.20.1` (`github.com/AppliedEnergistics/Applied-Energistics-2`) | `PatternProviderLogic.java` (`getActiveSides`, `pushPattern`, blocking check), `PatternProviderTargetCache.java`, `InterfaceLogic.java` (`getInventory`, `getCapability`), `StorageBusPart.java`, `MEInventoryHandler.java`, `CraftingCpuLogic.java`, `CraftingServiceStorage.java`, `CraftingService.java` |
-| `config/ae2/common.json` (local instance) | Pack channel mode `default` |
+| `config/ae2/common.json` (local instance) | Pack channel mode `default`; `tickRates`: `ImportBusMin` 5, `ImportBusMax` 40, `ExportBusMin` 5, `ExportBusMax` 60, `StorageBusMin` 5, `StorageBusMax` 60 |
 
 ## Related
 
