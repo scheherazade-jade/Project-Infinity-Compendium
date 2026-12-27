@@ -135,6 +135,27 @@ The non-shelf stat blocks (also from the jar):
 > [!warning] Source conflict — pack quest "level 50"
 > The pack's `nether_2` quest chapter contains the line "This shelf allows you to reach level 50 wich is needed to infuse them" (`kubejs/assets/ftbquestlocalizer/lang/en_us.json` in the 0.0.53.3 instance). The 7.4.8 data and guide say the Hellshelf/Seashelf tier caps at 22.5 Eterna (**level 45**) and the Infused Hellshelf recipe asks for Eterna 22.5. Which quest item the line refers to is not certain; the mod data puts the infusion gate at 45. **My inference:** the quest text is off by 5 or refers to a shelf's other stat.
 
+### Blocks with no stat file — Botania's pylons and vanilla bookshelves
+
+A block with no `enchanting_stats` file is not skipped. [`EnchantingStatRegistry.getEterna`](https://github.com/Shadows-of-Fire/Apotheosis/blob/1.20/src/main/java/dev/shadowsoffire/apotheosis/ench/table/EnchantingStatRegistry.java) falls back to vanilla `BlockState.getEnchantPowerBonus` (1 point of enchantment power = 1 Eterna), and `getMaxEterna` falls back to `IEnchantingBlock.getMaxEnchantingPower`, whose default is **15**. Vanilla bookshelves (1) and Botania's three pylons use that path: Botania's `PylonBlock.getEnchantPowerBonus` returns its variant's value.
+
+| Block | Block id | Eterna each | Max Eterna |
+|---|---|---:|---:|
+| Bookshelf | `minecraft:bookshelf` | 1 | 15 |
+| Mana Pylon | `botania:mana_pylon` | 8 | 15 |
+| Natura Pylon | `botania:natura_pylon` | 15 | 15 |
+| Gaia Pylon | `botania:gaia_pylon` | 15 | 15 |
+
+No mod jar or `kubejs/data` file in the 0.0.53.3 pack gives the pylons an `enchanting_stats` entry (the only extra files are the four Avaritia blocks in `kubejs/data/avaritia/enchanting_stats/`), so their Eterna comes only from this fallback. Quanta, Arcana, Rectification and Clues are all 0 for them (`IEnchantingBlock` defaults). They go in the ordinary vanilla bookshelf positions described under [[#The shelf ladder]] — a Natura Pylon does **not** need a Mana Pool under it to count at a table; the pool-on-top rule is only for the Alfheim portal ([[Elven Gateway Core]]).
+
+**My inference — what the pylons are worth at the table.** The builder keys its Eterna map by `maxEterna`, so the 15-cap group (bookshelves, Mana / Natura / Gaia Pylons, Dormant Deepshelf) is one pool:
+- One **Natura Pylon** or **Gaia Pylon** alone reaches the cap: 15 Eterna → **level 30**.
+- **Mana Pylons**: 8 each; one → 8 Eterna (level 16), two → 16 clamped to 15 → **level 30**.
+- Pylons and bookshelves share the 15 cap, so 15 bookshelves plus a pylon is still 15; but the pylon's 15 counts toward the next cap: one Natura Pylon + 5 Hellshelves = 15 + 7.5 = 22.5 → **level 45** (the cap-15 pool feeds the cap-22.5 pool).
+
+> [!info] Sourced — the enchant-power fallback
+> [`EnchantingStatRegistry.java`](https://github.com/Shadows-of-Fire/Apotheosis/blob/1.20/src/main/java/dev/shadowsoffire/apotheosis/ench/table/EnchantingStatRegistry.java): `getEterna` returns the `statsPerBlock` entry when the block has a stat file, otherwise `state.getEnchantPowerBonus(world, pos)`; `getMaxEterna` falls back to `((IEnchantingBlock) block).getMaxEnchantingPower(...)`. [`IEnchantingBlock.java`](https://github.com/Shadows-of-Fire/Apotheosis/blob/1.20/src/main/java/dev/shadowsoffire/apotheosis/ench/api/IEnchantingBlock.java): `getMaxEnchantingPower` default `15F`, `getQuantaBonus` / `getArcanaBonus` / `getQuantaRectification` / `getBonusClues` default 0. Checked in `Apotheosis-1.20.1-7.4.8.jar` bytecode: `EnchantingStatRegistry.class`, `IEnchantingBlock.class`, `EnchantingStatRegistry$BlockStats.class`, `mixin/BlockMixin.class` (adds `IEnchantingBlock` to every block so the cast succeeds), `ApothEnchantmentMenu$TableStats$Builder.class` (`addEterna(float, float)` puts into a `Float2FloatMap` keyed by the max, `build` sorts the caps ascending and applies `min(cap, total + contribution)`; a cap ≤ 0 adds without clamping). Pylon values: [`PylonBlock.java`](https://github.com/VazkiiMods/Botania/blob/release-1.20.1-456/Xplat/src/main/java/vazkii/botania/common/block/PylonBlock.java) — `MANA(8f, …)`, `NATURA(15f, …)`, `GAIA(15f, …)` in `Variant`, and `getEnchantPowerBonus` returns `variant.enchantPowerBonus`; matches `Botania-1.20.1-456-FORGE.jar` `PylonBlock$Variant` bytecode. Pack check: every jar in the 0.0.53.3 instance `mods/` and every folder under `kubejs/data` searched for `enchanting_stats` — only Apotheosis's own 29 files and the four `kubejs/data/avaritia/enchanting_stats/*.json`; none names a Botania block. Recipes: the Natura Pylon is the Alfheim portal pylon on [[Elven Gateway Core]].
+
 ## Infusion Enchanting
 
 A new crafting method performed at the Enchantment Table. Every recipe takes **one input item** and checks **three stat requirements** — a minimum for each stat and, optionally, a maximum (`max_requirements`, with `-1` meaning no maximum).
