@@ -66,6 +66,7 @@ Every source used in this vault, what it supports, and how far it can be trusted
 - [[#Draconic Evolution]]
 - [[#Tools]]
 - [[#Start Here — the quest log]]
+- [[#Mod overview pages — controls and operation]]
 - [[#Not yet checked]]
 
 ## The pack itself
@@ -1366,8 +1367,26 @@ Specific files and classes read for **[[Start Here]]**:
 - `ftb-quests-forge-2001.4.22.jar`: `META-INF/mods.toml`; `assets/ftbquests/lang/en_us.json`; `assets/ftbquests/sidebar_buttons.json`; `data/ftbquests/recipes/book.json`; `dev/ftb/mods/ftbquests/client/FTBQuestsClient.class`; `dev/ftb/mods/ftbquests/client/gui/quests/{QuestScreen,OtherButtonsPanelTop,CollectRewardsButton,ChapterPanel,ViewQuestPanel}.class`.
 - Pack/instance: `config/ftbquests/quests/data.snbt`; `config/ftbquests/quests/chapter_groups.snbt`; `config/ftbquests/quests/chapters/*.snbt` (43 files); `kubejs/assets/ftbquestlocalizer/lang/en_us.json`; `local/ftbquests/client-config.snbt`; `config/sidebar_buttons.json`; `config/jei/blacklist.json`; `kubejs/server_scripts/recipe_change/remove_recipes.js`; `mods/` folder (FTB Quests 2001.4.22, FTB Library 2001.2.13, Quest Additions 1.4.7).
 
+## Mod overview pages — controls and operation
+
+The seven mod overview pages written 27 Dec 2026 ([[Botania]], [[Cataclysm]], [[Ex Deorum]], [[Extended Crafting]], [[Industrial Foregoing]], [[PneumaticCraft]], [[RFTools Utility]]) and the controls sections added to [[Apotheosis]] and [[Actually Additions]] each state their own sources in the Sources callout on the page. The files read for them:
+
+| Source | Link | Supports | Trust |
+|---|---|---|---|
+| `Botania-1.20.1-456-FORGE.jar` (local 0.0.53.3 instance) | Local Prism instance | `META-INF/MANIFEST.MF` (`Implementation-Version 1.20.1-456-FORGE`), `META-INF/mods.toml`, `assets/botania/lang/en_us.json` (`botania.page.*` Lexica text; block/item keys) | Primary mod jar, read 27 Dec 2026. |
+| `L_Enders_Cataclysm-3.31.jar` (local 0.0.53.3 instance) | Local Prism instance | `META-INF/mods.toml`, `assets/cataclysm/lang/en_us.json`, `data/cataclysm/worldgen/structure/*.json` (14 structures), `data/cataclysm/recipes/**` (`weapon_fusion` etc.), block and block-entity classes for the altars, Boss Respawner, Cursed Tombstone, Mechanical Fusion Anvil and Door of Seal | Primary mod jar, read 27 Dec 2026. |
+| `exdeorum-1.53.jar` (local 0.0.53.3 instance) | Local Prism instance | `META-INF/mods.toml`, lang, recipes, tags and classes for the crook, sieve, barrel, crucible and mechanical machines; `defaultconfigs/exdeorum-server.toml`; `config/exdeorum-common.toml`; `kubejs/server_scripts/mods_recipes/exdeorum/*.js`; `kubejs/data/exdeorum/recipes/**` | Primary mod jar and pack files, read 27 Dec 2026. |
+| `ExtendedCrafting-1.20.1-6.2.0.jar` (local 0.0.53.3 instance) | Local Prism instance | `META-INF/MANIFEST.MF`, `META-INF/mods.toml`, `assets/extendedcrafting/lang/en_us.json` (guide text, tooltips, container strings), `data/extendedcrafting/recipes/**` (93 files); `config/extendedcrafting-common.toml`; `config/extendedcrafting/singularities/` (81 files); `kubejs/server_scripts/mods_recipes/extendedcrafting/**` (104 scripts); `.../pneumaticcraft/add_pressure_chamber.js` | Primary mod jar and pack files, read 27 Dec 2026. |
+| `industrial-foregoing-1.20.1-3.5.28.jar`, `ifeu-1.20.1-2.5.000.jar`, `soulplied_energistics_backport_forge_1.20.1-1.20.1-1.0.4.jar`, `ifsoulsdisks-1.0-SNAPSHOT.jar` (local 0.0.53.3 instance) | Local Prism instance | `META-INF/mods.toml`, `assets/industrialforegoing/lang/en_us.json`, the 73-entry Patchouli manual; the addon manifests and lang; `config/industrialforegoing/*.toml`; `config/industrialforegoingsouls/*.toml`; `kubejs/server_scripts/mods_recipes/industrialforegoing/*.js` and the pack's remove list | Primary mod jars and pack files, read 27 Dec 2026. |
+| `pneumaticcraft-repressurized-6.0.23+mc1.20.1.jar` (local 0.0.53.3 instance) | Local Prism instance | `META-INF/mods.toml`, `assets/pneumaticcraft/lang/en_us.json`, the Patchouli guide entries (`base_concepts`, `tubes`, `compressors`, `machines`, `armor`, `manufacturing`, `spawning`, …); `config/pneumaticcraft-common.toml`; `config/pneumaticcraft/`; `kubejs/server_scripts/mods_recipes/pneumaticcraft/*.js` | Primary mod jar and pack files, read 27 Dec 2026. |
+| `rftoolsutility-1.20-6.0.11.jar` (local 0.0.53.3 instance) | Local Prism instance | `META-INF/MANIFEST.MF`, `META-INF/mods.toml`, `assets/rftoolsutility/lang/en_us.json`, `data/rftoolsutility/recipes/**` (137 files, 70 Spawner recipes); `config/rftoolsutility-client.toml`; `kubejs/server_scripts/misc.js`; `kubejs/server_scripts/scripts/world_interaction_scripts/creative_bin_blacklist.js` | Primary mod jar and pack files, read 27 Dec 2026. |
+| Vault notes used by the two controls sections | Local vault mirror | [[Enchanting progression]], [[Enchantment Library]], [[Crystals and Lenses]], [[Empowerer]], [[Laser Relays]], [[Phantomfaces]], [[Machines and Automation]], [[Power Generation and Oil]] | Vault notes that cite their own jar/source evidence. |
+
+Specific files and classes read for each page are listed in the Sources callout on the page itself. Nothing in these overview pages was measured in a running world.
+
 ## Not yet checked
 
+- Mod overview pages in a running world — the block controls and operation described in [[Botania]], [[Cataclysm]], [[Ex Deorum]], [[Extended Crafting]], [[Industrial Foregoing]], [[PneumaticCraft]] and [[RFTools Utility]] come from the installed jars, their guide/tooltip/lang files, block-entity bytecode and the pack's KubeJS/config files; none of it was tested in a running game.
 - AE2 power conversion in a running world — the one-way FE → AE rule, Energy P2P tunnel tax, AppliedFlux FE storage/export behaviour and the Entropy Cradle's internal AE → FE buffer come from the installed jars, guide pages, configs and bytecode; no in-game energy transfer was measured.
 - Potion Brewer + AE2 subnet build in a running world — the Potion Brewer state machine, timing, face filters, blocking-mode behaviour, output Import Bus filter rule and pattern order come from the installed jars, the mods' source and the AE2/ExtendedAE in-game guides; no Potion Brewer or subnet build was placed or run in a world.
 - The no-spawn-egg list in [[Spawn eggs]] in a running world — built by a static scan of every jar's `LivingEntity` classes, entity registries and spawn-egg item models; no swab, feed or Capturing kill was run in game.

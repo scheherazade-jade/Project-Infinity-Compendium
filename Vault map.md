@@ -96,6 +96,7 @@ Masterful Machinery/
     └── Blood from Terrasteel.md
 
 Cataclysm/
+├── Cataclysm.md
 └── Ancient Factory.md
 
 Draconic Evolution/
@@ -105,9 +106,11 @@ Mekanism/
 └── Mekanism.md
 
 Ex Deorum/
+├── Ex Deorum.md
 └── Porcelain Crucible.md
 
 PneumaticCraft/
+├── PneumaticCraft.md
 ├── Pressure Chamber.md
 └── Refinery.md
 
@@ -120,6 +123,7 @@ Flowline/
 └── Universal Pipe.md
 
 Botania/
+├── Botania.md
 ├── Elven Gateway Core.md
 ├── Mana generation.md
 ├── Mana spending tools.md
@@ -210,12 +214,14 @@ Tools/
 └── Wrenches and utility tools.md
 
 Extended Crafting/
+├── Extended Crafting.md
 └── Crafting Core.md
 
 Hostile Neural Networks/
 └── Hostile Neural Networks.md
 
 Industrial Foregoing/
+├── Industrial Foregoing.md
 ├── Big Dissolution Chamber.md
 ├── Ether Gas.md
 ├── Fluid Laser Base.md
@@ -228,6 +234,7 @@ Mystical Agriculture/
 └── Mystical Agriculture.md
 
 RFTools Utility/
+├── RFTools Utility.md
 └── Crafter.md
 
 Mutant Monsters/
@@ -251,7 +258,7 @@ Tips.md
 Vault map.md
 ```
 
-`Armor and weapon upgrades.md`, `Enchantments.md`, `Experience farms.md`, `Foods.md`, `Honeycomb.md`, `LP per interval.md` and `Tips.md` are the cross-mod references and guides at the root and have no folder — `Honeycomb.md` is a vanilla item guide, not tied to a mod. `Start Here.md` is the quest-log guide and sits at the root beside `Home.md`; `Vault map.md`, `Index for agents.md`, `Editing rules.md` and `Sources.md` are navigation and meta notes that also sit at the root. Mod pages and single-mod mechanics live in their own folders: `Industrial Foregoing/` holds the base mod's notes plus its Extra Upgrades and Souls addons' notes (`Big Dissolution Chamber.md`, `Ether Gas.md`, `Fluid Laser Base.md`, `Liquid Sculk Matter.md`, `Potion Brewer.md`, `Soul Laser Base.md`, `Stasis Chamber.md`); `Extended Crafting/` holds `Crafting Core.md`; `Hostile Neural Networks/`, `Mystical Agriculture/`, `Mutant Monsters/` and `Sanguine Neural Networks/` each hold their mod page. `Tools/` is the cross-mod tool reference ([[Tools]]), one index plus one page per tool category, filed apart from the per-mod folders. `Blocks/` is the block-type tree: [[Blocks]] is its index and it holds [[Blocks by colour]], [[Light producing blocks]], [[Rope-like blocks]] and the [[Resource blocks]] branch.
+`Armor and weapon upgrades.md`, `Enchantments.md`, `Experience farms.md`, `Foods.md`, `Honeycomb.md`, `LP per interval.md` and `Tips.md` are the cross-mod references and guides at the root and have no folder — `Honeycomb.md` is a vanilla item guide, not tied to a mod. `Start Here.md` is the quest-log guide and sits at the root beside `Home.md`; `Vault map.md`, `Index for agents.md`, `Editing rules.md` and `Sources.md` are navigation and meta notes that also sit at the root. Every mod folder opens with its own `<Mod>.md` overview entry at the top of the folder list — one page that describes the basic controls and operation of the mod's blocks and then links its detailed notes. Mod pages and single-mod mechanics live in their own folders: `Industrial Foregoing/` holds its mod page and the base mod's notes plus its Extra Upgrades and Souls addons' notes (`Industrial Foregoing.md`, `Big Dissolution Chamber.md`, `Ether Gas.md`, `Fluid Laser Base.md`, `Liquid Sculk Matter.md`, `Potion Brewer.md`, `Soul Laser Base.md`, `Stasis Chamber.md`); `Extended Crafting/` holds `Extended Crafting.md` and `Crafting Core.md`; `Hostile Neural Networks/`, `Mystical Agriculture/`, `Mutant Monsters/` and `Sanguine Neural Networks/` each hold their mod page. `Tools/` is the cross-mod tool reference ([[Tools]]), one index plus one page per tool category, filed apart from the per-mod folders. `Blocks/` is the block-type tree: [[Blocks]] is its index and it holds [[Blocks by colour]], [[Light producing blocks]], [[Rope-like blocks]] and the [[Resource blocks]] branch.
 
 Each resource block gets its own note, filed in the world folder where you get it; the block-type references live in [[Blocks]].
 
@@ -323,4 +330,5 @@ Mob notes are filed by behaviour first and by mod second. `Bestiary/` holds the 
 | Applied Energistics 2 | 1 mod page, 1 subnet guide, 1 Extended Pattern Provider guide, 1 drive and bulk storage guide, 1 channel and large-network guide, 1 Wormhole guide, 1 NeoECOAE storage guide, 1 Tianshu router guide, 1 Matter Fabrication Well queue guide, 1 Wireless Crafting Terminal guide | Started |
 | Potion Brewer (Industrial Foregoing) | 1 block + AE2 automation guide | Written |
 | Start Here (quest log) | 1 guide | Written |
+| Mod folder overviews (Botania, Cataclysm, Ex Deorum, Extended Crafting, Industrial Foregoing, PneumaticCraft, RFTools Utility) | 7 mod overview pages | Written |
 | Everything else | 0 | Not started |

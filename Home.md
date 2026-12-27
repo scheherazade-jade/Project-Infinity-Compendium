@@ -47,22 +47,22 @@ Every note opens with a one-line summary (also in its properties as `summary`), 
 | Apotheosis | [[Apotheosis]] — [[Enchanting progression]], [[Enchantment Library]], [[Enchantments]] |
 | Applied Energistics 2 | [[Applied Energistics]] — [[Subnets]], [[Extended Pattern Provider]], [[ME Drives and bulk storage]], [[Channels and large networks]], [[CrazyAE2Addons Wormhole]], [[NeoECOAE ECO Storage System]], [[Tianshu Pattern Router]], [[Matter Fabrication Well]], [[Wireless Crafting Terminal]] |
 | Blood Magic | [[Blood Magic]] — [[Soul network]], [[Generating blood]], [[Runes]], [[Alchemy arrays]], [[Alchemical Reaction Chamber]], [[Divination sigil]], [[Demon Will crystals]], [[Tartaric gems]], [[Routing nodes]], [[Sentient tools]], [[Tau Fruit]]; rituals: [[Rituals]], [[Building and activating rituals]], [[Well of Suffering]], [[Inscription tools]], [[Ritual will upgrades]] |
-| Botania | [[Elven Gateway Core]], [[Mana generation]], [[Mana spending tools]]; flowers: [[Flowers]] — [[Generating Flowers]] ([[Gourmaryllis]], [[Kekimurus]], [[Narslimmus]], [[Rosa Arcana]], [[Spectrolus]]) and [[Producing Flowers]] ([[Pollidisiac]], [[Marimorphosis]]); floating flowers and seeds: [[Floating flowers]], [[Pasture Seeds]]; sparks: [[Spark Augments]] ([[Dispersive]], [[Dominant]], [[Recessive]], [[Isolated]]) and [[Spark Varieties]] ([[Base Spark]], [[Malachite Spark]], [[Saffron Spark]], [[Shadow Spark]], [[Crimson Spark]], [[Aureate Spark]], [[Mazarine Spark]]) |
+| Botania | [[Botania]] — [[Elven Gateway Core]], [[Mana generation]], [[Mana spending tools]]; flowers: [[Flowers]] — [[Generating Flowers]] ([[Gourmaryllis]], [[Kekimurus]], [[Narslimmus]], [[Rosa Arcana]], [[Spectrolus]]) and [[Producing Flowers]] ([[Pollidisiac]], [[Marimorphosis]]); floating flowers and seeds: [[Floating flowers]], [[Pasture Seeds]]; sparks: [[Spark Augments]] ([[Dispersive]], [[Dominant]], [[Recessive]], [[Isolated]]) and [[Spark Varieties]] ([[Base Spark]], [[Malachite Spark]], [[Saffron Spark]], [[Shadow Spark]], [[Crimson Spark]], [[Aureate Spark]], [[Mazarine Spark]]) |
 | Botanical Machinery | [[Botanical Machinery]] — [[Mechanical Apothecary]] |
-| Cataclysm | [[Ancient Factory]], [[Ancient Remnant]] |
+| Cataclysm | [[Cataclysm]] — [[Ancient Factory]], [[Ancient Remnant]] |
 | Thermal Foundation | [[Blitz]] |
 | Draconic Evolution | [[Draconic Evolution]] |
-| Ex Deorum | [[Porcelain Crucible]] |
-| Extended Crafting | [[Crafting Core]] |
+| Ex Deorum | [[Ex Deorum]] — [[Porcelain Crucible]] |
+| Extended Crafting | [[Extended Crafting]] — [[Crafting Core]] |
 | Flowline | [[Flowline]] — [[Item Pipe]], [[Fluid Pipe]], [[Energy Pipe]], [[Chemical Pipe]], [[Universal Pipe]] |
 | Hostile Neural Networks | [[Hostile Neural Networks]], [[Sanguine Neural Networks]], [[LP per interval]] |
-| Industrial Foregoing | [[Big Dissolution Chamber]], [[Ether Gas]], [[Fluid Laser Base]], [[Liquid Sculk Matter]], [[Potion Brewer]], [[Soul Laser Base]], [[Stasis Chamber]] |
+| Industrial Foregoing | [[Industrial Foregoing]] — [[Big Dissolution Chamber]], [[Ether Gas]], [[Fluid Laser Base]], [[Liquid Sculk Matter]], [[Potion Brewer]], [[Soul Laser Base]], [[Stasis Chamber]] |
 | Masterful Machinery | [[Masterful Machinery]] — [[Structures]] ([[Mechanical Empowerer]], [[Fire Attuned]]) and [[Methods]] ([[Lava Crystals]], [[Blood from Terrasteel]]) |
 | Mekanism | [[Mekanism]] |
 | Mystical Agriculture | [[Mystical Agriculture]] |
 | Mutant Monsters | [[Mutant Monsters]] |
-| PneumaticCraft | [[Pressure Chamber]], [[Refinery]] |
-| RFTools Utility | [[Crafter]] — the RFTools Utility Crafter: slot layout, what automation can reach, and the Ext / Int / ExtC craft modes |
+| PneumaticCraft | [[PneumaticCraft]] — [[Pressure Chamber]], [[Refinery]] |
+| RFTools Utility | [[RFTools Utility]] — [[Crafter]] — the RFTools Utility Crafter: slot layout, what automation can reach, and the Ext / Int / ExtC craft modes |
 
 ## Guides and systems
 

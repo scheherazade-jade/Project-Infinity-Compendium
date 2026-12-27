@@ -41,6 +41,7 @@ This note is for an agent (or a person in a hurry) starting from a question. For
 | How do I get honeycomb? | [[Honeycomb#At a glance]] |
 | How do I make Ether Gas, and is Woot's Laser Drill Upgrade required? | [[Ether Gas#At a glance]] |
 | Where are Botania or Mystical Agriculture flowers planted? | [[Flowers#Where Botania flowers can be planted]] |
+| What are the basic controls and operation of a mod's blocks, and where do I start with a mod? | The `<Mod>.md` overview at the top of each mod folder — e.g. [[Botania]], [[Cataclysm]], [[Ex Deorum]], [[Extended Crafting]], [[Industrial Foregoing]], [[PneumaticCraft]], [[RFTools Utility]]; every mod is listed in [[Home#Mods]] |
 
 ### Mobs, bosses, gates and XP
 

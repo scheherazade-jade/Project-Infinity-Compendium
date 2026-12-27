@@ -36,6 +36,19 @@ tags:
 | [[Enchantments]] | Every loaded enchantment in the pack — what each one does, its max level, loot cap, rarity and flags |
 | [[Mob spawners]] | The spawner module: spawner stats, modifier items and the pack's other mob farms |
 
+## Controls and operation
+
+| Block | How you use it | Operation |
+|---|---|---|
+| **Enchanting Table** | Right-click to open it; put the item in the item slot and **lapis lazuli** in the lapis slot, then pick one of the three offers | The table reads the five stats — **Eterna, Quanta, Arcana, Rectification and Clues** — from shelves placed in the **vanilla bookshelf positions** (2 blocks away on one horizontal axis, at most 2 on the other, at table height or one block above, with an `#enchantment_power_transmitter` block such as air at shelf height between shelf and table). Its **info screen** previews the result and stats, showing one more enchantment per Clue. The three slots cost **1, 2 and 3 lapis** (`slot + 1`): the third slot offers the full `Eterna × 2` level, the other two a fraction of it. |
+| **Infusion Enchanting** | Same screen — the **third slot** | When the table's stats meet an infusion recipe's requirements, the third slot offers that infusion instead of a random enchantment. Every infusion costs **3 lapis**; the lapis slot accepts the `forge:enchanting_fuels` tag and is not consumed in creative. Used for the infused and upgraded shelves, **Infused Dragon's Breath** and the **Library of Alexandria**. |
+| **Enchantment Library** (`apotheosis:library`) | Right-click to open it; put **enchanted books** in the deposit slot; **click** a stored enchantment to add one level to the book in the output slot, **shift-click** to take the highest level you can afford | Stores each enchantment as **points** (`2^(level − 1)` per level) in its own pool, up to **level XVI** and **32,768 points** per enchantment — the **Library of Alexandria** raises these to **XXXI** and `2^30`. Only `minecraft:enchanted_book` is accepted in the deposit and output slots; a hopper can insert books but nothing can be pulled out automatically. Breaking the library drops it with its points intact. |
+| **Shelves and utility blocks** | Place shelves in the bookshelf positions; right-click utility blocks to use them | The shelf ladder (**Hellshelf** → **Draconic Endshelf**) and the utility shelves and items (filtering, treasure, tomes, anvils) are on [[Enchanting progression#The shelf ladder]] and [[Enchanting progression#Utility shelves and items]]. |
+| **Spawner** (Spawner module, on in this pack) | Right-click a spawner with the modifier item you want to apply | Editable spawners and spawner modifier items; the mechanics and the pack's other mob farms are on [[Mob spawners]]. |
+
+> [!info] Sourced — controls and operation
+> [[Enchanting progression]] (stats, lapis cost, shelf ladder, Infusion Enchanting, info screen, utility blocks) and [[Enchantment Library]] (deposit/output slots, click and shift-click, points, caps, hopper behaviour) — both cite `Apotheosis-1.20.1-7.4.8.jar` guide entries and source classes. Module switches: `config/apotheosis/apotheosis.cfg` (`Enable Enchantment Module = true`, `Enable Spawner Module = true`, `Enable Potion Module = true`); guide book `apoth_chronicle` (**Chronicle of Shadows**). Spawner module: [[Mob spawners]].
+
 ## Modules on in this pack
 
 The pack's `config/apotheosis/apotheosis.cfg` turns individual modules on or off:

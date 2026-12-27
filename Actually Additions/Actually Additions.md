@@ -39,6 +39,7 @@ The mod is a mid-game tech mod built around **six crystal colours**, the **Atomi
 ## On this page
 
 - [[#At a glance]]
+- [[#Controls and operation]]
 - [[#The systems]]
 - [[#Progression at a glance]]
 - [[#What is actually obtainable]]
@@ -57,6 +58,20 @@ The mod is a mid-game tech mod built around **six crystal colours**, the **Atomi
 | Guidebook | **Actually Additions Manual (WIP)** — one Patchouli category, six entries, no unlocks ([[In-game Manual]]) |
 | Quest placement | No dedicated chapter. Required by **Masterful Machinery** and **ProjectE Philo Stone** quests ([[Project Infinity Changes]]) |
 | Mod WIP state | Several blocks/items are registered but uncraftable or non-functional — see [What is actually obtainable](#what-is-actually-obtainable) |
+
+## Controls and operation
+
+| Block | How you use it | Operation |
+|---|---|---|
+| **Atomic Reconstructor** (`actuallyadditions:atomic_reconstructor`) | Right-click with a **lens** to insert it (right-click empty-handed to take it out) | A 300,000 FE buffer (5,000 FE/t input). With a lens fitted it fires automatically about every **5 s**; in **pulse mode** it fires once per redstone pulse. Each firing costs **1,000 FE** plus the recipe's energy, and the lens decides the job (the default conversion lens scans its 10-block beam for convertible blocks and items). Full detail: [[Crystals and Lenses]] |
+| **Empowerer** (`actuallyadditions:empowerer`) + **Display Stands** | Put the **base item** in the Empowerer (its GUI or automation); place **four Display Stands exactly 3 blocks away** in the four cardinal directions on the same Y level, one **modifier** on each | Each Display Stand needs its **own FE** (80,000 FE buffer, 1,000 FE/t input) and pays its share of the recipe's energy per tick; on completion the base item becomes the result and **one item is consumed from each stand**. Full detail: [[Empowerer]] |
+| **Laser Relays** | Place relays of the same type within **15 blocks** (35 with a **Range Modifier** in the relay's single upgrade slot) and link them with the **Laser Wrench** (right-click the first relay to store its position, right-click the second to connect) | Right-click a relay with a **compass** to cycle its flow mode (Both directions → only into adjacent blocks → only out of adjacent blocks); right-click with the configured redstone torch to toggle redstone mode. Full detail: [[Laser Relays]] |
+| **Phantomfaces** | Bind with the **Phantom Connector**: right-click the block you want to reach, then right-click the Phantomface (same dimension) | The face becomes a remote copy of the bound block's inventory, fluid handler, energy capability or redstone signal; the **Phantom Placer** and **Phantom Breaker** operate on the bound block from the side chosen in their GUI. Full detail: [[Phantomfaces]] |
+| **Machines** (Crusher, Powered Furnace, Lava Factory, Farmer, Breaker/Placer, Vertical Digger, Coffee Maker, …) | Right-click to open the machine GUI | Every machine runs on **CF/FE** and follows its page's slot and energy figures: processing machines on [[Machines and Automation]], generators on [[Power Generation and Oil]]. |
+| **Canola and the oil chain** | Plant canola and press/ferment it into oil | The canola → oil → generator chain is on [[Power Generation and Oil]]; the crops are on [[Crops and Food]]. |
+
+> [!info] Sourced — controls and operation
+> Collated from this folder's notes: [[Crystals and Lenses]] (Atomic Reconstructor lens slot, energy, pulse mode, beam), [[Empowerer]] (Display Stand layout, per-stand energy, consumption), [[Laser Relays]] (range, Laser Wrench, compass and redstone-torch controls), [[Phantomfaces]] (Phantom Connector binding, Placer/Breaker), [[Machines and Automation]] and [[Power Generation and Oil]]. The class and recipe citations for every figure are in those notes.
 
 ## The systems
 
