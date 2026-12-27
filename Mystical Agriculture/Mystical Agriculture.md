@@ -7,12 +7,15 @@ keywords:
   - crops
   - mystical flower
   - essences
+  - infusion crystal
+  - master infusion crystal
+  - essence tiers
 mod: Mystical Agriculture
 mod_version: 7.0.24
 mod_id: mysticalagriculture
 pack: Project Infinity 0.1
 pack_version: 0.0.53.3
-verified: 2026-12-17
+verified: 2026-12-26
 tags:
   - mod/mysticalagriculture
 ---
@@ -56,6 +59,27 @@ All 11 pass the check: the five Mystical Agriculture farmlands and Insanium Farm
 > - The pack's `config/mysticalagriculture-common.toml` sets `essenceFarmlandConversion = true`; the mod's guide (`book.mysticalagriculture.entry.essence_farmland`) says Essence Farmland is made by right-clicking Farmland with an essence or by crafting it, and the tier rules are in its page text.
 > - `SoulFarmLandBlock extends BaseBlock` in Re-Avaritia 1.4.5; Rechiseled's `BushBlockMixin` targets `BushBlock.mayPlaceOn` and does not touch the `MysticalCropBlock` override.
 
+## The Infusion Crystal
+
+The **Infusion Crystal** (`mysticalagriculture:infusion_crystal`) is the reusable catalyst of the essence tier recipes; the **Master Infusion Crystal** (`mysticalagriculture:master_infusion_crystal`) is its unlimited-use counterpart.
+
+| Fact | Value |
+|---|---|
+| Uses | **1000** — `config/mysticalagriculture-common.toml` sets `infusionCrystalUses = 1000`, and the item's max damage is `infusionCrystalUses - 1` = **999** |
+| Returned after a craft | A copy of the same item at **damage + 1** (`BaseReusableItem.getCraftingRemainingItem`); when the new damage would pass the maximum the remainder is empty, so the crystal breaks on its last use. This damaged, returned crystal is what players call a "spent" crystal |
+| Master Infusion Crystal | `MasterInfusionCrystalItem` is `BaseReusableItem(0)` — it returns itself undamaged and never wears out (guide: "has infinite durability") |
+| Recipes that use it | The essence tier recipes take the **item tag** `mysticalagriculture:infusion_crystals` in the middle of 4 lower-tier essences: Prudentium ← 4 Inferium, Tertium ← 4 Prudentium, Imperium ← 4 Tertium, Supremium ← 4 Imperium (Mystical Agriculture), Insanium ← 4 Supremium (Mystical Agradditions), Etherium / Extremium / Divinium (Mystical Expansion) |
+| Its own recipe | Unchanged: 4 × Inferium Essence + 4 × Prosperity Shard around a diamond |
+
+> [!warning] The basic Infusion Crystal is not accepted by the tier recipes in this pack
+> The mod's own tag holds both crystals, but `kubejs/server_scripts/tags.js` removes `mysticalagriculture:infusion_crystal` from `mysticalagriculture:infusion_crystals`, leaving only `master_infusion_crystal` in the tag. As Project Infinity installs it, the essence tier recipes above are therefore satisfied **only by the Master Infusion Crystal**; the 1000-use Infusion Crystal is not accepted by them. (`logs/kubejs/server.log` shows 301/301 KubeJS server scripts loaded with 0 errors, so the removal is in effect.) The Master Infusion Crystal's own recipe is removed by `remove_recipes.js` and re-added in `misc.js` as a 3×3: 4 × `kubejs:infinity_4` and 4 × `mysticalagriculture:prosperity_shard` around `#matc:supremium`.
+
+> [!info] Sourced
+> - `MysticalAgriculture-1.20.1-7.0.24.jar` → `com/blakebr0/mysticalagriculture/item/InfusionCrystalItem.class` (`extends BaseReusableItem`, constructed with `1000`, `getMaxDamage` returns `ModConfigs.INFUSION_CRYSTAL_USES.get() - 1`), `com/blakebr0/mysticalagriculture/item/MasterInfusionCrystalItem.class` (`BaseReusableItem(0)`); `com/blakebr0/mysticalagriculture/config/ModConfigs.class` (`infusionCrystalUses`); `assets/mysticalagriculture/lang/en_us.json` (guide pages); `data/mysticalagriculture/recipes/{prudentium,tertium,imperium,supremium}_essence.json` and `infusion_crystal.json`; `data/mysticalagriculture/tags/items/infusion_crystals.json` (both crystals).
+> - `Cucumber-1.20.1-7.0.16.jar` → `com/blakebr0/cucumber/item/BaseReusableItem.class` (`hasCraftingRemainingItem` true; `getCraftingRemainingItem` copies the stack, sets count 1, applies Unbreaking then damage + 1; empty when damage exceeds max).
+> - `MysticalAgradditions-1.20.1-7.0.12.jar` → `data/mysticalagradditions/recipes/insanium_essence.json`; `MysticalExpansion-1.20.1-1.0.0.jar` → `data/mysticalexpansion/recipes/{etherium,extremium,divinium}_essence_recipe.json` — all `"tag": "mysticalagriculture:infusion_crystals"`.
+> - Pack: `config/mysticalagriculture-common.toml` (`infusionCrystalUses = 1000`); `kubejs/server_scripts/tags.js` (the tag removal, inside `ServerEvents.tags('item', …)`); `kubejs/server_scripts/recipe_change/remove_recipes.js` (`mysticalagriculture:master_infusion_crystal` in the by-output removal list); `kubejs/server_scripts/misc.js` (the re-added 3×3 Master Infusion Crystal recipe); `logs/kubejs/server.log` (301/301 scripts, 0 errors).
+
 ## Sources
 
 | Source | Supports |
@@ -70,4 +94,5 @@ All 11 pass the check: the five Mystical Agriculture farmlands and Insanium Farm
 ## Related
 
 - [[Flowers]] — Botania's flowers and where they can be planted
+- [[Crafter]] — the RFTools Utility Crafter: its slots and craft modes decide where a returned Infusion Crystal goes
 - [[Home]]

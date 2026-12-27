@@ -225,6 +225,9 @@ Industrial Foregoing/
 Mystical Agriculture/
 └── Mystical Agriculture.md
 
+RFTools Utility/
+└── Crafter.md
+
 Mutant Monsters/
 └── Mutant Monsters.md
 
@@ -285,6 +288,7 @@ Mob notes are filed by behaviour first and by mod second. `Bestiary/` holds the 
 | LP per interval | 1 reference, 63 ranked mobs | Written |
 | Mutant Monsters | 1 mod page | Written |
 | Mystical Agriculture | 1 mod page | Started |
+| RFTools Utility Crafter | 1 machine, 1 automation reference | Written |
 | Bestiary (monsters) | 1 index, 2 mod Bestiary folders, 2 mobs, 4 reference notes | Started |
 | NPCs (non-hostile NPCs) | 1 index, 1 mod Bestiary folder, 1 mob | Started |
 | Mob spawners | 1 guide | Written |

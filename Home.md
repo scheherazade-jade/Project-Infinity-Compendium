@@ -62,6 +62,7 @@ Every note opens with a one-line summary (also in its properties as `summary`), 
 | Mystical Agriculture | [[Mystical Agriculture]] |
 | Mutant Monsters | [[Mutant Monsters]] |
 | PneumaticCraft | [[Pressure Chamber]], [[Refinery]] |
+| RFTools Utility | [[Crafter]] — the RFTools Utility Crafter: slot layout, what automation can reach, and the Ext / Int / ExtC craft modes |
 
 ## Guides and systems
 

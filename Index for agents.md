@@ -154,6 +154,9 @@ This note is for an agent (or a person in a hurry) starting from a question. For
 | How do I configure the Potion Brewer's faces for AE2? | [[Potion Brewer#Side configuration — one component per face]] |
 | How do I encode potion patterns? | [[Potion Brewer#Encoding the potion patterns]] |
 | Why does the potion brewer stall or import intermediate potions? | [[Potion Brewer#Pitfalls and limits]] |
+| Why doesn't my Import Bus pull the leftover item (bucket, spent infusion crystal) out of an RFTools Crafter? | [[Crafter#Craft modes — Ext, Int and ExtC]] and [[Crafter#What automation can and cannot reach]] |
+| Why does an Import Bus + Export Bus with the same item on one subnet appear to import nothing? | [[Subnets#Common mistakes]] |
+| What do an RFTools Crafter's Ext / Int / ExtC craft modes do? | [[Crafter#Craft modes — Ext, Int and ExtC]] |
 
 ### Machines, automation and power
 

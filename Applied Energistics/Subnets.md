@@ -21,7 +21,7 @@ mod_version: 15.4.12
 mod_id: ae2
 pack: Project Infinity 0.1
 pack_version: 0.0.53.3
-verified: 2026-12-24
+verified: 2026-12-26
 tags:
   - mod/ae2
   - automation
@@ -159,6 +159,7 @@ A **quartz fiber** is a cable subpart placed between two networks. It shares **p
 - **Configuring the interface.** Putting items in the interface's stock slots turns off both special interactions: the pattern provider no longer bypasses it, and a storage bus sees only the interface's local slots.
 - **A pattern provider cannot split one pattern.** If a machine needs the pattern's ingredients on different faces (or different inventories), put an interface + subnet storage buses in front of it — do not expect one provider facing one face to route them.
 - **Putting a subnet import/export bus pair on its own.** Import bus → export bus with **no storage** on that subnet does nothing: there is nowhere to import to and nothing to export from. A pipe subnet pairs an import bus with a storage bus, or a storage bus with an export bus.
+- **An import bus and an export bus with the same item on one network loop.** The import bus puts what it pulls into the network's storage; the export bus takes from that same storage and pushes it into the inventory it faces. AE2 has no loop guard between the two (`ImportBusPart` imports into network storage, `ExportBusPart` exports from network storage), so with the same item in both filters the export bus sends back out what the import bus just collected and the item looks as if it was never imported. A common place to meet this is a [[Crafter|RFTools Utility Crafter]]: the spent infusion crystal pulled from the Crafter's output buffer is pushed straight back into its input buffer. Keep the recycled item out of the export bus filter, or keep the feed and the collection on different networks.
 - **Forgetting the subnet's channel budget.** An ad-hoc subnet that grows past 8 channel-using devices shuts its devices down; add a controller or trim the device count.
 - **Expecting a storage bus to feed a crafting CPU its result.** A storage bus only makes items visible; a crafting CPU needs the result inserted into the network. See below.
 
