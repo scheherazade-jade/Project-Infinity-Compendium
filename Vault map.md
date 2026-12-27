@@ -143,6 +143,8 @@ Botania/
 │   └── Mechanical Apothecary.md
 └── Flowers/
     ├── Flowers.md
+    ├── Floating flowers.md
+    ├── Pasture Seeds.md
     ├── Generating Flowers/
     │   ├── Generating Flowers.md
     │   ├── Gourmaryllis.md
@@ -277,6 +279,7 @@ Mob notes are filed by behaviour first and by mod second. `Bestiary/` holds the 
 | Spark Varieties (Botanical Extra Machinery Reforged) | 1 index, 7 spark notes | Written |
 | Spectrolus (Botania flower) | 1 block | Written |
 | Botania flowers | 2 category indexes, 7 flower notes, 1 mana guide | Partly written |
+| Floating flowers and Pasture Seeds (Botania) | 2 reference notes | Written |
 | Botanical Machinery | 1 mod page, 1 machine | Started |
 | Mekanism | 1 mod page, 1 machine | Started |
 | Ex Deorum | 1 block | Started |

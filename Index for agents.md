@@ -93,6 +93,8 @@ This note is for an agent (or a person in a hurry) starting from a question. For
 | Which spark tier gives how much mana per tick? | [[Spark Varieties#The seven]] |
 | How do I open an Alfheim portal? | [[Elven Gateway Core#What it needs]] |
 | How much mana does a tool or bauble cost? | [[Mana spending tools#How a mana cost is paid]] |
+| What do Pasture Seeds do, and how do I make them? | [[Pasture Seeds#What a seed does]] |
+| What do floating flowers do, and how do I make one? | [[Floating flowers#The two kinds]] |
 
 ### Blood Magic
 

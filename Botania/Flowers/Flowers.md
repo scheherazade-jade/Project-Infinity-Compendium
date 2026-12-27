@@ -42,7 +42,7 @@ The vault's filing rule is the same as the mod's: **if it makes mana it lives in
 
 ## How a flower is made
 
-Every functional or generating flower comes out of the **Petal Apothecary**: petals (and usually runes, and sometimes an item) go into the bowl with a **seed reagent**, water is added, and the bowl is filled with a full bucket of water. The result is the flower item, placed like any block on dirt or grass — or turned into its **Floating** form for sky builds (the floating craft takes any floating flower plus the flower you want).
+Every functional or generating flower comes out of the **Petal Apothecary**: petals (and usually runes, and sometimes an item) go into the bowl with a **seed reagent**, water is added, and the bowl is filled with a full bucket of water. The result is the flower item, placed like any block on dirt or grass — or turned into its **Floating** form for sky builds (the floating craft takes any floating flower plus the flower you want — see [[Floating flowers]]).
 
 The pack does **not** leave every apothecary recipe alone: it rewrites Hydroangeas, Pure Daisy and MythicBotany's Wither Aconite, so check the recipe rather than assuming the mod default. See each flower's note for its exact list, and [[Mechanical Apothecary]] for the same recipes run from a machine.
 
@@ -285,7 +285,7 @@ Rechiseled also puts **27 dirt slabs and 27 dirt stairs** (including the `_conne
 
 ### Floating flowers
 
-The floating forms (`botania:*_floating_flower` and `botania:floating_*`) are not planted on a floor: `FloatingFlowerBlock` extends `BotaniaWaterloggedBlock`, neither overrides `canSurvive` or `mayPlaceOn`, and the vanilla default `Block.canSurvive` returns true. They can be placed against any block face — and stay there if the clicked block is removed — and they can be waterlogged. The Rechiseled mixin does not touch them because they are not `BushBlock`s.
+[[Floating flowers]] is the full note on the family — the 16 decorative Floating Flowers, the 52 floating forms of Botania’s flowers and their 6 MythicBotany counterparts, their recipes and the island types [[Pasture Seeds]] set. The floating forms (`botania:*_floating_flower` and `botania:floating_*`) are not planted on a floor: `FloatingFlowerBlock` extends `BotaniaWaterloggedBlock`, neither overrides `canSurvive` or `mayPlaceOn`, and the vanilla default `Block.canSurvive` returns true. They can be placed against any block face — and stay there if the clicked block is removed — and they can be waterlogged. The Rechiseled mixin does not touch them because they are not `BushBlock`s.
 
 > [!info] Sourced
 > - Vanilla: `BushBlock.mayPlaceOn` is `state.is(BlockTags.DIRT) || state.is(Blocks.FARMLAND)`, and `BushBlock.canSurvive` calls it on the block below; `DoublePlantBlock.canSurvive` delegates to it for the lower half. Read from the 1.20.1 client jar (SRG) in the local Prism instance with `javap`; the face test was run against the vanilla `Shapes`/`VoxelShape` classes.
@@ -302,6 +302,8 @@ The floating forms (`botania:*_floating_flower` and `botania:floating_*`) are no
 
 - [[Generating Flowers]] — the 13 mana makers, with costs and cycles
 - [[Producing Flowers]] — the mana spenders, grouped by job
+- [[Floating flowers]] — the decorative islands, the 52 floating flower forms and island restyling
+- [[Pasture Seeds]] — the nine seed items that grow grass, podzol, mycelium and the six Botania grasses
 - [[Spectrolus]] — the first flower written up in full
 - [[Mechanical Apothecary]] — the same recipes, run from a machine, no mana
 - [[Elven Gateway Core]] — where Alfheim-gated flowers get their materials
