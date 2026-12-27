@@ -72,6 +72,7 @@ This note is for an agent (or a person in a hurry) starting from a question. For
 |---|---|
 | How do I get enchantments past level 30, up to 100? | [[02. Enchanting progression#The shelf ladder\|Enchanting progression#The shelf ladder]] |
 | What is Infusion Enchanting? | [[02. Enchanting progression#Infusion Enchanting\|Enchanting progression#Infusion Enchanting]] |
+| Which blocks give Eterna besides Apotheosis shelves? | [[02. Enchanting progression#Blocks with no stat file — pylons and vanilla bookshelves\|Enchanting progression — pylons and vanilla bookshelves]] |
 | How do I store and take out enchantments? | [[03. Enchantment Library\|Enchantment Library]] |
 | What does each enchantment do, and what is its max level in this pack? | [[Enchantments#At a glance]] — then the mod section: [[Enchantments#Minecraft]], [[Enchantments#Apotheosis]], [[Enchantments#Cyclic]], [[Enchantments#EnderIO]], [[Enchantments#ArmorPlus]], [[Enchantments#Twilight Forest]], [[Enchantments#Mystical Agriculture]], [[Enchantments#MythicBotany]], [[Enchantments#Draconic Evolution]], [[Enchantments#Endless Biomes]], [[Enchantments#Project Expansion]], [[Enchantments#CoFH Core]] |
 | How many enchantments are loaded in the pack, and which mod adds each? | [[Enchantments#At a glance]] |
