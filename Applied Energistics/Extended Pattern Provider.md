@@ -14,13 +14,18 @@ keywords:
   - lock crafting
   - 36 patterns
   - subnet
+  - pattern upload
+  - auto upload
+  - unique provider
+  - pattern access terminal
+  - extendedae plus
   - ae2
 mod: ExtendedAE
 mod_version: 1.20-1.4.22-forge
 mod_id: expatternprovider
 pack: Project Infinity 0.1
 pack_version: 0.0.53.3
-verified: 2026-12-23
+verified: 2026-12-26
 tags:
   - mod/extendedae
   - ae2
@@ -42,6 +47,7 @@ The **ME Extended Pattern Provider** (`expatternprovider:ex_pattern_provider`, p
 - [[#How it works]]
 - [[#Settings and GUI]]
 - [[#Pattern order matters]]
+- [[#Automatic pattern upload (ExtendedAE Plus)]]
 - [[#Using it with a subnet]]
 - [[#Extended Pattern Provider vs AE2 Pattern Provider]]
 - [[#Project Infinity notes]]
@@ -62,6 +68,7 @@ The **ME Extended Pattern Provider** (`expatternprovider:ex_pattern_provider`, p
 | Lock Crafting | Default **Never**; other modes: with redstone signal, without redstone signal, until redstone pulse, until primary crafting result is returned |
 | Priority | Set with the wrench button in the top-right of the GUI |
 | Shown on Pattern Access Terminal | Default **yes**; can be hidden |
+| Hidden on Pattern Access Terminal | Also removes the provider from ExtendedAE Plus pattern uploads (auto match and the upload dialog) — see [[#Automatic pattern upload (ExtendedAE Plus)]] |
 | Item returned to the provider | Returned to the ME network (return inventory) |
 
 > [!info] Sourced
@@ -128,6 +135,33 @@ Two related facts:
 > [!info] Sourced
 > AE2 source, branch `forge/1.20.1`: `appeng/crafting/pattern/AEProcessingPattern.java` (`pushInputsToExternalInventory`: "Push according to sparse input order"), `ProcessingPatternEncoding.java` (`encodeStackList` keeps slot positions; `getMixedList` skips empty slots), `PatternEncodingTermMenu.java` (`encodeProcessingPattern` loops input slots 0…n in order), `appeng/api/crafting/IPatternDetails.java` (`pushInputsToExternalInventory`).
 
+## Automatic pattern upload (ExtendedAE Plus)
+
+**ExtendedAE Plus** (`extendedae_plus` 1.6.4) adds a pattern upload feature to the Pattern Encoding Terminal: an upload button beside Encode, and **auto upload on unique match** — with `uniqueProviderAutoUploadEnable: true` (the default, and the value in this instance's `config/extendedae_plus.yaml`) pressing **Encode** on a processing pattern also tries to put the encoded pattern straight into a pattern provider. Its guide describes it as: *"Directly upload patterns to the corresponding machine's pattern provider via the upload button. JEI-pulled recipes detect the machine name and automatically search for matching providers. Automatic search uses a mapping table; mapping keys can be added in the upload interface."*
+
+**Priority is not part of the choice.** The upload code never reads a provider's priority — priority is only used by AE2's crafting service when it picks between patterns at craft time. A provider at priority **−1000** is still a candidate for uploads. What the upload looks at:
+
+| Step | Rule | Where |
+|---|---|---|
+| Candidate | Active `PatternContainer` on the **same grid as the encoding terminal**, **visible in the Pattern Access Terminal** (`isVisibleInTerminal()`), pattern inventory has **at least one empty slot** | `PatternTerminalUtil.listAvailableProvidersFromGrid` |
+| Search term | The recipe type of the recipe pulled into the terminal maps to a provider search term — `config/extendedae_plus/recipe_type_names.json` when present, else derived from the recipe type id | `RecipeTypeNameConfig.mapRecipeTypeToSearchKey` |
+| Provider name | The provider's Pattern Access Terminal group name (`PatternContainer.getTerminalGroup()`): its **custom name** if it has one, else the **name of the machine it faces** when it faces exactly one group, else its own item name | `PatternProviderLogic.getTerminalGroup` / `PatternProviderDataUtil.getProviderDisplayName` |
+| Match | Case-insensitive substring: `displayName.toLowerCase().contains(term.toLowerCase())`. No JECharacters jar in this pack, so no pinyin matching | `RecipeTypeNameConfig.matchesProviderName` |
+| Unique | Providers are merged by display name; upload runs only when **exactly one display name** matches (two different matching names ⇒ nothing uploaded); the matching provider with the most available slots takes the pattern | `ProviderListCache.findUniqueMatch`, `ProviderUploadUtil.uploadFromEncodingMenuToNamedProvider` |
+
+### Stopping uploads to one provider
+
+- **Per provider — hide it from the Pattern Access Terminal.** In that provider's GUI, turn off the **Pattern Access Terminal** toggle (left-toolbar button; label "Pattern Access Terminal", tooltip **"Show Or Hide on Pattern Access Terminal."**; AE2 setting `Settings.PATTERN_ACCESS_TERMINAL`, default `YES`). `isVisibleInTerminal()` is then false, and the provider drops out of every upload path: `listAvailableProvidersFromGrid` skips it (so it is absent from the auto-match list, the upload dialog and the named-provider upload) and `PatternProviderDataUtil.isProviderAvailable` returns false. It still crafts normally; the only other effect is that its patterns no longer show on Pattern Access Terminals. The Extended Pattern Provider has the same toggle — its screen and menu are AE2's (`GuiExPatternProvider extends PatternProviderScreen`, `ContainerExPatternProvider extends PatternProviderMenu`).
+- **Globally — turn the feature off.** `uniqueProviderAutoUploadEnable: false` in `config/extendedae_plus.yaml` stops auto upload on unique match for every provider; the upload button still works manually. (The config is read at startup.)
+- **Per encode — hold Shift** while clicking Encode: the terminal sends `shiftDown = true`, `findUniqueProvider(true)` returns null and the server handler returns before uploading, so it is a plain encode with no upload.
+- **Or change the match.** Edit that recipe type's search term in `config/extendedae_plus/recipe_type_names.json` (or the provider's display name) so the name no longer matches — but that changes what every such recipe targets, so it is not a per-provider exclusion.
+
+> [!info] Sourced
+> - `extendedae_plus-1.6.4.jar` → guide `assets/extendedae_plus/ae2guide/introduction/features/features.md` ("Upload Feature… Automatic search uses a mapping table"); `com/extendedae_plus/mixin/ae2/client/gui/PatternEncodingTermScreenMixin` (Encode button wrapped; `eap$findUniqueProvider(shiftDown)` is null when Shift is held or `ModConfig.uniqueProviderAutoUploadEnable` is false, else `ProviderListCache.findUniqueMatch(peekLastProviderSearchKey())`); `com/extendedae_plus/mixin/ae2/menu/ContainerPatternEncodingTermMenuMixin` (`eap$serverUploadAfterEncode` returns when `shiftDown`, otherwise calls `uploadFromEncodingMenuToNamedProvider` or the matrix upload); `com/extendedae_plus/client/ProviderListCache` (`findUniqueMatch` merges by display name, needs exactly one matching name, keeps most empty slots); `com/extendedae_plus/util/PatternTerminalUtil` (`listAvailableProvidersFromGrid`: `getActiveMachines`, `isVisibleInTerminal`, non-empty inventory, at least one empty slot); `com/extendedae_plus/util/uploadPattern/ProviderUploadUtil` (`uploadFromEncodingMenuToProvider` and `uploadFromEncodingMenuToNamedProvider` skip `!isVisibleInTerminal()`, sort by available slots); `com/extendedae_plus/util/uploadPattern/RecipeTypeNameConfig` (`matchesProviderName` = case-insensitive `contains`, JECharacters optional); `com/extendedae_plus/util/PatternProviderDataUtil` (`getProviderDisplayName` = `getTerminalGroup().name()`; `isProviderAvailable` requires `isVisibleInTerminal`); `com/extendedae_plus/config/ModConfig` (`uniqueProviderAutoUploadEnable`, default `true`); lang `extendedae_plus.upload_to_provider.success`.
+> - Pack files: `config/extendedae_plus.yaml` (`uniqueProviderAutoUploadEnable: true`); `config/extendedae_plus/recipe_type_names.json` (`minecraft:smelting` → 熔炉, `minecraft:blasting` → 高炉, `minecraft:campfire_cooking` → 营火, `minecraft:smoking` → 烟熏, `gtceu:assembler` and `assembler` → 组装机); `config/extendedae_plus/pinned_providers.json` (`pinned: []`); `mods/` has no JECharacters jar.
+> - `appliedenergistics2-forge-15.4.12.jar` → `appeng/helpers/patternprovider/PatternProviderLogic` (`getTerminalGroup`: custom name → single adjacent machine group → item name; `registerSetting(Settings.PATTERN_ACCESS_TERMINAL, YesNo.YES)`); `PatternProviderLogicHost.isVisibleInTerminal`; `appeng/client/gui/implementations/PatternProviderScreen` (`showInPatternAccessTerminalButton`, `GuiText.PatternAccessTerminal` / `PatternAccessTerminalHint`); `PatternProviderMenu`; `assets/ae2/lang/en_us.json` (`gui.ae2.PatternAccessTerminalHint` = "Show Or Hide on Pattern Access Terminal."); guide `items-blocks-machines/pattern_provider.md` ("The provider can be shown or hidden on Pattern Access Terminals").
+> - `ExtendedAE-1.20-1.4.22-forge.jar` → `com/glodblock/github/extendedae/client/gui/GuiExPatternProvider` (`extends PatternProviderScreen<ContainerExPatternProvider>`) and `container/ContainerExPatternProvider` (`extends PatternProviderMenu`) — the Extended Pattern Provider uses the same screen and toggle.
+
 ## Using it with a subnet
 
 The Extended Pattern Provider's 36 slots make it the natural place to keep a whole family of patterns (for example every potion recipe) in **one block on the main network**, while the machine it drives needs ingredients delivered to **different faces** and its output returned to the ME system:
@@ -175,6 +209,10 @@ The ExtendedAE guide page itself puts the trade-off as: *"Who needs a subnet whe
 | `appliedenergistics2-forge-15.4.12.jar` (local instance) | AE2 Pattern Provider guide (`items-blocks-machines/pattern_provider.md`), AE2 lang strings for Blocking Mode / Lock Crafting, `PatternProviderMenu`; source on branch `forge/1.20.1`: `PatternProviderLogic.java`, `PatternProviderTargetCache.java`, `AEProcessingPattern.java`, `ProcessingPatternEncoding.java`, `PatternEncodingTermMenu.java` |
 | `github.com/GlodBlock/ExtendedAE`, branch `1.20.1-forge` | `TileExPatternProvider.java` (`new PatternProviderLogic(this.getMainNode(), this, 36)`), `BlockExPatternProvider.java` (`setSide` wrench rotation), guide markdown |
 | Pack 0.0.53.3 files (local instance) | `config/expatternprovider-common.toml`; `kubejs/server_scripts/recipe_change/remove_recipes.js` lines 563–564; AE2 Addons quest localizer strings |
+| `extendedae_plus-1.6.4.jar` (local instance), pattern upload (26 Dec 2026) | Guide `assets/extendedae_plus/ae2guide/introduction/features/features.md`; `com/extendedae_plus/mixin/ae2/client/gui/PatternEncodingTermScreenMixin`, `mixin/ae2/menu/ContainerPatternEncodingTermMenuMixin`; `client/ProviderListCache`; `util/{PatternTerminalUtil,PatternProviderDataUtil}`; `util/uploadPattern/{ProviderUploadUtil,RecipeTypeNameConfig}`; `config/ModConfig` (`uniqueProviderAutoUploadEnable`) — see [[#Automatic pattern upload (ExtendedAE Plus)]] |
+| Pack 0.0.53.3 files — pattern upload (local instance) | `config/extendedae_plus.yaml` (`uniqueProviderAutoUploadEnable: true`); `config/extendedae_plus/recipe_type_names.json`; `config/extendedae_plus/pinned_providers.json`; `mods/` (no JECharacters jar) |
+| `appliedenergistics2-forge-15.4.12.jar` — terminal visibility (local instance) | `PatternProviderLogic.getTerminalGroup` and `registerSetting(Settings.PATTERN_ACCESS_TERMINAL, YesNo.YES)`; `PatternProviderLogicHost.isVisibleInTerminal`; `PatternProviderScreen` (`showInPatternAccessTerminalButton`); `PatternProviderMenu`; lang `gui.ae2.PatternAccessTerminalHint` |
+| `ExtendedAE-1.20-1.4.22-forge.jar` — provider GUI (local instance) | `GuiExPatternProvider extends PatternProviderScreen`; `ContainerExPatternProvider extends PatternProviderMenu` |
 
 ## Related
 

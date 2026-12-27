@@ -157,6 +157,8 @@ This note is for an agent (or a person in a hurry) starting from a question. For
 | Why doesn't my Import Bus pull the leftover item (bucket, spent infusion crystal) out of an RFTools Crafter? | [[Crafter#Craft modes — Ext, Int and ExtC]] and [[Crafter#What automation can and cannot reach]] |
 | Why does an Import Bus + Export Bus with the same item on one subnet appear to import nothing? | [[Subnets#Common mistakes]] |
 | What do an RFTools Crafter's Ext / Int / ExtC craft modes do? | [[Crafter#Craft modes — Ext, Int and ExtC]] |
+| Why does my encoded pattern get uploaded to an Extended Pattern Provider automatically? | [[Extended Pattern Provider#Automatic pattern upload (ExtendedAE Plus)]] |
+| How do I stop one pattern provider from ever receiving auto-uploaded patterns? | [[Extended Pattern Provider#Automatic pattern upload (ExtendedAE Plus)]] |
 
 ### Machines, automation and power
 
