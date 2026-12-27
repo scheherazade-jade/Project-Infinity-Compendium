@@ -43,36 +43,36 @@ Every note opens with a one-line summary (also in its properties as `summary`), 
 
 | Mod / set | Notes |
 |---|---|
-| Actually Additions | [[Actually Additions]] — [[Getting Started]], [[In-game Manual]], [[Crystals and Lenses]], [[Empowerer]], [[Power Generation and Oil]], [[Machines and Automation]], [[Laser Relays]], [[Phantomfaces]], [[Tools and Gear]], [[Crops and Food]], [[Project Infinity Changes]] |
-| Allthemodium | [[Allthemodium]] — the three metals and their ores, the Teleport Pad and its dimensions, the Ancient Trees (no sapling exists) and the Piglich |
-| Apotheosis | [[Apotheosis]] — [[Enchanting progression]], [[Enchantment Library]], [[Enchantments]] |
-| Applied Energistics 2 | [[Applied Energistics]] — [[Subnets]], [[Extended Pattern Provider]], [[ME Drives and bulk storage]], [[Channels and large networks]], [[CrazyAE2Addons Wormhole]], [[NeoECOAE ECO Storage System]], [[Tianshu Pattern Router]], [[Matter Fabrication Well]], [[Wireless Crafting Terminal]] |
-| Blood Magic | [[Blood Magic]] — [[Soul network]], [[Generating blood]], [[Runes]], [[Alchemy arrays]], [[Alchemical Reaction Chamber]], [[Divination sigil]], [[Demon Will crystals]], [[Tartaric gems]], [[Routing nodes]], [[Sentient tools]], [[Tau Fruit]]; rituals: [[Rituals]], [[Building and activating rituals]], [[Well of Suffering]], [[Inscription tools]], [[Ritual will upgrades]] |
-| Botania | [[Botania]] — [[Elven Gateway Core]], [[Mana generation]], [[Mana spending tools]]; flowers: [[Flowers]] — [[Generating Flowers]] ([[Gourmaryllis]], [[Kekimurus]], [[Narslimmus]], [[Rosa Arcana]], [[Spectrolus]]) and [[Producing Flowers]] ([[Pollidisiac]], [[Marimorphosis]]); floating flowers and seeds: [[Floating flowers]], [[Pasture Seeds]]; sparks: [[Spark Augments]] ([[Dispersive]], [[Dominant]], [[Recessive]], [[Isolated]]) and [[Spark Varieties]] ([[Base Spark]], [[Malachite Spark]], [[Saffron Spark]], [[Shadow Spark]], [[Crimson Spark]], [[Aureate Spark]], [[Mazarine Spark]]) |
-| Botanical Machinery | [[Botanical Machinery]] — [[Mechanical Apothecary]] |
-| Cataclysm | [[Cataclysm]] — [[Ancient Factory]], [[Ancient Remnant]] |
-| Thermal Foundation | [[Blitz]] |
-| Draconic Evolution | [[Draconic Evolution]] |
-| Ex Deorum | [[Ex Deorum]] — [[Porcelain Crucible]] |
-| Extended Crafting | [[Extended Crafting]] — [[Crafting Core]] |
-| Flowline | [[Flowline]] — [[Item Pipe]], [[Fluid Pipe]], [[Energy Pipe]], [[Chemical Pipe]], [[Universal Pipe]] |
-| Hostile Neural Networks | [[Hostile Neural Networks]], [[Sanguine Neural Networks]], [[LP per interval]] |
-| Industrial Foregoing | [[Industrial Foregoing]] — [[Big Dissolution Chamber]], [[Ether Gas]], [[Fluid Laser Base]], [[Liquid Sculk Matter]], [[Potion Brewer]], [[Soul Laser Base]], [[Stasis Chamber]] |
-| Masterful Machinery | [[Masterful Machinery]] — [[Structures]] ([[Mechanical Empowerer]], [[Fire Attuned]]) and [[Methods]] ([[Lava Crystals]], [[Blood from Terrasteel]]) |
-| Mekanism | [[Mekanism]] |
-| Mystical Agriculture | [[Mystical Agriculture]] |
-| Mutant Monsters | [[Mutant Monsters]] |
-| PneumaticCraft | [[PneumaticCraft]] — [[Pressure Chamber]], [[Refinery]] |
-| RFTools Utility | [[RFTools Utility]] — [[Crafter]] — the RFTools Utility Crafter: slot layout, what automation can reach, and the Ext / Int / ExtC craft modes |
+| Actually Additions | [[01. Actually Additions\|Actually Additions]] — [[02. Getting Started\|Getting Started]], [[03. In-game Manual\|In-game Manual]], [[04. Crystals and Lenses\|Crystals and Lenses]], [[05. Empowerer\|Empowerer]], [[06. Power Generation and Oil\|Power Generation and Oil]], [[07. Machines and Automation\|Machines and Automation]], [[08. Laser Relays\|Laser Relays]], [[09. Phantomfaces\|Phantomfaces]], [[10. Tools and Gear\|Tools and Gear]], [[11. Crops and Food\|Crops and Food]], [[12. Project Infinity Changes\|Project Infinity Changes]] |
+| Allthemodium | [[01. Allthemodium\|Allthemodium]] — the three metals and their ores, the Teleport Pad and its dimensions, the Ancient Trees (no sapling exists) and the Piglich |
+| Apotheosis | [[01. Apotheosis\|Apotheosis]] — [[02. Enchanting progression\|Enchanting progression]], [[03. Enchantment Library\|Enchantment Library]], [[Enchantments]] |
+| Applied Energistics 2 | [[01. Applied Energistics\|Applied Energistics]] — [[02. Subnets\|Subnets]], [[03. Extended Pattern Provider\|Extended Pattern Provider]], [[04. ME Drives and bulk storage\|ME Drives and bulk storage]], [[05. Channels and large networks\|Channels and large networks]], [[06. CrazyAE2Addons Wormhole\|CrazyAE2Addons Wormhole]], [[07. NeoECOAE ECO Storage System\|NeoECOAE ECO Storage System]], [[08. Tianshu Pattern Router\|Tianshu Pattern Router]], [[09. Matter Fabrication Well\|Matter Fabrication Well]], [[10. Wireless Crafting Terminal\|Wireless Crafting Terminal]] |
+| Blood Magic | [[01. Blood Magic\|Blood Magic]] — [[02. Soul network\|Soul network]], [[09. Generating blood\|Generating blood]], [[10. Runes\|Runes]], [[03. Alchemy arrays\|Alchemy arrays]], [[04. Alchemical Reaction Chamber\|Alchemical Reaction Chamber]], [[05. Divination sigil\|Divination sigil]], [[06. Demon Will crystals\|Demon Will crystals]], [[07. Tartaric gems\|Tartaric gems]], [[11. Routing nodes\|Routing nodes]], [[08. Sentient tools\|Sentient tools]], [[12. Tau Fruit\|Tau Fruit]]; rituals: [[01. Rituals\|Rituals]], [[02. Building and activating rituals\|Building and activating rituals]], [[03. Well of Suffering\|Well of Suffering]], [[04. Inscription tools\|Inscription tools]], [[05. Ritual will upgrades\|Ritual will upgrades]] |
+| Botania | [[01. Botania\|Botania]] — [[02. Elven Gateway Core\|Elven Gateway Core]], [[03. Mana generation\|Mana generation]], [[04. Mana spending tools\|Mana spending tools]]; flowers: [[01. Flowers\|Flowers]] — [[01. Generating Flowers\|Generating Flowers]] ([[02. Gourmaryllis\|Gourmaryllis]], [[03. Kekimurus\|Kekimurus]], [[04. Narslimmus\|Narslimmus]], [[05. Rosa Arcana\|Rosa Arcana]], [[06. Spectrolus\|Spectrolus]]) and [[01. Producing Flowers\|Producing Flowers]] ([[02. Pollidisiac\|Pollidisiac]], [[03. Marimorphosis\|Marimorphosis]]); floating flowers and seeds: [[02. Floating flowers\|Floating flowers]], [[03. Pasture Seeds\|Pasture Seeds]]; sparks: [[01. Spark Augments\|Spark Augments]] ([[02. Dispersive\|Dispersive]], [[03. Dominant\|Dominant]], [[04. Recessive\|Recessive]], [[05. Isolated\|Isolated]]) and [[01. Spark Varieties\|Spark Varieties]] ([[02. Base Spark\|Base Spark]], [[03. Malachite Spark\|Malachite Spark]], [[04. Saffron Spark\|Saffron Spark]], [[05. Shadow Spark\|Shadow Spark]], [[06. Crimson Spark\|Crimson Spark]], [[07. Aureate Spark\|Aureate Spark]], [[08. Mazarine Spark\|Mazarine Spark]]) |
+| Botanical Machinery | [[01. Botanical Machinery\|Botanical Machinery]] — [[02. Mechanical Apothecary\|Mechanical Apothecary]] |
+| Cataclysm | [[01. Cataclysm\|Cataclysm]] — [[02. Ancient Factory\|Ancient Factory]], [[02. Ancient Remnant\|Ancient Remnant]] |
+| Thermal Foundation | [[02. Blitz\|Blitz]] |
+| Draconic Evolution | [[01. Draconic Evolution\|Draconic Evolution]] |
+| Ex Deorum | [[01. Ex Deorum\|Ex Deorum]] — [[02. Porcelain Crucible\|Porcelain Crucible]] |
+| Extended Crafting | [[01. Extended Crafting\|Extended Crafting]] — [[02. Crafting Core\|Crafting Core]] |
+| Flowline | [[01. Flowline\|Flowline]] — [[02. Item Pipe\|Item Pipe]], [[03. Fluid Pipe\|Fluid Pipe]], [[04. Energy Pipe\|Energy Pipe]], [[05. Chemical Pipe\|Chemical Pipe]], [[06. Universal Pipe\|Universal Pipe]] |
+| Hostile Neural Networks | [[01. Hostile Neural Networks\|Hostile Neural Networks]], [[01. Sanguine Neural Networks\|Sanguine Neural Networks]], [[LP per interval]] |
+| Industrial Foregoing | [[01. Industrial Foregoing\|Industrial Foregoing]] — [[02. Big Dissolution Chamber\|Big Dissolution Chamber]], [[03. Ether Gas\|Ether Gas]], [[04. Fluid Laser Base\|Fluid Laser Base]], [[05. Liquid Sculk Matter\|Liquid Sculk Matter]], [[06. Potion Brewer\|Potion Brewer]], [[07. Soul Laser Base\|Soul Laser Base]], [[08. Stasis Chamber\|Stasis Chamber]] |
+| Masterful Machinery | [[01. Masterful Machinery\|Masterful Machinery]] — [[01. Structures\|Structures]] ([[02. Mechanical Empowerer\|Mechanical Empowerer]], [[03. Fire Attuned\|Fire Attuned]]) and [[01. Methods\|Methods]] ([[02. Lava Crystals\|Lava Crystals]], [[03. Blood from Terrasteel\|Blood from Terrasteel]]) |
+| Mekanism | [[01. Mekanism\|Mekanism]] |
+| Mystical Agriculture | [[01. Mystical Agriculture\|Mystical Agriculture]] |
+| Mutant Monsters | [[01. Mutant Monsters\|Mutant Monsters]] |
+| PneumaticCraft | [[01. PneumaticCraft\|PneumaticCraft]] — [[02. Pressure Chamber\|Pressure Chamber]], [[03. Refinery\|Refinery]] |
+| RFTools Utility | [[01. RFTools Utility\|RFTools Utility]] — [[02. Crafter\|Crafter]] — the RFTools Utility Crafter: slot layout, what automation can reach, and the Ext / Int / ExtC craft modes |
 
 ## Guides and systems
 
 | Area | Notes |
 |---|---|
-| Mobs, bosses and farming | [[Bestiary]] ([[Cataclysm Bestiary]], [[Thermal Bestiary]]), [[NPCs]] ([[Minecraft Bestiary]], [[Enderman]]), [[Bosses]], [[Gateways]], [[Mob spawners]], [[Spawn eggs]], [[Experience farms]] |
-| Reference tables | [[Blocks]] — [[Blocks by colour]], [[Light producing blocks]], [[Rope-like blocks]] — plus [[Foods]], [[Enchantments]], [[Honeycomb]], [[Armor and weapon upgrades]], [[Tools]] |
-| Blocks you mine | [[Resource blocks]] — [[Mineable blocks]] by world |
-| AE2 subnets and automation | [[Subnets]], [[Extended Pattern Provider]], [[ME Drives and bulk storage]], [[Channels and large networks]], [[CrazyAE2Addons Wormhole]], [[NeoECOAE ECO Storage System]], [[Tianshu Pattern Router]], [[Matter Fabrication Well]], [[Wireless Crafting Terminal]], [[Potion Brewer]] |
+| Mobs, bosses and farming | [[01. Bestiary\|Bestiary]] ([[01. Cataclysm Bestiary\|Cataclysm Bestiary]], [[01. Thermal Bestiary\|Thermal Bestiary]]), [[01. NPCs\|NPCs]] ([[01. Minecraft Bestiary\|Minecraft Bestiary]], [[02. Enderman\|Enderman]]), [[02. Bosses\|Bosses]], [[03. Gateways\|Gateways]], [[04. Mob spawners\|Mob spawners]], [[05. Spawn eggs\|Spawn eggs]], [[Experience farms]] |
+| Reference tables | [[01. Blocks\|Blocks]] — [[02. Blocks by colour\|Blocks by colour]], [[01. Light producing blocks\|Light producing blocks]], [[03. Rope-like blocks\|Rope-like blocks]] — plus [[Foods]], [[Enchantments]], [[Honeycomb]], [[Armor and weapon upgrades]], [[01. Tools\|Tools]] |
+| Blocks you mine | [[01. Resource blocks\|Resource blocks]] — [[01. Mineable blocks\|Mineable blocks]] by world |
+| AE2 subnets and automation | [[02. Subnets\|Subnets]], [[03. Extended Pattern Provider\|Extended Pattern Provider]], [[04. ME Drives and bulk storage\|ME Drives and bulk storage]], [[05. Channels and large networks\|Channels and large networks]], [[06. CrazyAE2Addons Wormhole\|CrazyAE2Addons Wormhole]], [[07. NeoECOAE ECO Storage System\|NeoECOAE ECO Storage System]], [[08. Tianshu Pattern Router\|Tianshu Pattern Router]], [[09. Matter Fabrication Well\|Matter Fabrication Well]], [[10. Wireless Crafting Terminal\|Wireless Crafting Terminal]], [[06. Potion Brewer\|Potion Brewer]] |
 
 ## House style
 

@@ -113,6 +113,6 @@ The public GitHub repository <https://github.com/scheherazade-jade/Project-Infin
 
 - [[Home]] — house style and the vault's structure
 - [[Sources]] — where every claim's evidence lives
-- [[Flowers]] — an example of the filing rule in practice
+- [[01. Flowers|Flowers]] — an example of the filing rule in practice
 
 Back to [[Home]].

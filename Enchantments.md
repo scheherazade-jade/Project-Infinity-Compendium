@@ -76,7 +76,7 @@ Every enchantment registered in the 0.0.53.3 instance — **106** across twelve 
 | CoFH Core | 1 |
 | **Total** | **106** |
 
-For how to reach level 100 at the enchanting table, the shelf ladder and Infusion Enchanting, see [[Enchanting progression]]; for banking enchantments, see [[Enchantment Library]].
+For how to reach level 100 at the enchanting table, the shelf ladder and Infusion Enchanting, see [[02. Enchanting progression|Enchanting progression]]; for banking enchantments, see [[03. Enchantment Library|Enchantment Library]].
 
 ## How to read the tables
 
@@ -296,8 +296,8 @@ Two more Apotheosis language keys have no registered enchantment in 7.4.8 — `a
 
 ## Pack-wide enchantment rules
 
-- **Max levels are an Apotheosis setting.** Every enchantment in the tables has its cap, loot cap, rarity and flags set in `config/apotheosis/enchantments.cfg`. The config's comments record each enchantment's original maximum; the `(orig. N)` values show where Apotheosis raised it. Raising the table's ceiling to level 100 and the shelf ladder are on [[Enchanting progression]].
-- **Storing and moving enchantments.** The [[Enchantment Library]] banks levels as points; the Library of Alexandria raises its capacity to XXXI. Apotheosis's anvils handle [[Enchanting progression#Utility shelves and items|Splitting, Obliteration]] and Unbreaking on anvils; the Deepshelf of Arcane Treasures enables treasure enchantments at the enchanting table.
+- **Max levels are an Apotheosis setting.** Every enchantment in the tables has its cap, loot cap, rarity and flags set in `config/apotheosis/enchantments.cfg`. The config's comments record each enchantment's original maximum; the `(orig. N)` values show where Apotheosis raised it. Raising the table's ceiling to level 100 and the shelf ladder are on [[02. Enchanting progression|Enchanting progression]].
+- **Storing and moving enchantments.** The [[03. Enchantment Library|Enchantment Library]] banks levels as points; the Library of Alexandria raises its capacity to XXXI. Apotheosis's anvils handle [[02. Enchanting progression#Utility shelves and items|Splitting, Obliteration]] and Unbreaking on anvils; the Deepshelf of Arcane Treasures enables treasure enchantments at the enchanting table.
 - **Universal Enchants changes behaviour pack-wide.** `config/universalenchants-server.toml` sets `no_farmland_trample = true` (any level of Feather Falling prevents trampling), `looting_boosts_xp = true` (Looting also increases dropped experience), `true_infinity = true` (Infinity needs no arrow in the inventory), `no_projectile_immunity = true` (entities can be hit by several projectiles at once), `enchantable_horse_armor = true`, `enchantable_shields = true` and `allow_mod_item_support = true`; `mending_crafting_repair = false`. Its `config/universalenchants-common.toml` also turns on an extended `/enchant`: levels 1–255 and replacing or removing existing enchantments.
 - **Universal Enchants widens which items accept each enchantment.** `config/universalenchants/<mod>/<enchantment>.json` lists the extra items and tags each enchantment may go on and any incompatibilities. Examples: Sharpness is allowed on `#minecraft:weapon`, tridents, Blood Magic's `bloodmagic:soulscythe` and the pack's modded weapons; `apotheosis:life_mending` is incompatible with `minecraft:mending`; `cofh_core:holding` is incompatible with `endlessbiomes:vwooping`.
 - **EnchantLimiter caps enchantments per item.** `defaultconfigs/enchantlimiter-server.toml` enables EnchantLimiter (`enabled = true`) with a base pool of **20 points**, no points from enchantability (`points per enchantability = 0.0`) and an incremental cost of **1 per level**. Its per-enchantment overrides are `minecraft:mending` = 8 base, 0 incremental; `minecraft:sharpness` = 1 base, 1 incremental; `minecraft:vanishing_curse` = −4 base, 0 incremental; the blacklist is empty. The advancement `enchantlimiter_unlock:infinity_1` exempts the player (and their FTB Teams party) from the limit.
@@ -317,9 +317,9 @@ Two more Apotheosis language keys have no registered enchantment in 7.4.8 — `a
 
 ## Related
 
-- [[Apotheosis]] — the mod page and its modules
-- [[Enchanting progression]] — the five stats, the shelf ladder to level 100 and Infusion Enchanting
-- [[Enchantment Library]] — storing and taking out enchantments
+- [[01. Apotheosis|Apotheosis]] — the mod page and its modules
+- [[02. Enchanting progression|Enchanting progression]] — the five stats, the shelf ladder to level 100 and Infusion Enchanting
+- [[03. Enchantment Library|Enchantment Library]] — storing and taking out enchantments
 - [[Armor and weapon upgrades]] — which armour and weapons can be upgraded
-- [[Tools]] — tool and weapon statistics
+- [[01. Tools|Tools]] — tool and weapon statistics
 - [[Experience farms]] — where the experience for enchanting comes from

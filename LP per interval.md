@@ -24,7 +24,7 @@ tags:
 > [!abstract] In one line
 > Every mob with a Sanguine blood recipe ranked least to most LP per sacrificer interval, with its HNN model data.
 
-Every mob that can pay LP in the [[Sanguine Neural Networks]] **Virtual Sacrificer**, ranked **least to most LP per interval**, with its [[Hostile Neural Networks]] model data kept alongside. An **interval** is one sacrificer operation: `sacrificer_speed = 250` ticks (12.5 s at 20 TPS) from the pack's `config/sanguine_networks-common.toml`.
+Every mob that can pay LP in the [[01. Sanguine Neural Networks|Sanguine Neural Networks]] **Virtual Sacrificer**, ranked **least to most LP per interval**, with its [[01. Hostile Neural Networks|Hostile Neural Networks]] model data kept alongside. An **interval** is one sacrificer operation: `sacrificer_speed = 250` ticks (12.5 s at 20 TPS) from the pack's `config/sanguine_networks-common.toml`.
 
 | Fact | Value |
 |---|---|
@@ -48,12 +48,12 @@ Every mob that can pay LP in the [[Sanguine Neural Networks]] **Virtual Sacrific
 
 ## How to read the ranking
 
-- **Blood per interval** is `recipe.blood[model tier] × catalyst multiplier × (1 + 0.1 × Runes of Sacrifice)` (the sacrificer's cycle, [[Sanguine Neural Networks#The cycle]]). The ladder column is **Faulty / Basic / Advanced / Superior / Self Aware**; the ranking column is the **Self Aware** value.
+- **Blood per interval** is `recipe.blood[model tier] × catalyst multiplier × (1 + 0.1 × Runes of Sacrifice)` (the sacrificer's cycle, [[01. Sanguine Neural Networks#The cycle|Sanguine Neural Networks#The cycle]]). The ladder column is **Faulty / Basic / Advanced / Superior / Self Aware**; the ranking column is the **Self Aware** value.
 - **Why self-aware:** a Faulty model pays **0 LP** under the pack's blood recipes (`blood[0] = 0` for every tier), so every mob would tie at zero. A fully trained model is what the machine is for, and the ladder is strictly increasing, so the order is the same at Basic, Advanced or Superior too.
 - **Catalysts and runes do not change the order.** Every catalyst and every Rune of Sacrifice multiplies all mobs by the same factor — the catalyst before the rune bonus — so the least-to-most order is unchanged; only the numbers scale. The table uses ×1 and 0 runes.
 - **LP/t** = LP per interval ÷ 250; **LP/s** = LP per interval ÷ 12.5. **FE per interval** = the tier's energy/tick × 250 (`10,000 / 15,000 / 75,000 / 1,500,000` FE/t in `add_blood.js`).
 - **Ties** at one LP value are alphabetical. **My inference:** all arithmetic in this note.
-- **HNN columns** are the model data from [[Hostile Neural Networks]]: `sim_cost` in FE/t, the data thresholds for Basic / Advanced / Superior / Self Aware (default `6 / 54 / 354 / 1254`), data per kill at Faulty / Basic / Advanced / Superior (default `1 / 4 / 10 / 18`), and the Generalized Prediction produced every 300-tick simulation cycle.
+- **HNN columns** are the model data from [[01. Hostile Neural Networks|Hostile Neural Networks]]: `sim_cost` in FE/t, the data thresholds for Basic / Advanced / Superior / Self Aware (default `6 / 54 / 354 / 1254`), data per kill at Faulty / Basic / Advanced / Superior (default `1 / 4 / 10 / 18`), and the Generalized Prediction produced every 300-tick simulation cycle.
 
 ## The four tiers at a glance
 
@@ -64,7 +64,7 @@ Every mob that can pay LP in the [[Sanguine Neural Networks]] **Virtual Sacrific
 | 3 | 9 | 0 / 40 / 95 / 145 / **180** | 75,000 | 18,750,000 | 104,167 | 0.72 | 2,998.8 | 12.0 |
 | 4 | 14 | 0 / 100 / 150 / 195 / **300** | 1,500,000 | 375,000,000 | 1,250,000 | 1.20 | 4,998.0 | 20.0 |
 
-The existing comparison on [[Sanguine Neural Networks]] holds in this ranking: **tier 2 is the cheapest LP per FE** (28,846 FE per LP) and **tier 4 the worst** (1,250,000 FE per LP, 43× more expensive than tier 2); tier 4 gives the highest LP per second. The numbers in this table are **My inference** from `add_blood.js` (`blood` and `energy` arrays) and the 250-tick cycle; the Infinity 12 row multiplies by the catalyst's **16.66×** (`kubejs:infinity_12`, infinite uses).
+The existing comparison on [[01. Sanguine Neural Networks|Sanguine Neural Networks]] holds in this ranking: **tier 2 is the cheapest LP per FE** (28,846 FE per LP) and **tier 4 the worst** (1,250,000 FE per LP, 43× more expensive than tier 2); tier 4 gives the highest LP per second. The numbers in this table are **My inference** from `add_blood.js` (`blood` and `energy` arrays) and the 250-tick cycle; the Infinity 12 row multiplies by the catalyst's **16.66×** (`kubejs:infinity_12`, infinite uses).
 
 ## Ranked mobs — least to most LP per interval
 
@@ -138,7 +138,7 @@ Sorted ascending by Self Aware LP per interval; ties alphabetical by mob name.
 
 ## Predictions and fabricator drops by mob
 
-The same 63 mobs in the same rank order, with the HNN side each one brings: the **General prediction** produced every completed Simulation Chamber cycle and the **fabricator drops** one model-bound Prediction makes in the Loot Fabricator. Full mechanics: [[Hostile Neural Networks#Prediction items]].
+The same 63 mobs in the same rank order, with the HNN side each one brings: the **General prediction** produced every completed Simulation Chamber cycle and the **fabricator drops** one model-bound Prediction makes in the Loot Fabricator. Full mechanics: [[01. Hostile Neural Networks#Prediction items|Hostile Neural Networks#Prediction items]].
 
 | # | Mob | Entity ID | General prediction (per completed simulation) | Fabricator drops (per model-bound Prediction) |
 |---:|---|---|---|---|
@@ -215,7 +215,7 @@ These loaded HNN models have **no `sanguine_networks:blood` recipe**, so the Vir
 | **Chaos Guardian** | `draconicevolution:draconic_guardian` | 2,000,000 | 1 / 12500 / 25000 / 32767 | 1 / 1000 / 1000 / 1000 | Generalized Ender Prediction ×1 | — (only `minecraft:air` in the file) |
 | **Ur-Ghast** | `twilightforest:ur_ghast` | 8,192 | 2 / 54 / 354 / 1254 | 1 / 4 / 10 / 18 | Generalized Twilight Prediction ×1 | Carminite ×32 (`twilightforest:carminite`)<br>Fiery Tears ×16 (`twilightforest:fiery_tears`)<br>Ur-Ghast Trophy ×4 (`twilightforest:ur_ghast_trophy`) |
 
-Thirteen further HNN model files do not load at all in this pack (their `forge:mod_loaded` condition names a mod that is not installed), so those mobs have neither a model nor a blood recipe: see [[Hostile Neural Networks#Models that do not load]].
+Thirteen further HNN model files do not load at all in this pack (their `forge:mod_loaded` condition names a mod that is not installed), so those mobs have neither a model nor a blood recipe: see [[01. Hostile Neural Networks#Models that do not load|Hostile Neural Networks#Models that do not load]].
 
 ## Sources
 
@@ -223,19 +223,19 @@ Thirteen further HNN model files do not load at all in this pack (their `forge:m
 |---|---|
 | [Sanguine Neural Networks source, branch `1.20.1`](https://github.com/MtcLeo05/Sanguine-Neural-Networks/tree/1.20.1) · [`VSBlockEntity.java`](https://github.com/MtcLeo05/Sanguine-Neural-Networks/blob/1.20.1/src/main/java/com/luna/sanguine_networks/block/entity/VSBlockEntity.java) | Cycle order and the blood ladder used per operation |
 | [0.0.53.3 pack zip](https://mediafilez.forgecdn.net/files/10248/230/Project-Infinity-0.1-0.0.53.3.zip) · 0.0.53.3 instance | `kubejs/server_scripts/mods_recipes/sanguine_networks/add_blood.js` (63 entities, four tiers, blood ladders and energy/tick), `config/sanguine_networks-common.toml` (`sacrificer_speed = 250`) |
-| [[Hostile Neural Networks]] · [HNN source, branch `1.20`](https://github.com/Shadows-of-Fire/Hostile-Neural-Networks/tree/1.20) | `sim_cost`, tier data, data per kill, generalized prediction and fabricator drops per model |
-| [[Sanguine Neural Networks]] | The cycle, catalysts, Runes of Sacrifice and the per-tier FE tables this page ranks |
+| [[01. Hostile Neural Networks\|Hostile Neural Networks]] · [HNN source, branch `1.20`](https://github.com/Shadows-of-Fire/Hostile-Neural-Networks/tree/1.20) | `sim_cost`, tier data, data per kill, generalized prediction and fabricator drops per model |
+| [[01. Sanguine Neural Networks\|Sanguine Neural Networks]] | The cycle, catalysts, Runes of Sacrifice and the per-tier FE tables this page ranks |
 
 > [!info] Sourced
 > **0.0.53.3 instance, checked 2026-12-23:** `add_blood.js` has the four tiers exactly as listed here (tier 1 `[0,10,22,45,70]` / 10,000 FE/t / 17 entities; tier 2 `[0,25,65,95,130]` / 15,000 / 23; tier 3 `[0,40,95,145,180]` / 75,000 / 9; tier 4 `[0,100,150,195,300]` / 1,500,000 / 14); `config/sanguine_networks-common.toml` has `sacrificer_speed = 250`. The HNN columns are the loaded models in `kubejs/data/hostilenetworks/data_models/` and `HostileNeuralNetworks-1.20.1-5.3.3.jar`. Every LP/t, FE/interval, FE/LP and Infinity-12 figure is **My inference** (arithmetic).
 
 ## Related
 
-- [[Sanguine Neural Networks]] — the Virtual Sacrificer, its cycle, catalysts and runes
-- [[Hostile Neural Networks]] — every loaded model's stats, predictions and drops
-- [[Generating blood]] — the other LP sources for comparison
-- [[Blood Magic]] — the altar the machine fills
-- [[Mob spawners]] — how the models are fed
+- [[01. Sanguine Neural Networks|Sanguine Neural Networks]] — the Virtual Sacrificer, its cycle, catalysts and runes
+- [[01. Hostile Neural Networks|Hostile Neural Networks]] — every loaded model's stats, predictions and drops
+- [[09. Generating blood|Generating blood]] — the other LP sources for comparison
+- [[01. Blood Magic|Blood Magic]] — the altar the machine fills
+- [[04. Mob spawners|Mob spawners]] — how the models are fed
 - [[Sources]] — every source used in the vault
 
 Back to [[Home]].

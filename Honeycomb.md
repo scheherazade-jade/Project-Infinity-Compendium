@@ -133,7 +133,7 @@ Counted up, the first Honey Seeds cost **8 honeycomb + 8 honey bottles** at the 
 
 ### Growing it and turning it into honeycomb
 
-- Plant Honey Seeds on **any block extending `FarmBlock`** — the rules are on [[Mystical Agriculture]]. Like every Mystical Agriculture crop, it checks `instanceof FarmBlock`, not the dirt tag.
+- Plant Honey Seeds on **any block extending `FarmBlock`** — the rules are on [[01. Mystical Agriculture|Mystical Agriculture]]. Like every Mystical Agriculture crop, it checks `instanceof FarmBlock`, not the dirt tag.
 - A mature Honey crop drops **1–2 Honey Essence** and **1–2 Honey Seeds** (the second of each rides the farmland's secondary-drop chance; `secondarySeedDrops = true` in the pack), plus a 10% chance of a Fertilized Essence. The seeds make the crop self-sustaining.
 - **3 Honey Essence** anywhere in one horizontal row of a crafting table (`EEE`, shaped without mirroring) → **6 honeycomb**. That is the main conversion; a mature crop drops 1–2 Honey Essence at a time, so it takes a few crops to gather 3.
 - **1 Honey Essence + 1 glass bottle** → **1 honey bottle** (the mod's own shapeless recipe), if you want bottles without waiting on glass bottles at a nest.
@@ -213,9 +213,9 @@ These appear in recipe lists but do not make honeycomb from anything else:
 
 ## Related
 
-- [[Mystical Agriculture]] — where Mystical Agriculture crops can be planted; the parent crop system
+- [[01. Mystical Agriculture|Mystical Agriculture]] — where Mystical Agriculture crops can be planted; the parent crop system
 - [[Foods]] — Honey Bottle and Honey Apple food entries
-- [[Light producing blocks]] — candles, candle cakes and the Cyclic Lamp use honeycomb
+- [[01. Light producing blocks|Light producing blocks]] — candles, candle cakes and the Cyclic Lamp use honeycomb
 - [[Experience farms]] — the Essenceforge Tier 4 bulk seed-to-essence process
 - [[Tips]] — shorter practical answers
 - [[Sources]] — every source used in the vault

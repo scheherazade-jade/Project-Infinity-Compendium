@@ -45,7 +45,7 @@ The apothecary drinks **1,000 mB/s** while it crafts, so its 8,000 mB tank is on
 - One base pump just covers the apothecary's draw; Speed Upgrades give headroom.
 - The pump does **not** require air, but its **top face** must be open or connected — it only outputs upward. It has a **10,000 mB output tank**: pipes can pull from it, not push into it. The claim that it needs air and stores no water does not match the code; the only “air” rule is practical — leave the top face clear or connect a pipe/tank.
 
-Full detail and code citations: [[Mekanism#Electric Pump]].
+Full detail and code citations: [[01. Mekanism#Electric Pump|Mekanism#Electric Pump]].
 
 ### Alternatives
 
@@ -66,7 +66,7 @@ The pack's own quest text: *"Can't provide water via AE2 so provide it with wate
 
 ## Empty the Mechanical Apothecary before breaking it
 
-Its `shouldDropInventory` is false, so breaking it **voids** the tank and all 21 slots. See [[Mechanical Apothecary#Pitfalls]].
+Its `shouldDropInventory` is false, so breaking it **voids** the tank and all 21 slots. See [[02. Mechanical Apothecary#Pitfalls|Mechanical Apothecary#Pitfalls]].
 
 ## Take an exact number of items from the ME system into a chest
 
@@ -92,11 +92,11 @@ The Blood Magic routing network does **not** treat the hydration cell specially 
 - **The tool slot takes one tool.** While a cell sits in slot 0 the network cannot insert another; it refills after the old one breaks.
 - **A redstone signal at a node disables its connection** — unpower the node or the route if it is next to redstone.
 
-See [[Alchemical Reaction Chamber#Feeding it with Blood Magic routing nodes]] and [[Routing nodes]].
+See [[04. Alchemical Reaction Chamber#Feeding it with Blood Magic routing nodes|Alchemical Reaction Chamber#Feeding it with Blood Magic routing nodes]] and [[11. Routing nodes|Routing nodes]].
 
 ## Stop an empty bucket clogging the Alchemy Table
 
-An [[Blood Magic|Alchemy Table]] recipe that takes a water bucket leaves an **empty bucket in the same input slot** — not in the output slot. When the craft finishes, `TileAlchemyTable.consumeInventory` replaces every input stack that has a crafting remainder with that remainder (`getCraftingRemainingItem`); a water bucket's remainder is one empty bucket. That is why an extractor on the output face leaves the bucket behind.
+An [[01. Blood Magic|Alchemy Table]] recipe that takes a water bucket leaves an **empty bucket in the same input slot** — not in the output slot. When the craft finishes, `TileAlchemyTable.consumeInventory` replaces every input stack that has a crafting remainder with that remainder (`getCraftingRemainingItem`); a water bucket's remainder is one empty bucket. That is why an extractor on the output face leaves the bucket behind.
 
 It clogs the table because recipe matching compares the **number of non-empty input slots** with the recipe's input count — one non-empty slot per ingredient, whatever the stack size. A leftover bucket in slots 0–5 breaks that count for the next recipe, so the table stops matching until the bucket is removed; anything the inserter adds meanwhile piles up in the other input slots.
 
@@ -142,7 +142,7 @@ The **Creeper Minion Egg** is an entity, not an inventory item. A Mutant Creeper
 
 Do not confuse it with the **Creeper Minion Spawn Egg** (creative-only item, spawns an untamed minion, no recipe in this pack).
 
-Full detail and code citations: [[Mutant Monsters]].
+Full detail and code citations: [[01. Mutant Monsters|Mutant Monsters]].
 
 ## Why a Warp + Bore lens isn't sending the broken block back
 
@@ -206,7 +206,7 @@ The **Porcelain Crucible** is Ex Deorum's lava crucible: it needs a heat source 
 - The **Oak Crucible** and other wooden crucibles are *water* crucibles and need **no heat** — the quest line saying "Check JEI for valid heat sources" on the Oak Crucible is wrong for the code.
 - Cobblestone, stone and gravel make 250 mB lava each; Netherrack makes 500 mB. Times above are **My inference** from the 10-tick tick loop: `ceil(amount ÷ heat) × 0.5 s`. Netherrack takes twice the 250 mB time.
 
-Full detail and code links: [[Porcelain Crucible]].
+Full detail and code links: [[02. Porcelain Crucible|Porcelain Crucible]].
 
 ## Sources
 
@@ -248,10 +248,10 @@ Full detail and code links: [[Porcelain Crucible]].
 
 ## Related
 
-- [[Mekanism]] — the Electric Pump in full
-- [[Porcelain Crucible]] — the block and heat sources in full
-- [[Mechanical Apothecary]] — the machine the water is for
-- [[Blood Magic]] — the Alchemy Table and its automation
+- [[01. Mekanism|Mekanism]] — the Electric Pump in full
+- [[02. Porcelain Crucible|Porcelain Crucible]] — the block and heat sources in full
+- [[02. Mechanical Apothecary|Mechanical Apothecary]] — the machine the water is for
+- [[01. Blood Magic|Blood Magic]] — the Alchemy Table and its automation
 - [[Home]]
 
 Back to [[Home]].

@@ -319,7 +319,7 @@ These items are edible in their mod jars but the pack disables or removes them, 
 
 ## Related
 
-- [[Gourmaryllis]] — the food-eating Botania flower; its food value is nutrition capped at 12
+- [[02. Gourmaryllis|Gourmaryllis]] — the food-eating Botania flower; its food value is nutrition capped at 12
 - [[Tips]] — short practical answers
 - [[Sources]] — the vault's source index
 - [[Home]]

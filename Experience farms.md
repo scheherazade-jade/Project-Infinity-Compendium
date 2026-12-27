@@ -24,7 +24,7 @@ tags:
 > [!abstract] In one line
 > Where XP comes from and how to farm it: mob-farm collection, AE2 and Woot, Experience crop, Essenceforge, storage and sinks.
 
-A design note, not a block. It answers three questions for Project Infinity 0.1: **where experience comes from**, **which routes can be automated**, and **where the XP should be kept or spent**. The spawner half of a mob farm — Apotheosis stats, the Insane AE2 Addons Mob Farm, Woot — is on [[Mob spawners]]; this page covers the XP half and the non-mob routes.
+A design note, not a block. It answers three questions for Project Infinity 0.1: **where experience comes from**, **which routes can be automated**, and **where the XP should be kept or spent**. The spawner half of a mob farm — Apotheosis stats, the Insane AE2 Addons Mob Farm, Woot — is on [[04. Mob spawners|Mob spawners]]; this page covers the XP half and the non-mob routes.
 
 Nothing on this page was measured in a running world. The numbers come from the mod sources, the 0.0.53.3 jars and pack files; arithmetic is labelled **My inference**.
 
@@ -74,15 +74,15 @@ Nothing on this page was measured in a running world. The numbers come from the 
 
 ## Route 1 — real-mob XP
 
-The spawner side (how fast it spawns, which spawner to build, and how to cage a mob) is on [[Mob spawners]]. The XP-specific decisions are **what kills the mob** and **what catches the orbs**.
+The spawner side (how fast it spawns, which spawner to build, and how to cage a mob) is on [[04. Mob spawners|Mob spawners]]. The XP-specific decisions are **what kills the mob** and **what catches the orbs**.
 
 ### The killer decides whether there is XP at all
 
-- **Mob Masher** (`mob_grinding_utils:saw`) — the normal choice. It is redstone-powered, hits every living entity inside its own block every **10 ticks**, and does so through a fake player (`MGUFakePlayer`) holding an invisible sword. Because the fake player is the attacker, kills count as **player kills**: the mob drops XP orbs and Looting applies (the quest text says the same). Its six upgrade slots take up to 10 of each upgrade; **Sharpness, Smite and Bane of Arthropods add 10 enchantment levels per upgrade** (10 upgrades = level 100), **Looting and Fire Aspect add 1 level per upgrade**, and Beheading uses its own `beheadingValue` (10% head chance per upgrade per the quest text). See [[Mob spawners]] for the funnel and the upgrade recipes.
+- **Mob Masher** (`mob_grinding_utils:saw`) — the normal choice. It is redstone-powered, hits every living entity inside its own block every **10 ticks**, and does so through a fake player (`MGUFakePlayer`) holding an invisible sword. Because the fake player is the attacker, kills count as **player kills**: the mob drops XP orbs and Looting applies (the quest text says the same). Its six upgrade slots take up to 10 of each upgrade; **Sharpness, Smite and Bane of Arthropods add 10 enchantment levels per upgrade** (10 upgrades = level 100), **Looting and Fire Aspect add 1 level per upgrade**, and Beheading uses its own `beheadingValue` (10% head chance per upgrade per the quest text). See [[04. Mob spawners|Mob spawners]] for the funnel and the upgrade recipes.
 - **Iron Spikes** — damage mobs on contact; the quest says they drop experience but do **not** count as player kills. You get vanilla XP orbs, but no Looting roll.
 - **You, with a weapon** — still the simplest route. You get the XP and can wear the XP-boost gear below.
 - **Mob Crusher** (Industrial Foregoing) — does its own kill and turns the mob's XP reward straight into Essence; it does not drop XP orbs in its default mode. See the collector table below.
-- **Well of Suffering** (Blood Magic) kills with the ritual damage source for LP, not as a player; do not expect player-kill XP from it (My inference; the ritual is documented on [[Well of Suffering]]).
+- **Well of Suffering** (Blood Magic) kills with the ritual damage source for LP, not as a player; do not expect player-kill XP from it (My inference; the ritual is documented on [[03. Well of Suffering|Well of Suffering]]).
 
 ### Getting more XP per kill
 
@@ -139,7 +139,7 @@ The spawner side (how fast it spawns, which spawner to build, and how to cage a 
 
 ### Insane AE2 Addons Mob Farm
 
-The Mob Farm multiblock (5×5×8, 182 blocks) consumes mob keys from the ME network and simulates the kill; no entity spawns. For the structure, speed cards and throughput, see [[Mob spawners#The digital mob generator — Insane AE2 Addons]]. The XP side is:
+The Mob Farm multiblock (5×5×8, 182 blocks) consumes mob keys from the ME network and simulates the kill; no entity spawns. For the structure, speed cards and throughput, see [[04. Mob spawners#The digital mob generator — Insane AE2 Addons|Mob spawners#The digital mob generator — Insane AE2 Addons]]. The XP side is:
 
 - **One XP Shard is 10 XP.** Every simulated kill inserts at least one shard. The formula in `MobFarmControllerBE.class` is `max(1, floor(mob XP × (Experience Upgrade Cards + 1) / 10))` shards per kill, so **0 cards = ×1, 4 cards = ×5** the XP. The quest text simply says each card multiplies the kill's XP.
 - Shards go back into ME storage. Craft **2 XP Shards + 1 glass bottle → 1 Bottle o' Enchanting** (`xpshard_to_experience_bottle.json`); that spends 20 XP of shards on a 3–11 XP bottle.
@@ -151,7 +151,7 @@ The Mob Farm multiblock (5×5×8, 182 blocks) consumes mob keys from the ME netw
 
 ### Woot Revived
 
-Woot's factory simulates mob kills from a Fake Spawner and Vitality Fuel; the setup is on [[Mob spawners]] and the Woot quest chapter. XP is opt-in:
+Woot's factory simulates mob kills from a Fake Spawner and Vitality Fuel; the setup is on [[04. Mob spawners|Mob spawners]] and the Woot quest chapter. XP is opt-in:
 
 - The five **XP Upgrades** — **XP I (copper)**, **XP II (iron)**, **XP III (gold)**, **XP IV (diamond)**, **XP V (netherite)** — make the factory drop **XP Shards** and **XP Splinters** alongside the loot, at **50% / 75% / 100% / 125% / 150%** of the mob's XP.
 - An **Experience Shard is 9 XP** and an **Experience Splinter is 1 XP**. Right-click either to gain its XP; **9 splinters craft one shard**. The netherite upgrade uses 4 experience bottles + 4 netherite ingots + the diamond XP upgrade (the lower tiers use the previous tier and their ingot).
@@ -162,11 +162,11 @@ Woot's factory simulates mob kills from a Fake Spawner and Vitality Fuel; the se
 
 ### Hostile Neural Networks and Sanguine Neural Networks do not make XP
 
-Hostile Neural Networks simulates kills into predictions and loot; it does not output XP orbs or shards. [[Sanguine Neural Networks]] turns a trained HNN model and FE into LP for a Blood Altar. Neither is an experience farm; see [[Mob spawners]] for what they do produce.
+Hostile Neural Networks simulates kills into predictions and loot; it does not output XP orbs or shards. [[01. Sanguine Neural Networks|Sanguine Neural Networks]] turns a trained HNN model and FE into LP for a Blood Altar. Neither is an experience farm; see [[04. Mob spawners|Mob spawners]] for what they do produce.
 
 ## Route 3 — the Mystical Agriculture Experience crop
 
-The **Experience** crop (`mysticalagriculture:experience`) is a **Tier 4 resource crop**. Its material — the item that defines its seed — is an **Experience Capsule holding 1,200 XP**, and its essence is **Experience Essence**. Where any Mystical Agriculture crop can be planted is on [[Mystical Agriculture]] (any block extending `FarmBlock`; the matching Tier 4 Essence Farmland is Imperium Farmland for the second-seed bonus).
+The **Experience** crop (`mysticalagriculture:experience`) is a **Tier 4 resource crop**. Its material — the item that defines its seed — is an **Experience Capsule holding 1,200 XP**, and its essence is **Experience Essence**. Where any Mystical Agriculture crop can be planted is on [[01. Mystical Agriculture|Mystical Agriculture]] (any block extending `FarmBlock`; the matching Tier 4 Essence Farmland is Imperium Farmland for the second-seed bonus).
 
 ### Getting the first seed
 
@@ -218,20 +218,20 @@ A **Bottle o' Enchanting** is the portable form of XP: throwing it releases 3–
 
 - **Enchanting and anvils.** Apotheosis's enchanting table and anvil charge the "optimal" experience for the level rather than a flat number of levels, per its *Experience Costs* guide page; the third enchanting slot also costs 3 lapis. The **Auto Enchanter** (Insane AE2 Addons) automates enchanting and spends XP Shards first, then experience fluid from the ME network, at 20 mB/XP; the pack sets its cost multiplier to 10.
 - **Industrial Foregoing Enchantment Applicator / Invoker** use **Essence** instead of player levels (the Invoker's book text says 3 buckets of Essence for a level-30 enchant).
-- **Botania's Rosa Arcana** drinks XP for mana at **50 mana per XP point**; the Botanical Extra Machinery **Greenhouse** accepts Bottles of Experience for **1,350 mana** each (quest text — note that is more than the 3–11 XP a thrown bottle contains: 1,350 mana is 27 XP's worth at the flower's rate, My inference). See [[Rosa Arcana]] and [[Mana generation]].
+- **Botania's Rosa Arcana** drinks XP for mana at **50 mana per XP point**; the Botanical Extra Machinery **Greenhouse** accepts Bottles of Experience for **1,350 mana** each (quest text — note that is more than the 3–11 XP a thrown bottle contains: 1,350 mana is 27 XP's worth at the flower's rate, My inference). See [[05. Rosa Arcana|Rosa Arcana]] and [[03. Mana generation|Mana generation]].
 - **Mystical Agriculture's Enchanter** uses **Experience Essence** as its enchantment material, not raw XP.
 - The Ultimate Challenges chapter has an XP task titled **"XP Levels: 3,000"** (`type: "xp"`, `value: 3000`).
 - **Mending** in this pack is changed: `universalenchants-server.toml` says Mending no longer repairs items with XP; it repairs in the crafting grid instead, so XP orbs are not consumed by Mending.
 
 > [!info] Sourced
-> Apotheosis costs: `assets/apotheosis/patchouli_books/apoth_chronicle/en_us/entries/enchanting/changes/experience_costs.json` and `ApothEnchantmentMenu.java`. Auto Enchanter: `auto_enchanter.md` and `insaneae2addons-common.toml`. Industrial Foregoing: `assets/industrialforegoing/lang/en_us.json`. Botania: [[Rosa Arcana]] and the `botanic` quest localizer string (`Greenhouse` — Rosa Arcana: Bottles of Experience — 1350 Mana). Ultimate Challenges task: `config/ftbquests/quests/chapters/ultimate_challenges.snbt` and its localizer string. Mending: `overrides/config/universalenchants-server.toml`.
+> Apotheosis costs: `assets/apotheosis/patchouli_books/apoth_chronicle/en_us/entries/enchanting/changes/experience_costs.json` and `ApothEnchantmentMenu.java`. Auto Enchanter: `auto_enchanter.md` and `insaneae2addons-common.toml`. Industrial Foregoing: `assets/industrialforegoing/lang/en_us.json`. Botania: [[05. Rosa Arcana|Rosa Arcana]] and the `botanic` quest localizer string (`Greenhouse` — Rosa Arcana: Bottles of Experience — 1350 Mana). Ultimate Challenges task: `config/ftbquests/quests/chapters/ultimate_challenges.snbt` and its localizer string. Mending: `overrides/config/universalenchants-server.toml`.
 
 ## What is not an XP farm
 
-- **Hostile Neural Networks** — predictions and loot, no XP. **Sanguine Neural Networks** — LP for a Blood Altar, no XP. See [[Sanguine Neural Networks]].
+- **Hostile Neural Networks** — predictions and loot, no XP. **Sanguine Neural Networks** — LP for a Blood Altar, no XP. See [[01. Sanguine Neural Networks|Sanguine Neural Networks]].
 - **Well of Suffering** — kills for LP with ritual damage, not a player kill; it is a partner for a mob farm, not an XP source (My inference from the ritual and the vanilla player-kill rule on [Minecraft Wiki — Experience, revision 3918698](https://minecraft.wiki/w/Experience?oldid=3918698)).
-- **Rosa Arcana / Greenhouse** — they spend XP on mana; see [[Rosa Arcana]].
-- **Draconic Evolution Stabilized Spawner** — no recipe in 0.0.53.3; see [[Mob spawners]].
+- **Rosa Arcana / Greenhouse** — they spend XP on mana; see [[05. Rosa Arcana|Rosa Arcana]].
+- **Draconic Evolution Stabilized Spawner** — no recipe in 0.0.53.3; see [[04. Mob spawners|Mob spawners]].
 - **Experience Solidifier block** — the block exists, but no recipe makes it in 0.0.53.3 (ForgeBase); do not plan a farm around crafting one.
 
 ## Which one to build?
@@ -259,14 +259,14 @@ Specific files read for this note are listed in [[Sources#Experience farms]].
 
 ## Related
 
-- [[Mob spawners]] — spawner stats, the digital Mob Farm and the no-mob simulators; the other half of every mob XP farm
-- [[Mystical Agriculture]] — where the Experience crop can be planted; the Enchanter and the rest of the crop mod
-- [[Rosa Arcana]] — the Botania flower that spends XP on mana
-- [[Mana generation]] — where XP-fed mana sits beside the other generators
-- [[Well of Suffering]] — the Blood Magic ritual that kills mobs for LP, not XP
-- [[Generating blood]] — LP values and the altar side of a mob farm
-- [[Sanguine Neural Networks]] — HNN model → Blood Altar LP, not XP
-- [[Masterful Machinery]] — the Essenceforge multiblock and its methods
+- [[04. Mob spawners|Mob spawners]] — spawner stats, the digital Mob Farm and the no-mob simulators; the other half of every mob XP farm
+- [[01. Mystical Agriculture|Mystical Agriculture]] — where the Experience crop can be planted; the Enchanter and the rest of the crop mod
+- [[05. Rosa Arcana|Rosa Arcana]] — the Botania flower that spends XP on mana
+- [[03. Mana generation|Mana generation]] — where XP-fed mana sits beside the other generators
+- [[03. Well of Suffering|Well of Suffering]] — the Blood Magic ritual that kills mobs for LP, not XP
+- [[09. Generating blood|Generating blood]] — LP values and the altar side of a mob farm
+- [[01. Sanguine Neural Networks|Sanguine Neural Networks]] — HNN model → Blood Altar LP, not XP
+- [[01. Masterful Machinery|Masterful Machinery]] — the Essenceforge multiblock and its methods
 - [[Tips]] — shorter practical answers
 - [[Sources]] — every source used in the vault
 - [[Home]]
