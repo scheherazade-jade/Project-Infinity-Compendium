@@ -263,12 +263,103 @@ Thirteen boss-bar fights. Cataclysm alone puts five of its eight here; they shar
 | Fact | Value |
 |---|---|
 | Entity | `botania:doppleganger` — the **Guardian of Gaia**, a boss-bar fight (`GaiaGuardianEntity` holds a `ServerBossEvent`) |
-| World / place | [[Overworld]] — an **Active Beacon** surrounded by **Gaia Pylons** |
-| How to spawn | **Sneak-right-click the Beacon with a Terrasteel Ingot** (the Ritual of Gaia). The harder **Ritual of Gaia II** is the same ritual with a **Gaia Spirit Ingot**. The Beacon's effect is nullified during the fight |
-| Reward | **Spirits of Gaia** — a handful on the normal ritual; the harder guardian drops more, plus "goodies and rare treasure" |
+| World / place | [[Overworld]] — a **Beacon** ringed by **4 Gaia Pylons** (the Ritual of Gaia altar; the build is step 6 below) |
+| How to summon | **Sneak-right-click the Beacon with 1 Terrasteel Ingot** (the **Ritual of Gaia**), or with 1 **Gaia Spirit Ingot** for the harder **Ritual of Gaia II**. The ingot is consumed on success; the Guardian appears 3 blocks above the Beacon, invulnerable for 160 ticks (8 s) while it heals from 1 HP to full |
+| Stats | **320 HP**, movement speed 0.4, knockback resistance 1.0 (`BotaniaEntities.DOPPLEGANGER`); when more than one real player is in the 15-block arena box, health is ×(1 + 0.25 × players) — 2 players = **480 HP** (**My inference**). Ritual of Gaia II adds **15 armour**. XP **825**. Only true players can hurt it, and each hit is capped at **32** damage |
+| Beacon effect | The Lexica says the Beacon's effect is nullified during the fight. In code `clearPotions` strips each arena player's ambient beneficial effects with under 160 ticks left — a 3×3 pyramid's 220-tick beacon effects fall to 140 before their 80-tick refresh and are cleared; a deeper pyramid's 260+ ticks never are (**My inference** for level 2+) |
+| Re-fight | The altar stays — sneak-right-click the Beacon again with another ingot |
+| Reward | Gaia Spirits on the normal ritual; the hard ritual adds lotuses, the six Ancient Wills, runes, materials, Overgrowth Seeds, The Pinkinator, music discs and a Dice of Fate — see [[#Gaia Guardian drops]] |
+
+#### How to access the Gaia Guardian
+
+The Guardian generates nowhere: it is summoned at an altar you build. In Project Infinity the chain runs Terrasteel → Alfheim → **Alfsteel**, because the pack's MythicBotany config **replaces the Gaia Pylon recipe** — the Botania-only one (Mana Pylon) does not exist here.
+
+**1. Terrasteel (and the Terrestrial Agglomeration Plate).**
+
+- **Craft the plate** (`botania:terra_plate`), pattern `LLL / 0M1 / 283`: **3 Lapis Lazuli Blocks**, **1 Block of Manasteel**, and the **Runes of Water, Fire, Earth, Air and Mana** (Water left of the Manasteel block, Fire right of it; Earth, Mana and Air along the bottom row).
+- **Set its base:** the bottom layer, one block below the plate, is `RLR / L0L / RLR` — **Livingrock** (or Shimmerrock) at the four corners and the centre, **Lapis Lazuli Blocks** at the four edge middles. The plate validates this multiblock every tick.
+- **Make Terrasteel:** toss **1 Manasteel Ingot + 1 Mana Pearl + 1 Mana Diamond** on the plate and feed it **500,000 mana** (half a Mana Pool; a Mana Spark on the plate pulls it from pool sparks) → **1 Terrasteel Ingot**.
+- Those three inputs are Mana Pool infusions: **Manasteel** = 1 Iron Ingot + 3,000 mana; **Mana Pearl** = 1 Ender Pearl + 6,000 mana; **Mana Diamond** = 1 Diamond + 10,000 mana.
+
+**2. Open Alfheim and trade for the elven materials.** Build and open the portal as in [[Elven Gateway Core]] — 5×5 Livingwood frame, Elven Gateway Core, at least 2 Natura Pylons each standing on a Mana Pool, right-click the core with a Wand of the Forest; 200,000 mana to open. Throw these into the 3×3 opening:
+
+| Thrown in | Comes out |
+|---|---|
+| 1 Mana Pearl | **1 Pixie Dust** |
+| 2 Manasteel Ingots | **1 Elementium Ingot** |
+| 1 Mana Diamond | **1 Dragonstone** |
+| your Lexicon Botania | the **Elf Lexicon** — the Gaia Ritual page unlocks in the Lexicon only after you pick this up |
+
+**3. Make an Alfsteel Ingot on the plate.** Step 4 needs Alfsteel, and in this pack Alfsteel is made on the **Terrestrial Agglomeration Plate**: **1 Dragonstone + 1 Pixie Dust + 1 Elementium Ingot + 1,500,000 mana → 1 Alfsteel Ingot**. The Botanical Extra Machinery jar ships that recipe (`botanicalextramachinery:terra_plate/alfsteel_ingot`); the pack's own copy at `kubejs/data/botanicalextramachinery/recipes/terra_plate/alfsteel_ingot.json` raises the price to **1,500,000 mana**. The pack **removes the Mana-Infuser block's recipe** (`mythicbotany:mana_infuser`, `botanicalmachinery:mechanical_mana_infuser` and the four `botanicalextramachinery:*_mana_infuser` blocks are in `removeRecipebyOutput` in `kubejs/server_scripts/recipe_change/remove_recipes.js`), so the plate is the route. The Botania chapter's quest 77 says the same: *"You'll need Alfsteel to create the Gaia Pylons… Make Alfsteel in the Terrestrial Agglomeration Plate!"*. One Alfsteel Ingot splits shapelessly into **9 Alfsteel Nuggets**.
+
+**4. Craft the 4 Gaia Pylons.** `config/mythicbotany.json5` sets `"replaceGaiaRecipe": true`, and `mythicbotany.RecipeRemover` deletes `botania:gaia_pylon` when the recipe manager loads. The recipe that remains, `mythicbotany:gaia_pylon`, takes an **Alfsteel Pylon** where Botania's took a Mana Pylon:
+
+| Craft | Recipe (rows top to bottom) | Gives |
+|---|---|---|
+| **Gaia Pylon** (`botania:gaia_pylon`) | ` d ` / `epe` / ` d ` — **4 Pixie Dust**, **2 Elementium Ingots**, **1 Alfsteel Pylon** | 1 — the altar needs **4** |
+| **Alfsteel Pylon** (`mythicbotany:alfsteel_pylon`) | ` g ` / `npn` / ` g ` — **2 Ghast Tears**, **2 Alfsteel Nuggets**, **1 Natura Pylon** | 1 |
+| **Natura Pylon** (`botania:natura_pylon`) | ` T ` / `TPT` / ` E ` — **4 Terrasteel Nuggets**, **1 Mana Pylon**, **1 Ender Eye** | 1 |
+| **Mana Pylon** (`botania:mana_pylon`) | ` G ` / `MDM` / ` G ` — **2 Gold Ingots**, **2 Manasteel Ingots**, **1 Mana Diamond** | 1 |
+
+For all four Gaia Pylons (**My inference** — recipe arithmetic): **16 Pixie Dust**; **8 Elementium Ingots** (16 Manasteel Ingots traded); **4 Alfsteel Pylons** = 8 Ghast Tears + 8 Alfsteel Nuggets (one Alfsteel Ingot gives 9) + **4 Natura Pylons**, and the 4 Natura Pylons = 16 Terrasteel Nuggets (two Terrasteel Ingots gives 18) + **4 Mana Pylons** + 4 Ender Eyes, each Mana Pylon costing 2 Gold Ingots + 2 Manasteel Ingots + 1 Mana Diamond; plus the 1 Dragonstone, 1 extra Pixie Dust and 1 extra Elementium Ingot for the Alfsteel Ingot itself. Any Natura Pylons powering the Alfheim portal are separate from these four.
+
+**5. Get a Beacon.** The altar's centre is a vanilla **Beacon**; the pack does not change its recipe — `GGG / GSG / OOO`: **5 Glass**, **3 Obsidian**, **1 Nether Star**. The Nether Star means killing the **Wither**, and every Wither in this pack is **Wither Plus** (1,200 HP, attack 24, three stages; see [[#Wither (vanilla, any world)]]). A working Beacon stands on a pyramid of beacon-base blocks: the Lexicon's multiblock shows a **3×3 pad** of beacon-base blocks under it — any of **iron, gold, diamond, emerald or netherite blocks** (`#minecraft:beacon_base_blocks`); the pack's quest pictures use iron blocks.
+
+**6. Build the altar, clear the arena, start the ritual.**
+
+| Position, relative to the Beacon | What goes there |
+|---|---|
+| the Beacon's own block (0, 0, 0) | the **Beacon** (`minecraft:beacon`) |
+| y − 1, the 3×3 under it | **beacon-base blocks** — the pad from step 5 |
+| (±4, +1, ±4) — all four sign combinations | one **Gaia Pylon** each: 4 blocks out on both x and z (the corners of a 9×9 square) and **one block above** the Beacon's level |
+| y + 0 to y + 5, inside 12 blocks horizontally (plane distance) | **clear** — no block with a collision shape, except the Beacon itself and the four pylon columns; blocks tagged `botania:gaia_break_blacklist` (beacon, mana pylon, natura pylon, gaia pylon) are exempt |
+| y − 1 or y − 2, every column of that circle | a solid **floor** block — the check fails for any column with neither; the Beacon's own column is skipped at y 0 |
+
+- The world must not be on **Peaceful** (refusal message `botaniamisc.peacefulNoob`).
+- Wrong or missing pylons → `botaniamisc.needsCatalysts` (*"…Perhaps your configuration of catalyst pylons is off."*); an obstructed arena or a gap in the floor → `botaniamisc.badArena` (*"…the ritual grounds might be improper…check for obstructions in the nearby area or large gaps in the floor."*) with red particles on the bad blocks.
+- The altar also needs **no other Gaia Guardian** within the ±15-block arena box.
+- **Code caveat:** the altar multiblock is **display-only** (registered to Patchouli as `botania:gaia_ritual`). `GaiaGuardianEntity.spawn` checks that the clicked block is a `BeaconBlockEntity`, the four Gaia Pylons at the exact offsets, the arena shape, the difficulty and that no Guardian is nearby; it does **not** check the beacon-base pad or whether the Beacon is switched on. The pad is the Lexicon and quest build, not a spawn condition.
+- **Start it:** hold **1 Terrasteel Ingot** and **sneak-right-click the Beacon**. Sneaking matters: a plain right-click opens the Beacon's GUI, which swallows the click; while sneaking the block use is skipped and the ingot's `useOn` runs.
+- **Ritual of Gaia II:** sneak-right-click with a **Gaia Spirit Ingot** instead — 4 Gaia Spirits around 1 Terrasteel Ingot (` S ` / `SIS` / ` S `, `S` = `botania:life_essence`, `I` = Terrasteel Ingot) → 1. Its Lexicon page unlocks after the first normal kill.
+
+#### Gaia Guardian drops
+
+The Guardian rolls its loot table **once for every real player who damaged it**, and drops each roll at that player: `dropFromLootTable` loops `playersWhoAttacked`, spoofs that player as the killer and moves the drop to the player's position. Every pool is conditioned on `botania:killed_by_player` (a real player as attacker). The player who lands the killing blow gets the higher Gaia Spirit count (`botania:true_guardian_killer`). If it dies while its death loop is running (`mobSpawnTicks > 0`), `getDefaultLootTable` returns `BuiltInLootTables.EMPTY` — no loot.
+
+**Ritual of Gaia (normal) — `botania:gaia_guardian`:**
+
+| Drop | Count | Chance / notes |
+|---|---|---|
+| **Gaia Spirit** (`botania:life_essence`) | **6**; **8** for the killing blow | Always — 1 roll, `set_count` 6, then a `true_guardian_killer` `set_count` 8 |
+| **Scathed Music Disc** (`botania:record_gaia_1`, *Kain Vinosec – Endure Emptiness*) | 1 | 20 % chance |
+
+**Ritual of Gaia II (hard) — `botania:gaia_guardian_2`:**
+
+| Drop | Count | Chance / notes |
+|---|---|---|
+| **Gaia Spirit** (`botania:life_essence`) | **10**; **16** for the killing blow | Always — `set_count` 10, `true_guardian_killer` `set_count` 16 |
+| **Blacker Lotus** (`botania:blacker_lotus`) or **Black Lotus** (`botania:black_lotus`) | 1 · 1–3 | 50 % chance of the pool (`botania:gaia_guardian/lotuses`), then weight **3** (quality **1**) vs weight **7** |
+| **Ancient Will** — one of **Will of Ahrim / Dharok / Guthan / Torag / Verac / Karil** (`botania:ancient_will_*`) | 1 | Always — 1 roll, six entries of equal weight |
+| **Overgrowth Seed** (`botania:overgrowth_seed`) | 1–3 | 25 % chance |
+| **Manasteel Ingot** (`botania:manasteel_ingot`) | 16–27 | 90 % (from `botania:gaia_guardian/materials`) |
+| **Mana Pearl** (`botania:mana_pearl`) | 8–13 | 70 % (from `materials`) |
+| **Mana Diamond** (`botania:mana_diamond`) | 4–6 | 50 % (from `materials`) |
+| **Runes** — any of the 16 `botania:rune_*` (water, fire, earth, air, spring, summer, autumn, winter, mana, lust, gluttony, greed, sloth, wrath, envy, pride) | 2–4 per roll | 1–6 rolls (`botania:gaia_guardian/runes`); each roll picks one rune uniformly, so a rune may repeat |
+| **The Pinkinator** (`botania:pinkinator`) | 1 | 20 % chance |
+| **Scathed Music Disc** (`botania:record_gaia_2`, *Kain Vinosec – Fight For Quiescence*), `minecraft:music_disc_13` or `minecraft:music_disc_wait` | 1 | 44 % chance, then weight **14** / **15** / **15** |
+| **Dice of Fate** (`botania:dice`, `bind_uuid`) | 1 | Needs `botania:enable_relics`; the pack has `relics = true` in `config/botania-common.toml`, so it rolls |
+
+- **Experience:** **825** (`xpReward = 825` in the entity constructor).
+- **Pack-added drops (LootJS, `kubejs/server_scripts/lootjs/lootjs_add.js`):** the pack's generic modifiers match by category and dimension, not by mob name, so the same ones added to other monsters and Overworld entities should apply here — **My inference** from `botania:doppleganger` being `MobCategory.MONSTER` in the Overworld, not tested in a running fight: the three coins on a player kill (`kubejs:apotheotic_coin` **0.25 %**, `kubejs:infused_coin` **0.025 %**, `kubejs:ascended_coin` **0.0001 %**) and **1 %** `bosses_of_mass_destruction:soul_star` for any Overworld entity.
+
+**Luck effect:** the normal table has **no `quality`** on any entry and **no `bonus_rolls`** on any pool — **luck has no effect** on Ritual of Gaia loot. In the hard table, the only non-zero `quality` is **`quality: 1` on Blacker Lotus** (inside the `lotuses` sub-table): vanilla computes the entry weight as `max(floor(weight + quality × luck), 0)`, so luck 0 gives Blacker Lotus weight 3 of 10 (**30 %**), luck +1 gives 4 of 11 (**36.4 %**) and luck +2 gives 5 of 12 (**41.7 %**) — higher luck raises the Blacker Lotus share, and negative luck lowers it; Black Lotus keeps weight 7. Every other entry in both tables has quality 0, and no pool has `bonus_rolls`, so luck changes nothing else and adds no rolls. The pack's LootJS additions use `randomChance` and do not read the luck attribute.
 
 > [!info] Sourced
-> Botania's own lexicon, inside `Botania-1.20.1-456-FORGE.jar`: `assets/botania/patchouli_books/lexicon/en_us/entries/alfhomancy/gaia_ritual.json` and `gaia_ritual_hardmode.json` (the strings `botania.page.gaiaRitual*`). Botania is not detailed elsewhere in this note; the mod's other systems are in [[Mana spending tools]] and [[Mana generation]].
+> **Botania 1.20.1-456-FORGE** (`Botania-1.20.1-456-FORGE.jar`, CFR decompile checked against the `release-1.20.1-456` source): `GaiaGuardianEntity` — `PYLON_LOCATIONS` (±4, +1, ±4), `ARENA_RANGE = 12.0f`, `ARENA_HEIGHT = 5`, `spawn` (the checks, `stack.shrink(1)`, spawn at y + 3, `setInvulTime(160)`, `healthMultiplier`, hard-mode `Attributes.ARMOR` 15), `checkPylons`, `checkArena` (`gaia_break_blacklist`), `clearPotions`, `dropFromLootTable` / `trueKiller`, `getDefaultLootTable` (`BuiltInLootTables.EMPTY` while `mobSpawnTicks > 0`), `xpReward = 825`; `BotaniaEntities` (`DOPPLEGANGER` is `MobCategory.MONSTER`, speed 0.4, health 320, knockback resistance 1.0); `ManaResourceItem.useOn`; `RealPlayerCondition`, `TrueGuardianKiller`, `EnableRelics`; loot tables `data/botania/loot_tables/gaia_guardian.json`, `gaia_guardian_2.json`, `gaia_guardian/{lotuses,materials,runes}.json`; recipes `gaia_pylon.json` (removed in this pack), `gaia_ingot.json`, `mana_pylon.json`, `natura_pylon.json`, `terra_plate.json`, `terra_plate/terrasteel_ingot.json`, `elven_trade/{pixie_dust,elementium,dragonstone,lexicon_elven}.json`, `mana_infusion/{manasteel,mana_pearl,mana_diamond}.json`; tags `terra_plate_base.json` (livingrock, shimmerrock) and `gaia_break_blacklist.json`; lexicon entries `alfhomancy/gaia_ritual.json`, `gaia_ritual_hardmode.json`, `basics/terrasteel.json`, `devices/pylon.json`, `alfhomancy/elf_resources.json`; lang strings `botania.page.gaiaRitual*` and `botaniamisc.{needsCatalysts,badArena,peacefulNoob}`.
+> **MythicBotany 1.20.1-4.0.4** (`MythicBotany-1.20.1-4.0.4.jar`): `config/mythicbotany.json5` (`replaceGaiaRecipe: true`); `mythicbotany/RecipeRemover` (removes `botania:gaia_pylon`; called from `MythicBotany`); recipes `mythicbotany:gaia_pylon`, `mythicbotany:alfsteel_pylon`, `mythicbotany_infusion/alfsteel_ingot.json`; `alfsteel_ingot_decompress.json` and `alfsteel_nugget_compress.json`.
+> **Botanical Extra Machinery 1.3.0.7** (`botanicalextramachinery-1.3.0.7.jar` and the pack's override): `data/botanicalextramachinery/recipes/terra_plate/alfsteel_ingot.json` in the jar (150,000 mana) and at the same path under `kubejs/data/` in the pack (**1,500,000 mana**) — a `botania:terra_plate` recipe.
+> **Pack files (0.0.53.3 instance, read 27 Dec 2026):** `config/botania-common.toml` (`relics = true`); `config/mythicbotany.json5`; `kubejs/data/botanicalextramachinery/recipes/terra_plate/alfsteel_ingot.json`; `kubejs/server_scripts/recipe_change/remove_recipes.js` (`mythicbotany:mana_infuser`, `botanicalmachinery:mechanical_mana_infuser`, `botanicalextramachinery:*_mana_infuser` in `removeRecipebyOutput`); `kubejs/server_scripts/lootjs/lootjs_add.js`; `config/ftbquests/quests/chapters/botania.snbt` — quest 58 *Fighting the Guardian of Gaia* (tasks: 4 Gaia Pylons + Beacon; depends on quest 77, whose task is an Alfsteel Ingot), quest 59 *Gaia Structure* (pictures `kubejs/assets/kubejs/textures/block/screen/botania_gaiaritual1.png` and `…2.png`), quest 62 *Gaia Spirits*, quest 63 *Fighting the Guardian of Gaia 2.0*; text in `kubejs/assets/ftbquestlocalizer/lang/en_us.json`.
+> **Vanilla 1.20.1** (Prism libraries: `client-1.20.1-20230612.114412-srg.jar`, Forge `1.20.1-47.4.29-client.jar`): `BeaconBlock.use`; the Forge-patched `MultiPlayerGameMode.useItemOn` (sneaking skips the block use, so the item's `useOn` runs); `BeaconBlockEntity` (effect duration `(9 + level × 2) × 20` ticks, applied every 80 ticks); `LootPoolSingletonContainer$EntryBase.getWeight` = `max(floor(weight + quality × luck), 0)`; `data/minecraft/recipes/beacon.json` and `data/minecraft/tags/blocks/beacon_base_blocks.json` from the InventivetalentDev/minecraft-assets 1.20.1 mirror. Botania's other systems are in [[Mana spending tools]], [[Mana generation]] and [[Elven Gateway Core]].
 
 ### Wither (vanilla, any world)
 
@@ -575,6 +666,6 @@ Not boss-bar fights, but the named Cataclysm mobs and the two vanilla guardians 
 ## Limits of this note
 
 > [!warning] Not observed in a running world
-> Every spawn trigger, health figure, loot roll and config toggle here was read from the 0.0.53.3 jars, the instance's `config/` and `kubejs/`, and CFR decompiles of the jars on 23 Dec 2026. **None of it was tested in a running fight.** In particular: the exact moment each Void Lords boss's health multiplier is applied, the Twilight Boss Plus phase skills, and the boss abilities' damage are code readings, not measurements. Where the multiplied health is my arithmetic it says **My inference**.
+> Every spawn trigger, health figure, loot roll and config toggle here was read from the 0.0.53.3 jars, the instance's `config/` and `kubejs/`, and CFR decompiles of the jars on 23 and 27 Dec 2026. **None of it was tested in a running fight.** In particular: the exact moment each Void Lords boss's health multiplier is applied, the Twilight Boss Plus phase skills, and the boss abilities' damage are code readings, not measurements. Where the multiplied health is my arithmetic it says **My inference**.
 
 Back to [[Bestiary]] · [[Home]] · [[Sources]]
