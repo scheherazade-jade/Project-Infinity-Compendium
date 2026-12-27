@@ -195,6 +195,10 @@ This note is for an agent (or a person in a hurry) starting from a question. For
 | How do Laser Relays connect and charge? | [[08. Laser Relays#Connections, range and the wrench\|Laser Relays#Connections, range and the wrench]] |
 | How do Phantomfaces bind to a block? | [[09. Phantomfaces#Binding with the Phantom Connector\|Phantomfaces#Binding with the Phantom Connector]] |
 | How does the Mekanism Electric Pump behave? | [[01. Mekanism#Electric Pump\|Mekanism#Electric Pump]] |
+| How do I run the max-size Mekanism Fission Reactor? | [[02. Fission Reactor#At a glance\|Fission Reactor#At a glance]], [[02. Fission Reactor#Running it safely\|Fission Reactor#Running it safely]] |
+| What do the Fission Reactor ports do, and how do I make Fissile Fuel? | [[02. Fission Reactor#Ports and logic adapter\|Fission Reactor#Ports and logic adapter]], [[02. Fission Reactor#Making Fissile Fuel\|Fission Reactor#Making Fissile Fuel]] |
+| How do I build and fill the Mekanism Industrial Turbine, and what are its limits? | [[03. Industrial Turbine#At a glance\|Industrial Turbine#At a glance]], [[03. Industrial Turbine#Blades, coils and output\|Industrial Turbine#Blades, coils and output]] |
+| How do the Fission Reactor and Industrial Turbine pair up (steam, water, burn rate)? | [[03. Industrial Turbine#Pairing it with the Fission Reactor\|Industrial Turbine#Pairing it with the Fission Reactor]] |
 | How do I start Actually Additions? | [[02. Getting Started#The short order\|Getting Started#The short order]] |
 | Which crystals and lens conversions exist? | [[04. Crystals and Lenses#The six crystals\|Crystals and Lenses#The six crystals]] |
 | How is the Empowerer laid out? | [[05. Empowerer#Layout\|Empowerer#Layout]] |
