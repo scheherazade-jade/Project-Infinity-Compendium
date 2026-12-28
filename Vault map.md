@@ -111,7 +111,8 @@ Mekanism/
 ├── 02. Fission Reactor.md
 ├── 03. Industrial Turbine.md
 ├── 04. Induction Matrix.md
-└── 05. Dynamic Tank.md
+├── 05. Dynamic Tank.md
+└── 06. Thermoelectric Boiler.md
 
 Ex Deorum/
 ├── 01. Ex Deorum.md
@@ -314,7 +315,7 @@ Mob notes are filed by behaviour first and by mod second. `Bestiary/` holds the 
 | Botania flowers | 2 category indexes, 7 flower notes, 1 mana guide | Partly written |
 | Floating flowers and Pasture Seeds (Botania) | 2 reference notes | Written |
 | Botanical Machinery | 1 mod page, 1 machine | Started |
-| Mekanism | 1 mod page, 1 machine, 1 reactor, 1 turbine, 1 induction matrix, 1 dynamic tank | Started |
+| Mekanism | 1 mod page, 1 machine, 1 reactor, 1 turbine, 1 induction matrix, 1 dynamic tank, 1 boiler | Started |
 | Ex Deorum | 1 block | Started |
 | PneumaticCraft | 2 multiblocks | Started |
 | Flowline | 1 index, 5 pipe notes | Written |

@@ -29,6 +29,7 @@ Every source used in this vault, what it supports, and how far it can be trusted
 - [[#Mekanism — Fission Reactor and Industrial Turbine]]
 - [[#Mekanism — Induction Matrix]]
 - [[#Mekanism — Dynamic Tank]]
+- [[#Mekanism — Thermoelectric Boiler]]
 - [[#Sanguine Neural Networks]]
 - [[#AdvancedAE — ME Stock Export Bus]]
 - [[#Mutant Monsters]]
@@ -601,6 +602,21 @@ Specific files read for **[[05. Dynamic Tank|Dynamic Tank]]**:
 - `Mekanism-1.20.1-10.4.16.80.jar`: `mekanism/common/content/tank/TankValidator.class`, `common/content/tank/TankMultiblockData.class`, `common/lib/multiblock/CuboidStructureValidator.class`, `common/lib/multiblock/MultiblockData.class` (`setShape`, `validateInner`), `common/tile/multiblock/TileEntityDynamicTank.class`, `TileEntityDynamicValve.class`, `common/capabilities/fluid/VariableCapacityFluidTank.class`, `common/capabilities/fluid/BasicFluidTank.class`, `common/content/boiler/BoilerMultiblockData.class`.
 - Pack files: `config/Mekanism/general.toml` (`[general.dynamic_tank]`, `[general.boiler]`, `[general.thermal_evaporation]`), `config/MekanismExtras/mekanism_extras.toml` (`[mekanism_extras."fluid tanks"]`), `kubejs/server_scripts/recipe_change/remove_recipes.js` (no dynamic tank removal), `kubejs/data/mbtool/mbtool_structures/` (no dynamic tank structure).
 - `mekanism_extras-1.20.1-1.5.0.jar`: `ExtraBlockFluidTank`, `ExtraTileEntityFluidTank`.
+
+## Mekanism — Thermoelectric Boiler
+
+| Source | Link | Supports | Trust |
+|---|---|---|---|
+| Local 0.0.53.3 Prism instance: `Mekanism-1.20.1-10.4.16.80.jar` | Local Prism instance `mods/` | `common/content/boiler/BoilerValidator` (`getCasingType`, `validateInner`, `postcheck`, `isAirOrFrame`), `common/content/boiler/BoilerMultiblockData` (`onCreated`, `getHeatAvailable`, `tick`, `lambda$tick$11`, `setWaterVolume`, `setSteamVolume`), `common/tile/multiblock/TileEntityBoilerCasing`, `TileEntityBoilerValve` (`getInitialFluidTanks`, `getInitialGasTanks`, `insertGasCheck`, `extractGasCheck`, `onUpdateServer`), `common/tile/multiblock/TileEntityStructuralGlass`, `common/lib/multiblock/CuboidStructureValidator`, `common/lib/multiblock/FormationProtocol.explore`, `api/chemical/gas/attribute/GasAttributes$CooledCoolant`/`$HeatedCoolant`, `MekanismGases$Coolants` | Primary mod jar, read 28 Dec 2026. |
+| Local 0.0.53.3 pack config | Local Prism instance | `config/Mekanism/general.toml` `[general.boiler]` (`waterPerTank = 16000`, `steamPerTank = 160000`, `heatedCoolantPerTank = 256000`, `cooledCoolantPerTank = 256000`), `boilerWaterConductivity = 0.7`, `superheatingHeatTransfer = 1.6E7`, `maxEnergyPerSteam = "10"` | Primary pack file, read 28 Dec 2026. |
+| Local 0.0.53.3 pack files | Local Prism instance | `kubejs/data/mbtool/mbtool_structures/reactor/mekanism_boiler_18x18.nbt` — 18×18×18 MB Tool boiler: 456 Boiler Casing, 1,268 Structural Glass, 256 Superheating Elements, 256 Pressure Dispersers, 12 Boiler Valves | Primary pack file, parsed 28 Dec 2026. |
+| Workspace voxel viewer | `boiler-turbine-voxel-study.html` | Interactive Boiler · 7×7×7 and Turbine · 11×18×11 models built from the validator rules; `BOILER_TURBINE_STATS` console output: boiler 247 placed blocks (93 casing, 122 glass, 3 valves, 25 dispersers, 4 elements), turbine 1,058 placed blocks | **My inference** from validator rules; visualisation, not a game test. |
+
+Specific files read for **[[06. Thermoelectric Boiler|Thermoelectric Boiler]]**:
+
+- `Mekanism-1.20.1-10.4.16.80.jar`: `mekanism/common/content/boiler/BoilerValidator.class`, `BoilerMultiblockData.class`, `common/tile/multiblock/TileEntityBoilerCasing.class`, `TileEntityBoilerValve.class`, `TileEntityStructuralGlass.class`, `common/lib/multiblock/CuboidStructureValidator.class`, `common/lib/multiblock/FormationProtocol.class`, `api/chemical/gas/attribute/GasAttributes$CooledCoolant.class`/`$HeatedCoolant.class`, `common/registries/MekanismGases$Coolants.class`.
+- Pack files: `config/Mekanism/general.toml` (`[general.boiler]`, `boilerWaterConductivity`, `superheatingHeatTransfer`, `maxEnergyPerSteam`), `kubejs/data/mbtool/mbtool_structures/reactor/mekanism_boiler_18x18.nbt`.
+- Workspace: `boiler-turbine-voxel-study.html`.
 
 ## Sanguine Neural Networks
 
