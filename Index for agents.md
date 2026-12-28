@@ -202,6 +202,9 @@ This note is for an agent (or a person in a hurry) starting from a question. For
 | What is the most power a 7×7×7 Fission Reactor can make, and how? | [[02. Fission Reactor#The 7×7×7 build\|Fission Reactor#The 7×7×7 build]], [[02. Fission Reactor#More power from a 7×7×7\|Fission Reactor#More power from a 7×7×7]] |
 | What is the smallest turbine for the 7×7×7 reactor, and how is it built? | [[03. Industrial Turbine#Compact 11×18×11 turbine for the 7×7×7 reactor\|Industrial Turbine#Compact 11×18×11 turbine for the 7×7×7 reactor]] |
 | Is Sodium a fuel or a coolant in the Fission Reactor, and what do I fill a 7×7×7 with for max power? | [[02. Fission Reactor#The 7×7×7 build\|Fission Reactor#The 7×7×7 build]], [[02. Fission Reactor#Sodium and the Thermoelectric Boiler\|Fission Reactor#Sodium and the Thermoelectric Boiler]] |
+| How do I get enough water for a Fission Reactor without an Infinity Cell? | [[02. Fission Reactor#Water without an infinity cell — close the turbine loop\|Fission Reactor#Water without an infinity cell — close the turbine loop]], [[03. Industrial Turbine#Closed water loop\|Industrial Turbine#Closed water loop]] |
+| Which Fission Reactor port mode outputs steam? | [[02. Fission Reactor#Ports and logic adapter\|Fission Reactor#Ports and logic adapter]], [[02. Fission Reactor#Water without an infinity cell — close the turbine loop\|Fission Reactor#Water without an infinity cell — close the turbine loop]] |
+| How much steam must the turbine hold to return water to the reactor? | [[03. Industrial Turbine#Closed water loop\|Industrial Turbine#Closed water loop]] |
 | How do I start Actually Additions? | [[02. Getting Started#The short order\|Getting Started#The short order]] |
 | Which crystals and lens conversions exist? | [[04. Crystals and Lenses#The six crystals\|Crystals and Lenses#The six crystals]] |
 | How is the Empowerer laid out? | [[05. Empowerer#Layout\|Empowerer#Layout]] |
