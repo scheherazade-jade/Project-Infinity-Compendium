@@ -42,6 +42,7 @@ Every source used in this vault, what it supports, and how far it can be trusted
 - [[#PneumaticCraft — Refinery]]
 - [[#Foods]]
 - [[#Flowline]]
+- [[#Flux Networks]]
 - [[#Mob spawners]]
 - [[#Spawn eggs]]
 - [[#Experience farms]]
@@ -925,6 +926,18 @@ Specific files read for **[[01. Flowline|Flowline]]** and its five pipe notes:
 - Pack 0.0.53.3: `overrides/defaultconfigs/flowline-server.toml`; `overrides/config/flowline-client.toml`.
 - ForgeBase 0.0.53.3 Flowline mod page, tweaks page and item pages (all 12 Flowline items); PiglinMine guide pages.
 
+## Flux Networks
+
+| Source | Link | Supports | Trust |
+|---|---|---|---|
+| `FluxNetworks-1.20.1-7.2.1.15.jar` (Project Infinity 0.0.53.3 mod jar, local Prism instance) | [CurseForge — Flux Networks](https://www.curseforge.com/minecraft/mc-mods/flux-networks) | `META-INF/mods.toml` (`modId="fluxnetworks"`, `version="7.2.1.15"`, authors Sonar Sonic, BloCamLimb, MIT); `assets/fluxnetworks/lang/en_us.json` (block, item and tooltip strings, GUI labels); decompiled `FluxConfig$Server` (defaults: `defaultLimit` 800000, storage capacities / transfer limits 2,000,000 / 20,000, 16,000,000 / 120,000, 128,000,000 / 720,000, `enableChunkLoading` true, `enableFluxRecipe` true, `maximumPerPlayer` 5), `TransferHandler`, `FluxConnectorHandler`, `FluxPlugHandler`, `FluxPointHandler`, `FluxStorageHandler` and its tiers, `FluxControllerHandler`, `ServerFluxNetwork`, `SideTransfer`, `ForgeEnergyConnector`, `EnergyUtils`, `TileFluxPlug` and `$EnergyStorage`, `TileFluxPoint` and `$EnergyStorage`, `TileFluxDevice`, `FluxDeviceBlock`, `ItemFluxConfigurator`, `FluxConfigurationType`, `GuiFluxDeviceHome` | Primary mod jar, decompiled with `javap -c` 28 Dec 2026; none of it measured in a running game. |
+| Local 0.0.53.3 Prism instance pack files | Local Prism instance | `config/fluxnetworks-common.toml` (`placeholder = true`, OneProbe options, `enableGTCEU = true`); `config/fluxnetworks-client.toml` (GUI only); no `defaultconfigs/fluxnetworks-server.toml` and no `saves/*/serverconfig/fluxnetworks-server.toml`; `kubejs/server_scripts/mods_recipes/fluxnetworks/point_plug_settings_copy.js`; `kubejs/server_scripts/recipe_change/remove_recipes.js` (no fluxnetworks entry); `kubejs/server_scripts/mods_recipes/masterfull_machinery/auto_crusher/recipes/auto_crusher_recipes_tier1.js`, `tier1_5.js`, `tier2.js`, `tier3.js` (Flux Dust recipes); `config/ftbquests/quests/chapters/flux_networks.snbt` (11 quests); `kubejs/assets/ftbquestlocalizer/lang/en_us.json` (`ftbquests.chapter.flux_networks.*`) | Primary pack files, read 28 Dec 2026. |
+
+Specific files and classes read for **[[01. Flux Networks|Flux Networks]]**:
+
+- `FluxNetworks-1.20.1-7.2.1.15.jar`: `META-INF/mods.toml`; `assets/fluxnetworks/lang/en_us.json`; `sonar/fluxnetworks/FluxConfig$Server.class`, `common/connection/{TransferHandler,ServerFluxNetwork}.class`, `common/device/{FluxConnectorHandler,FluxPlugHandler,FluxPointHandler,FluxStorageHandler,FluxStorageHandler$Basic,FluxStorageHandler$Herculean,FluxStorageHandler$Gargantuan,FluxControllerHandler,SideTransfer,TileFluxPlug,TileFluxPlug$EnergyStorage,TileFluxPoint,TileFluxPoint$EnergyStorage,TileFluxStorage,TileFluxDevice}.class`, `common/block/FluxDeviceBlock.class`, `common/item/ItemFluxConfigurator.class`, `api/misc/FluxConfigurationType.class`, `common/integration/energy/ForgeEnergyConnector.class`, `common/util/EnergyUtils.class`, `client/gui/GuiFluxDeviceHome.class`.
+- Pack files: `config/fluxnetworks-common.toml`; `config/fluxnetworks-client.toml`; `kubejs/server_scripts/mods_recipes/fluxnetworks/point_plug_settings_copy.js`; `kubejs/server_scripts/recipe_change/remove_recipes.js`; `kubejs/server_scripts/mods_recipes/masterfull_machinery/auto_crusher/recipes/auto_crusher_recipes_tier{1,1_5,2,3}.js`; `config/ftbquests/quests/chapters/flux_networks.snbt`; `kubejs/assets/ftbquestlocalizer/lang/en_us.json`.
+
 ## Mob spawners
 
 | Source | Link | Supports | Trust |
@@ -1450,6 +1463,7 @@ Specific files and classes read for each page are listed in the Sources callout 
 - Pollidisiac in a running world — the feeding rules, mana costs, range, item delay, mode toggle and recipe-chain values come from the Botania source, the 0.0.53.3 pack files and ForgeBase; none were measured or crafted in game.
 - Sentient tools in a running world — the bracket values, aspect bonuses, attunement quirk, anvil repair amounts and wear rates come from the 3.3.8-50 jar/source, vanilla 1.20.1 source and pack files; none were measured in game.
 - Flowline in a running world — the slot counts, acceptance rules, effect lists, Dual Upgrade state and Energy Pipe Filter quirk come from the 0.3.38 jar (decompiled) and the 0.0.53.3 pack's `defaultconfigs/flowline-server.toml`, not from in-game measurements; the pack's 25/1 pacing and item list are world defaults and may differ in a world created before the update.
+- Flux Networks in a running world — the Transfer Limit, demand-driven tick cycle, priority ordering, Flux Configurator copy/paste fields and chunk-loading behaviour come from the `FluxNetworks-1.20.1-7.2.1.15.jar` bytecode and the pack's config/KubeJS files; no Flux Plug, Flux Point, Flux Storage or configurator was placed or used in a running game.
 - Mob spawners in a running world — the Apotheosis spawner stats and modifier arithmetic, the Insane AE2 Addons multiblock patterns and throughput pairing, the Mob Grinding Utils spawner rates, and the Ender IO / Industrial Foregoing / Woot / HNN comparisons come from the mod source, jars and 0.0.53.3 pack files, not from in-game measurements; the 5×5×8 Mob Farm pattern is inferred from the jar's declared layer strings and confirmed by its counts matching the quest's item tasks.
 - Liquid XP in a running world — the 20 mB-per-XP conversions, tank sizes, recipes and `forge:experience` membership come from the Mob Grinding Utils source, the other mods' jars and the 0.0.53.3 pack files, not from in-game measurements.
 - Experience farms in a running world — the 20 mB-per-XP conversions, the item XP values, the Mob Masher Looting/XP arithmetic, the Cyclic pylon rates, the Essenceforge Tier 4 seed-catalyst behaviour and the droplet averages come from the mod sources, jars and 0.0.53.3 pack files, not from in-game measurements; the 1,024-essence-per-craft XP figure and the Actually Additions Looting-10 drop inference are arithmetic on those constants.

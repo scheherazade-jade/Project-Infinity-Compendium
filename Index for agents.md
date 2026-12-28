@@ -179,6 +179,10 @@ This note is for an agent (or a person in a hurry) starting from a question. For
 | How do I build the Fire Attuned multiblock? | [[03. Fire Attuned#Tier 1 layout\|Fire Attuned#Tier 1 layout]] |
 | How does Life Essence from the Fire Attuned machine reach the Soul Network? | [[03. Blood from Terrasteel#Getting the fluid into LP\|Blood from Terrasteel#Getting the fluid into LP]] |
 | Which Flowline pipe moves what, and which upgrades apply? | [[01. Flowline#The five pipe types\|Flowline#The five pipe types]] |
+| How do Flux Networks move power without cables, and what do Flux Plugs, Points, Storage and the Controller do? | [[01. Flux Networks#How the network moves power\|Flux Networks#How the network moves power]] and [[01. Flux Networks#Devices\|Flux Networks#Devices]] |
+| Why does my Flux Plug only pull a fraction of my generation, or my Flux Point output nothing? | [[01. Flux Networks#Why the transfer is small or absent\|Flux Networks#Why the transfer is small or absent]] |
+| What is the default Flux Networks transfer limit, and what do Priority, Power Surge and Bypass Limit do? | [[01. Flux Networks#At a glance\|Flux Networks#At a glance]] and [[01. Flux Networks#Limits, priority, Power Surge and Bypass Limit\|Flux Networks#Limits, priority, Power Surge and Bypass Limit]] |
+| What does the Flux Configurator copy and paste? | [[01. Flux Networks#The Flux Configurator and the pack's copy recipe\|Flux Networks#The Flux Configurator and the pack's copy recipe]] |
 | How do I get infinite water for the Mechanical Apothecary? | [[Tips#Infinite water for the Mechanical Apothecary]] |
 | How do I use the Mechanical Apothecary? | [[02. Mechanical Apothecary#Working it\|Mechanical Apothecary#Working it]] |
 | How does the Industrial Foregoing Stasis Chamber work? | [[08. Stasis Chamber#At a glance\|Stasis Chamber#At a glance]] |

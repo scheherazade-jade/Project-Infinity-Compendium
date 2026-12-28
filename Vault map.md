@@ -127,6 +127,9 @@ Flowline/
 ├── 05. Chemical Pipe.md
 └── 06. Universal Pipe.md
 
+Flux Networks/
+└── 01. Flux Networks.md
+
 Botania/
 ├── 01. Botania.md
 ├── 02. Elven Gateway Core.md
@@ -309,6 +312,7 @@ Mob notes are filed by behaviour first and by mod second. `Bestiary/` holds the 
 | Ex Deorum | 1 block | Started |
 | PneumaticCraft | 2 multiblocks | Started |
 | Flowline | 1 index, 5 pipe notes | Written |
+| Flux Networks | 1 mod page | Started |
 | Tips | 1 page | Started |
 | Sanguine Neural Networks | 1 block, 1 item, 2 recipe types | Written |
 | Hostile Neural Networks | 1 reference, 65 loaded data models (13 not loaded) | Written |
