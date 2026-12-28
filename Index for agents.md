@@ -100,6 +100,10 @@ This note is for an agent (or a person in a hurry) starting from a question. For
 | How much mana does a tool or bauble cost? | [[04. Mana spending tools#How a mana cost is paid\|Mana spending tools#How a mana cost is paid]] |
 | What do Pasture Seeds do, and how do I make them? | [[03. Pasture Seeds#What a seed does\|Pasture Seeds#What a seed does]] |
 | What do floating flowers do, and how do I make one? | [[02. Floating flowers#The two kinds\|Floating flowers#The two kinds]] |
+| How do I store Botania mana in the ME system and autocraft with it? | [[05. Applied Botanics and ME mana#Getting started\|Applied Botanics and ME mana#Getting started]] and [[05. Applied Botanics and ME mana#Encoding a mana pattern\|Applied Botanics and ME mana#Encoding a mana pattern]] |
+| How much mana do the Applied Botanics ME mana cells hold, and what gates them? | [[05. Applied Botanics and ME mana#Mana storage: cells and the Fluix Mana Pool\|Applied Botanics and ME mana#Mana storage: cells and the Fluix Mana Pool]] and [[05. Applied Botanics and ME mana#At a glance\|Applied Botanics and ME mana#At a glance]] |
+| Which machine runs each mana-paid Botania recipe with AE2, and what goes in the pattern? | [[05. Applied Botanics and ME mana#Crafting machines and their patterns\|Applied Botanics and ME mana#Crafting machines and their patterns]] |
+| How do I move or filter Botania mana with AE2 buses or a P2P tunnel? | [[05. Applied Botanics and ME mana#Moving mana with AE2\|Applied Botanics and ME mana#Moving mana with AE2]] |
 
 ### Blood Magic
 
@@ -124,6 +128,10 @@ This note is for an agent (or a person in a hurry) starting from a question. For
 | How do I automate the Alchemical Reaction Chamber? | [[04. Alchemical Reaction Chamber#Slot and face layout\|Alchemical Reaction Chamber#Slot and face layout]] and [[11. Routing nodes#The rules\|Routing nodes#The rules]] |
 | How do I get Tau Fruit, and why do I need it? | [[12. Tau Fruit#1. The first fruit: Simple Dungeons\|Tau Fruit#1. The first fruit: Simple Dungeons]] |
 | Which paint tools repaint Ritual Stones? | [[04. Inscription tools#What they are used for\|Inscription tools#What they are used for]] |
+| How do I use the ME system to craft Blood Altar or Alchemy Table recipes (LP)? | [[13. Blood Assembler#Getting started\|Blood Assembler#Getting started]] and [[13. Blood Assembler#Encoding a Blood Pattern\|Blood Assembler#Encoding a Blood Pattern]] |
+| Does the Blood Assembler use Soul Network LP or Life Essence fluid? | [[13. Blood Assembler#Getting LP into ME storage\|Blood Assembler#Getting LP into ME storage]] and [[13. Blood Assembler#Pitfalls\|Blood Assembler#Pitfalls]] |
+| How do I get Tier Cards II–V, Blood Speed Cards and Parallel Cards for the Blood Assembler? | [[13. Blood Assembler#Getting one\|Blood Assembler#Getting one]] and [[13. Blood Assembler#Upgrades and speed\|Blood Assembler#Upgrades and speed]] |
+| How much LP does a Blood Pattern cost, and what is the Blood Assembler's craft time? | [[13. Blood Assembler#At a glance\|Blood Assembler#At a glance]] and [[13. Blood Assembler#Upgrades and speed\|Blood Assembler#Upgrades and speed]] |
 
 ### Applied Energistics, subnets and potion automation
 
@@ -167,6 +175,7 @@ This note is for an agent (or a person in a hurry) starting from a question. For
 | What do an RFTools Crafter's Ext / Int / ExtC craft modes do? | [[02. Crafter#Craft modes — Ext, Int and ExtC\|Crafter#Craft modes — Ext, Int and ExtC]] |
 | Why does my encoded pattern get uploaded to an Extended Pattern Provider automatically? | [[03. Extended Pattern Provider#Automatic pattern upload (ExtendedAE Plus)\|Extended Pattern Provider#Automatic pattern upload (ExtendedAE Plus)]] |
 | How do I stop one pattern provider from ever receiving auto-uploaded patterns? | [[03. Extended Pattern Provider#Automatic pattern upload (ExtendedAE Plus)\|Extended Pattern Provider#Automatic pattern upload (ExtendedAE Plus)]] |
+| How do I autocraft recipes that need Blood Magic LP or Botania mana in AE2? | [[13. Blood Assembler\|Blood Assembler]] and [[05. Applied Botanics and ME mana\|Applied Botanics and ME mana]] |
 
 ### Machines, automation and power
 

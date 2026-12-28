@@ -80,6 +80,7 @@ Blood Magic/
 ├── 10. Runes.md
 ├── 11. Routing nodes.md
 ├── 12. Tau Fruit.md
+├── 13. Blood Assembler.md
 └── Rituals/
     ├── 01. Rituals.md
     ├── 02. Building and activating rituals.md
@@ -137,6 +138,7 @@ Botania/
 ├── 02. Elven Gateway Core.md
 ├── 03. Mana generation.md
 ├── 04. Mana spending tools.md
+├── 05. Applied Botanics and ME mana.md
 ├── Spark Augments/
 │   ├── 01. Spark Augments.md
 │   ├── 02. Dispersive.md
@@ -298,11 +300,13 @@ Mob notes are filed by behaviour first and by mod second. `Bestiary/` holds the 
 |---|---|---|
 | Lava Crystal blocks (ArmorPlus) | 5 | Written |
 | Blood Magic systems | 11 references | Written |
+| Blood Assembler (BMAddon, Blood Magic AE2) | 1 reference | Written |
 | Blood Magic rituals | 32 | Written |
 | Inscription tools (Blood Magic) | 1 reference | Written |
 | Tau Fruit (Blood Magic crop) | 1 | Written |
 | Masterful Machinery | 2 structures, 2 methods | Written |
 | Botania systems | 1 reference | Written |
+| Applied Botanics and ME mana | 1 reference | Written |
 | Mana spending tools (Botania) | 1 reference | Written |
 | Spark Augments (Botania) | 1 index, 4 augment notes | Written |
 | Spark Varieties (Botanical Extra Machinery Reforged) | 1 index, 7 spark notes | Written |
