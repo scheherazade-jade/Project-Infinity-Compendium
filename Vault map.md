@@ -112,7 +112,10 @@ Mekanism/
 ├── 03. Industrial Turbine.md
 ├── 04. Induction Matrix.md
 ├── 05. Dynamic Tank.md
-└── 06. Thermoelectric Boiler.md
+├── 06. Thermoelectric Boiler.md
+├── Industrial Turbine.html
+├── Induction Matrix.html
+└── Thermoelectric Boiler and Turbine.html
 
 Ex Deorum/
 ├── 01. Ex Deorum.md
@@ -274,6 +277,8 @@ Index for agents.md
 
 LP per interval.md
 
+Multiblock render guide and feature spec.md
+
 Sources.md
 
 Start Here.md
@@ -283,7 +288,7 @@ Tips.md
 Vault map.md
 ```
 
-`Armor and weapon upgrades.md`, `Enchantments.md`, `Experience farms.md`, `Foods.md`, `Honeycomb.md`, `LP per interval.md` and `Tips.md` are the cross-mod references and guides at the root and have no folder — `Honeycomb.md` is a vanilla item guide, not tied to a mod. `Start Here.md` is the quest-log guide and sits at the root beside `Home.md`; `Vault map.md`, `Index for agents.md`, `Editing rules.md` and `Sources.md` are navigation and meta notes that also sit at the root. Every note in a folder is numbered in reading order (`01. ...`, `02. ...`), so each folder's overview or index is always the first item — a mod folder opens with its own `<Mod>.md` overview entry (for example `01. Botania.md`), one page that describes the basic controls and operation of the mod's blocks and then links its detailed notes. Mod pages and single-mod mechanics live in their own folders: `Allthemodium/` holds its mod page (`01. Allthemodium.md`) and its Ancient Trees finding; `Industrial Foregoing/` holds its mod page and the base mod's notes plus its Extra Upgrades and Souls addons' notes (`01. Industrial Foregoing.md`, `02. Big Dissolution Chamber.md`, `03. Ether Gas.md`, `04. Fluid Laser Base.md`, `05. Liquid Sculk Matter.md`, `06. Potion Brewer.md`, `07. Soul Laser Base.md`, `08. Stasis Chamber.md`); `Extended Crafting/` holds `01. Extended Crafting.md` and `02. Crafting Core.md`; `Hostile Neural Networks/`, `Mystical Agriculture/`, `Mutant Monsters/` and `Sanguine Neural Networks/` each hold their mod page. `Tools/` is the cross-mod tool reference ([[01. Tools|Tools]]), one index plus one page per tool category, filed apart from the per-mod folders. `Blocks/` is the block-type tree: [[01. Blocks|Blocks]] is its index and it holds [[02. Blocks by colour|Blocks by colour]], [[01. Light producing blocks|Light producing blocks]], [[03. Rope-like blocks|Rope-like blocks]] and the [[01. Resource blocks|Resource blocks]] branch.
+`Armor and weapon upgrades.md`, `Enchantments.md`, `Experience farms.md`, `Foods.md`, `Honeycomb.md`, `LP per interval.md` and `Tips.md` are the cross-mod references and guides at the root and have no folder — `Honeycomb.md` is a vanilla item guide, not tied to a mod, and `Multiblock render guide and feature spec.md` is the guide and feature contract for the interactive HTML multiblock renders stored in mod folders. `Start Here.md` is the quest-log guide and sits at the root beside `Home.md`; `Vault map.md`, `Index for agents.md`, `Editing rules.md` and `Sources.md` are navigation and meta notes that also sit at the root. Every note in a folder is numbered in reading order (`01. ...`, `02. ...`), so each folder's overview or index is always the first item — a mod folder opens with its own `<Mod>.md` overview entry (for example `01. Botania.md`), one page that describes the basic controls and operation of the mod's blocks and then links its detailed notes. Mod pages and single-mod mechanics live in their own folders: `Allthemodium/` holds its mod page (`01. Allthemodium.md`) and its Ancient Trees finding; `Industrial Foregoing/` holds its mod page and the base mod's notes plus its Extra Upgrades and Souls addons' notes (`01. Industrial Foregoing.md`, `02. Big Dissolution Chamber.md`, `03. Ether Gas.md`, `04. Fluid Laser Base.md`, `05. Liquid Sculk Matter.md`, `06. Potion Brewer.md`, `07. Soul Laser Base.md`, `08. Stasis Chamber.md`); `Extended Crafting/` holds `01. Extended Crafting.md` and `02. Crafting Core.md`; `Hostile Neural Networks/`, `Mystical Agriculture/`, `Mutant Monsters/` and `Sanguine Neural Networks/` each hold their mod page. `Tools/` is the cross-mod tool reference ([[01. Tools|Tools]]), one index plus one page per tool category, filed apart from the per-mod folders. `Blocks/` is the block-type tree: [[01. Blocks|Blocks]] is its index and it holds [[02. Blocks by colour|Blocks by colour]], [[01. Light producing blocks|Light producing blocks]], [[03. Rope-like blocks|Rope-like blocks]] and the [[01. Resource blocks|Resource blocks]] branch.
 
 Each resource block gets its own note, filed in the world folder where you get it; the block-type references live in [[01. Blocks|Blocks]].
 
@@ -315,12 +320,13 @@ Mob notes are filed by behaviour first and by mod second. `Bestiary/` holds the 
 | Botania flowers | 2 category indexes, 7 flower notes, 1 mana guide | Partly written |
 | Floating flowers and Pasture Seeds (Botania) | 2 reference notes | Written |
 | Botanical Machinery | 1 mod page, 1 machine | Started |
-| Mekanism | 1 mod page, 1 machine, 1 reactor, 1 turbine, 1 induction matrix, 1 dynamic tank, 1 boiler | Started |
+| Mekanism | 1 mod page, 1 machine, 1 reactor, 1 turbine, 1 induction matrix, 1 dynamic tank, 1 boiler, 3 interactive HTML renders | Started |
 | Ex Deorum | 1 block | Started |
 | PneumaticCraft | 2 multiblocks | Started |
 | Flowline | 1 index, 5 pipe notes | Written |
 | Flux Networks | 1 mod page | Started |
 | Tips | 1 page | Started |
+| Multiblock render guide and feature spec | 1 guide + feature spec | Written |
 | Sanguine Neural Networks | 1 block, 1 item, 2 recipe types | Written |
 | Hostile Neural Networks | 1 reference, 65 loaded data models (13 not loaded) | Written |
 | LP per interval | 1 reference, 63 ranked mobs | Written |

@@ -86,4 +86,4 @@ Every note opens with a one-line summary (also in its properties as `summary`), 
 
 ## Meta
 
-[[Tips]] · [[Index for agents]] · [[Vault map]] · [[Sources]] · [[Editing rules]]
+[[Tips]] · [[Index for agents]] · [[Vault map]] · [[Sources]] · [[Editing rules]] · [[Multiblock render guide and feature spec]]

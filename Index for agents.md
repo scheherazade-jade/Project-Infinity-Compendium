@@ -257,3 +257,4 @@ This note is for an agent (or a person in a hurry) starting from a question. For
 | What are the rules for editing this vault? | [[Editing rules#The rules]] |
 | What is in the vault, and how is it filed? | [[Vault map]] and [[Home]] |
 | Short practical answers | [[Tips]] |
+| Where are the interactive multiblock HTML renders, and how do I create a new one? | [[Multiblock render guide and feature spec]] — [[Multiblock render guide and feature spec#Renders in the vault\|Renders in the vault]], [[Multiblock render guide and feature spec#Creating a new render\|Creating a new render]] |
