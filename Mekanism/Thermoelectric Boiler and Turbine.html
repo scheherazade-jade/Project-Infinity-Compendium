@@ -201,6 +201,12 @@
   .tier-label { margin: 9px 0 5px; color: #c8d9eb; font-size: 12px; }
   .hint { margin: 7px 0 0; color: #8fa9c2; font-size: 10.5px; line-height: 1.45; }
   .stepper button:disabled { opacity: 0.35; cursor: default; }
+  .panel section { margin-top: 24px; padding-top: 18px; }
+  .panel section.specs { margin-top: 28px; padding-top: 20px; }
+  .palette-attach { margin-top: 10px; padding-top: 9px; border-top: 1px dashed var(--line); display: flex; flex-direction: column; gap: 2px; }
+  .palette-attach.hidden { display: none; }
+  .palette-attach .attach-title { margin: 0 0 3px; font: 600 9px/1.4 ui-monospace, "Cascadia Mono", Consolas, monospace; letter-spacing: 0.16em; text-transform: uppercase; color: var(--faint); }
+  .palette-attach .swatch-row i { background: linear-gradient(135deg, #d7e6f2, #6f879c); }
 
 </style>
 </head>
@@ -282,6 +288,7 @@
   <section>
     <h3>Block list</h3>
     <div class="palette" id="palette"></div>
+    <div class="palette-attach hidden" id="paletteAttach"></div>
   </section>
 
   <section class="specs">
@@ -311,7 +318,7 @@
     4:  { key: "disperser",  name: "Pressure Disperser",      hex: "#4f8f8f", group: 1, role: "Checker · boiler full layer · turbine square ring", glow: 0, pat: 6 },
     5:  { key: "superheater",name: "Superheating Element",    hex: "#ff7a59", group: 1, role: "Zigzag · full bottom boiler layer below dispersers", glow: 1, pat: 4 },
     6:  { key: "t_casing",   name: "Turbine Casing",          hex: "#8a97a8", group: 0, role: "Horizontal bands · frame, corners, floor", glow: 0, pat: 1 },
-    7:  { key: "rotor",      name: "Turbine Rotor",           hex: "#c9cfd8", group: 2, role: "Diagonal stripes · centre column", glow: 0, pat: 3 },
+    7:  { key: "rotor",      name: "Turbine Rotor",           hex: "#c9cfd8", group: 2, role: "Diagonal stripes · centre column · holds 2 blades each", glow: 0, pat: 3 },
     8:  { key: "complex",    name: "Rotational Complex",      hex: "#f2c14e", group: 2, role: "Zigzag · top of rotor column", glow: 0, pat: 4 },
     9:  { key: "coil",       name: "Electromagnetic Coil",    hex: "#7aa7ff", group: 2, role: "Grid · 3×3 crown above complex", glow: 1, pat: 5 },
     10: { key: "condenser",  name: "Saturating Condenser",    hex: "#58d68d", group: 1, role: "Dots · all legal upper interior cells", glow: 0, pat: 7 },
@@ -441,6 +448,7 @@
     return {
       name: "boiler",
       dims: `${N} × ${N} × ${N}`,
+      attachments: [],
       N,
       zLim: Math.ceil((N - 1) / 2),
       rim: Math.max(2, Math.ceil(N / 2)),
@@ -456,9 +464,6 @@
       specRows: () => [
         ["Outer size", `${N} × ${N} × ${N}`],
         ["Interior", `${s.I} × ${s.I} × ${s.I} <small>${fmt(s.I * s.I * s.I)} cells</small>`],
-        ["Shell", `${fmt(s.shell)} <small>${fmt(s.casing)} casing · ${fmt(s.glass)} glass · 3 valves</small>`],
-        ["Superheating Elements", `${fmt(s.elements)} <small>full bottom layer y 1; element cap ${fmt(s.elementCap)} J/t</small>`],
-        ["Pressure Dispersers", `${fmt(s.dispersers)} <small>full interior layer y ${s.d}</small>`],
         ["Water / steam volume", `${fmt(s.waterVolume)} / ${fmt(s.steamVolume)} <small>validator waterVolume / steamVolume</small>`],
         ["Heat capacity", `${fmt(s.heatCapacity)} J/K <small>50 × ${fmt(s.shell)} shell blocks</small>`],
         ["Max heat available", `${fmt(s.maxHeat)} J/t <small>min(temp limit ${fmt(s.tempLimit)}, element cap ${fmt(s.elementCap)})</small>`],
@@ -590,6 +595,7 @@
     return {
       name: "turbine",
       dims: `${N} × 18 × ${N}`,
+      attachments: [{ name: "Turbine Blades", role: "Must be attached to the Turbine Rotor blocks — 2 blades per rotor, right-click the rotor column", qty: s.blades, unit: `${s.rotorBlocks} rotors · 2 each` }],
       N: 18,
       zLim: Math.ceil((N - 1) / 2),
       rim: Math.ceil(N / 2),
@@ -602,20 +608,11 @@
       stamp: `${N} × 18 × ${N} outer · ${s.I} × 16 × ${s.I} inside`,
       views,
       cutButtons: [[0, "Floor · 0"], [s.complexY, "Complex · " + s.complexY], [s.complexY + 1, "Coils · " + (s.complexY + 1)], [17, "Top · 17"], [18, "Full"]],
-      specRows: (b) => {
-        const total = Object.values(b).reduce((a, c) => a + c, 0);
+      specRows: () => {
         const flowKind = s.maxFlow === 0 ? "0 — no dispersers" : (s.maxFlow >= s.ventTerm ? "vent-limited" : "disperser-limited");
         return [
           ["Outer size", `${N} × 18 × ${N} <small>footprint ${N}×${N}</small>`],
           ["Interior", `${s.I} × 16 × ${s.I}`],
-          ["Total blocks", `${fmt(total)} <small>+ ${s.blades} blades</small>`],
-          ["Turbine Rotor", `${s.rotorBlocks} <small>y 1–${s.complexY - 1}, centre column</small>`],
-          ["Blades to fit", `${s.blades} <small>2 per rotor, right-click</small>`],
-          ["Electromagnetic Coil", `${s.coils} <small>3×3 crown; cap ${s.coils * 4} blades</small>`],
-          ["Pressure Disperser", `${s.dispersers} <small>${hLabel}</small>`],
-          ["Saturating Condenser", `${s.condensers} <small>${s.condensersOnCoilLayer} at y ${s.complexY + 1} + ${s.extraCondenserLayers} further layers</small>`],
-          ["Turbine Vent", `${s.vents} <small>${s.I * s.I} top + ${s.sideVents} side walls</small>`],
-          ["Turbine Valve", `1 <small>front wall centre, y 1</small>`],
           ["Max steam flow", `${fmt(s.maxFlow)} mB/t <small>${flowKind}</small>`],
           ["Max water return", `${fmt(s.maxWater)} mB/t <small>${s.condensers} × 64,000</small>`],
           ["Blade conversion", `${trimNum(s.perMB_J, 3)} J/mB <small>min(${s.blades}, ${s.coils}×4) = ${s.effBlades} blades ÷ 28 × 10</small>`],
@@ -937,6 +934,20 @@
     wrap.appendChild(tr);
   }
 
+  function buildAttachmentsUI(list) {
+    const wrap = document.getElementById("paletteAttach");
+    if (!wrap) return;
+    if (!list || !list.length) { wrap.innerHTML = ""; wrap.classList.add("hidden"); return; }
+    wrap.classList.remove("hidden");
+    wrap.innerHTML = `<div class="attach-title">Attachments — not placed blocks</div>`;
+    for (const a of list) {
+      const row = document.createElement("div");
+      row.className = "swatch-row attach-row";
+      row.innerHTML = `<i></i><span class="nm">${a.name}<em>${a.role}</em></span><span class="qty"><b>${fmt(a.qty)}</b><small>${a.unit}</small></span>`;
+      wrap.appendChild(row);
+    }
+  }
+
   function main() {
     const canvas = document.getElementById("gl");
     const gl = canvas.getContext("webgl2", { antialias: true, alpha: true, premultipliedAlpha: false });
@@ -1061,6 +1072,7 @@
       document.getElementById("cutBtns").innerHTML = model.cutButtons
         .map(([y, label]) => `<button type="button" data-y="${y}">${label}</button>`).join("");
       buildPaletteUI(byMat, n);
+      buildAttachmentsUI(model.attachments);
       buildLegend(byMat);
 
       const offs = new Float32Array(n * 3), cols = new Float32Array(n * 3), groups = new Float32Array(n), glows = new Float32Array(n), pats = new Float32Array(n);

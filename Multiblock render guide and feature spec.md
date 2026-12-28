@@ -63,7 +63,7 @@ Every multiblock render must meet this contract.
 
 - Full-viewport `#gl` canvas with the shared sky, vignette, title block, stamp bar, legend, control panel and loading screen from an existing render.
 - A **legend** lists every material used in the active model with its pattern swatch, name, role, block count and stack count; the legend can be hidden.
-- A **block list / palette** repeats the per-block counts and shows the total stack count (`ceil(total / 64)`).
+- A **block list / palette** repeats the per-block counts and shows the total stack count (`ceil(total / 64)`). Required items that are attached to blocks rather than placed as blocks (for example Turbine Blades) go in the separate **Attachments** line at the bottom of the block list, labelled with where they attach and the quantity per block.
 - The renderer supports drag-orbit, wheel/pinch zoom, right-drag/Shift-drag pan and an **Auto-orbit** toggle.
 
 ### Controls
@@ -80,7 +80,7 @@ Every multiblock render must meet this contract.
 
 ### Functionality numbers
 
-- The **Specs** `<dl>` is the single place for the calculated numbers; every row states the formula or the count basis in `<small>`.
+- The **Specs** `<dl>` is the single place for the calculated numbers; every row states the formula or the count basis in `<small>`. Block counts live in the block list above — Specs must not repeat per-block counts or the total block count.
 - Numbers must be recalculated on every rebuild from the active size and component tiers — never hard-coded for one size.
 - The notes and guide must mark derived numbers **My inference**; the renderer itself is a visualisation, not an in-game test.
 - A 7×7×7 Sodium reactor pairing check is included where relevant (boiler: 52,000,000 J/t, 10,400,000 mB/t Superheated Sodium, tank sufficiency; turbine: 1,040,000 mB/t steam and water, 28 effective blades).
@@ -93,7 +93,7 @@ Every multiblock render must meet this contract.
 
 ### Filing
 
-- HTML renders belong in the relevant mod folder and are listed in [[Vault map]]'s folder tree. They are vault files and are published to the public mirror with every `publish-compendium` run; `publish-compendium` verifies that every `.html` file is tracked in the mirror.
+- HTML renders belong in the relevant mod folder and are listed in [[Vault map]]'s folder tree.
 - The affected note links the render and explains any difference between its hand-built compact layout and the renderer's maximum/optimal layout.
 - [[Sources]] records the render file and its console/stat basis.
 - After changing a render, copy it to the vault only after confirming the remote file hash matches the expected old version, then run `publish-compendium`.
@@ -111,7 +111,7 @@ Required DOM IDs used by the common runtime:
 ```
 titleCopy, ledeEyebrow, ledeTitle, ledeCopy, stampSize, stampBlocks,
 legend, legendRows, legendClose, legendToggle,
-palette, specDl, specNote, stepsOl, cutBtns,
+palette, paletteAttach, specDl, specNote, stepsOl, cutBtns,
 views, viewState, cutY, cutYOut, layerMinus, layerPlus,
 cutZ, cutZOut, auto, loading, gl
 ```
@@ -134,7 +134,8 @@ The renderer geometry is a block list of `{ x, y, z, m }` where `x` and `z` are 
 | `eyebrow`, `title`, `copy`, `stamp` | Text written into the title/lede/stamp on rebuild |
 | `views` | `{ hero, front, side, top, inner }`, each `{ yaw, pitch, dist, ty }` |
 | `cutButtons` | Array of `[y, label]` shortcut buttons for Build layer |
-| `specRows` | Array of `[term, html]` rows, or a function `(byMat) => rows` |
+| `specRows` | Array of `[term, html]` rows, or a function `(byMat) => rows`; calculated numbers only, no repeated block-list counts |
+| `attachments` | Array of `{ name, role, qty, unit }` for required non-block items (for example Turbine Blades); shown under the palette as **Attachments — not placed blocks** |
 | `note`, `steps` | HTML note and ordered build-order steps |
 | `stats` | Plain number/string object mirrored into `window.__multiblockRender.stats` and the console log |
 
@@ -174,7 +175,7 @@ The renderer geometry is a block list of `{ x, y, z, m }` where `x` and `z` are 
 - [ ] Default size renders and screenshot looks right.
 - [ ] Every size stop, `−` and `+` button, view button, build-layer and front-cut slider, legend toggle and auto-orbit responds.
 - [ ] Every structure/tier button rebuilds the layout and changes the legend names and stats.
-- [ ] Counts in the console summary match the spec rows and the constructed voxel list.
+- [ ] Counts in the console summary match the block list/palette and the constructed voxel list; Specs contains only calculated numbers, not repeated block counts.
 - [ ] Every wikilink target and heading anchor exists; no stray files were written inside the vault.
 - [ ] `Sources.md`, `Vault map.md`, `Home.md` (if a new folder/guide) and `Index for agents.md` (if a new question) are updated.
 - [ ] Publish returns `CLEAN-CHECK-DONE`; mirror `git log` shows the new commit and `git status` is clean.
@@ -182,6 +183,8 @@ The renderer geometry is a block list of `{ x, y, z, m }` where `x` and `z` are 
 ## Known pitfalls
 
 - `fmtFE()` already appends a unit (`FE`, `kFE`, `MFE`, `GFE`, `TFE`, `PFE`). Do not add another `FE` after it.
+- Keep block counts in the block list/legend and calculated performance numbers in Specs; do not duplicate block counts in `specRows`.
+- Non-block required items belong in `model.attachments`, not in `specRows` or the placed-block palette.
 - `model.N` is the **Build-layer maximum**, which is model height (18 for every turbine) — it is not the turbine footprint. Use `zLim` for the front cut.
 - Variables used inside a model builder's template strings (for example valve coordinates) must be defined in that builder's scope; a missing `vx`/`vz` only surfaces at runtime.
 - In browser test scripts, setting `slider.value` alone does not fire the page listener; dispatch `new Event('input', { bubbles: true })`.
