@@ -412,12 +412,6 @@ Files read for **[[03. Kekimurus|Kekimurus]]** (same tag):
 - `generating_flowers/kekimurus.json` and `botania.page.kekimurus0` — the placed-cake premise.
 - Generated recipe `petal_apothecary/kekimurus.json`.
 - `api/block_entity/SpecialFlowerBlockEntity.java` — `ticksExisted++` inside `tickFlower`, which is why Enchanted Soil halves the real-time cycle.
-- `common/block/flower/functional/RannuncarpusBlockEntity.java` — `PICKUP_RANGE = 2`, `PICKUP_RANGE_Y = 3`, `PLACE_INTERVAL_TICKS = 10`, `RANGE_PLACE = 6`, `RANGE_PLACE_MANA = 8`, `RANGE_PLACE_Y = 6`, `getMaxMana() = 20`, the `getMana() > 1 → addMana(-1)` spend, `getFilterPos()` = `below(isFloating() ? 1 : 2)`, the filter-block match + `pos.above()` candidate test, the `BlockItem` / `FlowerPlaceable` gate, `redstoneSignal > 0` stop, `stateSensitive` defaulting to false (read 27 Dec 2026 for the Tips and strategies feeder section).
-- `common/block/flower/functional/HopperhockBlockEntity.java` — `getFilterForInventory` and `canAcceptItem` (the item-frame filter the Rannuncarpus reads from `getFilterPos()`).
-- `common/helper/DelayHelper.java` — `FUNCTIONAL_INHERENT_DELAY = 60` and `canInteractWith`; `common/internal_caps/ItemFlagsComponent.java` — `timeCounter` starting at 0 and incrementing each tick; `api/block_entity/SpecialFlowerBlockEntity.java` — `getModulatedDelay()` (mycelium 10, podzol 5).
-- `functional_flowers/rannuncarpus.json` and `botania.page.rannuncarpus0`/`1` — the pickup-and-place premise, the filter block under the soil, the item-frame filter and optional mana.
-- Shipped `rftoolsutility-1.20-6.0.11.jar` and [`TimerTileEntity.java`](https://github.com/McJtyMods/RFToolsUtility/blob/1.20/src/main/java/mcjty/rftoolsutility/modules/logic/blocks/TimerTileEntity.java): `assets/rftoolsutility/gui/timer.gui` (Delay in ticks, 20 ticks = 1 s), `delay` default 20, a one-tick pulse every `delay` ticks.
-- Pack 0.0.53.3 `overrides/config/botania-common.toml` — `[rannuncarpus]` `itemBlacklist = []`, `modBlacklist = ["storagedrawers"]`.
 
 Files read for **[[04. Narslimmus|Narslimmus]]** (same tag):
 
