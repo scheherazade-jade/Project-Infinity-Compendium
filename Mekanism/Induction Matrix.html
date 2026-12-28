@@ -236,14 +236,14 @@
   <section>
     <h3>Size <span id="sizeState">—</span></h3>
     <div class="slider-row">
-      <div class="lab"><span>Overall size — biggest → smallest</span><output id="sizeOut">—</output></div>
+      <div class="lab"><span>Overall size — smallest → biggest</span><output id="sizeOut">—</output></div>
       <div class="stepper">
         <button id="sizeMinus" type="button" title="Smaller">−</button>
         <input id="sizeSlider" type="range" min="0" max="1" value="0" step="1">
         <button id="sizePlus" type="button" title="Bigger">+</button>
       </div>
     </div>
-    <p class="hint">Each slider stop rebuilds the optimal storage layout for that cube: every interior slot filled with the chosen Cell tier, plus one Provider if the size can fit both. Left = biggest (18), right = smallest (3).</p>
+    <p class="hint">Each slider stop rebuilds the optimal storage layout for that cube: every interior slot filled with the chosen Cell tier, plus one Provider if the size can fit both. Left = smallest (3), right = biggest (18).</p>
   </section>
   <section>
     <h3>Component tiers <span id="tierState">—</span></h3>
@@ -358,7 +358,7 @@
   //  Optimal storage layout for cube N: all interior slots filled; one Provider
   //  (bottom centre) when slots >= 2, all remaining slots chosen Cell tier.
   // ---------------------------------------------------------------------------
-  const IND_SIZES = [18, 17, 16, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3];
+  const IND_SIZES = [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18];
 
   function inductionSizing(N, cellTierKey, provTierKey) {
     const cellTier = IND_TIERS[cellTierKey], provTier = IND_TIERS[provTierKey];
@@ -498,11 +498,11 @@
     sl.addEventListener("input", () => { state.size = IND_SIZES[+sl.value]; rebuild(true); });
     document.getElementById("sizeMinus").addEventListener("click", () => {
       const i = IND_SIZES.indexOf(state.size);
-      if (i < IND_SIZES.length - 1) { state.size = IND_SIZES[i + 1]; rebuild(true); }
+      if (i > 0) { state.size = IND_SIZES[i - 1]; rebuild(true); }
     });
     document.getElementById("sizePlus").addEventListener("click", () => {
       const i = IND_SIZES.indexOf(state.size);
-      if (i > 0) { state.size = IND_SIZES[i - 1]; rebuild(true); }
+      if (i < IND_SIZES.length - 1) { state.size = IND_SIZES[i + 1]; rebuild(true); }
     });
     document.getElementById("cellTierBtns").addEventListener("click", e => {
       const b = e.target.closest("button[data-tier]");
