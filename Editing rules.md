@@ -100,7 +100,7 @@ If a whole section was replaced, reconcile in prose first; do not silently overw
 
 ## The public mirror
 
-The public GitHub repository <https://github.com/scheherazade-jade/Project-Infinity-Compendium> is a generated mirror of this vault and is never edited directly. Edit the canonical vault on Shizu, then republish with `/shizu-files/Deepseek/bin/publish-compendium`, which syncs the notes into the mirror checkout, commits and pushes. `README.md`, `LICENSE` (CC BY-SA 4.0) and `.github/FUNDING.yml` belong to the mirror only, and `.obsidian/` is not published. The mirror's history is a snapshot history — it is not an undo for an edit that was never published.
+The public GitHub repository <https://github.com/scheherazade-jade/Project-Infinity-Compendium> is a generated mirror of this vault and is never edited directly. Edit the canonical vault on Shizu, then republish with `/shizu-files/Deepseek/bin/publish-compendium`, which syncs the notes into the mirror checkout, commits and pushes. `README.md`, `LICENSE` (CC BY-SA 4.0) and `.github/FUNDING.yml` belong to the mirror only, and `.obsidian/` is not published. Every vault file is published, including the interactive `.html` multiblock renders in the mod folders; `publish-compendium` verifies that every vault file, HTML renders included, is tracked in the mirror and fails if one is missing. The mirror's history is a snapshot history — it is not an undo for an edit that was never published.
 
 ## Why these rules exist
 

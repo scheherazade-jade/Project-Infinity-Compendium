@@ -93,7 +93,7 @@ Every multiblock render must meet this contract.
 
 ### Filing
 
-- HTML renders belong in the relevant mod folder and are listed in [[Vault map]]'s folder tree.
+- HTML renders belong in the relevant mod folder and are listed in [[Vault map]]'s folder tree. They are vault files and are published to the public mirror with every `publish-compendium` run; `publish-compendium` verifies that every `.html` file is tracked in the mirror.
 - The affected note links the render and explains any difference between its hand-built compact layout and the renderer's maximum/optimal layout.
 - [[Sources]] records the render file and its console/stat basis.
 - After changing a render, copy it to the vault only after confirming the remote file hash matches the expected old version, then run `publish-compendium`.
