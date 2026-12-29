@@ -1,0 +1,955 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Botania pattern encoding — Crafty Crate &amp; AE2 Mana pattern · Interactive Study</title>
+<style>
+  :root {
+    --ink: #eef5ff;
+    --muted: #9eb4cc;
+    --faint: #6e86a1;
+    --line: rgba(172, 207, 255, 0.15);
+    --glass: rgba(5, 13, 26, 0.74);
+    --accent: #6fd3f2;
+    --accent-2: #b7e9ff;
+    --panel-w: 344px;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    background: #07101d;
+    color: var(--ink);
+    font-family: "Segoe UI", Inter, system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow: hidden;
+  }
+  .sky {
+    position: fixed; inset: 0; overflow: hidden;
+    background:
+      radial-gradient(ellipse 70% 55% at 16% 24%, rgba(168, 214, 255, 0.24), transparent 62%),
+      linear-gradient(180deg, #050d19 0%, #0a1c31 24%, #173553 49%, #3d5d7c 72%, #7f9bb3 91%, #a8bccb 100%);
+  }
+  .vignette {
+    position: fixed; inset: 0; pointer-events: none; z-index: 2;
+    background:
+      radial-gradient(ellipse 80% 85% at 46% 48%, transparent 52%, rgba(2, 7, 14, 0.42) 100%),
+      linear-gradient(180deg, rgba(2,7,14,0.18), transparent 20%, transparent 82%, rgba(2,7,14,0.18));
+  }
+
+  .title-block {
+    position: fixed; z-index: 5; left: 38px; top: 26px; right: calc(var(--panel-w) + 56px);
+    pointer-events: none;
+    text-shadow: 0 2px 22px rgba(2, 8, 18, 0.6);
+  }
+  .eyebrow {
+    font: 600 10px/1.4 ui-monospace, "Cascadia Mono", Consolas, monospace;
+    letter-spacing: 0.24em; text-transform: uppercase; color: var(--accent-2);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .eyebrow::before { content: ""; width: 26px; height: 1px; background: var(--accent); opacity: 0.8; }
+  .title-block h1 {
+    margin: 12px 0 8px; font-weight: 300; font-size: clamp(30px, 4.4vw, 62px);
+    letter-spacing: 0.045em; line-height: 0.98;
+  }
+  .title-block h1 b { font-weight: 650; }
+  .title-block h1 i { font-style: normal; font-weight: 200; color: var(--accent); padding: 0 0.06em; }
+  .title-block p { margin: 0; max-width: 640px; color: #c3d5e8; font-size: 13.5px; line-height: 1.55; }
+
+  .stamp {
+    position: fixed; z-index: 5; left: 38px; bottom: 24px;
+    display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px;
+    padding: 8px 13px; border-radius: 12px;
+    background: rgba(4, 11, 22, 0.46);
+    border: 1px solid rgba(178, 212, 248, 0.14);
+    backdrop-filter: blur(9px); -webkit-backdrop-filter: blur(9px);
+    font: 500 10.5px/1.4 ui-monospace, "Cascadia Mono", Consolas, monospace;
+    letter-spacing: 0.12em; text-transform: uppercase; color: rgba(234, 244, 253, 0.88);
+    text-shadow: 0 1px 12px rgba(1, 6, 14, 0.85);
+    pointer-events: none;
+  }
+  .stamp span.dot { color: var(--accent); }
+
+  /* ---------- stage ---------- */
+  .stage {
+    position: fixed; z-index: 4;
+    left: 38px; right: calc(var(--panel-w) + 56px); top: 172px; bottom: 68px;
+    display: flex; align-items: center; justify-content: center;
+    overflow: auto;
+  }
+  .view { display: flex; align-items: center; justify-content: center; gap: 22px; flex-wrap: wrap; width: 100%; }
+  .view.col { flex-direction: column; flex-wrap: nowrap; gap: 14px; }
+  .view.hidden, .hidden { display: none !important; }
+
+  .card {
+    background: rgba(5, 13, 26, 0.72);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    box-shadow: 0 18px 50px rgba(0, 6, 16, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  }
+  .cardhead { display: flex; align-items: center; gap: 12px; width: 100%; }
+  .itemicon {
+    flex: 0 0 auto; width: 40px; height: 40px; image-rendering: pixelated;
+    border-radius: 8px; background: rgba(255, 255, 255, 0.05);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+  }
+  .cardtitle { font-weight: 600; font-size: 15px; color: #eaf6ff; letter-spacing: 0.01em; line-height: 1.3; }
+  .cardsub {
+    font: 500 10px/1.4 ui-monospace, "Cascadia Mono", Consolas, monospace;
+    color: var(--faint); letter-spacing: 0.07em; text-transform: uppercase; margin-top: 2px;
+  }
+
+  /* ---------- Crafty Crate view ---------- */
+  .cratecard { display: flex; flex-direction: column; align-items: center; gap: 11px; padding: 18px 22px 15px; }
+  .grid3 { display: grid; gap: 8px; }
+  .crategrid { grid-template-columns: repeat(3, clamp(56px, 7vw, 92px)); }
+  .crategrid .cell {
+    position: relative; width: clamp(56px, 7vw, 92px); height: clamp(56px, 7vw, 92px);
+    border-radius: 12px; display: grid; place-items: center;
+    transition: background 0.2s, border-color 0.2s;
+  }
+  .cell .n {
+    position: absolute; left: 8px; top: 6px;
+    font: 600 11px/1 ui-monospace, "Cascadia Mono", Consolas, monospace;
+    color: rgba(236, 246, 255, 0.62);
+  }
+  .cell .st {
+    font: 600 9px/1 ui-monospace, "Cascadia Mono", Consolas, monospace;
+    letter-spacing: 0.16em; text-transform: uppercase; margin-top: 16px;
+  }
+  .cell.open {
+    border: 1px solid rgba(111, 211, 242, 0.5);
+    background: radial-gradient(circle at 50% 42%, rgba(111, 211, 242, 0.17), rgba(111, 211, 242, 0.035) 72%);
+    color: #bfe9fb;
+  }
+  .cell.locked {
+    border: 1px solid rgba(255, 138, 148, 0.42);
+    background: repeating-linear-gradient(135deg, rgba(255, 138, 148, 0.15) 0 7px, rgba(255, 138, 148, 0.04) 7px 14px);
+    color: #ffbcc3;
+  }
+  .lgd { display: flex; flex-wrap: wrap; justify-content: center; gap: 5px 16px; font-size: 11px; color: #a9c1d7; }
+  .lgd .sw { width: 12px; height: 12px; border-radius: 3px; display: inline-block; vertical-align: -2px; margin-right: 5px; }
+  .sw-open { border: 1px solid rgba(111, 211, 242, 0.65); background: rgba(111, 211, 242, 0.16); }
+  .sw-locked { border: 1px solid rgba(255, 138, 148, 0.55); background: repeating-linear-gradient(135deg, rgba(255, 138, 148, 0.3) 0 3px, rgba(255, 138, 148, 0.07) 3px 6px); }
+  .sw-rs { background: radial-gradient(circle at 35% 30%, #ff8d6b, #c62a17 70%); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25); }
+  .lgd img { width: 16px; height: 16px; image-rendering: pixelated; vertical-align: -3px; margin-right: 3px; }
+  .cap { margin: 0; color: #8fa9c2; font-size: 11.5px; line-height: 1.5; text-align: center; max-width: 340px; }
+  .cap b { color: #d7effa; font-weight: 600; }
+
+  .side-card { display: flex; flex-direction: column; align-items: center; gap: 11px; padding: 16px 18px 14px; width: 258px; }
+  .side-card .cardhead { flex-direction: column; align-items: flex-start; gap: 2px; }
+  .recipecard { grid-template-columns: repeat(3, 44px); }
+  .recipecard .rcell {
+    width: 44px; height: 44px; border-radius: 9px; display: grid; place-items: center;
+    background: rgba(132, 177, 228, 0.05); border: 1px solid var(--line);
+  }
+  .recipecard img { width: 28px; height: 28px; image-rendering: pixelated; }
+  .recipecard .rs {
+    width: 22px; height: 22px; border-radius: 6px;
+    background: radial-gradient(circle at 35% 30%, #ff8d6b, #c62a17 70%);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+  }
+  .fits {
+    width: 100%; border-top: 1px dashed var(--line); padding-top: 10px;
+    font-size: 11.5px; color: #a9c2d8; line-height: 1.55;
+  }
+  .fits b { color: #d7effa; font-weight: 600; }
+  .fits ul { margin: 5px 0 0; padding-left: 16px; }
+  .fits li { margin-bottom: 3px; }
+
+  /* ---------- Mana pattern view ---------- */
+  .termcard { width: min(100%, 672px); padding: 0; overflow: hidden; }
+  .termhead {
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+    padding: 12px 16px; border-bottom: 1px solid var(--line); background: rgba(11, 22, 40, 0.55);
+  }
+  .termtitle { font-weight: 600; font-size: 14px; letter-spacing: 0.02em; }
+  .modes { display: flex; gap: 5px; }
+  .mode {
+    font: 600 9px/1 ui-monospace, "Cascadia Mono", Consolas, monospace; letter-spacing: 0.12em;
+    text-transform: uppercase; padding: 6px 8px; border-radius: 6px; color: #8ea6bd; border: 1px solid transparent;
+  }
+  .mode.active { color: #eafaff; border-color: rgba(111, 211, 242, 0.5); background: rgba(111, 211, 242, 0.14); }
+  .termbody { display: flex; justify-content: space-between; gap: 24px; align-items: flex-start; padding: 16px 18px 12px; flex-wrap: wrap; }
+  .tcol { display: flex; flex-direction: column; gap: 8px; }
+  .tlab {
+    font: 600 9px/1 ui-monospace, "Cascadia Mono", Consolas, monospace;
+    letter-spacing: 0.18em; text-transform: uppercase; color: var(--faint);
+  }
+  .tgrid { display: grid; grid-template-columns: repeat(3, 48px); gap: 6px; }
+  .tcol-out { display: flex; flex-direction: column; gap: 6px; }
+  .slot {
+    width: 48px; height: 48px; border-radius: 7px; position: relative; display: grid; place-items: center;
+    background: rgba(9, 18, 32, 0.8); border: 1px solid rgba(150, 180, 220, 0.16);
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.45);
+  }
+  .slot img { width: 34px; height: 34px; image-rendering: pixelated; }
+  .slot .cnt {
+    position: absolute; right: 4px; bottom: 2px;
+    font: 600 11px/1 ui-monospace, "Cascadia Mono", Consolas, monospace;
+    color: #fff; text-shadow: 1px 1px 0 #000;
+  }
+  .slot.empty { opacity: 0.4; border-style: dashed; }
+  .slot.mana {
+    cursor: pointer; padding: 0; border-color: rgba(111, 211, 242, 0.6);
+    background-size: 100% 3200%; background-position: 0 0; background-repeat: no-repeat;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16);
+  }
+  .slot.mana:hover { border-color: #d8f4ff; box-shadow: 0 0 0 2px rgba(111, 211, 242, 0.3); }
+  .slot.mana.warn { border-color: #ffb3ba; box-shadow: 0 0 0 2px rgba(255, 138, 148, 0.32); }
+  .slot.mana .mnum {
+    position: absolute; right: 3px; bottom: 2px;
+    font: 600 10px/1 ui-monospace, "Cascadia Mono", Consolas, monospace;
+    color: #fff; text-shadow: 1px 1px 0 #000;
+    background: rgba(3, 8, 16, 0.58); padding: 2px 3px; border-radius: 4px;
+  }
+  .sidebox { display: flex; flex-direction: column; gap: 7px; align-items: center; }
+  .pslot {
+    width: 48px; height: 48px; border-radius: 7px; display: grid; place-items: center;
+    background: rgba(9, 18, 32, 0.8); border: 1px solid rgba(150, 180, 220, 0.16);
+  }
+  .pslot img { width: 34px; height: 34px; image-rendering: pixelated; }
+  .pslot.empty { border-style: dashed; opacity: 0.45; }
+  #encodeBtn {
+    appearance: none; cursor: pointer; border: 1px solid rgba(111, 211, 242, 0.55);
+    background: rgba(111, 211, 242, 0.16); color: #eafaff; border-radius: 8px; padding: 8px 16px;
+    font: 600 10px/1 ui-monospace, "Cascadia Mono", Consolas, monospace; letter-spacing: 0.16em; text-transform: uppercase;
+    transition: background 0.15s, border-color 0.15s;
+  }
+  #encodeBtn:hover { background: rgba(111, 211, 242, 0.28); border-color: rgba(111, 211, 242, 0.8); }
+  .termfoot { padding: 10px 18px 13px; border-top: 1px solid var(--line); font-size: 11.5px; color: #a9c2d8; line-height: 1.55; min-height: 40px; }
+  .termfoot b { color: #d7effa; }
+  .termfoot .ok { color: #9fe3b6; }
+  .termfoot .bad { color: #ffb3ba; }
+  .machinebar {
+    display: flex; align-items: baseline; flex-wrap: wrap; justify-content: center; gap: 6px 12px;
+    width: min(100%, 672px); padding: 9px 14px; border-radius: 12px;
+    background: rgba(5, 13, 26, 0.62); border: 1px solid var(--line); font-size: 11.5px; color: #a9c2d8;
+  }
+  .machinebar b { color: #e6f4ff; font-weight: 600; font-size: 12.5px; }
+  .machinebar .arrow { color: var(--accent); }
+  .machinebar .mmeta { font: 500 10px/1.4 ui-monospace, "Cascadia Mono", Consolas, monospace; color: var(--faint); letter-spacing: 0.05em; }
+
+  /* ---------- amount dialog ---------- */
+  .modal { position: fixed; inset: 0; z-index: 30; display: grid; place-items: center; background: rgba(2, 7, 14, 0.62); }
+  .dialog {
+    width: min(92vw, 360px); background: #0c1828; border: 1px solid rgba(111, 211, 242, 0.42);
+    border-radius: 14px; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6); padding: 16px 16px 14px;
+  }
+  .dgtitle { display: flex; justify-content: space-between; align-items: center; font-weight: 600; font-size: 14px; margin-bottom: 12px; }
+  .dgtitle button { appearance: none; border: 1px solid var(--line); background: rgba(132, 177, 228, 0.07); color: #c9dbee; border-radius: 6px; width: 22px; height: 22px; cursor: pointer; font-size: 14px; line-height: 1; padding: 0; }
+  .dgrow { display: flex; align-items: center; gap: 10px; }
+  .dgicon { width: 40px; height: 40px; border-radius: 8px; border: 1px solid rgba(111, 211, 242, 0.4); background-size: 100% 3200%; background-position: 0 0; flex: 0 0 auto; }
+  .dgrow input {
+    flex: 1; min-width: 0; background: rgba(4, 10, 20, 0.85); color: #eaf6ff; border: 1px solid rgba(150, 180, 220, 0.3);
+    border-radius: 8px; padding: 8px 10px; font: 600 14px/1.2 ui-monospace, "Cascadia Mono", Consolas, monospace;
+  }
+  .dgrow label { font-size: 12px; color: var(--muted); }
+  .dghint { margin: 11px 0 0; font-size: 11px; color: #8fa9c2; line-height: 1.5; }
+  .dghint b { color: #d7effa; }
+  .dgbtns { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
+  .dgbtns button {
+    appearance: none; cursor: pointer; border-radius: 8px; padding: 8px 14px;
+    font: 600 10px/1 ui-monospace, "Cascadia Mono", Consolas, monospace; letter-spacing: 0.14em; text-transform: uppercase;
+    border: 1px solid var(--line); background: rgba(132, 177, 228, 0.06); color: #c9dbee;
+  }
+  .dgbtns button.primary { border-color: rgba(111, 211, 242, 0.6); background: rgba(111, 211, 242, 0.2); color: #fff; }
+  .dgbtns button:hover { border-color: rgba(111, 211, 242, 0.6); }
+
+  /* ---------- panel ---------- */
+  .panel {
+    position: fixed; z-index: 6; top: 18px; right: 18px; bottom: 18px; width: var(--panel-w);
+    background: var(--glass); border: 1px solid var(--line); border-radius: 18px;
+    box-shadow: 0 24px 70px rgba(0, 6, 16, 0.48), inset 0 1px 0 rgba(255,255,255,0.05);
+    backdrop-filter: blur(18px) saturate(1.1); -webkit-backdrop-filter: blur(18px) saturate(1.1);
+    overflow-y: auto; overflow-x: hidden;
+    scrollbar-width: thin; scrollbar-color: rgba(143, 185, 230, 0.3) transparent;
+    padding: 22px 20px 18px;
+  }
+  .panel::-webkit-scrollbar { width: 6px; }
+  .panel::-webkit-scrollbar-thumb { background: rgba(143, 185, 230, 0.28); border-radius: 8px; }
+  .panel section { border-top: 1px solid var(--line); margin-top: 18px; padding-top: 16px; }
+  .panel h2 { margin: 8px 0 8px; font-size: 21px; font-weight: 550; letter-spacing: -0.01em; }
+  .panel h3 {
+    margin: 0 0 11px; font: 600 10px/1.4 ui-monospace, "Cascadia Mono", Consolas, monospace;
+    letter-spacing: 0.22em; text-transform: uppercase; color: var(--faint);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .panel p.copy { margin: 0; color: #b6c9dc; font-size: 12.5px; line-height: 1.6; }
+  .panel p.copy code { font: 500 11px/1 ui-monospace, "Cascadia Mono", Consolas, monospace; color: #cfe7f8; }
+  .lede .eyebrow { font-size: 9.5px; margin-bottom: 10px; }
+  .lede .eyebrow::before { width: 16px; }
+  .hint { margin: 8px 0 0; color: #8fa9c2; font-size: 10.5px; line-height: 1.45; }
+
+  .views { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; margin-bottom: 2px; }
+  .views.cols2 { grid-template-columns: repeat(2, 1fr); }
+  .views button, .pats button, .exs button {
+    appearance: none; border: 1px solid var(--line); background: rgba(132, 177, 228, 0.06);
+    color: #c9dbee; border-radius: 8px; padding: 7px 6px 6px; cursor: pointer;
+    font: 600 9px/1.2 ui-monospace, "Cascadia Mono", Consolas, monospace; letter-spacing: 0.08em; text-transform: uppercase;
+    transition: background 0.15s, border-color 0.15s, color 0.15s;
+  }
+  .views button:hover, .pats button:hover, .exs button:hover { background: rgba(111, 211, 242, 0.13); border-color: rgba(111, 211, 242, 0.36); color: #f2fbff; }
+  .views button.active, .pats button.active, .exs button.active { background: rgba(111, 211, 242, 0.17); border-color: rgba(111, 211, 242, 0.55); color: #fff; }
+  .pats { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+  .pats button { display: flex; align-items: center; gap: 7px; text-align: left; padding: 5px 6px; text-transform: none; letter-spacing: 0.02em; font-size: 9.5px; }
+  .pats button img { flex: 0 0 auto; width: 22px; height: 22px; image-rendering: pixelated; }
+  .pats button .noicon { flex: 0 0 auto; width: 22px; text-align: center; color: var(--faint); font-size: 15px; line-height: 1; }
+  .pats button small, .exs button small { display: block; font-weight: 500; color: #7f9bb6; font-size: 8.5px; letter-spacing: 0.05em; margin-top: 2px; text-transform: uppercase; }
+  .pats button.active small, .exs button.active small { color: #a9d8ea; }
+  .exs { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+  .exs button { padding: 7px 6px; text-align: left; text-transform: none; letter-spacing: 0.02em; font-size: 10px; }
+
+  .steps { margin: 0; padding-left: 18px; color: #b6c9dc; font-size: 12px; line-height: 1.55; }
+  .steps li { margin-bottom: 7px; }
+  .steps li b { color: #dff0fb; }
+  .bullets { margin: 0; padding-left: 16px; color: #b6c9dc; font-size: 12px; line-height: 1.55; }
+  .bullets li { margin-bottom: 6px; }
+  .bullets b { color: #dff0fb; }
+  .note { margin-top: 12px; padding: 10px 11px; border-radius: 9px; background: rgba(111, 211, 242, 0.065); border: 1px solid rgba(111, 211, 242, 0.14); color: #a9c5da; font-size: 11px; line-height: 1.6; }
+  .note b { color: #d7effa; font-weight: 600; }
+  .note code { font: 500 10.5px/1.4 ui-monospace, "Cascadia Mono", Consolas, monospace; color: #cfe7f8; }
+  .specdl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 7px 14px; align-items: baseline; }
+  .specdl dt { color: var(--faint); font-size: 11px; }
+  .specdl dd { margin: 0; text-align: right; font: 600 11.5px/1.3 ui-monospace, "Cascadia Mono", Consolas, monospace; color: #d9e8f6; letter-spacing: 0.01em; }
+  .specdl dd small { font-weight: 400; color: #7f9bb6; font-size: 9.5px; display: block; margin-top: 2px; }
+  .foot { margin-top: 16px; padding-top: 12px; border-top: 1px dashed var(--line); color: #7f9bb6; font-size: 10.5px; line-height: 1.5; }
+
+  #loading {
+    position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; background: #07101d; color: #b9d7eb;
+    transition: opacity 0.45s ease, visibility 0.45s;
+    font: 500 11px/1.5 ui-monospace, "Cascadia Mono", Consolas, monospace; letter-spacing: 0.18em; text-transform: uppercase;
+  }
+  #loading.hidden { opacity: 0; visibility: hidden; pointer-events: none; display: grid !important; }
+  .err { position: fixed; z-index: 40; left: 24px; bottom: 24px; right: 24px; padding: 14px 16px; background: rgba(50, 10, 14, 0.92); border: 1px solid rgba(255, 120, 130, 0.45); border-radius: 10px; color: #ffd9dc; font: 12px/1.5 ui-monospace, monospace; white-space: pre-wrap; }
+
+  @media (max-width: 1080px) {
+    .title-block { right: calc(var(--panel-w) + 40px); }
+    .stage { left: 18px; right: calc(var(--panel-w) + 40px); top: 180px; }
+    .crategrid { grid-template-columns: repeat(3, clamp(48px, 6.4vw, 78px)); }
+    .crategrid .cell { width: clamp(48px, 6.4vw, 78px); height: clamp(48px, 6.4vw, 78px); }
+  }
+  @media (max-width: 880px) {
+    :root { --panel-w: 300px; }
+    .title-block { left: 20px; top: 18px; right: 20px; }
+    .title-block p { display: none; }
+    .title-block h1 { font-size: 30px; margin-top: 8px; }
+    .stamp { display: none; }
+    .panel { top: auto; left: 10px; right: 10px; bottom: 10px; width: auto; height: 43vh; }
+    .stage { left: 10px; right: 10px; top: 96px; bottom: calc(43vh + 22px); }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition-duration: 0.001ms !important; } }
+</style>
+</head>
+<body>
+<div class="sky"></div>
+<div class="vignette"></div>
+
+<header class="title-block">
+  <div class="eyebrow">Project Infinity · Botania · interactive pattern study</div>
+  <h1>PATTERN <i>//</i> <b>ENCODING</b></h1>
+  <p id="titleCopy">How Botania's Crafty Crate reads a Crafting Pattern — and how an AE2 processing pattern carries Mana to a Botanical Machinery machine.</p>
+</header>
+
+<main class="stage" id="stage">
+
+  <!-- ==================== VIEW A: CRAFTY CRATE ==================== -->
+  <section class="view" id="viewCrate" aria-label="Crafty Crate Crafting Patterns">
+    <div class="card cratecard">
+      <div class="cardhead">
+        <img class="itemicon" id="crateIcon" alt="">
+        <div>
+          <div class="cardtitle" id="crateTitle">No pattern</div>
+          <div class="cardsub" id="crateSub">—</div>
+        </div>
+      </div>
+      <div class="grid3 crategrid" id="crateGrid"></div>
+      <div class="lgd">
+        <span><i class="sw sw-open"></i>open — accepts items</span>
+        <span><i class="sw sw-locked"></i>locked — refuses items</span>
+      </div>
+      <p class="cap" id="crateCap"></p>
+    </div>
+
+    <div class="card side-card">
+      <div class="cardhead">
+        <div>
+          <div class="cardtitle" id="recipeTitle">…</div>
+          <div class="cardsub" id="recipeSub">…</div>
+        </div>
+      </div>
+      <div class="grid3 recipecard" id="patRecipe"></div>
+      <div class="lgd" id="recipeLgd"></div>
+      <p class="cap" id="recipeCap"></p>
+      <div class="fits" id="fitsBox"></div>
+    </div>
+  </section>
+
+  <!-- ==================== VIEW B: MANA PATTERN ==================== -->
+  <section class="view col hidden" id="viewMana" aria-label="AE2 Mana pattern for a Botanical Machinery machine">
+    <div class="card termcard">
+      <div class="termhead">
+        <div class="termtitle">Pattern Encoding Terminal</div>
+        <div class="modes" aria-label="Encoding modes">
+          <span class="mode">Crafting</span>
+          <span class="mode active">Processing</span>
+          <span class="mode">Smithing</span>
+          <span class="mode">Stonecutting</span>
+        </div>
+      </div>
+      <div class="termbody">
+        <div class="tcol">
+          <div class="tlab">Processing inputs</div>
+          <div class="tgrid" id="termIn"></div>
+        </div>
+        <div class="tcol">
+          <div class="tlab">Outputs</div>
+          <div class="tcol-out" id="termOut"></div>
+        </div>
+        <div class="tcol sidebox">
+          <div class="tlab">Blank pattern</div>
+          <div class="pslot" id="blankSlot"></div>
+          <button id="encodeBtn" type="button">Encode</button>
+          <div class="tlab">Encoded pattern</div>
+          <div class="pslot empty" id="encodedSlot"></div>
+        </div>
+      </div>
+      <div class="termfoot" id="termFoot"></div>
+    </div>
+    <div class="machinebar" id="machineBar"></div>
+  </section>
+</main>
+
+<aside class="panel">
+  <div class="lede">
+    <div class="eyebrow" id="ledeEyebrow">VIEW A · CRAFTY CRATE</div>
+    <h2 id="ledeTitle">Crafty Crate — Crafting Patterns</h2>
+    <p class="copy" id="ledeCopy"></p>
+  </div>
+
+  <section>
+    <h3>View <span id="viewState">crate</span></h3>
+    <div class="views cols2" id="viewBtns">
+      <button type="button" data-view="crate">Crafty Crate · patterns</button>
+      <button type="button" data-view="mana">Mana pattern · AE2</button>
+    </div>
+  </section>
+
+  <!-- crate panel -->
+  <div id="crateSections">
+    <section>
+      <h3>Pattern <span id="patternState">—</span></h3>
+      <div class="pats" id="patBtns"></div>
+    </section>
+
+    <section>
+      <h3>How to apply</h3>
+      <ol class="steps">
+        <li><b>Right-click the Crafty Crate while holding the Crafting Pattern.</b> That is the whole “encoding”: the crate takes the pattern — its block state changes — and the pattern item is <b>not consumed</b>.</li>
+        <li><b>Same pattern → nothing. Another pattern → it replaces the first.</b> Any item sitting in a slot the new pattern locks is ejected.</li>
+        <li><b>Feed items in slot order 1 → 9</b> (left to right, top to bottom). Locked slots refuse items — a hopper, dropper or item pipe inserting through any face alike.</li>
+        <li><b>It crafts when every open slot holds an item.</b> The crate runs a 3×3 recipe with locked slots treated as empty (placeholders). A match crafts and ejects the result plus leftovers; no match → nothing is ejected.</li>
+        <li><b>One item per slot.</b> A slot that must stay empty needs a <b>Crafting Placeholder</b> — unless the pattern locks it. <b>Wand of the Forest</b> right-click throws all contents out instead.</li>
+      </ol>
+      <p class="hint">Crafting Placeholder: 1 Crafting Table + 1 Livingrock → 32 (shapeless).</p>
+    </section>
+
+    <section>
+      <h3>Craft the pieces</h3>
+      <div class="note">
+        <b>Crafty Crate</b> — 6 Dreamwood Planks + 1 Crafting Table:<br>
+        <code>W C W</code> · <code>W _ W</code> · <code>W _ W</code><br>
+        <b>Crafting Pattern #N</b> — redstone dust in the pattern’s open shape, Crafting Placeholder in every other slot.<br>
+        <b>Crafting Placeholder</b> — 1 Crafting Table + 1 Livingrock → 32 (shapeless).
+      </div>
+    </section>
+
+    <section>
+      <h3>Readback</h3>
+      <ul class="bullets">
+        <li><b>Comparator:</b> the Lexica says it emits a signal strength equal to the number of items in the crate (the code counts the leading run of filled or locked slots up to the first open empty slot).</li>
+        <li><b>Wand of the Forest:</b> right-click tries a craft, then ejects everything — even if the craft failed.</li>
+        <li><b>Ejection:</b> results and leftovers drop out of the bottom of the crate (it needs free space below), like the Open Crate.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h3>At a glance</h3>
+      <dl class="specdl" id="crateSpec"></dl>
+    </section>
+  </div>
+
+  <!-- mana panel -->
+  <div id="manaSections" class="hidden">
+    <section>
+      <h3>Worked example <span id="exampleState">—</span></h3>
+      <div class="exs" id="exBtns"></div>
+    </section>
+
+    <section>
+      <h3>The pattern <span id="manaState">—</span></h3>
+      <dl class="specdl" id="manaSpec"></dl>
+    </section>
+
+    <section>
+      <h3>Encode steps</h3>
+      <ol class="steps">
+        <li><b>Open a Pattern Encoding Terminal</b> and switch it to <b>Processing</b> mode. Put an ordinary <b>Blank Pattern</b> in the blank-pattern slot.</li>
+        <li><b>Put the recipe’s item inputs</b> in the processing input slots — a count goes on the stack (5 Manasteel Ingots = one slot holding 5).</li>
+        <li><b>Add the Mana entry:</b> hold a <b>Mana Tablet</b> that has Mana and <b>right-click one of the input slots</b>. The pattern gets a <b>Mana</b> entry, with the amount taken from the tablet.</li>
+        <li><b>Set the exact cost:</b> <b>middle-click the Mana entry</b> → the <i>Set amount</i> screen → type the recipe’s cost in raw Mana → Save.</li>
+        <li><b>Put the result in the Outputs slot</b> and press <b>Encode</b>. The blank pattern becomes an encoded processing pattern.</li>
+        <li><b>Put the pattern in a Pattern Provider</b> against the machine. The machine auto-pushes its output into an adjacent Pattern Provider, back to the ME network.</li>
+      </ol>
+    </section>
+
+    <section>
+      <h3>Then the machine</h3>
+      <p class="copy" id="machineCopy"></p>
+    </section>
+
+    <section>
+      <h3>Pitfalls</h3>
+      <ul class="bullets">
+        <li><b>Raw Mana, not pools.</b> 1 Mana Pool = 1,000,000 Mana — enter <code>3000</code>, not <code>0.003</code>.</li>
+        <li><b>Keep the Mana entry at the recipe’s cost.</b> Mana pushed beyond the machine’s free buffer is lost, not queued.</li>
+        <li><b>Mechanical Runic Altar:</b> put 1 Livingrock in every pattern — slot 0 takes only Livingrock and one is consumed per craft.</li>
+        <li><b>Mechanical Mana Pool:</b> a recipe catalyst stays in slot 0 by hand (not consumed) — do not put it in the pattern.</li>
+        <li><b>Alfheim Market’s 500 Mana</b> per trade is the pack config value, not a field in the elven-trade recipe.</li>
+      </ul>
+    </section>
+  </div>
+
+  <div class="foot">A visual study read from the Botania, Applied Botanics, Botanical Machinery and AE2 files in the 0.0.53.3 instance — not an in-game test. See the vault notes 06. Crafty Crate and 05. Applied Botanics and ME mana.</div>
+</aside>
+
+<div class="stamp">
+  <span id="stampMain">—</span><span class="dot">●</span>
+  <span id="stampHint">Project Infinity · Botania</span>
+</div>
+
+<div class="modal hidden" id="dialogWrap" role="dialog" aria-modal="true" aria-labelledby="dgTitle">
+  <div class="dialog">
+    <div class="dgtitle"><span id="dgTitle">Set amount</span><button id="dgClose" type="button" title="Close">×</button></div>
+    <div class="dgrow">
+      <div class="dgicon" id="dgIcon"></div>
+      <label for="dgAmount">Mana</label>
+      <input id="dgAmount" type="number" min="0" step="1" inputmode="numeric">
+    </div>
+    <p class="dghint">Type the recipe’s cost in raw Mana, not pools — 1 Mana Pool = 1,000,000 Mana. This recipe costs <b id="dgCost">—</b>.</p>
+    <div class="dgbtns">
+      <button id="dgCancel" type="button">Cancel</button>
+      <button id="dgSave" class="primary" type="button">Save</button>
+    </div>
+  </div>
+</div>
+
+<div id="loading">Reading the pattern…</div>
+<div id="err" class="err hidden"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  var TEX = {
+    pattern_1_1: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAACXBIWXMAAAsQAAALEAGtI711AAABoUlEQVR42mKgKQDwSQ4LjwQBEH6DnGJzvftke17btvnbtm3bse3kWH9Pxxzrq5qq7laZDF1qNfrPn0ejSIQKjQY/JBKUhVqkUjQIhajl8eCAH2a4YUMAJrIf+ldhQRiVZ84UF+lQKumHR74tOBGExb4Pg2kHBssOTJY9zC8PQW/cwvzbx/ijUOSKNEskBPZRYG7gfXofaX+e3rvqHmBucQgzP3/iu1icK1DN4cAKP/T6LQraHAcUCl25Qs+mixdR+/M6ZpcGsfC6yB8wmb26DQqmnIlj6kxhZp9fGcbUrx94TroqyB/w7OJYu17UeUSloucFIjD3+gkeCQS5AkzzLgRwot9gwBzn1Pnn26tUYPbpPTzN7+AfcYg7dmnGYs6fCUAF1kYKCqTLN5EINoRgsuzmZE45p/bJJ3dwncUqFGBmWNi1C51hkxQ1hJWtCcaNnMexuD6Kjd1p+mzi0V085POLTyRmaKbePsLMs4eY/PkdU0/uY/LxPUy/eojpX98x8/JRQfsFC8lHG34hk+ExKfY+l4uXcjk9n66EmxuoebABAGNRlFzFDDyqAAAAAElFTkSuQmCC",
+    pattern_2_2: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAACXBIWXMAAAsQAAALEAGtI711AAABpklEQVR42mKgKVgrL/9/kwqAT3JQliUIY/AbbHFt69Vu8drHtm3btm3bNss5PX/VmuOZL+mkW4d2sxmVUikK9HpkyOXwC9UoFKiQSFAqFOIC9zjGNc7wgCO2b97P4gTPKDQYvIs0aDT04dbdEi7xiJPzdRwcreDgZAVHJ2sYn+7C/uESxmODkaNWu4pUy+UMviNgrCPevvfUh9v3prIAjE12YSQzE+kymatAMZ+PUzbk/f0lAs8uNgha35im85HVitLM7xid6sREtJcRcJlv9xYItDkzR9uZYG4fn+nGUFYGwllXHvkfblaxvTvv4jw1009gj1ZL5wkmMBYdgiCx2FWAa/6KFbizv0Cgs7PtnBn7iQRGQ/8h1L2DPObwfrFKGR2ZHc7JDCCBuR5bga6/NLZQzvDEpmvVJbPN2bYPhvzBdx7PU4BbYc9Xq9g7WGRFdWFmaYDcZpb6MTnfi4XVYXo2EPQXgSKR94XETc1QbBBGwgIxmJmOoZD/GAz+h+GoQAxnpWMkMsjWvu8fy0cNRyiVCGbF/hcIEKlS0fnLx7i5gZoHGwAAdDiX0aub2/cAAAAASUVORK5CYII=",
+    pattern_1_2: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAACXBIWXMAAAsQAAALEAGtI711AAABpElEQVR42mKgKQA0Sw5tegQBEL5Hp89mnPyy3JKsbdu2bdu2bRvH2u5eDp4971hv1VR1F+v1qLBYUPvtG/LVaqRZrYjTavEqVKTTIU+lQrZcjj2cYhOH2MEZNsg+fzqMLVwi/fNncZEyk4l9uHAygX2cY2t3FmsbU1jbmsLG1gx6Bxuwuj6B3mBPJBmNXJFCrZbAJwzoqQt92ptKfZ/2ihw39PQ3oCs+HrEaDVcgUyrFNk6xujrBwJ29OQZd/P7Nzhs/fiA73hbdA/XoCxT5A5r5eGWMgo/O1PHxTGG29w41oiMhDr6kK0H+s6NpLC6PMmh2bpDj3GQ2s3MfEegJ9IKHUskVoM0f4AxLq2MU5Dg/nuOD/zCBbm8XePM7SCEOt3vTNKOocyQBmMBIk7BAusSo1djBBRmuaU7mR+fHvd3LCbafPgkF6Ay7PJjGyto4KaoBQxNt1I2cW9E/2oyx6U72rM3DGe4KhfhEokPTEeyBLh93tMfHosPLFe2eLugMcEdnQiy6/D0E7QsWmo827KfXw5MU6yqTwd9gYOd/799T+I0td/HLlYhjSxbiAAAAAElFTkSuQmCC",
+    pattern_2_1: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAACXBIWXMAAAsQAAALEAGtI711AAABpElEQVR42mKgKQA0Sw5tegQBEL5Hp89mnPyy3JKsbdu2bdu2bRvH2u5eDp4971hv1VR1F+v1qLBYUPvtG/LVaqRZrYjTavEqVKTTIU+lQrZcjj2cYhOH2MEZNsg+fzqMLVwi/fNncZEyk4l9uHAygX2cY2t3FmsbU1jbmsLG1gx6Bxuwuj6B3mBPJBmNXJFCrZbAJwzoqQt92ptKfZ/2ihw39PQ3oCs+HrEaDVcgUyrFNk6xujrBwJ29OQbNzg2y88aPH8iOt0X3QD36AkX+gGY+Xhmj4KMzdXw8U5jtvUON6EiIgy/pSpD/7Ggai8ujDLr4/Zvj3GQ2s3MfEegJ9IKHUskVoM0f4AxLq2MU5Dg/nuOD/zCBbm8XePM7SCEOt3vTNKOocyQBmMBIk7BAusSo1djBBRmuaU7mR+fHvd3LCbafPgkF6Ay7PJjGyto4KaoBQxNt1I2cW9E/2oyx6U72rM3DGe4KhfhEokPTEeyBLh93tMfHosPLFe2eLugMcEdnQiy6/D0E7QsWmo827KfXw5MU6yqTwd9gYOd/799T+I0td4DSlYjzKI5+AAAAAElFTkSuQmCC",
+    pattern_1_3: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAACXBIWXMAAAsQAAALEAGtI711AAABqklEQVR42mKgKQA0Sw5tegQBEL5Hp7UZJ78st9jJ2rZt27bNz7ZxrHR3OHhy3rHeqq6a7o2OxlBCAsYfPUJneDgaEhNRERmJ/0I9UVHoCAtDa3AwDLBDDTN0cEBF9kv7LjRwo/H+fXGRgbg49uGV7QhGOKHRn0OhOoFCcwKV5gzr21OQK4+wnpuMmthYrkg3GZoKNgasTeT/2Wf60//sQ23fsLY5hZXKSpRHRHAFmgMDoYUdcvkRA3WGCwa5nj9nZ9WTJ2itfIvVrUlsZIuMgGa2yg4o+NuZOv45U5ju6zvTWKqqQDrpSpDfYTnFtXSfQecX2xznmfh4dt4gAmvZKUgKDeUK0OZNcEAiP6Agx/n3uTL3BRNYTf2CVH4HdcTBbzhlGSm8tTPPcS4mABPYmxEWSJey8HDo4IJKc8rJ/Nv5976Y8glv790TCtAZ5jadQqY4JEVNYedogbqR8zw292dxcLrMni0kfcb3kBDxiUR/zVJuElbSvmOxshxLKV+xmPwFy1nfsVxVjpXMJEH7goXmow1nREcjmRT7NSgImTEx7Pzq9m0K37DlB87WlqWdIdKMAAAAAElFTkSuQmCC",
+    pattern_3_1: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAACXBIWXMAAAsQAAALEAGtI711AAABqElEQVR42sVSA68eQBBsnFTRZ7Nuf1nDms+2bdu2bdu243l395nRwyab48zezN6Te40iuRzlGg1q3r5FnliMVK0WsVIpnIIKZTLkikTI4vOxixNs4ADbOMU6ybmTIWziAmmvXtknKVWp2MX543Hs4QybOzNYXZ/E6uYk1jen0TNQj5W1cfQEeSBRqbQkKZBKCfiYAbprQ4zZWOJjzPJsV3T31aMzLg4xEoklQQaXiy3y5JWVcQbc3p1loJnZATb2D7YgK+4Huvrr0Btg5wVU89HyKANSAkNFw0jBNHsGG9AeHwsf4pWN/tPDKSwsjTDQ+adPbFx//54BG9VqNvYSgu4AT7gLhZYE1Pl9YuDiyqiFZgoyjHFBnxlBl9d/eFl7kEwq3OxOUY12K0cQACMYbrQ1kEa0WEz6fU7aNWWh2VDZkG2ef/Hj5UtbAvrDLvansLw6Royqx+B4K61Gxhb0jTRhdKqD7bW6/4ObQGD/I9HWtAe5o9PbDW1xMWj3dEGbx390+LuhIz4GnX7uJvcdBdVHHfaVy+FBjHXh8eCnULDx67NntuBHj1ttkJalJf25hQAAAABJRU5ErkJggg==",
+    pattern_2_3: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAACXBIWXMAAAsQAAALEAGtI711AAABp0lEQVR42mKgKQDwSQ0LlkRR7A961TaHvzbrsW2rbdu2rWfb5jJ96zyzdJmkknuGKyowUVuL2Zs30V9Sgra6OvwvK0NW0FB5OfqKi9FdUAATnNDCCgNc0LBX7DyGDl60X7uWnmSsupo2ShwXMMMNnVEIlYYHlY4HjU6A3cMFKNUX2P3yCk1VVYkkg2VlDOwgwM7ct+i7NPou+k70PMfO/gK26uvxr7Q0kaAzLw96OKFUXhDQYBIRSCg6pFZz+za66+9h+2Aee5/S/AHn2a44IyAphxSjLQPTu3u0iI2G/3jHskrx77LxIZWfJigfHK0ScKmmhto9RrDz6TVeFhUlEnDJW+CCTHlGwDjlaFv/5Q4RbL95ijfJGbQwhaCJTx7jlZdXJ6n9xQBEcLKUEiBdf0tKYICHHRc/wXNYOfquv36Mezk5qQRchXktfChU5yyoBRxdrHFqrF3F/ukyzvibNLf28gleFBamLyTuaDa+vMTW2xdYr/+HjdfPsP7qKTY/vsBmwz9sfXiZkn7KxfxRwu8rKvCKBfssPx8fKiupvVoJNzdQ82ADAD/TmhtdqXByAAAAAElFTkSuQmCC",
+    pattern_3_2: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAACXBIWXMAAAsQAAALEAGtI711AAABpUlEQVR42s2SA48YUBCEL06q8GzrrzWs3Z5t27Zt27ZtxF8378youE0mjzNLjb9q2cbGFFhYUGprS7q+PnGWloQZGvIoKcvIiDQ9PZK1tVljl0U2WWGPBcH4bjdLHBJvZXW/SJ6Zmfo4sTPAOvssrY4ytzDE3NIQC0sjtHZWMDs/QKu3I1GmpjdFMiW0BXYUoaXM9xJVua6XKEj5SUt7BU3h4YQaGNwUSNTUZJldZmcHFHFlbUyRRsc61drRVUty+AeaO8pp87wnAsmZ7Zk+RRSBC4+Xq5AVWrsqaYgIw1VqdSf/va1hJqd77/VcXVuo1jYRaPF0wkFX96aAVJ4N9pia7buRs5Au13Dv10qg2fk7zrdrEGNuzunaMJKjIi/Y2ytSlbm5WgOFoAR6qu4UUFmIDMoKB9Ku4Rs5X3i+QL3TVz68enVXQCaMw41hZub6pVAVdA3UId5kraW9t5q+4UZ1V+fwjV86OvcPkrSGBm8Hmlx+UR8eSoPTD+odv9Po8YvGiFCa3B3uVP+OSX6qwm7GxjhKYX9oaeFuYqLWt8+fo/Hk7Dfe+JobLkzY7gAAAABJRU5ErkJggg==",
+    pattern_donut: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAACXBIWXMAAAsQAAALEAGtI711AAABqElEQVR42mKgKQDwSQ5rdoRRFH2DHl2zGb5axrHtjNq2bdu2beNquFInLnwp499rH5V6vVRFR1N/8yaFTicZMTEkuN38V1Ti8VDgcJBrtXLAOdscs8cFW1yweD7KDj4yr10zhlRERiILl86mOOSSnf15NrZm2NiZYWtnjv7hJtY3p+j/8oqUiAg1pFgJbYszRNDX8O3P2VL+7s9ZlfecvsEmehITiXe51IBss5ldzllfn0KEewcLiGh+YRi5D420k5t4j96hRgY+GUQgOZ+uTYjwt7M4/rmLWM7+kWa6khJ45/Ggy//iZJbl1XGV89bt24iwtb0auQ8ogL5Pr3lpt6sBUvkjLlhZnxChyvn3PfHLHQTQ++Ypb7Q1SIuKInQwKzn+zlnlXFmV/xMw1qIvoGxxTid7XLG1M6vK+bfz77Pz9WPuhYXpATJhvqNZ1jYmlUI1MTLVIW7KvZ3B8VYmZrvlGx0vn/DCZjMeJGlN15eX9Lx9QWdiPF2vn9H56indH1/QnRRPz4eXuurrNslPKvze6+WVw8Ezi4UP4eFy5/tKuLmBmgcbAABICpyHroVuNAAAAABJRU5ErkJggg==",
+    placeholder: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAACXBIWXMAAAsQAAALEAGtI711AAACH0lEQVR42qXPQ58cQRgG8PpG+RS55RjbHk/PtB3bdtZmr23bts3Tk/n1sq7ZQ7mef9VLAByo7U4CvJtIJkuePL1PHj0yia6x5OVTDY/v8zANF0yVgaSw4GQ/VNVDVNVFA3zQTVSTIaLOQlD9oebBysYiVtYWsLm5hrX1Bawtz2B5aQrGAw6y7KcBTvQSReHQ09eIkfE2TM8OoWeoAQ1V6RgabkH/YDO6eqow0JaD4sIwqKoACvD5LmCopwkFVhjifvC77c8H3277/MKBlaUZ5JdGQ9du0IAhOTA33Yfa6hQ7mJP72w51dzfaY0ttCp4b19HVWoLC/Bjo4k0aePX8IRYWppGVl2QDOy/ujKGw3UpKEmDFf0fAe4kGAp4bmJkeRWz4CztUVptpj1k5v+xgT2/JFpD1Gcl/n4O5e4QGRIlDX2ctCpM+UDWHQrujwZ1FS8kfhH3y4taZQzTg819HX28FchLfbP0gK8wONTbk2GNDQZQNtLVXg/Mdg/vGYUIBingVczMdqC6JpGreeXmnFaZ8BHf3DFjHMRow5CtYXxtHa2sxisst5GVFo9BKxBf5KnLC38KyotFQnYvU76H6bxzHPS1AAxx7jegGj2wrGcmpYUi3LHx7qeGTxiAm7B3ik96FSrsH2XEaovcC8fou0gAfuEsUhScy44DOX4OmPsCzxw9x32QQ8JyFxByDwl/FE+0OMaTbRJKdNPC/7cDAP/nmyBAgHjC4AAAAAElFTkSuQmCC",
+    crate: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAPtJREFUeNpi2PPg2v/Vh3b/33jmyP+91y4A+qQDjYCCIArD83QBRSiC0HMEBEISBIKedPPjw7orHHNmdu7ZM7M3lId49aBHn3xNAm/fX+vj9yes18/3cjHIYTuf1CJ3T4/r4eW5eORy8F0Ourli8eJEjhcJ1DPNEqnYYYLNVq2osTqem/JthJv726IFbZxYPBcJlMcnQsBy2JeLoY/qJTZIqjWUG8EzGoGbBIwzEQLdxKoRXIBbeIIELJHVk+2Ad5lLth2werFtHL0J4EPpMALuFQK3XuHfEY7wH9jdUPLLNgpeBGfOOZuILZs5sCy3GzUClhhsORgDLnX5H2lUxKKp5O8PAAAAAElFTkSuQmCC",
+    mana_tablet: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAACXBIWXMAAAsTAAALEwEAmpwYAAACpElEQVR42qSTA+wsVxSHv5nl7MxdvPWzraC27TZsbKd2bDdq3Ji1bbdhrb+x5uwdz627sd6J9eX8pCmlOJP7G/DTxhr9tZ95++O31a7GDiLHp9dtc2BnmWHfZiCHaMpgFmm4YcDdd92saSrk2PErSALIwRqvPPuCeuSJxwmVjopDICabFRArUok0UexDGBKpmKeeflJdc+m1GkAS4LUXn1f3PvgwX33xFUurv2OJFDmzSKVWZrK+QXXHLqJI4fuSHSWT804f5eWX31YnT16oJQHc6QBXtmktLXBge01Lb0kirAqWKdhe342ejLFHw78/2HHwYrU4fAHUOv9/YE8kRbNMrZ5HVPJ0xi2k7eGKKsVSBh2fSA4RloGc9dF9DVwNAB0gmTYxRIOEUaE/jSFZRc8IvAgm7hAniDEKFTa6NrYcI4dTemM5B4TJBN3WEq4jmbQWKKTTZI0c27btoN9exnHGKC3Cn43BGxDIEZHszyUYVpaMVaazscq+pkUmEWA7Nq3WmDQagT1jIEcYcYyRyTKdrTEYtOYfZJMhUnYhFRCoEHtzkZQMiGyXUmUrRatKOlI09xzG2HKYtCnIidL8g/5mBzML2+olCsUSoOG50O+uEsZJRKaIMgSBKOBNV8HJILLF+QfDToeEFlOtVciVtuEm8vixRjF/mF8/eo/h6gLdgc1kYxN/4uB7Htv2Hpx/kEmmcX0do7CXZnWnqtVddN1ktPY9zatuQ+zeg54Frz8G5WIVBb///Mt8C19/+gLPPv+muuraGwlGPZKpGenC2TQqKfqjBVYWfiGbdsgYVaoix9sffsm1t9+hnT511T+A777/hv6ox8vPv6xwbCr7DpIIA8YTycbCd2S0iMauGpZpUamXuejy27XQn3Lw8CX8MYqzMwBYeUnl6fbQxQAAAABJRU5ErkJggg==",
+    blank_pattern: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAMAAAAoLQ9TAAAAPFBMVEX///+DgoIxanexsLCdm5tiYGCDgoLa2tpjYmJVVFTq6uq/v79tssKj2eZiYGCxsLBHiJcxanedm5vLy8uxY4TpAAAABnRSTlMAAAAAAABupgeRAAAAcUlEQVQY03XOwRLCIAxF0YTaRyGRgP7/vwoBrV307c6dyQDRzQDwhTHGsziPX5k80rcgO/tWgeSoKZ0FIk/10i9zLgRTHcVpVohRe1n0wK2q5El7FSIOrYq8J8vWHw6h2QiD22N8jRkmk/tOq+CP130A/FgGZcB0gqkAAAAASUVORK5CYII=",
+    processing_pattern: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAMAAAAoLQ9TAAAAP1BMVEX///+DgoIxanexsLCdm5tiYGCDgoLa2tpjYmIA0P/q6uoAv+q/v79tssKj2eZiYGCxsLBHiJcxanedm5vLy8u3gWNKAAAABnRSTlMAAAAAAABupgeRAAAAc0lEQVQY03XOwRKDIAxF0QRrkJiUgP7/t5YAtnXh2507kwGAhxER3hhj/JXO7VsGt3QV4s60X4WEo6a9bRYSeat6aJfMGchUvXSaZUAqrUz2gLWo8KAdGQBDLSLnYF7awyFU8+BcXv41RDIZXFeYhf543wcf7ga5SMkafAAAAABJRU5ErkJggg==",
+    mana_water: "data:image/png;base64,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",
+    livingrock: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAABgCAYAAAAU0fKgAAAAAXNSR0IArs4c6QAAAjRJREFUeNpiOHlo438Qvnh6FwiD2YQxQj0DiIBiDMkd6+eiY6gcAsNcAJaEsQ9sX4qOkQ0B8WFqUQ0ANGMHqA3FMAyGff9TDxiG9SN6Ih0bBQSjmZ1Ydn6a7qLa3fj8O8EuEsyRKY8S/KcNPhuH0WNdK83d07jJpJrthKfaTcdgpS8aOqnv8VR6oFF7PGt2XnbNSYxGOky2cWVg9aJOorLdk3YyoRP4YqKL9vzJm2seuNm0llmKp5xdbIH6413Y41UeeNU18T0eqCseMCBZgZXTbp6n0cxNoOunTpyQDw8IeJcHBiUfCg8QtWMiXcDE4E8YZWs3yPswHN+AMiOFB8UfRjmoMXMe6PM4TLkLITBp/AAfTonhAe5jZmdiMkpd86AbiolizBMZLA9MsoqeyINA5Io5TCRRu50CJWmTRhOjeeV6YyLHrsbKAxPIBrwIPGDxT3jgZ9P6neaiU9m5CKaOve1DFAbplL35kEaZBAUoYRKLmYwyKoGFB41EW4Y8iNPYDJ0OTw0W6yVo/47X2Ywqm+goo2Sk39jkQXrifcb3A4ztPEj9rzyIvxV0HgSZuPOgv+gveYB+xQPLmPZtvHk0BufXa8C6uzVKr/qjq9/O61E+nnDIeE3m0bRWvy9ZeRC5ENB3Z2IEyo1MOrcPLkseFg0soL3kASo8KFf6hgepGzx9kc5bpr/qFrPO3dgSNK1OpR7U9tWnL2odKL8fBOdNeLrOMdDLFRM0HQD8Oon/ZuJPfQEGGBiQReOEhAAAAABJRU5ErkJggg==",
+    manasteel_ingot: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAI1JREFUeNpiGDpAXmHnfxAmSZNV8q3/MJy+8x2IBhtCiiYw3vr/D6A6MsAAEAqi4IcuELpBh+iKXboM5rPPpgB6PLJ2Rlv0WcIgIMFWoES4LLzV3SlRQJTkMkmQbstxjX09XXbRZ1Nupynw9gJ2N1tnChwCCFcwPjIgHca3oPm7EhLMKFHwBeoldEK/yA0A9mm9DQaj9AAAAABJRU5ErkJggg==",
+    mana_pearl: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAI5JREFUeNpioD4o7v6PjknSbPH/FwpmePIUZghhzVeBGq6ia95yBEJ7p/8naDOgNTrAABiIgSh6/1vXxwOabsMOA9H5mXQLkzCDHKtTsOYrgNqFAfJvgNqCzQCy+RtAmH3sFc6vUj2QzMLJKeM5IFygMGk1AkDYdk36sWYAn7It2+6JZ8B8VpuXYXIS39QD78FW5ntzHdAAAAAASUVORK5CYII=",
+    mana_diamond: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAJ1JREFUeNpiGBhQ3A2ojQwsGIiCKJiyrocUkqrSRUpIC9tB0kHAwcYIa/BcPtwyVl7+G9Y1xMCZcc5MlkK2p3ofUfu3Bff+jITZegfyX+H1juUkmSJQYJMV0iSQZARMaW9A+XpbK/sEuDyenMHOEgtKZQD+XxIwPFR57qZ8KPCtPBRIAdFfgQrCGYJcPhZwThYQCIT+Ci4OabJQnDFfWxKoYp+MjBQAAAAASUVORK5CYII=",
+    mana_powder: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAHdJREFUeNrdj4EFgEAYRhvrdmiQBmiM1mmEVrgNaongr4c/H/nkAunjkfLedd3fN04Br+USe9ST5ggCIisE5qUhInIGfMT8NqsiwvXcD/F4ZyigEVg3HyGgop4MfAcb4GUKKuXJkJEM2EheRyQjuwjcRSv7kPLZHcwj39L6cAW/AAAAAElFTkSuQmCC",
+    mana_string: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAIdJREFUeNpioBuY+//Lf3IUIsSKuwGlkYEGwEAMQz9wH7Iv3s8MboLw3EPNlUKb5JLr0m4AWvS6BxcBgMB5Zs965xgB4SWKxJ1ERA5ICxRFnB8v13JakfRPzA2xANP9gx2jjLVWwr7nHHvnowO59KUswrO1QaaQSmdrkzxdSo7q5jdZbmz7vD7NpeN77PvzOwAAAABJRU5ErkJggg==",
+    terrasteel_ingot: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAIhJREFUeNpiGDqAp0j9PwiTpEl7p/V/GM56kQSohgxOAISBIJiHDfgXK7Ftu7CniAsDQ+CC3ywsyiUzyuWJ5DekMpdEv8fh028KWEuAAchMwhwJglLCzOB2HWk7996+F8y+6GiB6ShgYYCISpA9IMghEuAR1J2AKbHVX6ZABoklFsyhKl5OukReJAhHKD+/fOMAAAAASUVORK5CYII=",
+    pixie_dust: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAKBJREFUeNpiIAbU6k3+H6NS+p+gIhhGF4cbQAiAFO3x2IqiGF0zUYaAMLLteFyIsAWb2OeFa/7/PHIErvFp+h5As2SAATAMBMHP90l9UQH3icZiWDEgIOUozOyeXOQu2GsH/OeLJKDDXZtpGAGSXkcl1A4YSafP89KimvjOwExLeCUVNAiUf9IDq4AVACyZdDkqkSACYhz2FzHw7CIbvPNbNbQ6EwvUhgMAAAAASUVORK5CYII=",
+    rune_mana: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAACXBIWXMAAAsTAAALEwEAmpwYAAACnUlEQVR42qSSQ3cseRxAK19mtmNz82zbtu1+tl9s22nrdDUrremObRvbO0nlxMv5m/dHAfhfXR6eRoYKolMn+GqcQkzSJyEy8g1Pn1wjK+kFke/v8vzpGV48ucq9h9eEa/cuCoqH54SHitOzgFuKq8J0ufv0Gu09DXT0NjA01sfAYBfj48OMjPby5cUtpt/5/ZZZwMNHUwCF4gZlZTZMYhYur57aZh8+VwnNLUEamgL09TcR//mODCkr887R4Nph4cyZ7dSUOTEpk7E50wmU6SksTCD0m0z6h9qpqBCpCCgZG+7hS+RDHj08NAs4d2In/Z01+CUlbqkQpS4SnT4ByaUkNzeVvH/MtDX5aarSUV0mUlwYw8lD65kBXDp3hPGxYYIBCY0hH6UpD4OYi2hXkpQegWXtv/R012EX8xAnztPj37Fz23JmNbh0nJaGMtySmayUt9hsJfKnyf459IE8d/fUYlbHI2oiSP5yj23rfp0FXL93nvb2JpR5CUS+uSGrXF1bitWuovViH3XVXlyWDBI+3iMoJhL5+iQr/vlqFnD/4Wnq6r18/HBHdlq1T4dNk0ztsQ7S0uLJTIomNeKpfNfV3URC1C02rPp+FnDm5Fa6O/343bk01kpIYjqiLh2fpJLVn9BI/lzfVk5VaR5x72+xa8M/s4C0qOvCqSOrsBjjKCuzYLErMWgyMCvz6Gqpp6Ohkra2xgmgntzIF+zftJSQkJDZMOYnPJQT6fTZQxTmpSG5DXh9PkrSQskPfY5oyMbuyib2s4JTO1fKiTQP4BJzZ1L56O7NZCe+oKjAgMOkozg3jMhPd0iIuMLRfavlz4sAgaA0GcrJQ7lv27WFHds3sm7dKtYu+51Ny3/h2IGVTN1P9aoK0yzgv1GCAfZnqLFNfoUHAAAAAElFTkSuQmCC",
+    rune_water: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAACXBIWXMAAAsTAAALEwEAmpwYAAACn0lEQVR42qTSA3A8VxwH8M3Y6LCjDjuobQz+ts3Ytm/T3MS2beMQJxvumU1Osa3xfHv30jQa9/esz5IC8L8Kqbh5WRQz3k3JdONUYXk6lZeXCG60P+rLY5GXEoYYritio/0QTvtT/uFeFId2p2iOywkQzPGjLGHph3H9sbhmwtK6CTsHGzg43MWhueztryMzNhjUvyGXD50AdNQRwOEEQq0eQT9Tj9LKLDR3VOGDT3nY3FyAaUaJjc0ZlGSEEkStlp66A38bytX1KXTqcfTzKlBUwsWHP4tI2dhcwtySGlotA62Sh4PdNWTm0YiirU8Ad8fn2FzWQc7yUF6WRA5qtaNgJ3jQ6eQw6FioxG2YmezGlJpBR1shnKzv4j/A290Whwe7UClZCHtbkJabgI+u6rC6tgCxsh8qzTgM+lGMMs1gmCbUlCTj+ZOrJ4C7twPmTGqI2QHE/uV9dHhjEaZZFb5y2cW6ua83MBgQlIAR5qIiMxxP7vx0AgSEe2BxcQa85lLkJQYSYEovwg9+h8jN4pCxSSfCBK8IKqYMeQlOuPbnxydABO0Cg1GKtNRQ8vxTsm4UZUSRg3Jzv668wDJPvsjK6gxK84Nx78Y3J4Cr02OsLstRVR5PNpYVcMlhGctHf3clxEOdEI13wrigwaSoGcUpwXhx788ToDo/gHK2vYGhvmLU1eUT5G+NCAO8ZuSF2aC7Mh08Xq0Z7EFTXizePrgMKyurk8/YUkpTlnBxs0ZbczVYcS+kMhk6q7PQkhUDprcBoxMN5sfiwPn5dfIjnQEmmCbqOOxePkRDWSzaW3sx1t+NjqZs5KWHojTXF3ZvbpLDFwClirV8SsskKU9ePMKzp/dx584N3L7yCx5c/RH2766T2z4uk9r+E+CfUYIBIjGfEoOf37wAAAAASUVORK5CYII=",
+    iron_ingot: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAhElEQVQ4y9WSwQnAIBAEbcpefFmEJViNJdmNYQ82OeVUzCdkYfEgzhhinPtNYowNfQWhpRRpSqkdQbXWrqZkBy0lgJAdxDKYRcJTVxIdgmC8949glIxQzllAFLMpoMSCWL33FtDID7gC8QygwPoWKLFeV0MdOF4lJVhDCHto9hMdQZ/nAqzufev6TWmcAAAAAElFTkSuQmCC",
+    ender_pearl: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAqUlEQVQ4y2NgGNSAx9zgPwyTpdFkZgcYq7aUEG8QukaBuEAwBrFBmFlN4T9BzSCFPV8e/dc5u/E/t68TGCMbhNMQmAEwzWyWhnCMbBBWA5Bth2kGKYRhgoaABEAGgCRBinAZAAsXrAbAJPEZALMEqzdghsCcih4GIK+BDMAZiOiuQMYgzaDAxWk7siHS1dlwQ0AGwtIFQc3IhoAwLO5hGonSjM0gkjWSAgDdONCbms6SjgAAAABJRU5ErkJggg==",
+    diamond: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAqklEQVQ4y2NgGLRAsKjqPzImWTMyuPr/G/GGwDR7vb0Jxgt/vwAboHB063+RuOD/RGsGaYRpBtEgMYKGIBsAczqMhrkIpwHompG9AMJSq5aDXQCisRqCbADMRphmEJaZOIs4A0AApBBZM8gwkAEgzXgNQPYrTDEMgwwFYZBBOMMBJAHTDNMAwzAxvLEAktR5cAOnASDvEEwLIAUgZ6LHAlEJCdkQbJgmmQ4AljhM9PMnovsAAAAASUVORK5CYII=",
+    gunpowder: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAfklEQVQ4jd2Ruw3AIAwFWYgV6OkomIQxWJroIj3JspIAKVIEyeJ7ZwMh/LuVUgbxGq61jtbavgQAsPd+9jnnEWNck3iYKhgvSQQrbAXsPUp0Z5sZgLnGrKeUriXKrofzomkVLCqLh3UN4rYCLxGsrFPYSggOe3D5K61oG/y8HSF7rZudiJMQAAAAAElFTkSuQmCC",
+    bone_meal: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAoElEQVQ4ja2S0QmAMAxEHU5H8MMBXEIEJ3EQZ3CTLqGc8CC2Z/3Qg5Bacs8k2jR/a+iX45M5pXQoO9ArXAVo2/YbCHjbjR5CgaQ8T+sFoSOdpSpARTJiVkacq13kBteRsgW4EZRlIoAoCggLxMwi3TjFGLw9FurZ3QG0HbglxlGqZtpyO4hQC5C4VM47wMQoj58xwuL2I7z6H+QQwnX6m07XppJmehjnqQAAAABJRU5ErkJggg==",
+    sugar_cane: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAkElEQVQ4y2NgGBJg+leX/zVnTP9r+fD+J1oTTAOIBhlAsuaEBRr/3ZvkwJpBNEgMJgcSw2sATDNMMYiP7BqivIOs2TpZAsMwgi5A1gxzEUgjUZphGGYzzMkww2DhgQJANoAwzDZkxTAxmPOxugIkCDMExEbWDNNE0PkwzcguISn+YbYgu4SspEuRZphL6JbRAIiYs4ST20oiAAAAAElFTkSuQmCC",
+    stick: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAT0lEQVQ4y2NgGAjg4uICxmRr9jQT/a8hx/2fbM2d6eqkG0AVzRl+cqM2EwvIthmmGWbztGnTGExNTcmzGaSZJAPQnQ3SSJLtII1k+ZlSAAChYkrlEehYfgAAAABJRU5ErkJggg==",
+    diamond_pickaxe: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAMAAAAoLQ9TAAAAHlBMVEUAAAAIJSAoHgtJNhUnspoOPzYrx6yJZydoTh4z68uk6/rmAAAAAXRSTlMAQObYZgAAAEpJREFUGJWNjDECwCAIA4lEqv//cNGhBqdmyx3B7Gf6ivYZZHQfhwAgn1ZmHkTpozGEeN5DTtKbAt//8E22TzChfpHire4l7epXXpodAQa2BjFiAAAAAElFTkSuQmCC"
+  };
+
+  // open[i] is true when the slot is OPEN (accepts items): 1-based.
+  // 0 = NONE (all open), then the nine Crafting Patterns in item-number order.
+  var PAT = [
+    { key: 'none',          label: 'No pattern', open: [1,1,1,1,1,1,1,1,1] },
+    { key: 'pattern_1_1',   n: 1, label: '1x1',   open: [1,0,0,0,0,0,0,0,0] },
+    { key: 'pattern_2_2',   n: 2, label: '2x2',   open: [1,1,0,1,1,0,0,0,0] },
+    { key: 'pattern_1_2',   n: 3, label: '1x2',   open: [1,0,0,1,0,0,0,0,0] },
+    { key: 'pattern_2_1',   n: 4, label: '2x1',   open: [1,1,0,0,0,0,0,0,0] },
+    { key: 'pattern_1_3',   n: 5, label: '1x3',   open: [1,0,0,1,0,0,1,0,0] },
+    { key: 'pattern_3_1',   n: 6, label: '3x1',   open: [1,1,1,0,0,0,0,0,0] },
+    { key: 'pattern_2_3',   n: 7, label: '2x3',   open: [1,1,0,1,1,0,1,1,0] },
+    { key: 'pattern_3_2',   n: 8, label: '3x2',   open: [1,1,1,1,1,1,0,0,0] },
+    { key: 'pattern_donut', n: 9, label: 'Donut', open: [1,1,1,1,0,1,1,1,1] }
+  ];
+
+  var DIM = {
+    1: '1 wide × 1 tall', 2: '2 wide × 2 tall', 3: '1 wide × 2 tall', 4: '2 wide × 1 tall',
+    5: '1 wide × 3 tall', 6: '3 wide × 1 tall', 7: '2 wide × 3 tall', 8: '3 wide × 2 tall',
+    9: '3 × 3 with the centre locked'
+  };
+
+  // Recipes whose shape is exactly the pattern's open slots (vanilla 1.20.1 + Endless Biomes / Botania).
+  var FITS = {
+    1: ['Endless Biomes · 1 Penumbra Stem → 4 Penumbra Planks', 'Endless Biomes · 1 Twisted Planks → Twisted Button'],
+    2: ['Crafting Table — 4 planks', 'Amethyst Block — 4 amethyst shards', 'Bricks — 4 clay balls'],
+    3: ['Sticks — 2 planks → 4', 'Torch — coal or charcoal over a stick → 4', 'Chiseled Deepslate — 2 cobbled deepslate slabs'],
+    4: ['Pressure plates — 2 planks', 'Carpets — 2 wool → 3'],
+    5: ['Spyglass — amethyst shard over 2 copper ingots', 'Brush — feather, copper ingot, stick', 'Swords and shovels — 2 materials over a stick', 'Chain — iron nugget, iron ingot, iron nugget'],
+    6: ['Slabs — 3 planks → 6', 'Paper — 3 sugar cane → 3', 'Bread — 3 wheat'],
+    7: ['Doors — 6 planks → 3', 'Cartography Table — 2 paper + 4 planks', 'Fletching Table — 2 flint + 4 planks', 'Smithing Table — 2 iron + 4 planks'],
+    8: ['Trapdoors — 6 planks → 2', 'Beds — 3 wool over 3 planks', 'Fences and Fence Gates — planks + sticks', 'Walls — 6 blocks → 6'],
+    9: ['Chest — 8 planks', 'Barrel — 6 planks + 2 slabs', 'Furnace — 8 stone', 'Dropper — 7 cobblestone + redstone in the bottom middle', 'Botania · Mana Distributor, Mana Void']
+  };
+
+  // The Lexica's own feed example for no pattern: a Diamond Pickaxe.
+  var PICKAXE = [
+    ['diamond', 'Diamond'], ['diamond', 'Diamond'], ['diamond', 'Diamond'],
+    ['placeholder', 'Crafting Placeholder'], ['stick', 'Stick'], ['placeholder', 'Crafting Placeholder'],
+    ['placeholder', 'Crafting Placeholder'], ['stick', 'Stick'], ['placeholder', 'Crafting Placeholder']
+  ];
+
+  var EX = [
+    { id: 'manasteel',  name: 'Manasteel Ingot',  inp: [['Iron Ingot', 'iron_ingot', 1]], mana: 3000,   out: ['Manasteel Ingot', 'manasteel_ingot', 1], machine: 'pool' },
+    { id: 'mana_pearl', name: 'Mana Pearl',       inp: [['Ender Pearl', 'ender_pearl', 1]], mana: 6000,  out: ['Mana Pearl', 'mana_pearl', 1], machine: 'pool' },
+    { id: 'mana_diamond', name: 'Mana Diamond',   inp: [['Diamond', 'diamond', 1]], mana: 10000,        out: ['Mana Diamond', 'mana_diamond', 1], machine: 'pool' },
+    { id: 'mana_powder', name: 'Mana Powder',     inp: [['Gunpowder', 'gunpowder', 1]], mana: 500,      out: ['Mana Powder', 'mana_powder', 1], machine: 'pool' },
+    { id: 'rune_mana',  name: 'Rune of Mana',     inp: [['Manasteel Ingot', 'manasteel_ingot', 5], ['Mana Pearl', 'mana_pearl', 1], ['Livingrock', 'livingrock', 1]], mana: 8000, out: ['Rune of Mana', 'rune_mana', 1], machine: 'altar' },
+    { id: 'rune_water', name: 'Rune of Water',    inp: [['Mana Powder', 'mana_powder', 1], ['Manasteel Ingot', 'manasteel_ingot', 1], ['Bone Meal', 'bone_meal', 1], ['Sugar Cane', 'sugar_cane', 1], ['Mana Infused String', 'mana_string', 1], ['Livingrock', 'livingrock', 1]], mana: 5200, out: ['Rune of Water', 'rune_water', 2], machine: 'altar' },
+    { id: 'terrasteel', name: 'Terrasteel Ingot', inp: [['Manasteel Ingot', 'manasteel_ingot', 1], ['Mana Pearl', 'mana_pearl', 1], ['Mana Diamond', 'mana_diamond', 1]], mana: 500000, out: ['Terrasteel Ingot', 'terrasteel_ingot', 1], machine: 'factory' },
+    { id: 'pixie',      name: 'Pixie Dust',       inp: [['Mana Pearl', 'mana_pearl', 1]], mana: 500,   out: ['Pixie Dust', 'pixie_dust', 1], machine: 'market' }
+  ];
+
+  var MACH = {
+    pool: {
+      name: 'Mechanical Mana Pool', id: 'botanicalmachinery:mechanical_mana_pool',
+      short: 'Mana Pool', buffer: 100000, slots: '0 catalyst · 1 input · 2 output', rate: 'instant once the recipe matches and the cost is in the buffer',
+      note: 'Put the infusion item + Mana in the pattern. If the recipe needs a catalyst, leave the catalyst in slot 0 by hand — it is not consumed and is not part of the pattern.'
+    },
+    altar: {
+      name: 'Mechanical Runic Altar', id: 'botanicalmachinery:mechanical_runic_altar',
+      short: 'Runic Altar', buffer: 250000, slots: '0 Livingrock · 1–16 ingredients · 17–32 outputs', rate: '100 Mana/tick',
+      note: 'Include 1 Livingrock in every pattern — slot 0 takes only Livingrock and one is consumed per craft. Rune catalysts the recipe uses are consumed and returned to the output slots.'
+    },
+    market: {
+      name: 'Alfheim Market', id: 'botanicalmachinery:alfheim_market',
+      short: 'Alfheim Market', buffer: 100000, slots: '0–3 inputs · 4 output', rate: '25 Mana/tick · min 20 ticks per trade',
+      note: 'The 500 Mana per trade is AlfheimMarket.recipeCost in the pack config, not a field in the elven-trade recipe.'
+    },
+    factory: {
+      name: 'Industrial Agglomeration Factory', id: 'botanicalmachinery:industrial_agglomeration_factory',
+      short: 'Agglomeration Factory', buffer: 1000000, slots: '0–2 inputs · 3 output', rate: '5,000 Mana/tick — Terrasteel is 100 ticks',
+      note: 'Terrasteel: 1 Manasteel Ingot + 1 Mana Pearl + 1 Mana Diamond + 500,000 Mana → 1 Terrasteel Ingot.'
+    }
+  };
+
+  var state = { view: 'crate', pattern: 0, example: 0, mana: EX[0].mana, encoded: false };
+
+  var $ = function (id) { return document.getElementById(id); };
+  function fmt(n) { return Number(n).toLocaleString('en-US'); }
+
+  function listText(arr) {
+    if (!arr.length) return '—';
+    var out = [], start = arr[0], prev = arr[0];
+    for (var i = 1; i <= arr.length; i++) {
+      var cur = arr[i];
+      if (cur === prev + 1) { prev = cur; continue; }
+      out.push(start === prev ? String(start) : (prev === start + 1 ? start + ', ' + prev : start + '–' + prev));
+      start = cur; prev = cur;
+    }
+    return out.join(', ');
+  }
+
+  function inputsSummary(ex) {
+    return ex.inp.map(function (it) { return (it[2] > 1 ? it[2] + '× ' : '') + it[0]; }).join(' + ');
+  }
+
+  /* ------------------------------------------------------------------ crate view */
+
+  function renderCrate() {
+    var p = PAT[state.pattern];
+    var isNone = p.key === 'none';
+    var open = [], locked = [];
+    p.open.forEach(function (v, i) { (v ? open : locked).push(i + 1); });
+    var openCount = open.length, lockedCount = locked.length;
+
+    $('crateIcon').src = isNone ? TEX.crate : TEX[p.key];
+    $('crateIcon').alt = isNone ? 'Crafty Crate' : ('Crafting Pattern #' + p.n);
+    $('crateTitle').textContent = isNone ? 'No pattern' : ('Crafting Pattern #' + p.n + ': ' + p.label);
+    $('crateSub').textContent = isNone
+      ? '9 open slots · every slot accepts items'
+      : (DIM[p.n] + ' · ' + openCount + ' open · ' + lockedCount + ' locked');
+
+    $('crateGrid').innerHTML = p.open.map(function (v, i) {
+      return '<div class="cell ' + (v ? 'open' : 'locked') + '"><span class="n">' + (i + 1) + '</span><span class="st">' + (v ? 'open' : 'locked') + '</span></div>';
+    }).join('');
+
+    var openPart = 'Items can only enter <b>slot' + (openCount === 1 ? '' : 's') + ' ' + listText(open) + '</b>.';
+    var lockPart = '';
+    if (lockedCount === 1) {
+      lockPart = ' Slot ' + locked[0] + ' is locked — it refuses items and behaves as if a Crafting Placeholder were there.';
+    } else if (lockedCount > 1) {
+      lockPart = ' Slots ' + listText(locked) + ' are locked — they refuse items and behave as if a Crafting Placeholder were there.';
+    }
+    $('crateCap').innerHTML = isNone
+      ? 'With no pattern every slot accepts items. Any slot the recipe leaves empty must hold a <b>Crafting Placeholder</b>.'
+      : (openPart + lockPart);
+
+    if (isNone) {
+      $('recipeTitle').textContent = 'No pattern — the Lexica’s Diamond Pickaxe';
+      $('recipeSub').textContent = 'Crate feed order · slots 1 → 9';
+      $('patRecipe').innerHTML = PICKAXE.map(function (it) {
+        return '<div class="rcell"><img src="' + TEX[it[0]] + '" alt="' + it[1] + '" title="' + it[1] + '"></div>';
+      }).join('');
+      $('recipeLgd').innerHTML = '<span><img src="' + TEX.diamond + '" alt="">Diamond ×3</span><span><img src="' + TEX.stick + '" alt="">Stick ×2</span><span><img src="' + TEX.placeholder + '" alt="">Placeholder ×4</span>';
+      $('recipeCap').innerHTML = 'Feed in slot order: 3 Diamonds, a Placeholder, a Stick, two Placeholders, a Stick, a Placeholder → <b>Diamond Pickaxe</b>. A Placeholder becomes an empty recipe slot.';
+      $('fitsBox').innerHTML = '<b>No pattern fits every shape — that is the point.</b> With no pattern the empty slots of the recipe must be filled with Crafting Placeholders. Pick one of the nine Crafting Patterns to see which slots a pattern opens and how its item is crafted.';
+    } else {
+      $('recipeTitle').textContent = 'Crafting Pattern #' + p.n + ': ' + p.label;
+      $('recipeSub').textContent = 'Crafting table recipe · redstone in the open shape';
+      $('patRecipe').innerHTML = p.open.map(function (v) {
+        return v
+          ? '<div class="rcell"><span class="rs" title="Redstone dust"></span></div>'
+          : '<div class="rcell"><img src="' + TEX.placeholder + '" alt="Crafting Placeholder" title="Crafting Placeholder"></div>';
+      }).join('');
+      $('recipeLgd').innerHTML = '<span><i class="sw sw-rs"></i>Redstone dust ×' + openCount + '</span><span><img src="' + TEX.placeholder + '" alt="">Crafting Placeholder ×' + lockedCount + '</span>';
+      $('recipeCap').innerHTML = 'Redstone dust in the pattern’s open shape + a <b>Crafting Placeholder</b> in every other slot → 1 <b>Crafting Pattern #' + p.n + ': ' + p.label + '</b>.';
+      $('fitsBox').innerHTML = '<b>Recipes whose shape is exactly this pattern:</b><ul>' + (FITS[p.n] || []).map(function (f) { return '<li>' + f + '</li>'; }).join('') + '</ul>';
+    }
+
+    $('patternState').textContent = isNone ? 'none' : ('#' + p.n + ' · ' + p.label);
+
+    $('crateSpec').innerHTML =
+      '<dt>Block</dt><dd>botania:crafty_crate</dd>' +
+      '<dt>Pattern item</dt><dd>' + (isNone ? 'none (all 9 slots open)' : ('botania:' + p.key + '<small>' + ('Crafting Pattern #' + p.n + ': ' + p.label) + '</small>')) + '</dd>' +
+      '<dt>Open slots</dt><dd>' + openCount + ' of 9<small>' + (isNone ? 'all' : listText(open)) + '</small></dd>' +
+      '<dt>Locked slots</dt><dd>' + lockedCount + ' of 9<small>' + (isNone ? '—' : listText(locked)) + '</small></dd>' +
+      '<dt>Fill order</dt><dd>1 → 9<small>left → right, top → bottom · 1 item per slot</small></dd>' +
+      '<dt>Applying it</dt><dd>right-click the crate<small>pattern item is not consumed</small></dd>';
+
+    updateStamp();
+    logCrateStats();
+  }
+
+  /* ------------------------------------------------------------------ mana view */
+
+  function renderMana() {
+    var ex = EX[state.example], m = MACH[ex.machine];
+    var cost = ex.mana, amt = state.mana, ok = amt === cost;
+
+    var cells = ex.inp.map(function (it) {
+      return '<div class="slot item" title="' + it[0] + ' ×' + it[2] + '"><img src="' + TEX[it[1]] + '" alt="' + it[0] + '">' + (it[2] > 1 ? '<b class="cnt">' + it[2] + '</b>' : '') + '</div>';
+    });
+    cells.push('<button type="button" class="slot mana' + (ok ? '' : ' warn') + '" id="manaSlot" style="background-image:url(\'' + TEX.mana_water + '\')" title="Mana — click to set the amount (middle-click in game)"><span class="mnum">' + fmt(amt) + '</span></button>');
+    while (cells.length < 9) cells.push('<div class="slot empty"></div>');
+    $('termIn').innerHTML = cells.join('');
+    $('manaSlot').addEventListener('click', openDialog);
+
+    var outs = ['<div class="slot item" title="' + ex.out[0] + ' ×' + ex.out[2] + '"><img src="' + TEX[ex.out[1]] + '" alt="' + ex.out[0] + '">' + (ex.out[2] > 1 ? '<b class="cnt">' + ex.out[2] + '</b>' : '') + '</div>'];
+    outs.push('<div class="slot empty"></div>', '<div class="slot empty"></div>');
+    $('termOut').innerHTML = outs.join('');
+
+    $('blankSlot').innerHTML = '<img src="' + TEX.blank_pattern + '" alt="Blank Pattern" title="Blank Pattern">';
+    if (state.encoded) {
+      $('encodedSlot').classList.remove('empty');
+      $('encodedSlot').innerHTML = '<img src="' + TEX.processing_pattern + '" alt="Encoded Processing Pattern" title="Encoded Processing Pattern">';
+    } else {
+      $('encodedSlot').classList.add('empty');
+      $('encodedSlot').innerHTML = '';
+    }
+
+    if (!state.encoded) {
+      $('termFoot').innerHTML = '<b>Next:</b> click the Mana entry to set the amount (in game: <b>middle-click</b> it → <i>Set amount</i>). Then press <b>Encode</b>.';
+    } else if (ok) {
+      $('termFoot').innerHTML = '<span class="ok">Encoded ✓</span> Processing pattern: ' + inputsSummary(ex) + ' + Mana ' + fmt(amt) + ' → ' + ex.out[0] + ' ×' + ex.out[2] + '. Put it in a Pattern Provider touching the ' + m.name + '.';
+    } else {
+      $('termFoot').innerHTML = '<span class="bad">Encoded — but the Mana entry is ' + fmt(amt) + ' and ' + ex.name + ' costs ' + fmt(cost) + '.</span> The machine would wait for the full cost: keep the entry at the recipe’s cost.';
+    }
+
+    $('machineBar').innerHTML = '<span>The pattern goes into a Pattern Provider against</span><span class="arrow">→</span><b>' + m.name + '</b><span class="mmeta">' + m.id + ' · buffer ' + fmt(m.buffer) + ' Mana · recipe needs ' + fmt(cost) + '</span>';
+
+    renderManaPanel();
+    updateStamp();
+    logManaStats();
+  }
+
+  function renderManaPanel() {
+    var ex = EX[state.example], m = MACH[ex.machine];
+    $('exampleState').textContent = ex.name;
+    $('manaState').textContent = 'Mana ' + fmt(state.mana);
+
+    var inputs = ex.inp.map(function (it) { return (it[2] > 1 ? it[2] + '× ' : '') + it[0]; }).join('<br>');
+    $('manaSpec').innerHTML =
+      '<dt>Machine</dt><dd>' + m.name + '<small>' + m.id + '</small></dd>' +
+      '<dt>Inputs</dt><dd>' + inputs + '</dd>' +
+      '<dt>Recipe cost</dt><dd>' + fmt(ex.mana) + ' Mana<small>raw Mana · 1 pool = 1,000,000</small></dd>' +
+      '<dt>Output</dt><dd>' + ex.out[0] + (ex.out[2] > 1 ? ' ×' + ex.out[2] : '') + '</dd>' +
+      '<dt>Machine slots</dt><dd>' + m.slots + '</dd>' +
+      '<dt>Buffer</dt><dd>' + fmt(m.buffer) + ' Mana' + '<small>' + m.rate + '</small></dd>';
+
+    $('machineCopy').innerHTML = '<b>' + m.name + '</b> — ' + m.note + ' The pattern pushes the items <b>and</b> the Mana into the machine in one go; the machine auto-pushes its result into an adjacent on-list block (a Pattern Provider returns it to the ME network).';
+
+    Array.prototype.forEach.call($('exBtns').children, function (b) {
+      b.classList.toggle('active', Number(b.dataset.i) === state.example);
+    });
+  }
+
+  function openDialog() {
+    var ex = EX[state.example];
+    $('dgCost').textContent = fmt(ex.mana);
+    $('dgIcon').style.backgroundImage = 'url(\'' + TEX.mana_water + '\')';
+    $('dgAmount').value = state.mana;
+    $('dialogWrap').classList.remove('hidden');
+    $('dgAmount').focus();
+    if ($('dgAmount').select) $('dgAmount').select();
+  }
+  function closeDialog() { $('dialogWrap').classList.add('hidden'); }
+  function saveDialog() {
+    var v = Math.max(0, Math.floor(Number($('dgAmount').value) || 0));
+    state.mana = v;
+    state.encoded = false;
+    closeDialog();
+    renderMana();
+  }
+
+  /* ------------------------------------------------------------------ shared */
+
+  function updateStamp() {
+    if (state.view === 'crate') {
+      var p = PAT[state.pattern];
+      if (p.key === 'none') {
+        $('stampMain').textContent = 'Crafty Crate · no pattern · 9 open';
+      } else {
+        var openCount = p.open.filter(Boolean).length;
+        $('stampMain').textContent = 'Crafting Pattern #' + p.n + ': ' + p.label + ' · ' + openCount + ' open · ' + (9 - openCount) + ' locked';
+      }
+      $('stampHint').textContent = 'click a pattern · right-click the crate in game';
+    } else {
+      var ex = EX[state.example];
+      $('stampMain').textContent = ex.name + ' · Mana ' + fmt(state.mana) + ' · ' + MACH[ex.machine].short;
+      $('stampHint').textContent = 'click the Mana entry · press Encode';
+    }
+  }
+
+  function logCrateStats() {
+    var open = PAT[state.pattern].open.filter(Boolean).length;
+    var summary = { view: 'crate', pattern: PAT[state.pattern].key, open: open, locked: 9 - open };
+    window.__patternStudy = summary;
+    if (window.console && console.log) console.log('PATTERN_STUDY_STATS ' + JSON.stringify(summary));
+  }
+
+  function logManaStats() {
+    var summary = { view: 'mana', example: EX[state.example].id, mana: state.mana, encoded: state.encoded };
+    window.__patternStudy = summary;
+    if (window.console && console.log) console.log('PATTERN_STUDY_STATS ' + JSON.stringify(summary));
+  }
+
+  function setView(v) {
+    state.view = v;
+    $('viewCrate').classList.toggle('hidden', v !== 'crate');
+    $('viewMana').classList.toggle('hidden', v !== 'mana');
+    $('crateSections').classList.toggle('hidden', v !== 'crate');
+    $('manaSections').classList.toggle('hidden', v !== 'mana');
+    Array.prototype.forEach.call($('viewBtns').children, function (b) {
+      b.classList.toggle('active', b.dataset.view === v);
+    });
+    $('viewState').textContent = v === 'crate' ? 'crate' : 'mana';
+    $('ledeEyebrow').textContent = v === 'crate' ? 'VIEW A · CRAFTY CRATE' : 'VIEW B · AE2 → BOTANICAL MACHINERY';
+    $('ledeTitle').textContent = v === 'crate' ? 'Crafty Crate — Crafting Patterns' : 'Encoding a Mana pattern';
+    $('ledeCopy').innerHTML = v === 'crate'
+      ? 'Botania’s <b>Crafty Crate</b> is a 9-slot crafting machine: feed it a recipe in slot order 1 → 9 and it crafts, then ejects the result. A <b>Crafting Pattern</b> locks the slots the recipe does not use, so no placeholders are needed. Right-click the crate with the pattern item to set it.'
+      : 'A normal AE2 <b>processing pattern</b> can carry Botania <b>Mana</b> next to the items. Encode it in a Pattern Encoding Terminal, then put it in a Pattern Provider against a Botanical Machinery machine: the provider pushes the items <i>and</i> the Mana in one pattern.';
+    $('titleCopy').textContent = v === 'crate'
+      ? 'How Botania’s Crafty Crate reads a Crafting Pattern: nine items, nine slot shapes, one right-click.'
+      : 'How an AE2 processing pattern carries Botania Mana into a Botanical Machinery machine — items and Mana in one pattern.';
+    if (v === 'crate') {
+      renderCrate();
+    } else {
+      renderMana();
+    }
+  }
+
+  function buildButtons() {
+    $('patBtns').innerHTML = PAT.map(function (p, i) {
+      var isNone = p.key === 'none';
+      var openCount = p.open.filter(Boolean).length;
+      var icon = isNone ? '<span class="noicon">∅</span>' : '<img src="' + TEX[p.key] + '" alt="">';
+      var title = isNone ? 'No pattern' : ('#' + p.n + ' · ' + p.label);
+      return '<button type="button" data-i="' + i + '" title="' + (isNone ? 'No pattern — all 9 slots open' : ('Crafting Pattern #' + p.n + ': ' + p.label)) + '">' + icon +
+        '<span>' + title + '<small>' + openCount + ' of 9 open</small></span></button>';
+    }).join('');
+    Array.prototype.forEach.call($('patBtns').children, function (b) {
+      b.addEventListener('click', function () {
+        state.pattern = Number(b.dataset.i);
+        Array.prototype.forEach.call($('patBtns').children, function (x) { x.classList.toggle('active', x === b); });
+        renderCrate();
+      });
+    });
+    $('patBtns').children[state.pattern].classList.add('active');
+
+    $('exBtns').innerHTML = EX.map(function (ex, i) {
+      return '<button type="button" data-i="' + i + '" title="' + ex.name + ' — ' + MACH[ex.machine].name + '">' + ex.name + '<small>' + MACH[ex.machine].short + '</small></button>';
+    }).join('');
+    Array.prototype.forEach.call($('exBtns').children, function (b) {
+      b.addEventListener('click', function () {
+        state.example = Number(b.dataset.i);
+        state.mana = EX[state.example].mana;
+        state.encoded = false;
+        renderMana();
+      });
+    });
+    $('exBtns').children[state.example].classList.add('active');
+  }
+
+  function wire() {
+    Array.prototype.forEach.call($('viewBtns').children, function (b) {
+      b.addEventListener('click', function () { setView(b.dataset.view); });
+    });
+    $('encodeBtn').addEventListener('click', function () { state.encoded = true; renderMana(); });
+    $('dgSave').addEventListener('click', saveDialog);
+    $('dgCancel').addEventListener('click', closeDialog);
+    $('dgClose').addEventListener('click', closeDialog);
+    $('dialogWrap').addEventListener('click', function (e) { if (e.target === $('dialogWrap')) closeDialog(); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeDialog();
+      if (e.key === 'Enter' && !$('dialogWrap').classList.contains('hidden')) saveDialog();
+    });
+  }
+
+  window.addEventListener('error', function (e) {
+    var box = $('err');
+    if (!box) return;
+    box.classList.remove('hidden');
+    box.textContent = 'Error: ' + (e.message || e.error);
+  });
+
+  buildButtons();
+  wire();
+  setView('crate');
+  window.addEventListener('load', function () {
+    setTimeout(function () { $('loading').classList.add('hidden'); }, 180);
+  });
+})();
+</script>
+</body>
+</html>

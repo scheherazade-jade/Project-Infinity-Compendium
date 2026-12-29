@@ -105,6 +105,10 @@ This note is for an agent (or a person in a hurry) starting from a question. For
 | How much mana do the Applied Botanics ME mana cells hold, and what gates them? | [[05. Applied Botanics and ME mana#Mana storage: cells and the Fluix Mana Pool\|Applied Botanics and ME mana#Mana storage: cells and the Fluix Mana Pool]] and [[05. Applied Botanics and ME mana#At a glance\|Applied Botanics and ME mana#At a glance]] |
 | Which machine runs each mana-paid Botania recipe with AE2, and what goes in the pattern? | [[05. Applied Botanics and ME mana#Crafting machines and their patterns\|Applied Botanics and ME mana#Crafting machines and their patterns]] |
 | How do I move or filter Botania mana with AE2 buses or a P2P tunnel? | [[05. Applied Botanics and ME mana#Moving mana with AE2\|Applied Botanics and ME mana#Moving mana with AE2]] |
+| How do I put a Crafting Pattern on a Botania Crafty Crate? | [[06. Crafty Crate#Applying a pattern\|Crafty Crate#Applying a pattern]] |
+| What do the nine Botania Crafting Patterns lock? | [[06. Crafty Crate#The nine Crafting Patterns\|Crafty Crate#The nine Crafting Patterns]] and [[06. Crafty Crate#What a pattern changes\|Crafty Crate#What a pattern changes]] |
+| What is a Crafting Placeholder for? | [[06. Crafty Crate#Crafting Placeholders\|Crafty Crate#Crafting Placeholders]] |
+| Is there a visual of the Botania pattern rules? | [[Pattern encoding.html\|Pattern encoding]] — the Crafty Crate patterns and the AE2 Mana pattern |
 
 ### Blood Magic
 
