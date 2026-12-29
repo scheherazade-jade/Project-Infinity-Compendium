@@ -40,7 +40,8 @@ Blocks/
         ├── Nether/
         │   └── 01. Nether.md
         ├── The End/
-        │   └── 01. The End.md
+        │   ├── 01. The End.md
+        │   └── 02. Twisted Roots.md
         ├── Hunting Dimension/
         │   └── 01. Hunting Dimension.md
         ├── Mining Dimension/
@@ -353,6 +354,7 @@ Mob notes are filed by behaviour first and by mod second. `Bestiary/` holds the 
 | Blocks (folder) | 1 index; the colour, light, rope-like and resource-block references filed under it | Written |
 | Rope-like blocks | 1 reference, 26 placeable blocks, 5 non-block items | Written |
 | Light producing blocks | 1 reference, 19 mod groups | Written |
+| Twisted Roots (Endless Biomes) | 1 block | Written |
 | Blocks by colour | 1 reference, 1,770 blocks, 28 mod groups | Written |
 | Foods | 1 index, 133 foods, 4 excluded | Written |
 | Actually Additions (Actually Subtractions) | 1 mod page, 1 guide, 10 reference notes | Written |

@@ -40,6 +40,7 @@ This note is for an agent (or a person in a hurry) starting from a question. For
 | What block-type references exist, and where are they? | [[01. Blocks\|Blocks]] |
 | Which rope, chain, ladder, thread and root-strand blocks can I make and place, and how? | [[03. Rope-like blocks#At a glance\|Rope-like blocks#At a glance]] |
 | Where does Lava Crystal Ore generate and what does it drop? | [[02. Lava Crystal Ore#Where it generates\|Lava Crystal Ore#Where it generates]] |
+| How do I find Twisted Roots, and why won't they place by my enchanting shelves? | [[02. Twisted Roots#How to find them\|Twisted Roots#How to find them]] and [[02. Twisted Roots#Placing it and enchanting\|Twisted Roots#Placing it and enchanting]] |
 | How much hunger does a food restore? | [[Foods#Summary]] |
 | How do I get honeycomb? | [[Honeycomb#At a glance]] |
 | How do I make Ether Gas, and is Woot's Laser Drill Upgrade required? | [[03. Ether Gas#At a glance\|Ether Gas#At a glance]] |
