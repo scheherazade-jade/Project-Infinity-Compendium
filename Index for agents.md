@@ -112,7 +112,7 @@ This note is for an agent (or a person in a hurry) starting from a question. For
 | What is a Crafting Placeholder for? | [[06. Crafty Crate#Crafting Placeholders\|Crafty Crate#Crafting Placeholders]] |
 | Is there a visual of the Botania pattern rules? | [[Pattern encoding.html\|Pattern encoding]] — the Crafty Crate patterns and the AE2 Mana pattern |
 | What do I type in the Mana *Set amount* field — Mana or pools? | [[05. Applied Botanics and ME mana#Encoding a mana pattern\|Applied Botanics and ME mana#Encoding a mana pattern]] — the field is in **pools** (1 pool = 1,000,000 Mana) |
-| What is every encoding pattern for each Botanical Machinery machine, with its pool cost? | [[Pattern encoding.html\|Pattern encoding]] — the *All encoding patterns* tab (224 patterns) |
+| What is every mana encoding pattern for each machine, with its pool cost? | [[Pattern encoding.html\|Pattern encoding]] — the *All encoding patterns* tab (268 patterns, categorized by machine) |
 
 ### Blood Magic
 
