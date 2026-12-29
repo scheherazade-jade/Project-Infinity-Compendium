@@ -113,6 +113,7 @@ This note is for an agent (or a person in a hurry) starting from a question. For
 | Is there a visual of the Botania pattern rules? | [[Pattern encoding.html\|Pattern encoding]] — the Crafty Crate patterns and the AE2 Mana pattern |
 | What do I type in the Mana *Set amount* field — Mana or pools? | [[05. Applied Botanics and ME mana#Encoding a mana pattern\|Applied Botanics and ME mana#Encoding a mana pattern]] — the field is in **pools** (1 pool = 1,000,000 Mana) |
 | What is every mana encoding pattern for each machine, with its pool cost? | [[Pattern encoding.html\|Pattern encoding]] — the *All encoding patterns* tab (268 patterns, categorized by machine) |
+| Which Mana Pool outputs are exclusive to the pool, and which are only shortcuts? | [[Pattern encoding.html\|Pattern encoding]] — *All encoding patterns* → a Mana Pool machine → the **Pool breakdown** chips: Pool-only · no catalyst 16, Pool-only · Alchemy Catalyst 11, Pool-only · Conjuration Catalyst 0, Available elsewhere 116 |
 
 ### Blood Magic
 
