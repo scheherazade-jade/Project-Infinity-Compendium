@@ -96,6 +96,8 @@ This note is for an agent (or a person in a hurry) starting from a question. For
 | How do I get Rosy Talc, or any other metamorphic stone? | [[03. Marimorphosis#The eight metamorphic stones\|Marimorphosis#The eight metamorphic stones]] and [[03. Marimorphosis#Odds by biome\|Marimorphosis#Odds by biome]] |
 | What are the odds for a metamorphic stone in a given biome? | [[03. Marimorphosis#Odds by biome\|Marimorphosis#Odds by biome]] |
 | How do sparks move mana, and what do augments do? | [[01. Spark Augments#How sparks move mana\|Spark Augments#How sparks move mana]] |
+| What are all the ways to move mana with sparks (pools, blocks, machines, players)? | [[01. Spark Augments#How sparks move mana\|Spark Augments#How sparks move mana]] |
+| How do sparks feed Botanical Machinery machines, the Fluix Mana Pool or the Mana P2P Tunnel? | [[01. Spark Augments#How sparks move mana\|Spark Augments#How sparks move mana]] · [[05. Applied Botanics and ME mana#Sparks on the Fluix Mana Pool and the P2P tunnel\|Applied Botanics and ME mana#Sparks on the Fluix Mana Pool and the P2P tunnel]] and [[01. Botanical Machinery#Sparks on the machines\|Botanical Machinery#Sparks on the machines]] |
 | Which spark tier gives how much mana per tick? | [[01. Spark Varieties#The seven\|Spark Varieties#The seven]] |
 | How do I open an Alfheim portal? | [[02. Elven Gateway Core#What it needs\|Elven Gateway Core#What it needs]] |
 | How much mana does a tool or bauble cost? | [[04. Mana spending tools#How a mana cost is paid\|Mana spending tools#How a mana cost is paid]] |
