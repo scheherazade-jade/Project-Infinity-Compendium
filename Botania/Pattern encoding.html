@@ -231,6 +231,78 @@
   .machinebar .arrow { color: var(--accent); }
   .machinebar .mmeta { font: 500 10px/1.4 ui-monospace, "Cascadia Mono", Consolas, monospace; color: var(--faint); letter-spacing: 0.05em; }
 
+  /* ---------- mana sub-views ---------- */
+  .subtabs { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
+  .subtabs button {
+    appearance: none; cursor: pointer; border: 1px solid var(--line); background: rgba(132, 177, 228, 0.06);
+    color: #c9dbee; border-radius: 9px; padding: 8px 12px;
+    font: 600 9.5px/1.2 ui-monospace, "Cascadia Mono", Consolas, monospace; letter-spacing: 0.08em; text-transform: uppercase;
+    transition: background 0.15s, border-color 0.15s, color 0.15s;
+  }
+  .subtabs button:hover { background: rgba(111, 211, 242, 0.13); border-color: rgba(111, 211, 242, 0.36); color: #f2fbff; }
+  .subtabs button.active { background: rgba(111, 211, 242, 0.17); border-color: rgba(111, 211, 242, 0.55); color: #fff; }
+  .subview { display: flex; flex-direction: column; align-items: center; gap: 14px; width: 100%; }
+  .subview.hidden { display: none !important; }
+
+  /* ---------- step 6 setup ---------- */
+  .setupcard { width: min(100%, 760px); padding: 16px 18px 14px; display: flex; flex-direction: column; gap: 12px; }
+  .setupflow { display: flex; align-items: stretch; justify-content: center; gap: 6px; flex-wrap: wrap; }
+  .setupnode {
+    flex: 1 1 150px; min-width: 140px; border-radius: 12px; padding: 10px 10px 9px;
+    border: 1px solid var(--line); background: rgba(132, 177, 228, 0.05);
+    display: flex; flex-direction: column; gap: 3px; align-items: center; text-align: center;
+  }
+  .setupnode .sk { font: 600 8.5px/1 ui-monospace, "Cascadia Mono", Consolas, monospace; letter-spacing: 0.16em; text-transform: uppercase; color: var(--faint); }
+  .setupnode b { font-size: 12.5px; color: #e6f4ff; font-weight: 600; }
+  .setupnode small { font-size: 10px; color: #8fa9c2; line-height: 1.35; }
+  .setupnode.prov { border-color: rgba(111, 211, 242, 0.45); background: rgba(111, 211, 242, 0.08); }
+  .setupnode.mach { border-color: rgba(159, 227, 182, 0.4); background: rgba(159, 227, 182, 0.06); }
+  .setuparrow { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-width: 70px; max-width: 110px; font: 600 8.5px/1.3 ui-monospace, "Cascadia Mono", Consolas, monospace; color: #9ec2dc; letter-spacing: 0.04em; text-align: center; }
+  .setuparrow .ar { font-size: 18px; color: var(--accent); line-height: 1; }
+  .setupreturn { font-size: 11px; color: #a9c2d8; line-height: 1.5; text-align: center; padding: 8px 10px; border-radius: 9px; border: 1px dashed rgba(159, 227, 182, 0.35); background: rgba(159, 227, 182, 0.05); }
+  .setupreturn b { color: #d7effa; }
+  .setupreturn .ret { color: #9fe3b6; }
+  .setupsteps { margin: 0; padding-left: 18px; color: #b6c9dc; font-size: 12px; line-height: 1.55; align-self: stretch; }
+  .setupsteps li { margin-bottom: 6px; }
+  .setupsteps b { color: #dff0fb; }
+  .setupsteps code { font: 500 10.5px/1.3 ui-monospace, "Cascadia Mono", Consolas, monospace; color: #cfe7f8; }
+
+  /* ---------- all patterns catalogue ---------- */
+  .allcard { width: min(100%, 760px); padding: 16px 18px 12px; display: flex; flex-direction: column; gap: 10px; }
+  .allhead { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .allhead input {
+    background: rgba(4, 10, 20, 0.85); color: #eaf6ff; border: 1px solid rgba(150, 180, 220, 0.28);
+    border-radius: 8px; padding: 7px 10px; font: 500 11px/1.2 ui-monospace, "Cascadia Mono", Consolas, monospace; width: 230px; max-width: 100%;
+  }
+  .machbtns { display: flex; flex-wrap: wrap; gap: 5px; }
+  .machbtns button {
+    appearance: none; cursor: pointer; border: 1px solid var(--line); background: rgba(132, 177, 228, 0.06);
+    color: #c9dbee; border-radius: 8px; padding: 6px 9px; text-align: left;
+    font: 600 9.5px/1.25 ui-monospace, "Cascadia Mono", Consolas, monospace; letter-spacing: 0.04em;
+    transition: background 0.15s, border-color 0.15s, color 0.15s;
+  }
+  .machbtns button small { display: block; font-weight: 500; color: #7f9bb6; font-size: 8.5px; letter-spacing: 0.04em; margin-top: 2px; }
+  .machbtns button:hover { background: rgba(111, 211, 242, 0.13); border-color: rgba(111, 211, 242, 0.36); color: #f2fbff; }
+  .machbtns button.active { background: rgba(111, 211, 242, 0.17); border-color: rgba(111, 211, 242, 0.55); color: #fff; }
+  .machbtns button.active small { color: #a9d8ea; }
+  .allnote { font-size: 11px; color: #8fa9c2; line-height: 1.5; }
+  .allnote b { color: #d7effa; }
+  .alllist { display: flex; flex-direction: column; gap: 3px; max-height: min(30vh, 440px); overflow-y: auto; padding-right: 4px; scrollbar-width: thin; scrollbar-color: rgba(143, 185, 230, 0.3) transparent; }
+  .alllist::-webkit-scrollbar { width: 6px; }
+  .alllist::-webkit-scrollbar-thumb { background: rgba(143, 185, 230, 0.28); border-radius: 8px; }
+  .prow {
+    display: grid; grid-template-columns: minmax(0, 1fr) 96px minmax(120px, 190px); gap: 4px 12px; align-items: center;
+    padding: 5px 9px; border-radius: 7px; background: rgba(132, 177, 228, 0.045);
+    font-size: 11px; color: #c3d5e8;
+  }
+  .prow .pin { min-width: 0; overflow-wrap: anywhere; }
+  .prow .pcat { display: block; margin-top: 1px; font-size: 9.5px; color: #8fa9c2; }
+  .prow .ppool { text-align: right; font: 600 11px/1.25 ui-monospace, "Cascadia Mono", Consolas, monospace; color: #b7e9ff; white-space: nowrap; }
+  .prow .ppool small { display: block; font-weight: 400; font-size: 8.5px; color: #7f9bb6; }
+  .prow .pout { text-align: right; color: #dff0fb; line-height: 1.35; }
+  .prow .pout::before { content: "→ "; color: var(--accent); }
+  .allfoot { font-size: 10.5px; color: #7f9bb6; line-height: 1.45; }
+
   /* ---------- amount dialog ---------- */
   .modal { position: fixed; inset: 0; z-index: 30; display: grid; place-items: center; background: rgba(2, 7, 14, 0.62); }
   .dialog {
@@ -246,6 +318,7 @@
     border-radius: 8px; padding: 8px 10px; font: 600 14px/1.2 ui-monospace, "Cascadia Mono", Consolas, monospace;
   }
   .dgrow label { font-size: 12px; color: var(--muted); }
+  .dgrow input.invalid { border-color: #ff8a94; box-shadow: 0 0 0 2px rgba(255, 138, 148, 0.28); }
   .dghint { margin: 11px 0 0; font-size: 11px; color: #8fa9c2; line-height: 1.5; }
   .dghint b { color: #d7effa; }
   .dgbtns { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
@@ -388,36 +461,99 @@
 
   <!-- ==================== VIEW B: MANA PATTERN ==================== -->
   <section class="view col hidden" id="viewMana" aria-label="AE2 Mana pattern for a Botanical Machinery machine">
-    <div class="card termcard">
-      <div class="termhead">
-        <div class="termtitle">Pattern Encoding Terminal</div>
-        <div class="modes" aria-label="Encoding modes">
-          <span class="mode">Crafting</span>
-          <span class="mode active">Processing</span>
-          <span class="mode">Smithing</span>
-          <span class="mode">Stonecutting</span>
-        </div>
-      </div>
-      <div class="termbody">
-        <div class="tcol">
-          <div class="tlab">Processing inputs</div>
-          <div class="tgrid" id="termIn"></div>
-        </div>
-        <div class="tcol">
-          <div class="tlab">Outputs</div>
-          <div class="tcol-out" id="termOut"></div>
-        </div>
-        <div class="tcol sidebox">
-          <div class="tlab">Blank pattern</div>
-          <div class="pslot" id="blankSlot"></div>
-          <button id="encodeBtn" type="button">Encode</button>
-          <div class="tlab">Encoded pattern</div>
-          <div class="pslot empty" id="encodedSlot"></div>
-        </div>
-      </div>
-      <div class="termfoot" id="termFoot"></div>
+    <div class="subtabs" id="manaTabs" role="tablist" aria-label="Mana pattern sections">
+      <button type="button" data-sub="encode" class="active">1 · Encode the pattern (steps 1–5)</button>
+      <button type="button" data-sub="setup">2 · Step 6 — in the world</button>
+      <button type="button" data-sub="all">3 · All encoding patterns · <span id="allCount">—</span></button>
     </div>
-    <div class="machinebar" id="machineBar"></div>
+
+    <div class="subview" id="manaEncode">
+      <div class="card termcard">
+        <div class="termhead">
+          <div class="termtitle">Pattern Encoding Terminal</div>
+          <div class="modes" aria-label="Encoding modes">
+            <span class="mode">Crafting</span>
+            <span class="mode active">Processing</span>
+            <span class="mode">Smithing</span>
+            <span class="mode">Stonecutting</span>
+          </div>
+        </div>
+        <div class="termbody">
+          <div class="tcol">
+            <div class="tlab">Processing inputs</div>
+            <div class="tgrid" id="termIn"></div>
+          </div>
+          <div class="tcol">
+            <div class="tlab">Outputs</div>
+            <div class="tcol-out" id="termOut"></div>
+          </div>
+          <div class="tcol sidebox">
+            <div class="tlab">Blank pattern</div>
+            <div class="pslot" id="blankSlot"></div>
+            <button id="encodeBtn" type="button">Encode</button>
+            <div class="tlab">Encoded pattern</div>
+            <div class="pslot empty" id="encodedSlot"></div>
+          </div>
+        </div>
+        <div class="termfoot" id="termFoot"></div>
+      </div>
+      <div class="machinebar" id="machineBar"></div>
+    </div>
+
+    <div class="subview hidden" id="manaSetup">
+      <div class="card setupcard">
+        <div class="cardhead">
+          <div>
+            <div class="cardtitle">Step 6 — the pattern in the world</div>
+            <div class="cardsub">Pattern Provider · the machine · the way back to the ME network</div>
+          </div>
+        </div>
+        <div class="setupflow">
+          <div class="setupnode">
+            <span class="sk">ME network</span>
+            <b>Your crafting CPU</b>
+            <small>pays for the craft — pulls the items and the Mana from network storage</small>
+          </div>
+          <div class="setuparrow"><span class="ar">➜</span><span>asks the provider for the pattern</span></div>
+          <div class="setupnode prov">
+            <span class="sk">Pattern Provider</span>
+            <b>holds the encoded pattern</b>
+            <small>placed directly touching the machine · on the ME network (1 channel)</small>
+          </div>
+          <div class="setuparrow"><span class="ar">➜</span><span>pushes the items + the Mana entry</span></div>
+          <div class="setupnode mach">
+            <span class="sk">Machine</span>
+            <b id="setupMachine">Mechanical Mana Pool</b>
+            <small id="setupMachineSub">crafts</small>
+          </div>
+        </div>
+        <div class="setupreturn">… then the <span class="ret">result</span> goes the other way: the machine’s output slot → auto-pushed into the adjacent <b>Pattern Provider</b> → that provider’s <b>return inventory</b> → <b>ME network</b>.</div>
+        <ol class="setupsteps">
+          <li><b>Place a Pattern Provider flush against the machine — any of its six faces.</b> It is an AE2 block (or a cable-mounted part); connect it to your ME network with a cable. It needs power and <b>one channel</b>.</li>
+          <li><b>Open the provider and put the encoded pattern in its pattern slots.</b> Nothing else goes on the provider.</li>
+          <li><b>Order the result from your ME terminal.</b> The crafting CPU takes the items and the Mana from network storage and asks the provider; the provider checks that the machine can take every input, then pushes the <b>item stacks and the Mana entry</b> into it in one go.</li>
+          <li><b>The machine crafts, then pushes its own result out.</b> Its output slot auto-exports into an adjacent block on the pack’s allow-list — <code>ae2:pattern_provider</code>, <code>ae2:cable_bus</code> and the ExtendedAE / AdvancedAE / MEGA Cells / Insane AE2 Addons pattern providers. The provider’s <b>return inventory</b> puts the result into the ME network. The <b>same</b> Pattern Provider can both feed the machine and take its output.</li>
+          <li><b>No allow-listed provider touching the machine? Use an Import Bus.</b> An Import Bus facing the machine’s output slots also pulls the result into the network.</li>
+          <li><b>Watch the Mana buffer.</b> If the machine’s Mana space is full the provider waits. Mana pushed beyond the free buffer is lost, not queued — keep the pattern at the recipe’s cost.</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="subview hidden" id="manaAll">
+      <div class="card allcard">
+        <div class="allhead">
+          <div>
+            <div class="cardtitle">Every encoding pattern · Mana in pools</div>
+            <div class="cardsub" id="allSub">—</div>
+          </div>
+          <input id="allSearch" type="search" placeholder="filter inputs or result…" autocomplete="off" aria-label="Filter patterns">
+        </div>
+        <div class="machbtns" id="machBtns"></div>
+        <div class="allnote" id="allNote"></div>
+        <div class="alllist" id="allList"></div>
+        <div class="allfoot" id="allFoot"></div>
+      </div>
+    </div>
   </section>
 </main>
 
@@ -498,9 +634,9 @@
         <li><b>Open a Pattern Encoding Terminal</b> and switch it to <b>Processing</b> mode. Put an ordinary <b>Blank Pattern</b> in the blank-pattern slot.</li>
         <li><b>Put the recipe’s item inputs</b> in the processing input slots — a count goes on the stack (5 Manasteel Ingots = one slot holding 5).</li>
         <li><b>Add the Mana entry:</b> hold a <b>Mana Tablet</b> that has Mana and <b>right-click one of the input slots</b>. The pattern gets a <b>Mana</b> entry, with the amount taken from the tablet.</li>
-        <li><b>Set the exact cost:</b> <b>middle-click the Mana entry</b> → the <i>Set amount</i> screen → type the recipe’s cost in raw Mana → Save.</li>
+        <li><b>Set the exact cost:</b> <b>middle-click the Mana entry</b> → the <i>Set amount</i> screen → type the recipe’s cost <b>in pools</b> — the field is labelled <code>pool</code> and 1 pool = 1,000,000 Mana (this example: <span id="stepPool">—</span>) → Save.</li>
         <li><b>Put the result in the Outputs slot</b> and press <b>Encode</b>. The blank pattern becomes an encoded processing pattern.</li>
-        <li><b>Put the pattern in a Pattern Provider</b> against the machine. The machine auto-pushes its output into an adjacent Pattern Provider, back to the ME network.</li>
+        <li><b>Put the pattern in a Pattern Provider touching the machine.</b> The provider pushes the items and the Mana into the machine; the machine pushes its result back into the adjacent provider, to the ME network. <b>That is the “Step 6” tab — the setup drawn out.</b></li>
       </ol>
     </section>
 
@@ -512,11 +648,12 @@
     <section>
       <h3>Pitfalls</h3>
       <ul class="bullets">
-        <li><b>Raw Mana, not pools.</b> 1 Mana Pool = 1,000,000 Mana — enter <code>3000</code>, not <code>0.003</code>.</li>
+        <li><b>Pools, not raw Mana numbers.</b> The <i>Set amount</i> field is scaled by the Mana key’s <code>amountPerUnit</code> — 1 pool = 1,000,000 Mana — and labelled <code>pool</code>: type <code>0.003</code> for 3,000 Mana, <code>0.5</code> for Terrasteel.</li>
         <li><b>Keep the Mana entry at the recipe’s cost.</b> Mana pushed beyond the machine’s free buffer is lost, not queued.</li>
         <li><b>Mechanical Runic Altar:</b> put 1 Livingrock in every pattern — slot 0 takes only Livingrock and one is consumed per craft.</li>
         <li><b>Mechanical Mana Pool:</b> a recipe catalyst stays in slot 0 by hand (not consumed) — do not put it in the pattern.</li>
-        <li><b>Alfheim Market’s 500 Mana</b> per trade is the pack config value, not a field in the elven-trade recipe.</li>
+        <li><b>Mechanical Brewery:</b> put the container (a Vial, Flask, Incense Stick or Blood Pendant with no <code>brewKey</code> tag) in the pattern — it is consumed per craft.</li>
+        <li><b>Alfheim Market’s 0.0005 pool</b> per trade is the pack config value (500 Mana), not a field in the elven-trade recipe.</li>
       </ul>
     </section>
   </div>
@@ -534,10 +671,10 @@
     <div class="dgtitle"><span id="dgTitle">Set amount</span><button id="dgClose" type="button" title="Close">×</button></div>
     <div class="dgrow">
       <div class="dgicon" id="dgIcon"></div>
-      <label for="dgAmount">Mana</label>
-      <input id="dgAmount" type="number" min="0" step="1" inputmode="numeric">
+      <label for="dgAmount">pool</label>
+      <input id="dgAmount" type="text" inputmode="decimal" autocomplete="off" spellcheck="false">
     </div>
-    <p class="dghint">Type the recipe’s cost in raw Mana, not pools — 1 Mana Pool = 1,000,000 Mana. This recipe costs <b id="dgCost">—</b>.</p>
+    <p class="dghint">The <i>Set amount</i> field is in <b>pools</b> — AE2 scales the Mana key by its unit, <b>1 Mana Pool = 1,000,000 Mana</b>, and labels the field <code>pool</code>. Type the recipe’s cost as a fraction of a pool. This recipe costs <b id="dgCost">—</b>.</p>
     <div class="dgbtns">
       <button id="dgCancel" type="button">Cancel</button>
       <button id="dgSave" class="primary" type="button">Save</button>
@@ -585,7 +722,11 @@
     bone_meal: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAoElEQVQ4ja2S0QmAMAxEHU5H8MMBXEIEJ3EQZ3CTLqGc8CC2Z/3Qg5Bacs8k2jR/a+iX45M5pXQoO9ArXAVo2/YbCHjbjR5CgaQ8T+sFoSOdpSpARTJiVkacq13kBteRsgW4EZRlIoAoCggLxMwi3TjFGLw9FurZ3QG0HbglxlGqZtpyO4hQC5C4VM47wMQoj58xwuL2I7z6H+QQwnX6m07XppJmehjnqQAAAABJRU5ErkJggg==",
     sugar_cane: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAkElEQVQ4y2NgGBJg+leX/zVnTP9r+fD+J1oTTAOIBhlAsuaEBRr/3ZvkwJpBNEgMJgcSw2sATDNMMYiP7BqivIOs2TpZAsMwgi5A1gxzEUgjUZphGGYzzMkww2DhgQJANoAwzDZkxTAxmPOxugIkCDMExEbWDNNE0PkwzcguISn+YbYgu4SspEuRZphL6JbRAIiYs4ST20oiAAAAAElFTkSuQmCC",
     stick: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAT0lEQVQ4y2NgGAjg4uICxmRr9jQT/a8hx/2fbM2d6eqkG0AVzRl+cqM2EwvIthmmGWbztGnTGExNTcmzGaSZJAPQnQ3SSJLtII1k+ZlSAAChYkrlEehYfgAAAABJRU5ErkJggg==",
-    diamond_pickaxe: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAMAAAAoLQ9TAAAAHlBMVEUAAAAIJSAoHgtJNhUnspoOPzYrx6yJZydoTh4z68uk6/rmAAAAAXRSTlMAQObYZgAAAEpJREFUGJWNjDECwCAIA4lEqv//cNGhBqdmyx3B7Gf6ivYZZHQfhwAgn1ZmHkTpozGEeN5DTtKbAt//8E22TzChfpHire4l7epXXpodAQa2BjFiAAAAAElFTkSuQmCC"
+    diamond_pickaxe: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAMAAAAoLQ9TAAAAHlBMVEUAAAAIJSAoHgtJNhUnspoOPzYrx6yJZydoTh4z68uk6/rmAAAAAXRSTlMAQObYZgAAAEpJREFUGJWNjDECwCAIA4lEqv//cNGhBqdmyx3B7Gf6ivYZZHQfhwAgn1ZmHkTpozGEeN5DTtKbAt//8E22TzChfpHire4l7epXXpodAQa2BjFiAAAAAElFTkSuQmCC",
+    vial: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAjElEQVR42mP4//8/GKsqqqLggzGW/1e5Kv6fbi72H00OpB6OsRpw4e7b/2fWL4XjqZuu/SfZACQXkGoAwhARRUMGmGaCBgAVI2MUA9DkaG4AQjMIwwyhnwEbjj2AK0Y3hGgDYK4g0QCEZkwDEIYQNABZMykG4LEd0xBcBuDVRMgADIWkegFFETaMKxYAO4y7RrZoNRUAAAAASUVORK5CYII=",
+    nether_wart: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAXklEQVR42mNgGAVYwT57r//LVA1AmAFEx4hKgTDxBkA1gw0AafYTFANh4g2AaUK2HdlQopwP1Qi3HSROlFdAGmCacRlGVBggG0RyICLbRlYsIMcE1CDSYgHdFcMcAAAMflPjVS1cZAAAAABJRU5ErkJggg==",
+    sugar: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAcklEQVQ4y92RuxHAIAxDGdJDsKJmcE1NzxJK5ZwuIeFTpIgqmvckHyn9O4ATcG7DrTWSXJcATk0plWaZW3CsmJJcYV0A+LtEb47mUurtDXhfEu0qUXi4wiyfLb0VKnk8QyUBR+sQVolZ7oLTX6miZfDzHC+WJmA7QlTNAAAAAElFTkSuQmCC",
+    redstone: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAgElEQVQ4y2NgGN4ghp3hPwiTrbmIgeH/Kn5G0g0BaQBp/A81wJGV4b8uA5GGoGsGuQLEJsoQmGYYRnYBSA6vITA/I9sM0gDiw9ggcRM2VuyGwGyHBRy6QQRdoYtkC7pmmDdAGKcL0A2BaYbZSlAzsiEgDFKMrpHoqEQ2iGSNdAcASrN+xY/M7FgAAAAASUVORK5CYII="
   };
 
   // open[i] is true when the slot is OPEN (accepts items): 1-based.
@@ -637,7 +778,8 @@
     { id: 'rune_mana',  name: 'Rune of Mana',     inp: [['Manasteel Ingot', 'manasteel_ingot', 5], ['Mana Pearl', 'mana_pearl', 1], ['Livingrock', 'livingrock', 1]], mana: 8000, out: ['Rune of Mana', 'rune_mana', 1], machine: 'altar' },
     { id: 'rune_water', name: 'Rune of Water',    inp: [['Mana Powder', 'mana_powder', 1], ['Manasteel Ingot', 'manasteel_ingot', 1], ['Bone Meal', 'bone_meal', 1], ['Sugar Cane', 'sugar_cane', 1], ['Mana Infused String', 'mana_string', 1], ['Livingrock', 'livingrock', 1]], mana: 5200, out: ['Rune of Water', 'rune_water', 2], machine: 'altar' },
     { id: 'terrasteel', name: 'Terrasteel Ingot', inp: [['Manasteel Ingot', 'manasteel_ingot', 1], ['Mana Pearl', 'mana_pearl', 1], ['Mana Diamond', 'mana_diamond', 1]], mana: 500000, out: ['Terrasteel Ingot', 'terrasteel_ingot', 1], machine: 'factory' },
-    { id: 'pixie',      name: 'Pixie Dust',       inp: [['Mana Pearl', 'mana_pearl', 1]], mana: 500,   out: ['Pixie Dust', 'pixie_dust', 1], machine: 'market' }
+    { id: 'pixie',      name: 'Pixie Dust',       inp: [['Mana Pearl', 'mana_pearl', 1]], mana: 500,   out: ['Pixie Dust', 'pixie_dust', 1], machine: 'market' },
+    { id: 'fleetfeet',  name: 'Fleetfeet brew',   inp: [['Managlass Vial', 'vial', 1], ['Nether Wart', 'nether_wart', 1], ['Sugar', 'sugar', 1], ['Redstone', 'redstone', 1]], mana: 4000, out: ['Fleetfeet brew', 'vial', 1], machine: 'brew' }
   ];
 
   var MACH = {
@@ -659,14 +801,45 @@
     factory: {
       name: 'Industrial Agglomeration Factory', id: 'botanicalmachinery:industrial_agglomeration_factory',
       short: 'Agglomeration Factory', buffer: 1000000, slots: '0–2 inputs · 3 output', rate: '5,000 Mana/tick — Terrasteel is 100 ticks',
-      note: 'Terrasteel: 1 Manasteel Ingot + 1 Mana Pearl + 1 Mana Diamond + 500,000 Mana → 1 Terrasteel Ingot.'
+      note: 'Terrasteel: 1 Manasteel Ingot + 1 Mana Pearl + 1 Mana Diamond + 0.5 pool (500,000 Mana) → 1 Terrasteel Ingot.'
+    },
+    brew: {
+      name: 'Mechanical Brewery', id: 'botanicalmachinery:mechanical_brewery',
+      short: 'Brewery', buffer: 100000, slots: '0 container · 1–6 ingredients · 7 output', rate: '2,500 Mana/tick (50 × WorkingDurationMultiplier 50 in this pack)',
+      note: 'Slot 0 takes a Vial, Flask, Incense Stick or Blood Pendant with no brewKey tag; it is consumed per craft, so put the container in the pattern. The Mana cost is the brew’s manaUsage.'
     }
   };
 
-  var state = { view: 'crate', pattern: 0, example: 0, mana: EX[0].mana, encoded: false };
+  var CAT = {"pool":{"name":"Mechanical Mana Pool","id":"botanicalmachinery:mechanical_mana_pool","patterns":[{"file":"acacia_leaves_dupe","in":"Acacia Leaves","cat":"Conjuration Catalyst","mana":2000,"pool":"0.002","out":"Acacia Leaves ×2"},{"file":"acacia_log_to_dark_oak_log","in":"Acacia Log","cat":"Alchemy Catalyst","mana":40,"pool":"0.00004","out":"Dark Oak Log"},{"file":"acacia_sapling_to_dark_oak_sapling","in":"Acacia Sapling","cat":"Alchemy Catalyst","mana":120,"pool":"0.00012","out":"Dark Oak Sapling"},{"file":"agricarnation_chibi","in":"Agricarnation","cat":"Alchemy Catalyst","mana":2500,"pool":"0.0025","out":"Agricarnation Petite"},{"file":"allium_to_azure_bluet","in":"Allium","cat":"Alchemy Catalyst","mana":400,"pool":"0.0004","out":"Azure Bluet"},{"file":"andesite_to_diorite","in":"Andesite","cat":"Alchemy Catalyst","mana":200,"pool":"0.0002","out":"Diorite"},{"file":"apple_to_sweet_berries","in":"Apple","cat":"Alchemy Catalyst","mana":240,"pool":"0.00024","out":"Sweet Berries"},{"file":"azalea_leaves_dupe","in":"Azalea Leaves","cat":"Conjuration Catalyst","mana":2000,"pool":"0.002","out":"Azalea Leaves ×2"},{"file":"azure_bluet_to_red_tulip","in":"Azure Bluet","cat":"Alchemy Catalyst","mana":400,"pool":"0.0004","out":"Red Tulip"},{"file":"beetroot_seeds_to_melon_seeds","in":"Beetroot Seeds","cat":"Alchemy Catalyst","mana":6000,"pool":"0.006","out":"Melon Seeds"},{"file":"bellethorn_chibi","in":"Bellethorne","cat":"Alchemy Catalyst","mana":2500,"pool":"0.0025","out":"Bellethorne Petite"},{"file":"birch_leaves_dupe","in":"Birch Leaves","cat":"Conjuration Catalyst","mana":2000,"pool":"0.002","out":"Birch Leaves ×2"},{"file":"birch_log_to_jungle_log","in":"Birch Log","cat":"Alchemy Catalyst","mana":40,"pool":"0.00004","out":"Jungle Log"},{"file":"birch_sapling_to_jungle_sapling","in":"Birch Sapling","cat":"Alchemy Catalyst","mana":120,"pool":"0.00012","out":"Jungle Sapling"},{"file":"blaze_quartz_deconstruct","in":"Block of Blaze Quartz","cat":"Alchemy Catalyst","mana":25,"pool":"0.000025","out":"Blaze Quartz ×4"},{"file":"blaze_rod_to_nether_wart","in":"Blaze Rod","cat":"Alchemy Catalyst","mana":4000,"pool":"0.004","out":"Nether Wart"},{"file":"blue_orchid_to_allium","in":"Blue Orchid","cat":"Alchemy Catalyst","mana":400,"pool":"0.0004","out":"Allium"},{"file":"book_to_name_tag","in":"Book and Quill","cat":"Alchemy Catalyst","mana":6000,"pool":"0.006","out":"Name Tag"},{"file":"brick_deconstruct","in":"Bricks","cat":"Alchemy Catalyst","mana":25,"pool":"0.000025","out":"Brick ×4"},{"file":"bubbell_chibi","in":"Bubbell","cat":"Alchemy Catalyst","mana":2500,"pool":"0.0025","out":"Bubbell Petite"},{"file":"cactus_to_slime","in":"Cactus","cat":"Alchemy Catalyst","mana":1200,"pool":"0.0012","out":"Slimeball"},{"file":"calcite_to_deepslate","in":"Calcite","cat":"Alchemy Catalyst","mana":200,"pool":"0.0002","out":"Deepslate"},{"file":"carrot_to_beetroot_seeds","in":"Carrot","cat":"Alchemy Catalyst","mana":6000,"pool":"0.006","out":"Beetroot Seeds"},{"file":"cherry_leaves_dupe","in":"Cherry Leaves","cat":"Conjuration Catalyst","mana":2000,"pool":"0.002","out":"Cherry Leaves ×2"},{"file":"cherry_log_to_oak_log","in":"Cherry Log","cat":"Alchemy Catalyst","mana":40,"pool":"0.00004","out":"Oak Log"},{"file":"cherry_sapling_to_oak_sapling","in":"Cherry Sapling","cat":"Alchemy Catalyst","mana":120,"pool":"0.00012","out":"Oak Sapling"},{"file":"chiseled_stone_bricks","in":"Stone Bricks","cat":"Alchemy Catalyst","mana":150,"pool":"0.00015","out":"Chiseled Stone Bricks"},{"file":"chorus_fruit_to_flower","in":"Popped Chorus Fruit","cat":"Alchemy Catalyst","mana":10000,"pool":"0.01","out":"Chorus Flower"},{"file":"clay_deconstruct","in":"Clay","cat":"Alchemy Catalyst","mana":25,"pool":"0.000025","out":"Clay Ball ×4"},{"file":"clayconia_chibi","in":"Clayconia","cat":"Alchemy Catalyst","mana":2500,"pool":"0.0025","out":"Clayconia Petite"},{"file":"coal_dupe","in":"Coal","cat":"Conjuration Catalyst","mana":2100,"pool":"0.0021","out":"Coal ×2"},{"file":"coarse_dirt","in":"Dirt","cat":"Alchemy Catalyst","mana":120,"pool":"0.00012","out":"Coarse Dirt"},{"file":"cobble_to_sand","in":"Cobblestone","cat":"Alchemy Catalyst","mana":50,"pool":"0.00005","out":"Sand"},{"file":"cocoa_beans_to_wheat_seeds","in":"Cocoa Beans","cat":"Alchemy Catalyst","mana":6000,"pool":"0.006","out":"Wheat Seeds"},{"file":"cod_to_salmon","in":"Raw Cod","cat":"Alchemy Catalyst","mana":200,"pool":"0.0002","out":"Raw Salmon"},{"file":"cornflower_to_lily_of_the_valley","in":"Cornflower","cat":"Alchemy Catalyst","mana":400,"pool":"0.0004","out":"Lily of the Valley"},{"file":"dandelion_to_poppy","in":"Dandelion","cat":"Alchemy Catalyst","mana":400,"pool":"0.0004","out":"Poppy"},{"file":"dark_oak_leaves_dupe","in":"Dark Oak Leaves","cat":"Conjuration Catalyst","mana":2000,"pool":"0.002","out":"Dark Oak Leaves ×2"},{"file":"dark_oak_log_to_mangrove_log","in":"Dark Oak Log","cat":"Alchemy Catalyst","mana":40,"pool":"0.00004","out":"Mangrove Log"},{"file":"dark_oak_sapling_to_mangrove_propagule","in":"Dark Oak Sapling","cat":"Alchemy Catalyst","mana":120,"pool":"0.00012","out":"Mangrove Propagule"},{"file":"dark_quartz_deconstruct","in":"Block of Smokey Quartz","cat":"Alchemy Catalyst","mana":25,"pool":"0.000025","out":"Smokey Quartz ×4"},{"file":"dead_bush_to_grass","in":"Dead Bush","cat":"Alchemy Catalyst","mana":500,"pool":"0.0005","out":"Grass"},{"file":"deepslate_to_tuff","in":"Deepslate","cat":"Alchemy Catalyst","mana":200,"pool":"0.0002","out":"Tuff"},{"file":"diorite_to_granite","in":"Diorite","cat":"Alchemy Catalyst","mana":200,"pool":"0.0002","out":"Granite"},{"file":"dripleaf_shrinking","in":"Big Dripleaf","cat":"Alchemy Catalyst","mana":500,"pool":"0.0005","out":"Small Dripleaf"},{"file":"elf_quartz_deconstruct","in":"Block of Elven Quartz","cat":"Alchemy Catalyst","mana":25,"pool":"0.000025","out":"Elven Quartz ×4"},{"file":"ender_pearl_from_ghast_tear","in":"Ghast Tear","cat":"Alchemy Catalyst","mana":28000,"pool":"0.028","out":"Ender Pearl"},{"file":"fern_to_dead_bush","in":"Fern","cat":"Alchemy Catalyst","mana":500,"pool":"0.0005","out":"Dead Bush"},{"file":"flint_to_gunpowder","in":"Flint","cat":"Alchemy Catalyst","mana":200,"pool":"0.0002","out":"Gunpowder"},{"file":"flowering_azalea_leaves_dupe","in":"Flowering Azalea Leaves","cat":"Conjuration Catalyst","mana":2000,"pool":"0.002","out":"Flowering Azalea Leaves ×2"},{"file":"glow_berries_to_apple","in":"Glow Berries","cat":"Alchemy Catalyst","mana":240,"pool":"0.00024","out":"Apple"},{"file":"glowstone_deconstruct","in":"Glowstone","cat":"Alchemy Catalyst","mana":25,"pool":"0.000025","out":"Glowstone Dust ×4"},{"file":"glowstone_dupe","in":"Glowstone Dust","cat":"Conjuration Catalyst","mana":5000,"pool":"0.005","out":"Glowstone Dust ×2"},{"file":"glowstone_dust_to_redstone","in":"Glowstone Dust","cat":"Alchemy Catalyst","mana":300,"pool":"0.0003","out":"Redstone Dust"},{"file":"granite_to_andesite","in":"Granite","cat":"Alchemy Catalyst","mana":200,"pool":"0.0002","out":"Andesite"},{"file":"grass","in":"Grass","cat":"Conjuration Catalyst","mana":800,"pool":"0.0008","out":"Grass ×2"},{"file":"grass_seeds","in":"Grass","cat":null,"mana":2500,"pool":"0.0025","out":"Pasture Seeds"},{"file":"grass_to_fern","in":"Grass","cat":"Alchemy Catalyst","mana":500,"pool":"0.0005","out":"Fern"},{"file":"gravel_dupe","in":"Gravel","cat":"Conjuration Catalyst","mana":720,"pool":"0.00072","out":"Gravel ×2"},{"file":"gunpowder_to_flint","in":"Gunpowder","cat":"Alchemy Catalyst","mana":200,"pool":"0.0002","out":"Flint"},{"file":"hopperhock_chibi","in":"Hopperhock","cat":"Alchemy Catalyst","mana":2500,"pool":"0.0025","out":"Hopperhock Petite"},{"file":"hydroangeas_motif","in":"Hydroangeas","cat":"Alchemy Catalyst","mana":2500,"pool":"0.0025","out":"Hydroangeas Motif"},{"file":"ice","in":"Snow Block","cat":"Alchemy Catalyst","mana":2250,"pool":"0.00225","out":"Ice"},{"file":"jiyuulia_chibi","in":"Jiyuulia","cat":"Alchemy Catalyst","mana":2500,"pool":"0.0025","out":"Jiyuulia Petite"},{"file":"jungle_leaves_dupe","in":"Jungle Leaves","cat":"Conjuration Catalyst","mana":2000,"pool":"0.002","out":"Jungle Leaves ×2"},{"file":"jungle_log_to_acacia_log","in":"Jungle Log","cat":"Alchemy Catalyst","mana":40,"pool":"0.00004","out":"Acacia Log"},{"file":"jungle_sapling_to_acacia_sapling","in":"Jungle Sapling","cat":"Alchemy Catalyst","mana":120,"pool":"0.00012","out":"Acacia Sapling"},{"file":"lavender_quartz_deconstruct","in":"Block of Lavender Quartz","cat":"Alchemy Catalyst","mana":25,"pool":"0.000025","out":"Lavender Quartz ×4"},{"file":"lilac_to_rose_bush","in":"Lilac","cat":"Alchemy Catalyst","mana":400,"pool":"0.0004","out":"Rose Bush"},{"file":"lily_of_the_valley_to_sunflower","in":"Lily of the Valley","cat":"Alchemy Catalyst","mana":400,"pool":"0.0004","out":"Sunflower"},{"file":"lily_pad_to_vine","in":"Lily Pad","cat":"Alchemy Catalyst","mana":320,"pool":"0.00032","out":"Vines"},{"file":"mana_bottle","in":"Glass Bottle","cat":null,"mana":5000,"pool":"0.005","out":"Mana in a Bottle"},{"file":"mana_cookie","in":"Cookie","cat":null,"mana":20000,"pool":"0.02","out":"Biscuit of Totality"},{"file":"mana_diamond","in":"Diamond","cat":null,"mana":10000,"pool":"0.01","out":"Mana Diamond"},{"file":"mana_diamond_block","in":"Block of Diamond","cat":null,"mana":90000,"pool":"0.09","out":"Block of Mana Diamond"},{"file":"mana_glass","in":"Glass","cat":null,"mana":150,"pool":"0.00015","out":"Managlass"},{"file":"mana_pearl","in":"Ender Pearl","cat":null,"mana":6000,"pool":"0.006","out":"Mana Pearl"},{"file":"mana_powder_dust","in":"Gunpowder / Redstone Dust / Glowstone Dust / Sugar","cat":null,"mana":500,"pool":"0.0005","out":"Mana Powder"},{"file":"mana_powder_dye","in":"White Dye / Light Gray Dye / Gray Dye / Black Dye / Brown Dye / Red Dye / Orange Dye / Yellow Dye / Lime Dye / Green Dye / Cyan Dye / Light Blue Dye / Blue Dye / Purple Dye / Magenta Dye / Pink Dye","cat":null,"mana":400,"pool":"0.0004","out":"Mana Powder"},{"file":"mana_quartz","in":"Nether Quartz","cat":null,"mana":250,"pool":"0.00025","out":"Mana Quartz"},{"file":"mana_quartz_deconstruct","in":"Block of Mana Quartz","cat":"Alchemy Catalyst","mana":25,"pool":"0.000025","out":"Mana Quartz ×4"},{"file":"mana_string","in":"String","cat":null,"mana":1250,"pool":"0.00125","out":"Mana Infused String"},{"file":"manasteel","in":"Iron Ingot","cat":null,"mana":3000,"pool":"0.003","out":"Manasteel Ingot"},{"file":"manasteel_block","in":"Block of Iron","cat":null,"mana":27000,"pool":"0.027","out":"Block of Manasteel"},{"file":"mangrove_leaves_dupe","in":"Mangrove Leaves","cat":"Conjuration Catalyst","mana":2000,"pool":"0.002","out":"Mangrove Leaves ×2"},{"file":"mangrove_log_to_cherry_log","in":"Mangrove Log","cat":"Alchemy Catalyst","mana":40,"pool":"0.00004","out":"Cherry Log"},{"file":"mangrove_propagule_to_cherry_sapling","in":"Mangrove Propagule","cat":"Alchemy Catalyst","mana":120,"pool":"0.00012","out":"Cherry Sapling"},{"file":"marimorphosis_chibi","in":"Marimorphosis","cat":"Alchemy Catalyst","mana":2500,"pool":"0.0025","out":"Marimorphosis Petite"},{"file":"melon_seeds_to_pumpkin_seeds","in":"Melon Seeds","cat":"Alchemy Catalyst","mana":6000,"pool":"0.006","out":"Pumpkin Seeds"},{"file":"mycel_seeds","in":"Red Mushroom / Brown Mushroom","cat":null,"mana":6500,"pool":"0.0065","out":"Infestation Spores"},{"file":"netherrack_dupe","in":"Netherrack","cat":"Conjuration Catalyst","mana":200,"pool":"0.0002","out":"Netherrack ×2"},{"file":"oak_leaves_dupe","in":"Oak Leaves","cat":"Conjuration Catalyst","mana":2000,"pool":"0.002","out":"Oak Leaves ×2"},{"file":"oak_log_to_spruce_log","in":"Oak Log","cat":"Alchemy Catalyst","mana":40,"pool":"0.00004","out":"Spruce Log"},{"file":"oak_sapling_to_spruce_sapling","in":"Oak Sapling","cat":"Alchemy Catalyst","mana":120,"pool":"0.00012","out":"Spruce Sapling"},{"file":"ochre_froglight_to_verdant_froglight","in":"Ochre Froglight","cat":"Alchemy Catalyst","mana":40,"pool":"0.00004","out":"Verdant Froglight"},{"file":"orange_tulip_to_white_tulip","in":"Orange Tulip","cat":"Alchemy Catalyst","mana":400,"pool":"0.0004","out":"White Tulip"},{"file":"oxeye_daisy_to_cornflower","in":"Oxeye Daisy","cat":"Alchemy Catalyst","mana":400,"pool":"0.0004","out":"Cornflower"},{"file":"pearlescent_froglight_to_ochre_froglight","in":"Pearlescent Froglight","cat":"Alchemy Catalyst","mana":40,"pool":"0.00004","out":"Ochre Froglight"},{"file":"peony_to_dandelion","in":"Peony","cat":"Alchemy Catalyst","mana":400,"pool":"0.0004","out":"Dandelion"},{"file":"pink_tulip_to_oxeye_daisy","in":"Pink Tulip","cat":"Alchemy Catalyst","mana":400,"pool":"0.0004","out":"Oxeye Daisy"},{"file":"piston_relay","in":"Piston","cat":null,"mana":15000,"pool":"0.015","out":"Force Relay"},{"file":"podzol_seeds","in":"Dead Bush","cat":null,"mana":2500,"pool":"0.0025","out":"Boreal Seeds"},{"file":"poppy_to_blue_orchid","in":"Poppy","cat":"Alchemy Catalyst","mana":400,"pool":"0.0004","out":"Blue Orchid"},{"file":"potato_to_carrot","in":"Potato","cat":"Alchemy Catalyst","mana":6000,"pool":"0.006","out":"Carrot"},{"file":"potato_unpoison","in":"Poisonous Potato","cat":"Alchemy Catalyst","mana":1200,"pool":"0.0012","out":"Potato"},{"file":"pufferfish_to_cod","in":"Pufferfish","cat":"Alchemy Catalyst","mana":200,"pool":"0.0002","out":"Raw Cod"},{"file":"pumpkin_seeds_to_cocoa_beans","in":"Pumpkin Seeds","cat":"Alchemy Catalyst","mana":6000,"pool":"0.006","out":"Cocoa Beans"},{"file":"quartz_deconstruct","in":"Block of Quartz","cat":"Alchemy Catalyst","mana":25,"pool":"0.000025","out":"Nether Quartz ×4"},{"file":"quartz_dupe","in":"Nether Quartz","cat":"Conjuration Catalyst","mana":2500,"pool":"0.0025","out":"Nether Quartz ×2"},{"file":"rannuncarpus_chibi","in":"Rannuncarpus","cat":"Alchemy Catalyst","mana":2500,"pool":"0.0025","out":"Rannuncarpus Petite"},{"file":"red_quartz_deconstruct","in":"Block of Redquartz","cat":"Alchemy Catalyst","mana":25,"pool":"0.000025","out":"Redquartz ×4"},{"file":"red_tulip_to_orange_tulip","in":"Red Tulip","cat":"Alchemy Catalyst","mana":400,"pool":"0.0004","out":"Orange Tulip"},{"file":"redstone_dupe","in":"Redstone Dust","cat":"Conjuration Catalyst","mana":5000,"pool":"0.005","out":"Redstone Dust ×2"},{"file":"redstone_to_glowstone_dust","in":"Redstone Dust","cat":"Alchemy Catalyst","mana":300,"pool":"0.0003","out":"Glowstone Dust"},{"file":"rose_bush_to_peony","in":"Rose Bush","cat":"Alchemy Catalyst","mana":400,"pool":"0.0004","out":"Peony"},{"file":"rotten_flesh_to_leather","in":"Rotten Flesh","cat":"Alchemy Catalyst","mana":600,"pool":"0.0006","out":"Leather"},{"file":"salmon_to_tropical_fish","in":"Raw Salmon","cat":"Alchemy Catalyst","mana":200,"pool":"0.0002","out":"Tropical Fish"},{"file":"slime_to_cactus","in":"Slimeball","cat":"Alchemy Catalyst","mana":1200,"pool":"0.0012","out":"Cactus"},{"file":"snowball_dupe","in":"Snowball","cat":"Conjuration Catalyst","mana":200,"pool":"0.0002","out":"Snowball ×2"},{"file":"solegnolia_chibi","in":"Solegnolia","cat":"Alchemy Catalyst","mana":2500,"pool":"0.0025","out":"Solegnolia Petite"},{"file":"soul_sand_dupe","in":"Soul Sand","cat":"Conjuration Catalyst","mana":1500,"pool":"0.0015","out":"Soul Sand ×2"},{"file":"soul_soil","in":"Soul Sand","cat":"Alchemy Catalyst","mana":120,"pool":"0.00012","out":"Soul Soil"},{"file":"spruce_leaves_dupe","in":"Spruce Leaves","cat":"Conjuration Catalyst","mana":2000,"pool":"0.002","out":"Spruce Leaves ×2"},{"file":"spruce_log_to_birch_log","in":"Spruce Log","cat":"Alchemy Catalyst","mana":40,"pool":"0.00004","out":"Birch Log"},{"file":"spruce_sapling_to_birch_sapling","in":"Spruce Sapling","cat":"Alchemy Catalyst","mana":120,"pool":"0.00012","out":"Birch Sapling"},{"file":"stone_to_andesite","in":"Stone","cat":"Alchemy Catalyst","mana":200,"pool":"0.0002","out":"Andesite"},{"file":"sunflower_to_lilac","in":"Sunflower","cat":"Alchemy Catalyst","mana":400,"pool":"0.0004","out":"Lilac"},{"file":"sunny_quartz_deconstruct","in":"Block of Sunny Quartz","cat":"Alchemy Catalyst","mana":25,"pool":"0.000025","out":"Sunny Quartz ×4"},{"file":"sweet_berries_to_glow_berries","in":"Sweet Berries","cat":"Alchemy Catalyst","mana":240,"pool":"0.00024","out":"Glow Berries"},{"file":"tangleberrie_chibi","in":"Tangleberrie","cat":"Alchemy Catalyst","mana":2500,"pool":"0.0025","out":"Tangleberrie Petite"},{"file":"terracotta_to_red_sand","in":"Terracotta","cat":"Alchemy Catalyst","mana":50,"pool":"0.00005","out":"Red Sand"},{"file":"tiny_potato","in":"Potato","cat":null,"mana":1337,"pool":"0.001337","out":"Tiny Potato"},{"file":"tropical_fish_to_pufferfish","in":"Tropical Fish","cat":"Alchemy Catalyst","mana":200,"pool":"0.0002","out":"Pufferfish"},{"file":"tuff_to_calcite","in":"Tuff","cat":"Alchemy Catalyst","mana":200,"pool":"0.0002","out":"Calcite"},{"file":"verdant_froglight_to_pearlescent_froglight","in":"Verdant Froglight","cat":"Alchemy Catalyst","mana":40,"pool":"0.00004","out":"Pearlescent Froglight"},{"file":"vine_to_lily_pad","in":"Vines","cat":"Alchemy Catalyst","mana":320,"pool":"0.00032","out":"Lily Pad"},{"file":"wheat_seeds_to_potato","in":"Wheat Seeds","cat":"Alchemy Catalyst","mana":6000,"pool":"0.006","out":"Potato"},{"file":"white_tulip_to_pink_tulip","in":"White Tulip","cat":"Alchemy Catalyst","mana":400,"pool":"0.0004","out":"Pink Tulip"},{"file":"wool_deconstruct","in":"any Wool","cat":"Alchemy Catalyst","mana":100,"pool":"0.0001","out":"String ×3"}]},"altar":{"name":"Mechanical Runic Altar","id":"botanicalmachinery:mechanical_runic_altar","patterns":[{"file":"runic_altar/rune_air","in":"Mana Powder + Manasteel Ingot + any Carpet + Feather + String + Livingrock","mana":5200,"pool":"0.0052","out":"Rune of Air ×2"},{"file":"runic_altar/rune_autumn","in":"Rune of Fire + Rune of Air + 3× any Leaves + Spider Eye + Livingrock","mana":8000,"pool":"0.008","out":"Rune of Autumn"},{"file":"runic_altar/rune_earth","in":"Mana Powder + Manasteel Ingot + Stone + Block of Coal + Brown Mushroom / Red Mushroom + Livingrock","mana":5200,"pool":"0.0052","out":"Rune of Earth ×2"},{"file":"runic_altar/rune_envy","in":"2× Mana Diamond + Rune of Winter + Rune of Water + Livingrock","mana":12000,"pool":"0.012","out":"Rune of Envy"},{"file":"runic_altar/rune_fire","in":"Mana Powder + Manasteel Ingot + Nether Brick + Gunpowder + Nether Wart + Livingrock","mana":5200,"pool":"0.0052","out":"Rune of Fire ×2"},{"file":"runic_altar/rune_gluttony","in":"2× Mana Diamond + Rune of Winter + Rune of Fire + Livingrock","mana":12000,"pool":"0.012","out":"Rune of Gluttony"},{"file":"runic_altar/rune_greed","in":"2× Mana Diamond + Rune of Spring + Rune of Water + Livingrock","mana":12000,"pool":"0.012","out":"Rune of Greed"},{"file":"runic_altar/player_head","in":"Skeleton Skull + Pixie Dust + Prismarine Crystals + Name Tag / Written Book + Golden Apple + Livingrock","mana":22500,"pool":"0.0225","out":"Player Head"},{"file":"runic_altar/rune_lust","in":"2× Mana Diamond + Rune of Summer + Rune of Air + Livingrock","mana":12000,"pool":"0.012","out":"Rune of Lust"},{"file":"runic_altar/rune_mana","in":"5× Manasteel Ingot + Mana Pearl + Livingrock","mana":8000,"pool":"0.008","out":"Rune of Mana"},{"file":"runic_altar/rune_pride","in":"2× Mana Diamond + Rune of Summer + Rune of Fire + Livingrock","mana":12000,"pool":"0.012","out":"Rune of Pride"},{"file":"runic_altar/rune_sloth","in":"2× Mana Diamond + Rune of Autumn + Rune of Air + Livingrock","mana":12000,"pool":"0.012","out":"Rune of Sloth"},{"file":"runic_altar/rune_spring","in":"Rune of Water + Rune of Fire + 3× any Sapling + Wheat + Livingrock","mana":8000,"pool":"0.008","out":"Rune of Spring"},{"file":"runic_altar/rune_summer","in":"Rune of Earth + Rune of Air + 2× any Sand + Slimeball + Melon Slice + Livingrock","mana":8000,"pool":"0.008","out":"Rune of Summer"},{"file":"runic_altar/rune_water","in":"Mana Powder + Manasteel Ingot + Bone Meal + Sugar Cane + Mana Infused String + Livingrock","mana":5200,"pool":"0.0052","out":"Rune of Water ×2"},{"file":"runic_altar/rune_winter","in":"Rune of Water + Rune of Earth + 2× Snow Block + any Wool + Cake + Livingrock","mana":8000,"pool":"0.008","out":"Rune of Winter"},{"file":"runic_altar/rune_wrath","in":"2× Mana Diamond + Rune of Winter + Rune of Earth + Livingrock","mana":12000,"pool":"0.012","out":"Rune of Wrath"},{"file":"kubejs seed mysticalagriculture:boron_seeds","in":"Tier 3 Crafting Seed + 4× Tertium Essence + Terrasteel Ingot + Dragonsteel Ingot + Twinite Ingot + 4× Boron Ingot + Livingrock","mana":5000,"pool":"0.005","out":"Boron Seeds","pack":1},{"file":"kubejs seed mysticalagriculture:cognizant_dust_seeds","in":"Tier 3 Crafting Seed + 4× Tertium Essence + Terrasteel Ingot + Dragonsteel Ingot + Twinite Ingot + 4× Cognizant Dust + Livingrock","mana":5000,"pool":"0.005","out":"Cognizant Dust Seeds","pack":1},{"file":"kubejs seed mysticalagriculture:lithium_seeds","in":"Tier 3 Crafting Seed + 4× Tertium Essence + Terrasteel Ingot + Dragonsteel Ingot + Twinite Ingot + 4× Lithium Ingot + Livingrock","mana":5000,"pool":"0.005","out":"Lithium Seeds","pack":1},{"file":"kubejs seed mysticalagriculture:iron_seeds","in":"Tier 3 Crafting Seed + 4× Tertium Essence + Terrasteel Ingot + Dragonsteel Ingot + Twinite Ingot + 4× Iron Ingot + Livingrock","mana":5000,"pool":"0.005","out":"Iron Seeds","pack":1},{"file":"kubejs seed mysticalagriculture:copper_seeds","in":"Tier 3 Crafting Seed + 4× Tertium Essence + Terrasteel Ingot + Dragonsteel Ingot + Twinite Ingot + 4× Copper Ingot + Livingrock","mana":5000,"pool":"0.005","out":"Copper Seeds","pack":1},{"file":"kubejs seed mysticalagriculture:nether_quartz_seeds","in":"Tier 3 Crafting Seed + 4× Tertium Essence + Terrasteel Ingot + Dragonsteel Ingot + Twinite Ingot + 4× Nether Quartz + Livingrock","mana":5000,"pool":"0.005","out":"Nether Quartz Seeds","pack":1},{"file":"kubejs seed mysticalagriculture:glowstone_seeds","in":"Tier 3 Crafting Seed + 4× Tertium Essence + Terrasteel Ingot + Dragonsteel Ingot + Twinite Ingot + 4× Glowstone + Livingrock","mana":5000,"pool":"0.005","out":"Glowstone Seeds","pack":1},{"file":"kubejs seed mysticalagriculture:redstone_seeds","in":"Tier 3 Crafting Seed + 4× Tertium Essence + Terrasteel Ingot + Dragonsteel Ingot + Twinite Ingot + 4× Block of Redstone + Livingrock","mana":5000,"pool":"0.005","out":"Redstone Seeds","pack":1},{"file":"kubejs seed mysticalagriculture:obsidian_seeds","in":"Tier 3 Crafting Seed + 4× Tertium Essence + Terrasteel Ingot + Dragonsteel Ingot + Twinite Ingot + 4× Obsidian + Livingrock","mana":5000,"pool":"0.005","out":"Obsidian Seeds","pack":1},{"file":"kubejs seed mysticalagriculture:prismarine_seeds","in":"Tier 3 Crafting Seed + 4× Tertium Essence + Terrasteel Ingot + Dragonsteel Ingot + Twinite Ingot + 4× Prismarine Agglomeratio + Livingrock","mana":5000,"pool":"0.005","out":"Prismarine Seeds","pack":1},{"file":"kubejs seed mysticalagriculture:tin_seeds","in":"Tier 3 Crafting Seed + 4× Tertium Essence + Terrasteel Ingot + Dragonsteel Ingot + Twinite Ingot + 4× Tin Ingot + Livingrock","mana":5000,"pool":"0.005","out":"Tin Seeds","pack":1},{"file":"kubejs seed mysticalagriculture:bronze_seeds","in":"Tier 3 Crafting Seed + 4× Tertium Essence + Terrasteel Ingot + Dragonsteel Ingot + Twinite Ingot + 4× Bronze Ingot + Livingrock","mana":5000,"pool":"0.005","out":"Bronze Seeds","pack":1},{"file":"kubejs seed mysticalagriculture:zinc_seeds","in":"Tier 3 Crafting Seed + 4× Tertium Essence + Terrasteel Ingot + Dragonsteel Ingot + Twinite Ingot + 4× Zinc Ingot + Livingrock","mana":5000,"pool":"0.005","out":"Zinc Seeds","pack":1},{"file":"kubejs seed mysticalagriculture:brass_seeds","in":"Tier 3 Crafting Seed + 4× Tertium Essence + Terrasteel Ingot + Dragonsteel Ingot + Twinite Ingot + 4× Brass Ingot + Livingrock","mana":5000,"pool":"0.005","out":"Brass Seeds","pack":1},{"file":"kubejs seed mysticalagriculture:silver_seeds","in":"Tier 3 Crafting Seed + 4× Tertium Essence + Terrasteel Ingot + Dragonsteel Ingot + Twinite Ingot + 4× Silver Ingot + Livingrock","mana":5000,"pool":"0.005","out":"Silver Seeds","pack":1},{"file":"kubejs seed mysticalagriculture:lead_seeds","in":"Tier 3 Crafting Seed + 4× Tertium Essence + Terrasteel Ingot + Dragonsteel Ingot + Twinite Ingot + 4× Lead Ingot + Livingrock","mana":5000,"pool":"0.005","out":"Lead Seeds","pack":1},{"file":"kubejs seed mysticalagriculture:certus_quartz_seeds","in":"Tier 3 Crafting Seed + 4× Tertium Essence + Terrasteel Ingot + Dragonsteel Ingot + Twinite Ingot + 4× Certus Quartz Block + Livingrock","mana":5000,"pool":"0.005","out":"Certus Quartz Seeds","pack":1},{"file":"kubejs seed mysticalagriculture:conductive_alloy_seeds","in":"Tier 3 Crafting Seed + 4× Tertium Essence + Terrasteel Ingot + Dragonsteel Ingot + Twinite Ingot + 4× Conductive Alloy Ingot + Livingrock","mana":5000,"pool":"0.005","out":"Conductive Alloy Seeds","pack":1},{"file":"kubejs seed mysticalagriculture:copper_alloy_seeds","in":"Tier 3 Crafting Seed + 4× Tertium Essence + Terrasteel Ingot + Dragonsteel Ingot + Twinite Ingot + 4× Copper Alloy Ingot + Livingrock","mana":5000,"pool":"0.005","out":"Copper Alloy Seeds","pack":1},{"file":"kubejs seed mysticalagriculture:redstone_alloy_seeds","in":"Tier 3 Crafting Seed + 4× Tertium Essence + Terrasteel Ingot + Dragonsteel Ingot + Twinite Ingot + 4× Redstone Alloy Ingot + Livingrock","mana":5000,"pool":"0.005","out":"Redstone Alloy Seeds","pack":1},{"file":"kubejs seed mysticalagriculture:sky_stone_seeds","in":"Tier 3 Crafting Seed + 4× Tertium Essence + Terrasteel Ingot + Dragonsteel Ingot + Twinite Ingot + 4× Sky Stone + Livingrock","mana":5000,"pool":"0.005","out":"Sky Stone Seeds","pack":1},{"file":"kubejs seed mysticalagriculture:graphite_seeds","in":"Tier 3 Crafting Seed + 4× Tertium Essence + Terrasteel Ingot + Dragonsteel Ingot + Twinite Ingot + 4× Graphite Ingot + Livingrock","mana":5000,"pool":"0.005","out":"Graphite Seeds","pack":1},{"file":"kubejs seed mysticalagriculture:manasteel_seeds","in":"Tier 3 Crafting Seed + 4× Tertium Essence + Terrasteel Ingot + Dragonsteel Ingot + Twinite Ingot + 4× Manasteel Ingot + Livingrock","mana":5000,"pool":"0.005","out":"Manasteel Seeds","pack":1},{"file":"kubejs seed mysticalagriculture:steeleaf_seeds","in":"Tier 3 Crafting Seed + 4× Tertium Essence + Terrasteel Ingot + Dragonsteel Ingot + Twinite Ingot + 4× Steeleaf + Livingrock","mana":5000,"pool":"0.005","out":"Steeleaf Seeds","pack":1},{"file":"kubejs seed mysticalagriculture:ironwood_seeds","in":"Tier 3 Crafting Seed + 4× Tertium Essence + Terrasteel Ingot + Dragonsteel Ingot + Twinite Ingot + 4× Ironwood Ingot + Livingrock","mana":5000,"pool":"0.005","out":"Ironwood Seeds","pack":1},{"file":"kubejs soul seed mysticalagriculture:zombie_seeds","in":"Soulium Seed Base + 4× Tertium Essence + Terrasteel Ingot + Dragonsteel Ingot + Twinite Ingot + 4× Soul Jar (Zombie) + Livingrock","mana":5000,"pool":"0.005","out":"Zombie Seeds","pack":1},{"file":"kubejs soul seed mysticalagriculture:skeleton_seeds","in":"Soulium Seed Base + 4× Tertium Essence + Terrasteel Ingot + Dragonsteel Ingot + Twinite Ingot + 4× Soul Jar (Skeleton) + Livingrock","mana":5000,"pool":"0.005","out":"Skeleton Seeds","pack":1},{"file":"kubejs soul seed mysticalagriculture:creeper_seeds","in":"Soulium Seed Base + 4× Tertium Essence + Terrasteel Ingot + Dragonsteel Ingot + Twinite Ingot + 4× Soul Jar (Creeper) + Livingrock","mana":5000,"pool":"0.005","out":"Creeper Seeds","pack":1},{"file":"kubejs soul seed mysticalagriculture:spider_seeds","in":"Soulium Seed Base + 4× Tertium Essence + Terrasteel Ingot + Dragonsteel Ingot + Twinite Ingot + 4× Soul Jar (Spider) + Livingrock","mana":5000,"pool":"0.005","out":"Spider Seeds","pack":1},{"file":"kubejs soul seed mysticalagriculture:rabbit_seeds","in":"Soulium Seed Base + 4× Tertium Essence + Terrasteel Ingot + Dragonsteel Ingot + Twinite Ingot + 4× Soul Jar (Rabbit) + Livingrock","mana":5000,"pool":"0.005","out":"Rabbit Seeds","pack":1},{"file":"kubejs soul seed mysticalagriculture:blizz_seeds","in":"Soulium Seed Base + 4× Tertium Essence + Terrasteel Ingot + Dragonsteel Ingot + Twinite Ingot + 4× Soul Jar (Blizz) + Livingrock","mana":5000,"pool":"0.005","out":"Blizz Seeds","pack":1},{"file":"kubejs soul seed mysticalagriculture:blitz_seeds","in":"Soulium Seed Base + 4× Tertium Essence + Terrasteel Ingot + Dragonsteel Ingot + Twinite Ingot + 4× Soul Jar (Blitz) + Livingrock","mana":5000,"pool":"0.005","out":"Blitz Seeds","pack":1},{"file":"kubejs soul seed mysticalagriculture:basalz_seeds","in":"Soulium Seed Base + 4× Tertium Essence + Terrasteel Ingot + Dragonsteel Ingot + Twinite Ingot + 4× Soul Jar (Basalz) + Livingrock","mana":5000,"pool":"0.005","out":"Basalz Seeds","pack":1}]},"market":{"name":"Alfheim Market","id":"botanicalmachinery:alfheim_market","patterns":[{"file":"diamond_block_return","in":"Block of Diamond","mana":500,"pool":"0.0005","out":"Block of Diamond"},{"file":"diamond_return","in":"Diamond","mana":500,"pool":"0.0005","out":"Diamond"},{"file":"dragonstone","in":"Mana Diamond","mana":500,"pool":"0.0005","out":"Dragonstone"},{"file":"dragonstone_block","in":"Block of Mana Diamond","mana":500,"pool":"0.0005","out":"Block of Dragonstone"},{"file":"dreamwood","in":"Livingwood","mana":500,"pool":"0.0005","out":"Dreamwood"},{"file":"dreamwood_log","in":"Livingwood Log","mana":500,"pool":"0.0005","out":"Dreamwood Log"},{"file":"elementium","in":"2× Manasteel Ingot","mana":500,"pool":"0.0005","out":"Elementium Ingot"},{"file":"elementium_block","in":"2× Block of Manasteel","mana":500,"pool":"0.0005","out":"Block of Elementium"},{"file":"elf_glass","in":"Managlass","mana":500,"pool":"0.0005","out":"Alfglass"},{"file":"elf_quartz","in":"Nether Quartz","mana":500,"pool":"0.0005","out":"Elven Quartz"},{"file":"ender_pearl_return","in":"Ender Pearl","mana":500,"pool":"0.0005","out":"Ender Pearl"},{"file":"iron_block_return","in":"Block of Iron","mana":500,"pool":"0.0005","out":"Block of Iron"},{"file":"pixie_dust","in":"Mana Pearl","mana":500,"pool":"0.0005","out":"Pixie Dust"},{"file":"kubejs:infinity_3","in":"3× Infinity 2 + Block Of Nitro Crystal","mana":500,"pool":"0.0005","out":"Infinity 3","pack":1}]},"factory":{"name":"Industrial Agglomeration Factory","id":"botanicalmachinery:industrial_agglomeration_factory","patterns":[{"file":"terrasteel_ingot","in":"Manasteel Ingot + Mana Pearl + Mana Diamond","mana":500000,"pool":"0.5","out":"Terrasteel Ingot"}]},"brew":{"name":"Mechanical Brewery","id":"botanicalmachinery:mechanical_brewery","patterns":[{"file":"absorption","in":"Brew container (Vial, Flask, Incense Stick or Blood Pendant) + Nether Wart + Golden Apple + Potato","mana":7000,"pool":"0.007","out":"Shielding brew"},{"file":"allure","in":"Brew container (Vial, Flask, Incense Stick or Blood Pendant) + Nether Wart + Raw Cod + Nether Quartz + Golden Carrot","mana":2000,"pool":"0.002","out":"Marine Allure brew"},{"file":"bloodthirst","in":"Brew container (Vial, Flask, Incense Stick or Blood Pendant) + Nether Wart + Fermented Spider Eye + Lapis Lazuli + Fire Charge + Iron Ingot","mana":20000,"pool":"0.02","out":"Crimson Shade brew"},{"file":"clear","in":"Brew container (Vial, Flask, Incense Stick or Blood Pendant) + Nether Wart + Nether Quartz + Emerald + Melon Slice","mana":4000,"pool":"0.004","out":"Absolution brew"},{"file":"emptiness","in":"Brew container (Vial, Flask, Incense Stick or Blood Pendant) + Nether Wart + Gunpowder + Rotten Flesh + Bone + String + Ender Pearl","mana":30000,"pool":"0.03","out":"Vanity's Emptiness brew"},{"file":"feather_feet","in":"Brew container (Vial, Flask, Incense Stick or Blood Pendant) + Nether Wart + Feather + Leather + any Wool","mana":7000,"pool":"0.007","out":"Feather Feet brew"},{"file":"fire_resistance","in":"Brew container (Vial, Flask, Incense Stick or Blood Pendant) + Nether Wart + Magma Cream + Netherrack","mana":4000,"pool":"0.004","out":"Magmaskin brew"},{"file":"haste","in":"Brew container (Vial, Flask, Incense Stick or Blood Pendant) + Nether Wart + Sugar + Gold Nugget","mana":4000,"pool":"0.004","out":"Adrenaline brew"},{"file":"healing","in":"Brew container (Vial, Flask, Incense Stick or Blood Pendant) + Nether Wart + Glistering Melon Slice + Potato","mana":6000,"pool":"0.006","out":"Mending brew"},{"file":"invisibility","in":"Brew container (Vial, Flask, Incense Stick or Blood Pendant) + Nether Wart + Snowball + Glowstone Dust","mana":8000,"pool":"0.008","out":"Cloaking brew"},{"file":"jump_boost","in":"Brew container (Vial, Flask, Incense Stick or Blood Pendant) + Nether Wart + Feather + Carrot","mana":4000,"pool":"0.004","out":"Upsurging brew"},{"file":"night_vision","in":"Brew container (Vial, Flask, Incense Stick or Blood Pendant) + Nether Wart + Spider Eye + Golden Carrot","mana":4000,"pool":"0.004","out":"Owlsight brew"},{"file":"overload","in":"Brew container (Vial, Flask, Incense Stick or Blood Pendant) + Nether Wart + Blaze Powder + Sugar + Glowstone Dust + Manasteel Ingot + Spider Eye","mana":12000,"pool":"0.012","out":"Overload brew"},{"file":"regeneration","in":"Brew container (Vial, Flask, Incense Stick or Blood Pendant) + Nether Wart + Ghast Tear + Glowstone Dust","mana":7000,"pool":"0.007","out":"Revitalization brew"},{"file":"resistance","in":"Brew container (Vial, Flask, Incense Stick or Blood Pendant) + Nether Wart + Iron Ingot + Leather","mana":4000,"pool":"0.004","out":"Fortitude brew"},{"file":"soul_cross","in":"Brew container (Vial, Flask, Incense Stick or Blood Pendant) + Nether Wart + Soul Sand + Paper + Apple + Bone","mana":10000,"pool":"0.01","out":"Crossed Souls brew"},{"file":"speed","in":"Brew container (Vial, Flask, Incense Stick or Blood Pendant) + Nether Wart + Sugar + Redstone Dust","mana":4000,"pool":"0.004","out":"Fleetfeet brew"},{"file":"strength","in":"Brew container (Vial, Flask, Incense Stick or Blood Pendant) + Nether Wart + Blaze Powder + Glowstone Dust","mana":4000,"pool":"0.004","out":"Vigor brew"},{"file":"water_breathing","in":"Brew container (Vial, Flask, Incense Stick or Blood Pendant) + Nether Wart + Prismarine Crystals + Glowstone Dust","mana":4000,"pool":"0.004","out":"Gills brew"},{"file":"weak_regeneration","in":"Brew container (Vial, Flask, Incense Stick or Blood Pendant) + Nether Wart + Ghast Tear + Redstone Dust","mana":9000,"pool":"0.009","out":"Restoration brew"}]}};
+
+  var state = { view: 'crate', pattern: 0, example: 0, mana: EX[0].mana, encoded: false, manaTab: 'encode', catMachine: 'pool', catQuery: '' };
 
   var $ = function (id) { return document.getElementById(id); };
   function fmt(n) { return Number(n).toLocaleString('en-US'); }
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+
+  // 1 Mana Pool = 1,000,000 Mana — Applied Botanics ManaKeyType.getAmountPerUnit(),
+  // the unit AE2's Set amount field (NumberEntryType.of) divides by and labels "pool".
+  var POOL = 1000000;
+  function poolStr(raw) {
+    var v = Math.round(raw) / POOL;
+    var s = v.toFixed(6);
+    if (s.indexOf('.') >= 0) s = s.replace(/0+$/, '').replace(/\.$/, '');
+    return s;
+  }
+  // AE2 NumberEntryWidget.convertToExternalValue: BigDecimal × amountPerUnit, rounded UP to whole Mana.
+  function poolsToRaw(str) {
+    var s = String(str).trim().replace(',', '.');
+    if (s === '' || !/^\d*(\.\d*)?$/.test(s) || s === '.') return null;
+    var parts = s.split('.');
+    var whole = parseInt(parts[0] || '0', 10) || 0;
+    var frac = parts[1] || '';
+    var head = (frac + '000000').slice(0, 6);
+    var tail = frac.slice(6).replace(/0/g, '');
+    var raw = whole * POOL + parseInt(head, 10);
+    if (tail.length > 0) raw += 1;
+    return raw;
+  }
 
   function listText(arr) {
     if (!arr.length) return '—';
@@ -760,7 +933,7 @@
     var cells = ex.inp.map(function (it) {
       return '<div class="slot item" title="' + it[0] + ' ×' + it[2] + '"><img src="' + TEX[it[1]] + '" alt="' + it[0] + '">' + (it[2] > 1 ? '<b class="cnt">' + it[2] + '</b>' : '') + '</div>';
     });
-    cells.push('<button type="button" class="slot mana' + (ok ? '' : ' warn') + '" id="manaSlot" style="background-image:url(\'' + TEX.mana_water + '\')" title="Mana — click to set the amount (middle-click in game)"><span class="mnum">' + fmt(amt) + '</span></button>');
+    cells.push('<button type="button" class="slot mana' + (ok ? '' : ' warn') + '" id="manaSlot" style="background-image:url(\'' + TEX.mana_water + '\')" title="Mana — ' + poolStr(amt) + ' pool (' + fmt(amt) + ' Mana). Click to set the amount (middle-click in game)"><span class="mnum">' + poolStr(amt) + '</span></button>');
     while (cells.length < 9) cells.push('<div class="slot empty"></div>');
     $('termIn').innerHTML = cells.join('');
     $('manaSlot').addEventListener('click', openDialog);
@@ -779,14 +952,18 @@
     }
 
     if (!state.encoded) {
-      $('termFoot').innerHTML = '<b>Next:</b> click the Mana entry to set the amount (in game: <b>middle-click</b> it → <i>Set amount</i>). Then press <b>Encode</b>.';
+      $('termFoot').innerHTML = '<b>Next:</b> click the Mana entry to set the amount <b>in pools</b> (in game: <b>middle-click</b> it → <i>Set amount</i>, the field is labelled <code>pool</code>). Then press <b>Encode</b>.';
     } else if (ok) {
-      $('termFoot').innerHTML = '<span class="ok">Encoded ✓</span> Processing pattern: ' + inputsSummary(ex) + ' + Mana ' + fmt(amt) + ' → ' + ex.out[0] + ' ×' + ex.out[2] + '. Put it in a Pattern Provider touching the ' + m.name + '.';
+      $('termFoot').innerHTML = '<span class="ok">Encoded ✓</span> Processing pattern: ' + inputsSummary(ex) + ' + Mana ' + poolStr(amt) + ' pool → ' + ex.out[0] + ' ×' + ex.out[2] + '. Put it in a Pattern Provider touching the ' + m.name + ' — see the <b>Step 6</b> tab.';
     } else {
-      $('termFoot').innerHTML = '<span class="bad">Encoded — but the Mana entry is ' + fmt(amt) + ' and ' + ex.name + ' costs ' + fmt(cost) + '.</span> The machine would wait for the full cost: keep the entry at the recipe’s cost.';
+      $('termFoot').innerHTML = '<span class="bad">Encoded — but the Mana entry is ' + poolStr(amt) + ' pool and ' + ex.name + ' costs ' + poolStr(cost) + ' pool.</span> The machine would wait for the full cost: keep the entry at the recipe’s cost.';
     }
 
-    $('machineBar').innerHTML = '<span>The pattern goes into a Pattern Provider against</span><span class="arrow">→</span><b>' + m.name + '</b><span class="mmeta">' + m.id + ' · buffer ' + fmt(m.buffer) + ' Mana · recipe needs ' + fmt(cost) + '</span>';
+    $('machineBar').innerHTML = '<span>The pattern goes into a Pattern Provider against</span><span class="arrow">→</span><b>' + m.name + '</b><span class="mmeta">' + m.id + ' · buffer ' + poolStr(m.buffer) + ' pool · recipe needs ' + poolStr(cost) + ' pool</span>';
+
+    $('stepPool').textContent = poolStr(ex.mana) + ' pool (' + fmt(ex.mana) + ' Mana)';
+    $('setupMachine').textContent = m.name;
+    $('setupMachineSub').textContent = m.rate;
 
     renderManaPanel();
     updateStamp();
@@ -796,16 +973,16 @@
   function renderManaPanel() {
     var ex = EX[state.example], m = MACH[ex.machine];
     $('exampleState').textContent = ex.name;
-    $('manaState').textContent = 'Mana ' + fmt(state.mana);
+    $('manaState').textContent = poolStr(state.mana) + ' pool';
 
     var inputs = ex.inp.map(function (it) { return (it[2] > 1 ? it[2] + '× ' : '') + it[0]; }).join('<br>');
     $('manaSpec').innerHTML =
       '<dt>Machine</dt><dd>' + m.name + '<small>' + m.id + '</small></dd>' +
       '<dt>Inputs</dt><dd>' + inputs + '</dd>' +
-      '<dt>Recipe cost</dt><dd>' + fmt(ex.mana) + ' Mana<small>raw Mana · 1 pool = 1,000,000</small></dd>' +
+      '<dt>Recipe cost</dt><dd>' + poolStr(ex.mana) + ' pool<small>= ' + fmt(ex.mana) + ' Mana · the Set amount value</small></dd>' +
       '<dt>Output</dt><dd>' + ex.out[0] + (ex.out[2] > 1 ? ' ×' + ex.out[2] : '') + '</dd>' +
       '<dt>Machine slots</dt><dd>' + m.slots + '</dd>' +
-      '<dt>Buffer</dt><dd>' + fmt(m.buffer) + ' Mana' + '<small>' + m.rate + '</small></dd>';
+      '<dt>Buffer</dt><dd>' + poolStr(m.buffer) + ' pool' + '<small>= ' + fmt(m.buffer) + ' Mana · ' + m.rate + '</small></dd>';
 
     $('machineCopy').innerHTML = '<b>' + m.name + '</b> — ' + m.note + ' The pattern pushes the items <b>and</b> the Mana into the machine in one go; the machine auto-pushes its result into an adjacent on-list block (a Pattern Provider returns it to the ME network).';
 
@@ -816,20 +993,73 @@
 
   function openDialog() {
     var ex = EX[state.example];
-    $('dgCost').textContent = fmt(ex.mana);
+    $('dgCost').textContent = poolStr(ex.mana) + ' pool (= ' + fmt(ex.mana) + ' Mana)';
     $('dgIcon').style.backgroundImage = 'url(\'' + TEX.mana_water + '\')';
-    $('dgAmount').value = state.mana;
+    $('dgAmount').value = poolStr(state.mana);
+    $('dgAmount').classList.remove('invalid');
     $('dialogWrap').classList.remove('hidden');
     $('dgAmount').focus();
     if ($('dgAmount').select) $('dgAmount').select();
   }
   function closeDialog() { $('dialogWrap').classList.add('hidden'); }
   function saveDialog() {
-    var v = Math.max(0, Math.floor(Number($('dgAmount').value) || 0));
-    state.mana = v;
+    var raw = poolsToRaw($('dgAmount').value);
+    if (raw === null) {
+      $('dgAmount').classList.add('invalid');
+      $('dgAmount').focus();
+      return;
+    }
+    state.mana = raw;
     state.encoded = false;
     closeDialog();
     renderMana();
+  }
+
+  /* ------------------------------------------------------------------ mana sub-views */
+
+  function setManaTab(tab) {
+    state.manaTab = tab;
+    $('manaEncode').classList.toggle('hidden', tab !== 'encode');
+    $('manaSetup').classList.toggle('hidden', tab !== 'setup');
+    $('manaAll').classList.toggle('hidden', tab !== 'all');
+    Array.prototype.forEach.call($('manaTabs').children, function (b) {
+      b.classList.toggle('active', b.dataset.sub === tab);
+    });
+    if (tab === 'encode') renderMana();
+    if (tab === 'all') renderCatalogue();
+    if (state.view === 'mana') {
+      $('stampHint').textContent = tab === 'encode' ? 'click the Mana entry · press Encode' : (tab === 'setup' ? 'step 6 · the Pattern Provider setup' : 'all encoding patterns · Mana in pools');
+      logManaStats();
+    }
+  }
+
+  var CAT_NOTES = {
+    pool: '<b>Mechanical Mana Pool.</b> Each pattern holds the item input + the Mana entry. A row marked with a catalyst needs that catalyst block left in slot 0 <b>by hand</b> — it is not part of the pattern and is not consumed.',
+    altar: '<b>Mechanical Runic Altar.</b> Every pattern includes 1× <b>Livingrock</b> — slot 0 takes only Livingrock and one is consumed per craft (it is the last input in every row). Rune catalysts the recipe uses come back through the output slots.',
+    market: '<b>Alfheim Market.</b> Every trade costs <b>0.0005 pool</b> (500 Mana) — the pack’s <code>AlfheimMarket.recipeCost</code>, not a field in the elven-trade recipe.',
+    factory: '<b>Industrial Agglomeration Factory.</b> The Terrestrial Agglomeration recipe — Terrasteel: 0.5 pool (500,000 Mana) at 5,000 Mana/tick = 100 ticks.',
+    brew: '<b>Mechanical Brewery.</b> Every pattern includes the <b>container</b> for slot 0 (a Vial, Flask, Incense Stick or Blood Pendant with no brewKey tag — consumed per craft) plus the ingredients. The Mana cost is the brew’s <code>manaUsage</code>.'
+  };
+
+  function renderCatalogue() {
+    var m = CAT[state.catMachine];
+    if (!m) return;
+    $('allSub').textContent = m.name + ' — ' + m.patterns.length + ' pattern' + (m.patterns.length === 1 ? '' : 's');
+    $('allNote').innerHTML = CAT_NOTES[state.catMachine] || '';
+    Array.prototype.forEach.call($('machBtns').children, function (b) {
+      b.classList.toggle('active', b.dataset.m === state.catMachine);
+    });
+    var q = state.catQuery.trim().toLowerCase();
+    var rows = m.patterns.slice().sort(function (a, b) { return a.out.localeCompare(b.out) || a.in.localeCompare(b.in); });
+    if (q) rows = rows.filter(function (p) { return (p.in + ' ' + p.out + ' ' + (p.cat || '')).toLowerCase().indexOf(q) !== -1; });
+    $('allList').innerHTML = rows.length ? rows.map(function (p) {
+      return '<div class="prow"><div class="pin">' + esc(p.in) + (p.cat ? '<span class="pcat">catalyst in slot 0, by hand: ' + esc(p.cat) + '</span>' : '') + '</div>' +
+        '<div class="ppool">' + p.pool + ' pool<small>' + fmt(p.mana) + ' Mana</small></div>' +
+        '<div class="pout">' + esc(p.out) + '</div></div>';
+    }).join('') : '<div class="prow"><div class="pin">No pattern matches that filter.</div><div class="ppool"></div><div class="pout"></div></div>';
+    $('allFoot').innerHTML = 'Mana is in <b>pools</b> — the unit of AE2’s <i>Set amount</i> field for the Mana key: 1 pool = 1,000,000 Mana. ' +
+      'Sources: Botania jar recipes + the pack’s overrides and KubeJS additions; Alfheim Market cost from the pack config.' +
+      (q ? ' Filtered: ' + rows.length + ' of ' + m.patterns.length + '.' : '');
   }
 
   /* ------------------------------------------------------------------ shared */
@@ -846,8 +1076,8 @@
       $('stampHint').textContent = 'click a pattern · right-click the crate in game';
     } else {
       var ex = EX[state.example];
-      $('stampMain').textContent = ex.name + ' · Mana ' + fmt(state.mana) + ' · ' + MACH[ex.machine].short;
-      $('stampHint').textContent = 'click the Mana entry · press Encode';
+      $('stampMain').textContent = ex.name + ' · ' + poolStr(state.mana) + ' pool · ' + MACH[ex.machine].short;
+      $('stampHint').textContent = state.manaTab === 'encode' ? 'click the Mana entry · press Encode' : (state.manaTab === 'setup' ? 'step 6 · the Pattern Provider setup' : 'all encoding patterns · Mana in pools');
     }
   }
 
@@ -859,7 +1089,7 @@
   }
 
   function logManaStats() {
-    var summary = { view: 'mana', example: EX[state.example].id, mana: state.mana, encoded: state.encoded };
+    var summary = { view: 'mana', example: EX[state.example].id, mana: state.mana, pool: poolStr(state.mana), encoded: state.encoded, manaTab: state.manaTab, catMachine: state.catMachine };
     window.__patternStudy = summary;
     if (window.console && console.log) console.log('PATTERN_STUDY_STATS ' + JSON.stringify(summary));
   }
@@ -886,6 +1116,7 @@
       renderCrate();
     } else {
       renderMana();
+      setManaTab(state.manaTab);
     }
   }
 
@@ -919,12 +1150,35 @@
       });
     });
     $('exBtns').children[state.example].classList.add('active');
+
+    var catKeys = ['pool', 'altar', 'market', 'factory', 'brew'];
+    var catTotal = 0;
+    $('machBtns').innerHTML = catKeys.map(function (k) {
+      catTotal += CAT[k].patterns.length;
+      return '<button type="button" data-m="' + k + '">' + CAT[k].name + '<small>' + CAT[k].patterns.length + ' pattern' + (CAT[k].patterns.length === 1 ? '' : 's') + '</small></button>';
+    }).join('');
+    $('allCount').textContent = catTotal + ' patterns';
+    Array.prototype.forEach.call($('machBtns').children, function (b) {
+      b.addEventListener('click', function () {
+        state.catMachine = b.dataset.m;
+        renderCatalogue();
+        logManaStats();
+      });
+    });
   }
 
   function wire() {
     Array.prototype.forEach.call($('viewBtns').children, function (b) {
       b.addEventListener('click', function () { setView(b.dataset.view); });
     });
+    Array.prototype.forEach.call($('manaTabs').children, function (b) {
+      b.addEventListener('click', function () { setManaTab(b.dataset.sub); });
+    });
+    $('allSearch').addEventListener('input', function () {
+      state.catQuery = $('allSearch').value;
+      renderCatalogue();
+    });
+    $('dgAmount').addEventListener('input', function () { $('dgAmount').classList.remove('invalid'); });
     $('encodeBtn').addEventListener('click', function () { state.encoded = true; renderMana(); });
     $('dgSave').addEventListener('click', saveDialog);
     $('dgCancel').addEventListener('click', closeDialog);
