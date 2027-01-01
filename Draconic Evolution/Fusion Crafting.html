@@ -1,0 +1,1232 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fusion Crafting — Draconic Evolution · Interactive Setup Study</title>
+<style>
+  :root {
+    --ink: #eef5ff;
+    --muted: #9eb4cc;
+    --faint: #6e86a1;
+    --line: rgba(172, 207, 255, 0.15);
+    --glass: rgba(5, 13, 26, 0.74);
+    --accent: #6fd3f2;
+    --accent-2: #b7e9ff;
+    --panel-w: 340px;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; overflow: hidden; }
+  body {
+    background: #07101d;
+    color: var(--ink);
+    font-family: "Segoe UI", Inter, system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .sky {
+    position: fixed; inset: 0; overflow: hidden;
+    background:
+      radial-gradient(ellipse 70% 55% at 16% 24%, rgba(168, 214, 255, 0.24), transparent 62%),
+      linear-gradient(180deg, #050d19 0%, #0a1c31 24%, #173553 49%, #3d5d7c 72%, #7f9bb3 91%, #a8bccb 100%);
+  }
+  .vignette {
+    position: fixed; inset: 0; pointer-events: none; z-index: 2;
+    background:
+      radial-gradient(ellipse 80% 85% at 46% 48%, transparent 52%, rgba(2, 7, 14, 0.42) 100%),
+      linear-gradient(180deg, rgba(2,7,14,0.18), transparent 20%, transparent 82%, rgba(2,7,14,0.18));
+  }
+  #gl {
+    position: fixed; inset: 0; width: 100%; height: 100%; display: block; z-index: 1;
+    cursor: grab; touch-action: none;
+  }
+  #gl.dragging { cursor: grabbing; }
+
+  .title-block {
+    position: fixed; z-index: 5; left: 38px; top: 30px; right: calc(var(--panel-w) + 56px);
+    pointer-events: none;
+    text-shadow: 0 2px 22px rgba(2, 8, 18, 0.6);
+  }
+  .eyebrow {
+    font: 600 10px/1.4 ui-monospace, "Cascadia Mono", Consolas, monospace;
+    letter-spacing: 0.24em; text-transform: uppercase; color: var(--accent-2);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .eyebrow::before { content: ""; width: 26px; height: 1px; background: var(--accent); opacity: 0.8; }
+  .title-block h1 {
+    margin: 12px 0 8px; font-weight: 300; font-size: clamp(30px, 4.4vw, 62px);
+    letter-spacing: 0.045em; line-height: 0.98;
+  }
+  .title-block h1 b { font-weight: 650; }
+  .title-block h1 i { font-style: normal; font-weight: 200; color: var(--accent); padding: 0 0.06em; }
+  .title-block p { margin: 0; max-width: 620px; color: #c3d5e8; font-size: 13.5px; line-height: 1.55; }
+
+  .stamp {
+    position: fixed; z-index: 5; left: 38px; bottom: 24px;
+    display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px;
+    padding: 8px 13px; border-radius: 12px;
+    background: rgba(4, 11, 22, 0.46);
+    border: 1px solid rgba(178, 212, 248, 0.14);
+    backdrop-filter: blur(9px); -webkit-backdrop-filter: blur(9px);
+    font: 500 10.5px/1.4 ui-monospace, "Cascadia Mono", Consolas, monospace;
+    letter-spacing: 0.12em; text-transform: uppercase; color: rgba(234, 244, 253, 0.88);
+    text-shadow: 0 1px 12px rgba(1, 6, 14, 0.85);
+    pointer-events: none;
+  }
+  .stamp span.dot { color: var(--accent); }
+
+  .panel {
+    position: fixed; z-index: 6; top: 18px; right: 18px; bottom: 18px; width: var(--panel-w);
+    background: var(--glass); border: 1px solid var(--line); border-radius: 18px;
+    box-shadow: 0 24px 70px rgba(0, 6, 16, 0.48), inset 0 1px 0 rgba(255,255,255,0.05);
+    backdrop-filter: blur(18px) saturate(1.1); -webkit-backdrop-filter: blur(18px) saturate(1.1);
+    overflow-y: auto; overflow-x: hidden;
+    scrollbar-width: thin; scrollbar-color: rgba(143, 185, 230, 0.3) transparent;
+    padding: 22px 20px 18px;
+  }
+  .panel::-webkit-scrollbar { width: 6px; }
+  .panel::-webkit-scrollbar-thumb { background: rgba(143, 185, 230, 0.28); border-radius: 8px; }
+  .panel section { border-top: 1px solid var(--line); margin-top: 18px; padding-top: 16px; }
+  .panel h2 { margin: 8px 0 8px; font-size: 21px; font-weight: 550; letter-spacing: -0.01em; }
+  .panel h3 {
+    margin: 0 0 11px; font: 600 10px/1.4 ui-monospace, "Cascadia Mono", Consolas, monospace;
+    letter-spacing: 0.22em; text-transform: uppercase; color: var(--faint);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .panel p.copy { margin: 0; color: #b6c9dc; font-size: 12.5px; line-height: 1.6; }
+  .panel p.copy code { font: 500 11px/1 ui-monospace, "Cascadia Mono", Consolas, monospace; color: #cfe7f8; }
+  .lede .eyebrow { font-size: 9.5px; margin-bottom: 10px; }
+  .lede .eyebrow::before { width: 16px; }
+
+  .views { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; margin-bottom: 14px; }
+  .views.cols2 { grid-template-columns: repeat(2, 1fr); }
+  .views button {
+    appearance: none; border: 1px solid var(--line); background: rgba(132, 177, 228, 0.06);
+    color: #c9dbee; border-radius: 8px; padding: 7px 0 6px; cursor: pointer;
+    font: 600 9px/1 ui-monospace, "Cascadia Mono", Consolas, monospace; letter-spacing: 0.1em; text-transform: uppercase;
+    transition: background 0.15s, border-color 0.15s, color 0.15s;
+  }
+  .views button:hover { background: rgba(111, 211, 242, 0.13); border-color: rgba(111, 211, 242, 0.36); color: #f2fbff; }
+  .views button.active { background: rgba(111, 211, 242, 0.17); border-color: rgba(111, 211, 242, 0.55); color: #fff; }
+
+  .slider-row { margin: 11px 0 12px; }
+  .slider-row .lab { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; color: #c8d9eb; font-size: 12px; }
+  .slider-row .lab output { font: 600 10px/1 ui-monospace, "Cascadia Mono", Consolas, monospace; color: var(--accent-2); letter-spacing: 0.06em; }
+  input[type="range"] { -webkit-appearance: none; appearance: none; width: 100%; height: 18px; background: transparent; margin: 0; cursor: pointer; }
+  input[type="range"]::-webkit-slider-runnable-track { height: 2px; background: linear-gradient(90deg, rgba(111,211,242,0.65), rgba(140,177,220,0.2)); border-radius: 2px; }
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none; appearance: none; margin-top: -5px; width: 12px; height: 12px; border-radius: 50%;
+    background: #dff6ff; border: 2px solid #2a86a9; box-shadow: 0 0 0 3px rgba(111,211,242,0.13);
+  }
+  input[type="range"]::-moz-range-track { height: 2px; background: rgba(111,211,242,0.45); }
+  input[type="range"]::-moz-range-thumb { width: 10px; height: 10px; border-radius: 50%; background: #dff6ff; border: 2px solid #2a86a9; }
+
+  .cut-btns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; margin: 4px 0 8px; }
+  .stepper { display: flex; align-items: center; gap: 8px; }
+  .stepper input[type="range"] { flex: 1; }
+  .stepper button {
+    flex: 0 0 auto; width: 30px; height: 30px; border-radius: 8px; cursor: pointer;
+    border: 1px solid rgba(111, 211, 242, 0.38); background: rgba(111, 211, 242, 0.12);
+    color: #e7f9ff; font: 700 20px/1 ui-monospace, "Cascadia Mono", Consolas, monospace;
+    display: grid; place-items: center; padding: 0; user-select: none;
+  }
+  .stepper button:hover { background: rgba(111, 211, 242, 0.24); border-color: rgba(111, 211, 242, 0.7); }
+  .stepper button:active { transform: translateY(1px); }
+  .cut-btns button {
+    appearance: none; border: 1px solid var(--line); background: rgba(132, 177, 228, 0.05);
+    color: #b9cfe3; border-radius: 7px; padding: 6px 0 5px; cursor: pointer;
+    font: 600 8.5px/1.15 ui-monospace, "Cascadia Mono", Consolas, monospace; letter-spacing: 0.06em; text-transform: uppercase;
+  }
+  .cut-btns button:hover { background: rgba(111, 211, 242, 0.13); border-color: rgba(111, 211, 242, 0.36); color: #f2fbff; }
+
+  .checkline { display: flex; align-items: center; gap: 9px; color: #c8d9eb; font-size: 12px; cursor: pointer; margin-top: 8px; user-select: none; }
+  .checkline input { accent-color: #46b6dc; width: 14px; height: 14px; margin: 0; }
+
+  .palette { display: flex; flex-direction: column; gap: 2px; margin-top: 12px; }
+  .swatch-row { display: flex; align-items: center; gap: 9px; padding: 4px 0; font-size: 11.5px; color: #bdcedf; }
+  .swatch-row i { flex: 0 0 auto; width: 16px; height: 16px; border-radius: 4px; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.18), 0 2px 5px rgba(0,0,0,0.3); }
+  .swatch-row .nm { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; line-height: 1.2; color: #d6e5f3; }
+  .swatch-row .nm em { font-style: normal; color: var(--faint); font-size: 10px; letter-spacing: 0.01em; }
+  .swatch-row .qty { flex: 0 0 auto; display: flex; flex-direction: column; align-items: flex-end; gap: 2px; text-align: right; }
+  .swatch-row .qty b { font: 600 11.5px/1.1 ui-monospace, "Cascadia Mono", Consolas, monospace; color: #e8f3fb; letter-spacing: 0.01em; }
+  .swatch-row .qty small { font: 500 8.5px/1 ui-monospace, "Cascadia Mono", Consolas, monospace; color: #7f9bb6; letter-spacing: 0.03em; text-transform: uppercase; }
+  .palette-total { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-top: 7px; padding-top: 9px; border-top: 1px dashed var(--line); color: #9fb8cf; font-size: 11px; }
+  .palette-total .qty { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; text-align: right; }
+  .palette-total .qty b { font: 600 11.5px/1.1 ui-monospace, "Cascadia Mono", Consolas, monospace; color: #e8f3fb; }
+  .palette-total .qty small { font: 500 8.5px/1 ui-monospace, "Cascadia Mono", Consolas, monospace; color: #7f9bb6; letter-spacing: 0.03em; text-transform: uppercase; }
+
+  .specs dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 7px 14px; align-items: baseline; }
+  .specs dt { color: var(--faint); font-size: 11px; }
+  .specs dd { margin: 0; text-align: right; font: 600 11.5px/1.3 ui-monospace, "Cascadia Mono", Consolas, monospace; color: #d9e8f6; letter-spacing: 0.01em; }
+  .specs dd small { font-weight: 400; color: #7f9bb6; font-size: 9.5px; }
+  .note { margin-top: 14px; padding: 10px 11px; border-radius: 9px; background: rgba(111, 211, 242, 0.065); border: 1px solid rgba(111, 211, 242, 0.14); color: #a9c5da; font-size: 11px; line-height: 1.55; }
+  .note b { color: #d7effa; font-weight: 600; }
+  .steps { margin: 0; padding-left: 18px; color: #b6c9dc; font-size: 12px; line-height: 1.55; }
+  .steps li { margin-bottom: 7px; }
+  .steps li b { color: #dff0fb; }
+
+  .legend {
+    position: fixed; z-index: 5; left: 38px; top: 214px; width: 274px;
+    padding: 12px 13px 10px; border-radius: 14px; background: var(--glass);
+    border: 1px solid var(--line); box-shadow: 0 16px 44px rgba(0, 6, 16, 0.42);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    max-height: calc(100vh - 336px); overflow-y: auto;
+    scrollbar-width: thin; scrollbar-color: rgba(143, 185, 230, 0.3) transparent;
+  }
+  .legend.hidden { display: none; }
+  .legend h3 { margin: 0 0 8px; display: flex; justify-content: space-between; align-items: center; font: 600 10px/1.4 ui-monospace, "Cascadia Mono", Consolas, monospace; letter-spacing: 0.2em; text-transform: uppercase; color: var(--faint); }
+  .legend h3 button { appearance: none; border: 1px solid var(--line); background: rgba(132, 177, 228, 0.07); color: #c9dbee; border-radius: 6px; width: 20px; height: 20px; cursor: pointer; font-size: 13px; line-height: 1; padding: 0; }
+  .legend h3 button:hover { background: rgba(111, 211, 242, 0.16); border-color: rgba(111, 211, 242, 0.45); color: #fff; }
+  .leg-row { display: flex; align-items: center; gap: 11px; padding: 4px 0; }
+  .leg-row i { flex: 0 0 auto; width: 34px; height: 34px; border-radius: 7px; background-size: cover; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.22), 0 2px 6px rgba(0,0,0,0.35); }
+  .leg-row .t { display: flex; flex-direction: column; gap: 2px; line-height: 1.15; min-width: 0; }
+  .leg-row .t b { font-weight: 550; font-size: 12.5px; color: #e4effa; }
+  .leg-row .t em { font-style: normal; font-size: 10.5px; color: var(--faint); }
+  .swatch-row i { background-size: cover; }
+
+  #loading { position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; background: #07101d; color: #b9d7eb; transition: opacity 0.45s ease, visibility 0.45s; font: 500 11px/1.5 ui-monospace, "Cascadia Mono", Consolas, monospace; letter-spacing: 0.18em; text-transform: uppercase; }
+  #loading.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+  .err { position: fixed; z-index: 30; left: 24px; bottom: 24px; right: 24px; padding: 14px 16px; background: rgba(50, 10, 14, 0.92); border: 1px solid rgba(255, 120, 130, 0.45); border-radius: 10px; color: #ffd9dc; font: 12px/1.5 ui-monospace, monospace; white-space: pre-wrap; }
+
+  @media (max-width: 880px) {
+    :root { --panel-w: 300px; }
+    .title-block { left: 20px; top: 18px; right: 20px; }
+    .title-block p { display: none; }
+    .title-block h1 { font-size: 30px; margin-top: 8px; }
+    .stamp { display: none; }
+    .panel { top: auto; left: 10px; right: 10px; bottom: 10px; width: auto; height: 43vh; }
+    .legend { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition-duration: 0.001ms !important; } }
+  .views.cols4 { grid-template-columns: repeat(4, 1fr); }
+  .tier-label { margin: 9px 0 5px; color: #c8d9eb; font-size: 12px; }
+  .hint { margin: 7px 0 0; color: #8fa9c2; font-size: 10.5px; line-height: 1.45; }
+  .stepper button:disabled { opacity: 0.35; cursor: default; }
+  .panel section { margin-top: 24px; padding-top: 18px; }
+  .panel section.specs { margin-top: 28px; padding-top: 20px; }
+  .palette-attach { margin-top: 10px; padding-top: 9px; border-top: 1px dashed var(--line); display: flex; flex-direction: column; gap: 2px; }
+  .palette-attach.hidden { display: none; }
+  .palette-attach .attach-title { margin: 0 0 3px; font: 600 9px/1.4 ui-monospace, "Cascadia Mono", Consolas, monospace; letter-spacing: 0.16em; text-transform: uppercase; color: var(--faint); }
+  .palette-attach .swatch-row i { background: linear-gradient(135deg, #d7e6f2, #6f879c); }
+
+</style>
+</head>
+<body>
+<div class="sky"></div>
+<canvas id="gl" aria-label="Interactive voxel diagram of a Draconic Evolution Fusion Crafting Core with six injectors on its six cardinal rays, the distance rule, and the injector tier rule"></canvas>
+<div class="vignette"></div>
+
+<aside class="legend" id="legend">
+  <h3><span>Legend · pattern → block</span><button id="legendClose" type="button" title="Hide legend">×</button></h3>
+  <div id="legendRows"></div>
+</aside>
+
+<header class="title-block">
+  <div class="eyebrow">Project Infinity · Draconic Evolution · interactive setup study</div>
+  <h1>FUSION <i>//</i> <b>CRAFTING</b></h1>
+  <p id="titleCopy"></p>
+</header>
+
+<div class="stamp">
+  <span id="stampSize">— outer</span><span class="dot">●</span>
+  <span id="stampBlocks">— blocks</span><span class="dot">●</span>
+  <span>drag · orbit &nbsp;/&nbsp; scroll · zoom &nbsp;/&nbsp; right-drag · pan</span>
+</div>
+
+<aside class="panel">
+  <div class="lede">
+    <div class="eyebrow" id="ledeEyebrow"></div>
+    <h2 id="ledeTitle"></h2>
+    <p class="copy" id="ledeCopy"></p>
+  </div>
+
+  <section>
+    <h3>Injector distance <span id="sizeState">—</span></h3>
+    <div class="slider-row">
+      <div class="lab"><span>Core to injector — nearest → farthest</span><output id="sizeOut">—</output></div>
+      <div class="stepper">
+        <button id="sizeMinus" type="button" title="Closer">−</button>
+        <input id="sizeSlider" type="range" min="0" max="1" value="0" step="1">
+        <button id="sizePlus" type="button" title="Farther">+</button>
+      </div>
+    </div>
+    <p class="hint">Every stop moves the six injectors along the core's six cardinal rays and re-runs the placement check: <b>3–16 blocks</b> links, <b>2</b> is "too close" (<code>fusionInjectorMinDist = 2</code>, compared with ≤) and <b>17</b> is past the ±16 scan. Left = nearest (2), right = farthest (17).</p>
+  </section>
+  <section>
+    <h3>Injector tier <span id="tierState">—</span></h3>
+    <div class="views cols4" id="injTierBtns">
+      <button type="button" data-tier="draconium">Draconium</button>
+      <button type="button" data-tier="wyvern">Wyvern</button>
+      <button type="button" data-tier="draconic">Draconic</button>
+      <button type="button" data-tier="chaotic">Chaotic</button>
+    </div>
+    <p class="hint">The Wyvern Axe recipe is <b>WYVERN</b> tier: Draconium injectors are refused with "Injector tier too low"; Wyvern, Draconic and Chaotic pass and shorten the timers (300 / 220 / 140 / 60 ticks).</p>
+  </section>
+
+  <section>
+    <h3>View <span id="viewState">hero</span></h3>
+    <div class="views" id="views">
+      <button data-view="hero" class="active">Hero</button>
+      <button data-view="front">Front</button>
+      <button data-view="side">Side</button>
+      <button data-view="top">Top</button>
+      <button data-view="inner">Inner</button>
+    </div>
+    <div class="slider-row">
+      <div class="lab"><span>Build layer — show layers up to y</span><output id="cutYOut">off</output></div>
+      <div class="stepper">
+        <button id="layerMinus" type="button" title="Hide one layer">−</button>
+        <input id="cutY" type="range" min="0" max="18" value="18" step="1">
+        <button id="layerPlus" type="button" title="Show next layer">+</button>
+      </div>
+    </div>
+    <div class="cut-btns" id="cutBtns"></div>
+    <div class="slider-row">
+      <div class="lab"><span>Front cut — hide blocks with Z &gt;</span><output id="cutZOut">off</output></div>
+      <input id="cutZ" type="range" min="-9" max="9" value="9">
+    </div>
+    <label class="checkline"><input id="auto" type="checkbox"> Auto-orbit</label>
+    <label class="checkline"><input id="legendToggle" type="checkbox" checked> Show legend</label>
+  </section>
+
+  <section>
+    <h3>Block list</h3>
+    <div class="palette" id="palette"></div>
+    <div class="palette-attach hidden" id="paletteAttach"></div>
+  </section>
+
+  <section class="specs">
+    <h3>Specs</h3>
+    <dl id="specDl"></dl>
+    <div class="note" id="specNote"></div>
+  </section>
+
+  <section>
+    <h3>Build order</h3>
+    <ol class="steps" id="stepsOl"></ol>
+  </section>
+</aside>
+
+<div id="loading">Assembling fusion setup…</div>
+
+<script>
+(() => {
+  "use strict";
+  // ---------------------------------------------------------------------------
+  //  Materials — Draconic Evolution Fusion Crafting setup
+  //  Source: Draconic Evolution 3.1.2.621 (branch 1.20): IFusionRecipe,
+  //  TileFusionCraftingCore, CraftingInjector, TileFusionCraftingInjector;
+  //  pack config config/brandon3055/DraconicEvolution.cfg; pack recipe
+  //  kubejs/data/draconicevolution/recipes/tools/wyvern_axe.json.
+  // ---------------------------------------------------------------------------
+  const MAT = {
+    1: { key: "core",     name: "Fusion Crafting Core", hex: "#7d5fe0", group: 0, role: "Hub · holds the catalyst in its GUI (top slot); GUI opens on right-click", glow: 1, pat: 8 },
+    2: { key: "injector", name: "Fusion Crafting Injector", hex: "#2fc7a8", group: 0, role: "Ray · one ingredient each and its own FE buffer", glow: 0, pat: 5 },
+    3: { key: "unlinked", name: "Unlinked injector", hex: "#e05248", group: 0, role: "Too close (≤ 2 blocks) or out of range (> 16 blocks) — ignored by the core", glow: 0, pat: 9 },
+  };
+  const ORDER = [1, 2, 3];
+
+  function hexToRgb(hex) {
+    const n = parseInt(hex.slice(1), 16);
+    return [((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255];
+  }
+  for (const id of ORDER) MAT[id].rgb = hexToRgb(MAT[id].hex);
+
+  function fmtFE(n) {
+    const abs = Math.abs(n);
+    const units = [[1e15, "PFE"], [1e12, "TFE"], [1e9, "GFE"], [1e6, "MFE"], [1e3, "kFE"], [1, "FE"]];
+    for (const [u, name] of units) {
+      if (abs >= u) {
+        const v = n / u;
+        return Number(v).toLocaleString("en-US", { maximumFractionDigits: v >= 100 ? 1 : v >= 10 ? 2 : 4 }) + " " + name;
+      }
+    }
+    return fmt(n) + " FE";
+  }
+
+  // TechLevel indices: DRACONIUM 0, WYVERN 1, DRACONIC 2, CHAOTIC 3.
+  // ticks = pack config fusionChargeTime / fusionCraftTime entry for that tier.
+  const INJ_TIERS = {
+    draconium: { name: "Draconium", idx: 0, hex: "#4d8fe8", ticks: 300 },
+    wyvern:    { name: "Wyvern",    idx: 1, hex: "#2fc7a8", ticks: 220 },
+    draconic:  { name: "Draconic",  idx: 2, hex: "#9a5cf0", ticks: 140 },
+    chaotic:   { name: "Chaotic",   idx: 3, hex: "#e85a3c", ticks: 60 },
+  };
+
+  // Worked example: the pack's Wyvern Axe fusion recipe (6 ingredients = the six rays).
+  const RECIPE = {
+    name: "Wyvern Axe",
+    tierKey: "wyvern", tierIdx: 1, tierName: "WYVERN",
+    energy: 8000000,
+    catalyst: { name: "Diamond Axe", qty: 1, id: "minecraft:diamond_axe" },
+    ingredients: [
+      { name: "Draconium Core",      qty: 1, id: "draconicevolution:draconium_core" },
+      { name: "Draconium Ingot",     qty: 1, id: "#forge:ingots/draconium" },
+      { name: "Draconium Ingot",     qty: 1, id: "#forge:ingots/draconium" },
+      { name: "Basic Relay Crystal", qty: 1, id: "draconicevolution:basic_relay_crystal" },
+      { name: "Wyvern Energy Core",  qty: 1, id: "draconicevolution:wyvern_energy_core" },
+      { name: "Basic Relay Crystal", qty: 1, id: "draconicevolution:basic_relay_crystal" },
+    ],
+    result: "Wyvern Axe",
+    resultId: "kubejs:wyvern_axe → draconicevolution:wyvern_axe",
+  };
+
+  // Slider stops, ascending: 2 is the too-close case, 3–16 legal, 17 past the scan.
+  const DISTANCES = [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17];
+  const RANGE_MAX = 16;   // fusionInjectorRange
+  const MIN_DIST = 2;     // fusionInjectorMinDist, compared with <= so 2 itself is too close
+
+  function recipeItems() {
+    const agg = new Map();
+    for (const ing of RECIPE.ingredients) {
+      const cur = agg.get(ing.name) || { name: ing.name, qty: 0, id: ing.id };
+      cur.qty += ing.qty;
+      agg.set(ing.name, cur);
+    }
+    return [...agg.values()];
+  }
+
+  // ---------------------------------------------------------------------------
+  //  Fusion setup sizing
+  //  Valid injector: on a core axis, facing the core, line clear, cardinal
+  //  distance > fusionInjectorMinDist and within fusionInjectorRange.
+  //  The six rays used here: ±X, ±Z, +Y and −Y — one ingredient each.
+  // ---------------------------------------------------------------------------
+  function fusionSizing(d, tierKey) {
+    const t = INJ_TIERS[tierKey];
+    const n = RECIPE.ingredients.length;
+    const tooClose = d <= MIN_DIST;
+    const outOfRange = d > RANGE_MAX;
+    const linked = !tooClose && !outOfRange;
+    const tierOk = t.idx >= RECIPE.tierIdx;
+    const target = Math.floor(RECIPE.energy / n) + n;              // IFusionRecipe START: (energyCost / ingredients) + linked injector count
+    const rate = Math.floor(target / t.ticks);                     // chargeRate = itemEnergy / fusionChargeTime[tier]
+    const ticksToTotal = Math.ceil(RECIPE.energy / (rate * n));    // first tick the sum reaches total_energy (My inference)
+    const status = !linked
+      ? (tooClose ? "One or more injectors are too close!" : "No Valid Recipe — injectors out of range")
+      : (!tierOk ? "Injector tier too low" : "Ready to craft");
+    const short = !linked ? (tooClose ? "too close" : "out of range") : (!tierOk ? "tier too low" : "ready");
+    return { d, t, n, tooClose, outOfRange, linked, tierOk, target, rate, ticksToTotal, status, short };
+  }
+
+  function buildFusion(d, linked) {
+    const vox = [];
+    const m = linked ? 2 : 3;
+    vox.push({ x: 0, y: d, z: 0, m: 1 });                                   // core
+    for (const [x, y, z] of [[d, d, 0], [-d, d, 0], [0, d, d], [0, d, -d], [0, 2 * d, 0], [0, 0, 0]]) {
+      vox.push({ x, y, z, m });                                             // six injectors: +X −X +Z −Z +Y −Y
+    }
+    return vox;
+  }
+
+  function fusionViews(d) {
+    const env = 2 * d + 1;
+    const ty = d + 0.5;
+    const dist = Math.max(20, Math.round(env * 2.25 + 8));
+    return {
+      hero:  { yaw: 0.74,   pitch: 0.44, dist, ty },
+      front: { yaw: 0.0,    pitch: 0.26, dist: dist - 3, ty },
+      side:  { yaw: 1.5708, pitch: 0.26, dist: dist - 3, ty },
+      top:   { yaw: 0.0,    pitch: 1.44, dist, ty },
+      inner: { yaw: 0.74,   pitch: 0.32, dist: Math.max(11, Math.round(dist * 0.42)), ty },
+    };
+  }
+
+  function fusionCutButtons(d) {
+    return [[0, "Floor · 0"], [d, "Core · " + d], [2 * d, "Full"]];
+  }
+
+  function makeFusionModel(s) {
+    const d = s.dist;
+    const z = fusionSizing(d, s.tier);
+    const t = z.t;
+    MAT[2].name = `${t.name} Fusion Crafting Injector`;
+    MAT[2].hex = t.hex;
+    MAT[2].rgb = hexToRgb(t.hex);
+    MAT[2].role = `Ray · one ingredient each and its own FE buffer (${t.name} tier)`;
+
+    const seconds = x => (x / 20).toFixed(2) + " s";
+    const working = z.linked && z.tierOk;
+
+    let note;
+    if (z.tooClose) {
+      note = `<b>${d} blocks — too close.</b> Any injector at a cardinal distance of <b>2 or less</b> is rejected: the core compares <code>dist &lt;= fusionInjectorMinDist</code> (2), prints <b>"One or more injectors are too close!"</b> and clears its whole injector list. The nearest legal distance is <b>3</b>.`;
+    } else if (z.outOfRange) {
+      note = `<b>${d} blocks — out of range.</b> The core scans only <code>fusionInjectorRange = 16</code> blocks along each axis, so injectors further out are never linked and the core sees no ingredients: status <b>"No Valid Recipe"</b>.`;
+    } else if (!z.tierOk) {
+      note = `<b>${d} blocks — in range and facing the core, but the injector tier is too low.</b> ${RECIPE.name} is a <b>${RECIPE.tierName}</b> recipe; <code>getMinimumTier()</code> takes the lowest tier among the filled injectors and the craft is refused with <b>"Injector tier too low"</b>. Use ${RECIPE.tierName} injectors or better.`;
+    } else {
+      note = `<b>Ready to craft.</b> All six ${t.name} injectors are linked, face the core and sit ${d} blocks out (legal 3–16). Press <b>Craft</b> in the core GUI or apply a redstone signal to the core; the status line runs Charging → Crafting and the result lands in the core's output slot.`;
+    }
+    note += ` <b>My inference:</b> the per-tick and per-injector figures are arithmetic on the mod code and pack config, not an in-game measurement.`;
+
+    const steps = [
+      `<b>Craft the blocks.</b> Fusion Crafting Core: 3×3 <code>ABA / BCB / ABA</code> — 4 Lapis Blocks, 4 Diamonds, 1 Draconium Core. Draconium Fusion Crafting Injector: 3×3 <code>ABA / CDC / CCC</code> — 2 Diamonds, 1 Draconium Core, 5 Stone, 1 Iron Block. Higher injector tiers are fusion upgrades.`,
+      `<b>Place the core.</b> This diagram puts it ${d} blocks above the floor so the downward ray has room; in game it can sit anywhere.`,
+      `<b>Place one injector per ingredient on the six rays</b> — here ±X, ±Z, +Y and −Y at <b>${d} blocks</b> (legal <b>3–16</b>; 2 or less is "too close", 17 is out of range). Each must be on a core axis, <b>face the core</b> (stand on the core's side of the spot, look straight at it and place — the injector faces you, i.e. the core) and have a <b>clear line</b>: any solid block or nearer injector on the line unlinks it.`,
+      `<b>Load the catalyst</b> — right-click the core to open its GUI and put the <b>${RECIPE.catalyst.name}</b> in the <b>catalyst slot (top)</b>. The output slot is the bottom one.`,
+      `<b>Load the ingredients</b> — right-click an injector with its ingredient in your main hand. Stack mode (default) takes up to 64; <b>shift-right-click</b> toggles Single item mode (1 per injector) / Stack mode. Right-click an occupied injector to take the item back (empty hand) or drop it (full hand).`,
+      `<b>Power the injectors</b> — the core takes no FE. Every injector has its own FE buffer and only accepts energy once a craft starts; connect an FE cable to each injector (cap ${fmt(z.rate)} FE/t each with ${t.name} injectors here).`,
+      `<b>Start the craft</b> — press <b>Craft</b> in the core GUI (enabled once a recipe matches and nothing is crafting) or apply a redstone signal to the core.`,
+      `<b>Charging → Crafting.</b> Charging ends when the six injector buffers sum to the ${fmtFE(RECIPE.energy)} cost; Crafting then runs <b>${t.ticks} ticks</b> (${seconds(t.ticks)}). On completion the ingredients and catalyst are consumed and the result is placed in the core's output slot.`,
+      `<b>More than six ingredients?</b> The jar's larger recipes (up to 12) use the 1-block-offset lanes beside a ray: the scan is ±16 along the axis with a ±1 sideways tolerance, so a 3×3 lane runs along each of the six directions, one linked injector per lane.`,
+    ];
+
+    const attachments = [
+      { name: RECIPE.catalyst.name, role: `Catalyst — core GUI catalyst slot (top) · ${RECIPE.catalyst.id}`, qty: RECIPE.catalyst.qty, unit: "item" },
+      ...recipeItems().map(i => ({ name: i.name, role: `Ingredient — one injector each · ${i.id}`, qty: i.qty, unit: i.qty === 1 ? "item" : "items" })),
+      { name: RECIPE.result, role: `Result — core GUI output slot (bottom) · ${RECIPE.resultId}`, qty: 1, unit: "item" },
+    ];
+
+    const copyStatus = working
+      ? `Cost <b>${fmtFE(RECIPE.energy)}</b> — <b>${z.status}</b>.`
+      : `Cost <b>${fmtFE(RECIPE.energy)}</b> — <b>${z.status}</b>.`;
+
+    return {
+      name: "fusion",
+      dims: `${2 * d + 1} × ${2 * d + 1} × ${2 * d + 1}`,
+      attachments,
+      N: 2 * d,
+      zLim: d,
+      rim: d + 1,
+      shadowR: Math.max(6, d + 1),
+      lift: 0.0,
+      build: () => buildFusion(d, z.linked),
+      eyebrow: `Fusion Crafting · ${d}-block reach · ${t.name} injectors`,
+      title: `Fusion Crafting · ${RECIPE.name} · ${z.status}`,
+      copy: `The <b>${RECIPE.name}</b> fusion recipe laid out on the six cardinal rays: a <b>Fusion Crafting Core</b> holding the <b>${RECIPE.catalyst.name}</b> catalyst and <b>six ${t.name} Fusion Crafting Injectors</b> at <b>${d} blocks</b>. ${copyStatus}`,
+      stamp: `${d} blocks from core · ${t.name} injectors · ${z.short}`,
+      views: fusionViews(d),
+      cutButtons: fusionCutButtons(d),
+      specRows: () => [
+        ["Recipe", `${RECIPE.name} <small>pack recipe kubejs/data/draconicevolution/recipes/tools/wyvern_axe.json</small>`],
+        ["Catalyst", `${RECIPE.catalyst.name} ×${RECIPE.catalyst.qty} <small>core GUI catalyst slot (top)</small>`],
+        ["Ingredients", `${z.n} <small>one in each of the six ray injectors</small>`],
+        ["Recipe tier", `${RECIPE.tierName} <small>every loaded injector must be ≥ ${RECIPE.tierName}</small>`],
+        ["Injector tier", `${t.name} <small>TechLevel index ${t.idx} — Injector tier buttons</small>`],
+        ["Tier check", `${z.tierOk ? "OK" : "Too low"} <small>getMinimumTier() ≥ recipe tier</small>`],
+        ["Distance", `${d} blocks <small>${z.tooClose ? "too close — must exceed fusionInjectorMinDist (2)" : z.outOfRange ? "out of range — scan stops at fusionInjectorRange (16)" : "valid: 3–16 blocks"}</small>`],
+        ["Status", `${z.status} <small>core GUI status line for this setup</small>`],
+        ["Energy cost", `${fmtFE(RECIPE.energy)} <small>${fmt(RECIPE.energy)} FE = recipe total_energy</small>`],
+        ["Per-injector target", `${fmt(z.target)} FE <small>⌊${fmt(RECIPE.energy)} ÷ ${z.n}⌋ + ${z.n} injectors, set on START</small>`],
+        ["Charge rate cap", `${fmt(z.rate)} FE/t <small>⌊${fmt(z.target)} ÷ ${t.ticks} ticks⌋ per injector — fusionChargeTime ${t.name} = ${t.ticks}</small>`],
+        ["Charge phase", `≥ ${z.ticksToTotal} ticks <small>${seconds(z.ticksToTotal)}; first tick the six-injector sum reaches ${fmt(RECIPE.energy)} FE — My inference</small>`],
+        ["Craft phase", `${t.ticks} ticks <small>${seconds(t.ticks)} — fusionCraftTime of the lowest-tier injector in use (${t.name})</small>`],
+        ["Output", `${RECIPE.result} ×1 <small>core output slot; ${RECIPE.resultId}</small>`],
+      ],
+      note,
+      steps,
+      stats: {
+        dist: d, tier: s.tier, linked: z.linked, tierOk: z.tierOk, status: z.status,
+        ingredients: z.n, placedBlocks: 7, energyCost: RECIPE.energy, perInjectorTarget: z.target,
+        chargeRatePerTick: z.rate, chargeTicks: z.ticksToTotal, craftTicks: t.ticks,
+      },
+    };
+  }
+
+  // ---------------------------------------------------------------------------
+  //  State + controls
+  // ---------------------------------------------------------------------------
+  let state = { dist: 3, tier: "wyvern" };
+
+  function buildModelFromState(s) { return makeFusionModel(s); }
+
+  function syncControls() {
+    const idx = DISTANCES.indexOf(state.dist);
+    const sl = document.getElementById("sizeSlider");
+    sl.min = 0; sl.max = DISTANCES.length - 1; sl.step = 1; sl.value = idx;
+    document.getElementById("sizeState").textContent = `${state.dist} blocks`;
+    document.getElementById("sizeOut").textContent = `${state.dist} blocks`;
+    document.getElementById("tierState").textContent = `${INJ_TIERS[state.tier].name} injectors`;
+    document.querySelectorAll("#injTierBtns button").forEach(b => b.classList.toggle("active", b.dataset.tier === state.tier));
+  }
+
+  function wireExtra(rebuild) {
+    const sl = document.getElementById("sizeSlider");
+    sl.addEventListener("input", () => { state.dist = DISTANCES[+sl.value]; rebuild(true); });
+    document.getElementById("sizeMinus").addEventListener("click", () => {
+      const i = DISTANCES.indexOf(state.dist);
+      if (i > 0) { state.dist = DISTANCES[i - 1]; rebuild(true); }
+    });
+    document.getElementById("sizePlus").addEventListener("click", () => {
+      const i = DISTANCES.indexOf(state.dist);
+      if (i < DISTANCES.length - 1) { state.dist = DISTANCES[i + 1]; rebuild(true); }
+    });
+    document.getElementById("injTierBtns").addEventListener("click", e => {
+      const b = e.target.closest("button[data-tier]");
+      if (b && b.dataset.tier !== state.tier) { state.tier = b.dataset.tier; rebuild(true); }
+    });
+  }
+
+  // ---------------------------------------------------------------------------
+  //  WebGL helpers (same renderer as turbine-voxel-study.html)
+  // ---------------------------------------------------------------------------
+  function mat4Perspective(fov, aspect, near, far) {
+    const f = 1 / Math.tan(fov / 2), nf = 1 / (near - far);
+    return new Float32Array([
+      f / aspect, 0, 0, 0,
+      0, f, 0, 0,
+      0, 0, (far + near) * nf, -1,
+      0, 0, 2 * far * near * nf, 0
+    ]);
+  }
+  function mat4LookAt(eye, center, up) {
+    let zx = eye[0] - center[0], zy = eye[1] - center[1], zz = eye[2] - center[2];
+    let zl = Math.hypot(zx, zy, zz); zx /= zl; zy /= zl; zz /= zl;
+    let xx = up[1] * zz - up[2] * zy, xy = up[2] * zx - up[0] * zz, xz = up[0] * zy - up[1] * zx;
+    let xl = Math.hypot(xx, xy, xz); xx /= xl; xy /= xl; xz /= xl;
+    const yx = zy * xz - zz * xy, yy = zz * xx - zx * xz, yz = zx * xy - zy * xx;
+    return new Float32Array([
+      xx, yx, zx, 0,
+      xy, yy, zy, 0,
+      xz, yz, zz, 0,
+      -(xx * eye[0] + xy * eye[1] + xz * eye[2]),
+      -(yx * eye[0] + yy * eye[1] + yz * eye[2]),
+      -(zx * eye[0] + zy * eye[1] + zz * eye[2]),
+      1
+    ]);
+  }
+  function mat4Mul(a, b) {
+    const o = new Float32Array(16);
+    for (let c = 0; c < 4; c++) {
+      for (let r = 0; r < 4; r++) {
+        o[c * 4 + r] = a[r] * b[c * 4] + a[4 + r] * b[c * 4 + 1] + a[8 + r] * b[c * 4 + 2] + a[12 + r] * b[c * 4 + 3];
+      }
+    }
+    return o;
+  }
+
+  const CUBE_VERTS = [];
+  {
+    const faces = [
+      { n: [ 1, 0, 0], u: [0, 0,-1], v: [0, 1, 0] },
+      { n: [-1, 0, 0], u: [0, 0, 1], v: [0, 1, 0] },
+      { n: [ 0, 1, 0], u: [1, 0, 0], v: [0, 0,-1] },
+      { n: [ 0,-1, 0], u: [1, 0, 0], v: [0, 0, 1] },
+      { n: [ 0, 0, 1], u: [1, 0, 0], v: [0, 1, 0] },
+      { n: [ 0, 0,-1], u: [-1, 0, 0], v: [0, 1, 0] },
+    ];
+    for (const f of faces) {
+      const h = 0.5;
+      const corners = [
+        [ f.n[0] * h - f.u[0] * h - f.v[0] * h, f.n[1] * h - f.u[1] * h - f.v[1] * h, f.n[2] * h - f.u[2] * h - f.v[2] * h ],
+        [ f.n[0] * h + f.u[0] * h - f.v[0] * h, f.n[1] * h + f.u[1] * h - f.v[1] * h, f.n[2] * h + f.u[2] * h - f.v[2] * h ],
+        [ f.n[0] * h + f.u[0] * h + f.v[0] * h, f.n[1] * h + f.u[1] * h + f.v[1] * h, f.n[2] * h + f.u[2] * h + f.v[2] * h ],
+        [ f.n[0] * h - f.u[0] * h + f.v[0] * h, f.n[1] * h - f.u[1] * h + f.v[1] * h, f.n[2] * h - f.u[2] * h + f.v[2] * h ],
+      ];
+      for (const ci of [0, 1, 2, 0, 2, 3]) {
+        CUBE_VERTS.push(corners[ci][0], corners[ci][1], corners[ci][2], f.n[0], f.n[1], f.n[2]);
+      }
+    }
+  }
+
+  const VS_CUBE = `#version 300 es
+    precision highp float;
+    layout(location=0) in vec3 aPos;
+    layout(location=1) in vec3 aNrm;
+    layout(location=2) in vec3 aOff;
+    layout(location=3) in vec3 aCol;
+    layout(location=4) in float aGroup;
+    layout(location=5) in float aGlow;
+    layout(location=6) in float aPattern;
+    uniform mat4 uViewProj;
+    uniform vec4 uVis;
+    uniform float uCutY;
+    uniform float uCutZ;
+    out vec3 vN;
+    out vec3 vCol;
+    out float vGlow;
+    out vec3 vOff;
+    out vec2 vUV;
+    out float vPat;
+    void main() {
+      float vis = aGroup < 0.5 ? uVis.x : (aGroup < 1.5 ? uVis.y : (aGroup < 2.5 ? uVis.z : uVis.w));
+      if (vis < 0.5 || aOff.y > uCutY || aOff.z > uCutZ) {
+        gl_Position = vec4(2.0, 2.0, 2.0, 1.0);
+        return;
+      }
+      vec3 world = aOff + aPos * 0.94;
+      gl_Position = uViewProj * vec4(world, 1.0);
+      vN = aNrm;
+      vCol = aCol;
+      vGlow = aGlow;
+      vOff = aOff;
+      vPat = aPattern;
+      vec2 uv = abs(aNrm.x) > 0.5 ? aPos.zy : (abs(aNrm.y) > 0.5 ? aPos.xz : aPos.xy);
+      vUV = uv + 0.5;
+    }`;
+
+  const FS_CUBE = `#version 300 es
+    precision highp float;
+    in vec3 vN;
+    in vec3 vCol;
+    in float vGlow;
+    in vec3 vOff;
+    in vec2 vUV;
+    in float vPat;
+    uniform float uTime;
+    uniform vec3 uSunDir;
+    out vec4 outColor;
+
+    // Per-material face patterns: p is 0..1 across the face.
+    float patMask(vec2 p, float id) {
+      vec2 q = p * 2.0 - 1.0;
+      if (id < 0.5) return 1.0;                                            // plain
+      if (id < 1.5) return step(0.5, fract(p.y * 3.0));                    // horizontal bands
+      if (id < 2.5) return step(0.5, fract(p.x * 3.0));                    // vertical lines
+      if (id < 3.5) return step(0.5, fract((p.x + p.y) * 2.5));            // diagonal stripes
+      if (id < 4.5) return step(0.5, fract(p.y * 3.0 + abs(q.x) * 1.5));   // zigzag chevrons
+      if (id < 5.5) return max(step(0.5, fract(p.x * 2.0)), step(0.5, fract(p.y * 2.0))); // grid
+      if (id < 6.5) return mod(floor(p.x * 3.0) + floor(p.y * 3.0), 2.0);  // checker
+      if (id < 7.5) { vec2 c = fract(p * 3.0) - 0.5; return 1.0 - smoothstep(0.17, 0.24, length(c)); } // dots
+      if (id < 8.5) return 1.0 - step(0.26, min(abs(q.x), abs(q.y)));      // plus cross
+      return 1.0 - step(0.24, abs(abs(q.x) - abs(q.y)));                   // X
+    }
+
+    void main() {
+      vec3 n = normalize(vN);
+      float sun = max(dot(n, uSunDir), 0.0);
+      float sky = 0.5 + 0.5 * n.y;
+      float underside = max(-n.y, 0.0);
+      float face = n.y > 0.5 ? 1.06 : (n.y < -0.5 ? 0.72 : 0.92);
+      float light = 0.56 + 0.24 * sky + 0.08 * underside + 0.64 * sun * face;
+      vec3 tint = mix(vec3(0.86, 0.92, 1.0), vec3(1.0, 0.975, 0.93), smoothstep(0.04, 0.72, sun));
+      float pat = patMask(vUV, vPat);
+      float bh = fract(sin(dot(floor(vOff), vec3(12.9898, 78.233, 37.719))) * 43758.5453);
+      vec3 lit = clamp(vCol * light * tint, 0.0, 1.0);
+      lit *= mix(0.62, 1.12, pat) * (0.94 + 0.12 * bh);
+      float pulse = 0.86 + 0.14 * sin(uTime * 1.25 + vOff.y * 0.27 + vOff.x * 0.08 + vOff.z * 0.05);
+      vec3 em = vCol * (1.04 + 0.32 * pulse) + vec3(0.01, 0.05, 0.10) * pulse;
+      em = min(em, vec3(1.0)) * mix(0.62, 1.16, pat);
+      vec3 col = mix(lit, em, vGlow);
+      outColor = vec4(col, 1.0);
+    }`;
+
+  const VS_LINE = `#version 300 es
+    precision highp float;
+    layout(location=0) in vec3 aPos;
+    layout(location=1) in vec4 aCol;
+    uniform mat4 uViewProj;
+    out vec4 vCol;
+    void main() { gl_Position = uViewProj * vec4(aPos, 1.0); vCol = aCol; }`;
+
+  const FS_LINE = `#version 300 es
+    precision highp float;
+    in vec4 vCol;
+    out vec4 outColor;
+    void main() { outColor = vCol; }`;
+
+  function compile(gl, type, src) {
+    const s = gl.createShader(type);
+    gl.shaderSource(s, src); gl.compileShader(s);
+    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error("Shader compile failed:\n" + gl.getShaderInfoLog(s));
+    return s;
+  }
+  function program(gl, vs, fs) {
+    const p = gl.createProgram();
+    gl.attachShader(p, compile(gl, gl.VERTEX_SHADER, vs));
+    gl.attachShader(p, compile(gl, gl.FRAGMENT_SHADER, fs));
+    gl.linkProgram(p);
+    if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error("Program link failed:\n" + gl.getProgramInfoLog(p));
+    return p;
+  }
+
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+
+  const PATNAME = { 1: "horizontal bands", 2: "vertical lines", 3: "diagonal stripes", 4: "zigzag", 5: "grid", 6: "checker", 7: "dots", 8: "plus cross", 9: "X" };
+  function shade(hex, f) {
+    const n = parseInt(hex.slice(1), 16);
+    const r = Math.min(255, Math.round(((n >> 16) & 255) * f));
+    const g = Math.min(255, Math.round(((n >> 8) & 255) * f));
+    const b = Math.min(255, Math.round((n & 255) * f));
+    return `rgb(${r},${g},${b})`;
+  }
+  function swatchURL(pat, hex) {
+    const S = 64;
+    const cv = document.createElement("canvas"); cv.width = S; cv.height = S;
+    const ctx = cv.getContext("2d");
+    const dark = shade(hex, 0.62), light = shade(hex, 1.12);
+    ctx.fillStyle = dark; ctx.fillRect(0, 0, S, S);
+    ctx.fillStyle = light; ctx.strokeStyle = light;
+    if (pat === 1) { for (let k = 0; k < 3; k++) ctx.fillRect(0, (k + 0.5) * S / 3, S, S / 6); }
+    else if (pat === 2) { for (let k = 0; k < 3; k++) ctx.fillRect((k + 0.5) * S / 3, 0, S / 6, S); }
+    else if (pat === 3) {
+      ctx.save(); ctx.translate(S / 2, S / 2); ctx.rotate(-Math.PI / 4);
+      for (let k = -6; k <= 6; k++) ctx.fillRect(-S, k * S / 5 + S / 10, 2 * S, S / 10);
+      ctx.restore();
+    } else if (pat === 4) {
+      ctx.lineWidth = S * 0.15; ctx.lineJoin = "miter";
+      for (let m = -2; m <= 5; m++) {
+        ctx.beginPath();
+        let started = false;
+        for (let i = 0; i <= 16; i++) {
+          const px = i / 16, q = 2 * px - 1;
+          const py = (m + 0.75 - 1.5 * Math.abs(q)) / 3;
+          if (py < -0.1 || py > 1.1) continue;
+          if (!started) { ctx.moveTo(px * S, py * S); started = true; } else ctx.lineTo(px * S, py * S);
+        }
+        ctx.stroke();
+      }
+    } else if (pat === 5) {
+      for (let i = 0; i < 2; i++) for (let j = 0; j < 2; j++) {
+        ctx.fillRect(i * S / 2 + S / 4, j * S / 2, S / 4, S / 2);
+        ctx.fillRect(i * S / 2, j * S / 2 + S / 4, S / 2, S / 4);
+      }
+    } else if (pat === 6) {
+      for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) if ((i + j) % 2 === 0) ctx.fillRect(i * S / 3, j * S / 3, S / 3, S / 3);
+    } else if (pat === 7) {
+      for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) { ctx.beginPath(); ctx.arc((i + 0.5) * S / 3, (j + 0.5) * S / 3, S * 0.115, 0, Math.PI * 2); ctx.fill(); }
+    } else if (pat === 8) {
+      ctx.fillRect(0, S * 0.37, S, S * 0.26); ctx.fillRect(S * 0.37, 0, S * 0.26, S);
+    } else if (pat === 9) {
+      ctx.lineWidth = S * 0.20;
+      ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(S, S); ctx.moveTo(S, 0); ctx.lineTo(0, S); ctx.stroke();
+    }
+    return cv.toDataURL();
+  }
+
+  const fmt = n => n.toLocaleString("en-US");
+
+  function buildLegend(byMat) {
+    const wrap = document.getElementById("legendRows");
+    wrap.innerHTML = "";
+    for (const id of ORDER) {
+      const m = MAT[id], n = byMat[m.key] || 0;
+      if (!n) continue;
+      const row = document.createElement("div");
+      row.className = "leg-row";
+      row.innerHTML = `<i style="background-image:url(${swatchURL(m.pat, m.hex)})"></i>`
+        + `<span class="t"><b>${m.name}</b><em>${PATNAME[m.pat] || "solid"} · ${fmt(n)} block${n === 1 ? "" : "s"}</em></span>`;
+      wrap.appendChild(row);
+    }
+  }
+
+  function buildPaletteUI(byMat, total) {
+    const wrap = document.getElementById("palette");
+    wrap.innerHTML = "";
+    for (const id of ORDER) {
+      const m = MAT[id], n = byMat[m.key] || 0;
+      if (!n) continue;
+      const stacks = Math.ceil(n / 64);
+      const row = document.createElement("div");
+      row.className = "swatch-row";
+      row.innerHTML = `<i></i>`
+        + `<span class="nm">${m.name}<em>${m.role}</em></span>`
+        + `<span class="qty"><b>${fmt(n)}</b><small>${fmt(stacks)} stack${stacks === 1 ? "" : "s"}</small></span>`;
+      row.querySelector("i").style.backgroundImage = `url(${swatchURL(m.pat, m.hex)})`;
+      wrap.appendChild(row);
+    }
+    const tr = document.createElement("div");
+    tr.className = "palette-total";
+    tr.innerHTML = `<span>Total to place</span><span class="qty"><b>${fmt(total)} blocks</b>`
+      + `<small>${fmt(Math.ceil(total / 64))} stacks</small></span>`;
+    wrap.appendChild(tr);
+  }
+
+  function buildAttachmentsUI(list) {
+    const wrap = document.getElementById("paletteAttach");
+    if (!wrap) return;
+    if (!list || !list.length) { wrap.innerHTML = ""; wrap.classList.add("hidden"); return; }
+    wrap.classList.remove("hidden");
+    wrap.innerHTML = `<div class="attach-title">Attachments — not placed blocks</div>`;
+    for (const a of list) {
+      const row = document.createElement("div");
+      row.className = "swatch-row attach-row";
+      row.innerHTML = `<i></i><span class="nm">${a.name}<em>${a.role}</em></span><span class="qty"><b>${fmt(a.qty)}</b><small>${a.unit}</small></span>`;
+      wrap.appendChild(row);
+    }
+  }
+
+  function main() {
+    const canvas = document.getElementById("gl");
+    const gl = canvas.getContext("webgl2", { antialias: true, alpha: true, premultipliedAlpha: false });
+    if (!gl) throw new Error("WebGL2 is required to view this voxel study. Try a current Chrome, Edge, Firefox or Safari.");
+
+    const FOV = 37 * Math.PI / 180;
+    const ui = {
+      cutY: document.getElementById("cutY"), cutZ: document.getElementById("cutZ"),
+      cutYOut: document.getElementById("cutYOut"), cutZOut: document.getElementById("cutZOut"),
+      layerMinus: document.getElementById("layerMinus"), layerPlus: document.getElementById("layerPlus"),
+      auto: document.getElementById("auto"), viewState: document.getElementById("viewState"),
+    };
+
+    const legendEl = document.getElementById("legend");
+    const legendToggle = document.getElementById("legendToggle");
+    document.getElementById("legendClose").addEventListener("click", () => {
+      legendToggle.checked = false;
+      legendEl.classList.add("hidden");
+    });
+    legendToggle.addEventListener("change", () => legendEl.classList.toggle("hidden", !legendToggle.checked));
+
+    const progCube = program(gl, VS_CUBE, FS_CUBE);
+    const progLine = program(gl, VS_LINE, FS_LINE);
+    const locCube = {
+      pos: gl.getAttribLocation(progCube, "aPos"), nrm: gl.getAttribLocation(progCube, "aNrm"),
+      off: gl.getAttribLocation(progCube, "aOff"), col: gl.getAttribLocation(progCube, "aCol"),
+      grp: gl.getAttribLocation(progCube, "aGroup"), glow: gl.getAttribLocation(progCube, "aGlow"),
+      pat: gl.getAttribLocation(progCube, "aPattern"),
+    };
+    const uniCube = {
+      vp: gl.getUniformLocation(progCube, "uViewProj"), vis: gl.getUniformLocation(progCube, "uVis"),
+      cutY: gl.getUniformLocation(progCube, "uCutY"), cutZ: gl.getUniformLocation(progCube, "uCutZ"),
+      time: gl.getUniformLocation(progCube, "uTime"), sun: gl.getUniformLocation(progCube, "uSunDir"),
+    };
+    const locLine = { pos: gl.getAttribLocation(progLine, "aPos"), col: gl.getAttribLocation(progLine, "aCol") };
+    const uniLine = { vp: gl.getUniformLocation(progLine, "uViewProj") };
+
+    function makeBuf(target, data) {
+      const b = gl.createBuffer();
+      gl.bindBuffer(target, b);
+      gl.bufferData(target, data, gl.STATIC_DRAW);
+      return b;
+    }
+
+    const bufCube = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, bufCube);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(CUBE_VERTS), gl.STATIC_DRAW);
+
+    const cam = {
+      yaw: 0.74, pitch: 0.50, dist: 46, tx: 0, ty: 8.6, tz: 0,
+      gyaw: 0.74, gpitch: 0.50, gdist: 46, gtx: 0, gty: 8.6, gtz: 0,
+    };
+    let model = null, vox = null, n = 0, VIEWS = null, zLim = 1;
+    let bufOff, bufCol, bufGrp, bufGlow, bufPat, bufGrid, bufShadow;
+    let gridVertCount = 0, shadowCount = 0;
+    let cutY = 999.0, cutZ = 999.0;
+    let sceneBuffers = [];
+    let currentView = "hero";
+    let firstBuild = true;
+
+    function applyCutY(v) {
+      cutY = v >= model.N ? 999.0 : v + 0.5;
+      ui.cutY.value = v;
+      ui.cutYOut.textContent = v >= model.N ? "off" : `y ≤ ${v}`;
+    }
+    function applyCutZ(v) {
+      cutZ = v >= zLim ? 999.0 : v;
+      ui.cutZOut.textContent = v >= zLim ? "off" : `z ≤ ${v}`;
+    }
+
+    function setView(name) {
+      const v = VIEWS[name];
+      if (!v) return;
+      currentView = name;
+      cam.gyaw = v.yaw; cam.gpitch = v.pitch; cam.gdist = v.dist; cam.gty = v.ty;
+      cam.gtx = 0; cam.gtz = 0;
+      document.querySelectorAll("#views button").forEach(b => b.classList.toggle("active", b.dataset.view === name));
+      ui.viewState.textContent = name;
+      if (name === "top") ui.auto.checked = false;
+    }
+    function jumpToView(name) {
+      const v = VIEWS[name];
+      if (!v) return;
+      currentView = name;
+      cam.yaw = cam.gyaw = v.yaw;
+      cam.pitch = cam.gpitch = v.pitch;
+      cam.dist = cam.gdist = v.dist;
+      cam.tx = cam.gtx = 0; cam.ty = cam.gty = v.ty; cam.tz = cam.gtz = 0;
+      document.querySelectorAll("#views button").forEach(b => b.classList.toggle("active", b.dataset.view === name));
+      ui.viewState.textContent = name;
+    }
+
+    function rebuild(keepView) {
+      if (keepView === undefined) keepView = true;
+      model = buildModelFromState(state);
+      VIEWS = model.views;
+      zLim = model.zLim;
+
+      for (const b of sceneBuffers) if (b) gl.deleteBuffer(b);
+      sceneBuffers = [];
+
+      vox = model.build();
+      const byMat = {}, byGroup = [0, 0, 0, 0];
+      for (const v of vox) {
+        const m = MAT[v.m];
+        byMat[m.key] = (byMat[m.key] || 0) + 1;
+        byGroup[m.group] = (byGroup[m.group] || 0) + 1;
+      }
+      n = vox.length;
+
+      document.getElementById("titleCopy").innerHTML = model.copy || "";
+      document.getElementById("ledeEyebrow").textContent = model.eyebrow;
+      document.getElementById("ledeTitle").textContent = model.title;
+      document.getElementById("ledeCopy").innerHTML = model.copy || "";
+      document.getElementById("stampSize").textContent = model.stamp;
+      document.getElementById("stampBlocks").textContent = `${fmt(n)} solid blocks`;
+      const rows = typeof model.specRows === "function" ? model.specRows(byMat) : model.specRows;
+      document.getElementById("specDl").innerHTML = rows
+        .map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("");
+      document.getElementById("specNote").innerHTML = model.note;
+      document.getElementById("stepsOl").innerHTML = model.steps.map(s => `<li>${s}</li>`).join("");
+      document.getElementById("cutBtns").innerHTML = model.cutButtons
+        .map(([y, label]) => `<button type="button" data-y="${y}">${label}</button>`).join("");
+      buildPaletteUI(byMat, n);
+      buildAttachmentsUI(model.attachments);
+      buildLegend(byMat);
+
+      const offs = new Float32Array(n * 3), cols = new Float32Array(n * 3), groups = new Float32Array(n), glows = new Float32Array(n), pats = new Float32Array(n);
+      for (let i = 0; i < n; i++) {
+        const v = vox[i], m = MAT[v.m];
+        offs[i * 3] = v.x; offs[i * 3 + 1] = v.y + 0.5; offs[i * 3 + 2] = v.z;
+        cols[i * 3] = m.rgb[0]; cols[i * 3 + 1] = m.rgb[1]; cols[i * 3 + 2] = m.rgb[2];
+        groups[i] = m.group; glows[i] = m.glow ? 1 : 0; pats[i] = m.pat;
+      }
+      bufOff = makeBuf(gl.ARRAY_BUFFER, offs); sceneBuffers.push(bufOff);
+      bufCol = makeBuf(gl.ARRAY_BUFFER, cols); sceneBuffers.push(bufCol);
+      bufGrp = makeBuf(gl.ARRAY_BUFFER, groups); sceneBuffers.push(bufGrp);
+      bufGlow = makeBuf(gl.ARRAY_BUFFER, glows); sceneBuffers.push(bufGlow);
+      bufPat = makeBuf(gl.ARRAY_BUFFER, pats); sceneBuffers.push(bufPat);
+
+      const gridTris = [];
+      function pushLine(x1, z1, x2, z2, width, c) {
+        const dx = x2 - x1, dz = z2 - z1, l = Math.hypot(dx, dz) || 1;
+        const nx = -dz / l * width * 0.5, nz = dx / l * width * 0.5;
+        const y = 0.02;
+        const a = [x1 + nx, y, z1 + nz], b = [x1 - nx, y, z1 - nz];
+        const d = [x2 + nx, y, z2 + nz], e = [x2 - nx, y, z2 - nz];
+        for (const q of [a, b, d, b, e, d]) gridTris.push(q[0], q[1], q[2], c[0], c[1], c[2], c[3]);
+      }
+      const gGrid = [0.76, 0.88, 1.0, 0.16];
+      const outerR = model.rim + 3;
+      for (let v = -outerR; v <= outerR; v++) {
+        pushLine(v, -outerR, v, outerR, 0.06, gGrid);
+        pushLine(-outerR, v, outerR, v, 0.06, gGrid);
+      }
+      const gEdge = [0.58, 0.84, 1.0, 0.55];
+      for (let v = -model.rim; v <= model.rim; v++) {
+        pushLine(v, -model.rim, v, model.rim, 0.09, gEdge);
+        pushLine(-model.rim, v, model.rim, v, 0.09, gEdge);
+      }
+      bufGrid = makeBuf(gl.ARRAY_BUFFER, new Float32Array(gridTris)); sceneBuffers.push(bufGrid);
+      gridVertCount = gridTris.length / 7;
+
+      const shadow = [];
+      const SH_R = model.shadowR, SEG = 40, SC = [0.01, 0.03, 0.06, 0.28], SE = [0.01, 0.03, 0.06, 0.0];
+      for (let i = 0; i < SEG; i++) {
+        const a0 = i / SEG * Math.PI * 2, a1 = (i + 1) / SEG * Math.PI * 2;
+        shadow.push(0, 0.01, 0, ...SC);
+        shadow.push(Math.cos(a0) * SH_R, 0.01, Math.sin(a0) * SH_R, ...SE);
+        shadow.push(Math.cos(a1) * SH_R, 0.01, Math.sin(a1) * SH_R, ...SE);
+      }
+      bufShadow = makeBuf(gl.ARRAY_BUFFER, new Float32Array(shadow)); sceneBuffers.push(bufShadow);
+      shadowCount = shadow.length / 7;
+
+      ui.cutY.min = 0; ui.cutY.max = model.N;
+      ui.cutZ.min = -zLim; ui.cutZ.max = zLim;
+      applyCutY(model.N);
+      applyCutZ(zLim);
+
+      if (firstBuild) {
+        jumpToView("hero");
+        firstBuild = false;
+      } else if (keepView) {
+        setView(currentView);
+      } else {
+        jumpToView("hero");
+      }
+      syncControls();
+
+      const summary = { state: JSON.parse(JSON.stringify(state)), model: model.name || "", dims: model.dims || "", total: n, byMat, byGroup, stats: model.stats || null };
+      window.__multiblockRender = { ...summary, modelData: null };
+      console.log("MULTIBLOCK_RENDER_STATS " + JSON.stringify(summary));
+    }
+
+    document.getElementById("views").addEventListener("click", e => {
+      const b = e.target.closest("button[data-view]");
+      if (b) setView(b.dataset.view);
+    });
+    ui.cutY.addEventListener("input", () => applyCutY(+ui.cutY.value));
+    document.getElementById("cutBtns").addEventListener("click", e => {
+      const b = e.target.closest("button[data-y]");
+      if (b) applyCutY(+b.dataset.y);
+    });
+    ui.layerPlus.addEventListener("click", () => applyCutY(clamp(Math.round(+ui.cutY.value) + 1, 0, model.N)));
+    ui.layerMinus.addEventListener("click", () => applyCutY(clamp(Math.round(+ui.cutY.value) - 1, 0, model.N)));
+    ui.cutZ.addEventListener("input", () => applyCutZ(+ui.cutZ.value));
+
+    const pointers = new Map();
+    let lastPinch = 0;
+    function panBy(dx, dy) {
+      const unit = 2 * cam.gdist * Math.tan(FOV / 2) / Math.max(1, canvas.clientHeight);
+      const rx = Math.sin(cam.gyaw), rz = -Math.cos(cam.gyaw);
+      cam.gtx -= rx * dx * unit;
+      cam.gtz -= rz * dx * unit;
+      cam.gty = clamp(cam.gty + dy * unit, 0.5, 40);
+    }
+    canvas.addEventListener("contextmenu", e => e.preventDefault());
+    canvas.addEventListener("pointerdown", e => {
+      canvas.setPointerCapture(e.pointerId);
+      pointers.set(e.pointerId, { x: e.clientX, y: e.clientY, button: e.button, shift: e.shiftKey });
+      canvas.classList.add("dragging");
+      if (pointers.size === 1) ui.auto.checked = false;
+      lastPinch = 0;
+    });
+    canvas.addEventListener("pointermove", e => {
+      const p = pointers.get(e.pointerId);
+      if (!p) return;
+      const dx = e.clientX - p.x, dy = e.clientY - p.y;
+      if (pointers.size === 2) {
+        const pts = [...pointers.entries()];
+        const other = pts.find(([id]) => id !== e.pointerId);
+        p.x = e.clientX; p.y = e.clientY;
+        if (other) {
+          const op = other[1];
+          const d = Math.hypot(e.clientX - op.x, e.clientY - op.y);
+          if (lastPinch > 0) cam.gdist = clamp(cam.gdist * (lastPinch / d), 4, 240);
+          lastPinch = d;
+        }
+        return;
+      }
+      p.x = e.clientX; p.y = e.clientY;
+      if (p.button === 2 || p.button === 1 || p.shift) panBy(dx, dy);
+      else {
+        cam.gyaw -= dx * 0.0062;
+        cam.gpitch = clamp(cam.gpitch + dy * 0.0048, 0.025, 1.48);
+      }
+    });
+    function endPointer(e) { pointers.delete(e.pointerId); if (pointers.size === 0) canvas.classList.remove("dragging"); lastPinch = 0; }
+    canvas.addEventListener("pointerup", endPointer);
+    canvas.addEventListener("pointercancel", endPointer);
+    canvas.addEventListener("wheel", e => {
+      e.preventDefault();
+      cam.gdist = clamp(cam.gdist * Math.exp(e.deltaY * 0.0011), 4, 240);
+    }, { passive: false });
+
+    function resize() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = Math.floor(canvas.clientWidth * dpr), h = Math.floor(canvas.clientHeight * dpr);
+      if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+    }
+    window.addEventListener("resize", resize);
+    resize();
+
+    let lastT = performance.now();
+    let frames = 0;
+    function frame(now) {
+      const dt = Math.min(0.05, (now - lastT) / 1000);
+      lastT = now;
+      resize();
+      if (ui.auto.checked) cam.gyaw += dt * 0.085;
+
+      const k = 1 - Math.exp(-dt * 9.0);
+      cam.yaw += (cam.gyaw - cam.yaw) * k;
+      cam.pitch += (cam.gpitch - cam.pitch) * k;
+      cam.dist += (cam.gdist - cam.dist) * k;
+      cam.tx += (cam.gtx - cam.tx) * k;
+      cam.ty += (cam.gty - cam.ty) * k;
+      cam.tz += (cam.gtz - cam.tz) * k;
+
+      const cp = Math.cos(cam.pitch), sp = Math.sin(cam.pitch);
+      const cssW = Math.max(1, canvas.clientWidth), cssH = Math.max(1, canvas.clientHeight);
+      const aspect = canvas.width / Math.max(1, canvas.height);
+      const desktop = cssW > 880;
+      const freeFrac = desktop ? clamp((cssW - 368) / (2 * cssW), 0.30, 0.46) : 0.5;
+      const halfH = cam.dist * Math.tan(FOV / 2), halfW = halfH * aspect;
+      const shiftX = (0.5 - freeFrac) * 2 * halfW;
+      const rx = Math.sin(cam.yaw), rz = -Math.cos(cam.yaw);
+      const lookX = cam.tx + rx * shiftX;
+      const lookY = cam.ty + (desktop ? model.lift : 0.0);
+      const lookZ = cam.tz + rz * shiftX;
+      const eye = [
+        lookX + cam.dist * cp * Math.cos(cam.yaw),
+        lookY + cam.dist * sp,
+        lookZ + cam.dist * cp * Math.sin(cam.yaw),
+      ];
+      const view = mat4LookAt(eye, [lookX, lookY, lookZ], [0, 1, 0]);
+      const proj = mat4Perspective(FOV, aspect, 0.3, 500);
+      const vp = mat4Mul(proj, view);
+
+      const fx = -cp * Math.cos(cam.yaw), fy = -sp, fz = -cp * Math.sin(cam.yaw);
+      let sx = -fx * 0.50 - rx * 0.42, sy = -fy * 0.50 + 0.72, sz = -fz * 0.50 - rz * 0.42;
+      const sl = Math.hypot(sx, sy, sz); sx /= sl; sy /= sl; sz /= sl;
+
+      gl.viewport(0, 0, canvas.width, canvas.height);
+      gl.clearColor(0, 0, 0, 0);
+      gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+      gl.enable(gl.DEPTH_TEST);
+      gl.depthFunc(gl.LEQUAL);
+      gl.disable(gl.CULL_FACE);
+
+      gl.enable(gl.BLEND);
+      gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+      gl.depthMask(false);
+      gl.useProgram(progLine);
+      gl.uniformMatrix4fv(uniLine.vp, false, vp);
+      gl.enableVertexAttribArray(locLine.pos); gl.enableVertexAttribArray(locLine.col);
+      gl.bindBuffer(gl.ARRAY_BUFFER, bufShadow);
+      gl.vertexAttribPointer(locLine.pos, 3, gl.FLOAT, false, 28, 0);
+      gl.vertexAttribPointer(locLine.col, 4, gl.FLOAT, false, 28, 12);
+      gl.drawArrays(gl.TRIANGLES, 0, shadowCount);
+      gl.bindBuffer(gl.ARRAY_BUFFER, bufGrid);
+      gl.vertexAttribPointer(locLine.pos, 3, gl.FLOAT, false, 28, 0);
+      gl.vertexAttribPointer(locLine.col, 4, gl.FLOAT, false, 28, 12);
+      gl.drawArrays(gl.TRIANGLES, 0, gridVertCount);
+      gl.disableVertexAttribArray(locLine.pos); gl.disableVertexAttribArray(locLine.col);
+      gl.disable(gl.BLEND);
+      gl.depthMask(true);
+
+      gl.useProgram(progCube);
+      gl.uniformMatrix4fv(uniCube.vp, false, vp);
+      gl.uniform4f(uniCube.vis, 1, 1, 1, 1);
+      gl.uniform1f(uniCube.cutY, cutY);
+      gl.uniform1f(uniCube.cutZ, cutZ);
+      gl.uniform1f(uniCube.time, now / 1000);
+      gl.uniform3f(uniCube.sun, sx, sy, sz);
+
+      gl.bindBuffer(gl.ARRAY_BUFFER, bufCube);
+      gl.enableVertexAttribArray(locCube.pos); gl.enableVertexAttribArray(locCube.nrm);
+      gl.vertexAttribPointer(locCube.pos, 3, gl.FLOAT, false, 24, 0);
+      gl.vertexAttribPointer(locCube.nrm, 3, gl.FLOAT, false, 24, 12);
+      gl.vertexAttribDivisor(locCube.pos, 0); gl.vertexAttribDivisor(locCube.nrm, 0);
+
+      gl.bindBuffer(gl.ARRAY_BUFFER, bufOff);
+      gl.enableVertexAttribArray(locCube.off);
+      gl.vertexAttribPointer(locCube.off, 3, gl.FLOAT, false, 12, 0);
+      gl.vertexAttribDivisor(locCube.off, 1);
+
+      gl.bindBuffer(gl.ARRAY_BUFFER, bufCol);
+      gl.enableVertexAttribArray(locCube.col);
+      gl.vertexAttribPointer(locCube.col, 3, gl.FLOAT, false, 12, 0);
+      gl.vertexAttribDivisor(locCube.col, 1);
+
+      gl.bindBuffer(gl.ARRAY_BUFFER, bufGrp);
+      gl.enableVertexAttribArray(locCube.grp);
+      gl.vertexAttribPointer(locCube.grp, 1, gl.FLOAT, false, 4, 0);
+      gl.vertexAttribDivisor(locCube.grp, 1);
+
+      gl.bindBuffer(gl.ARRAY_BUFFER, bufGlow);
+      gl.enableVertexAttribArray(locCube.glow);
+      gl.vertexAttribPointer(locCube.glow, 1, gl.FLOAT, false, 4, 0);
+      gl.vertexAttribDivisor(locCube.glow, 1);
+
+      gl.bindBuffer(gl.ARRAY_BUFFER, bufPat);
+      gl.enableVertexAttribArray(locCube.pat);
+      gl.vertexAttribPointer(locCube.pat, 1, gl.FLOAT, false, 4, 0);
+      gl.vertexAttribDivisor(locCube.pat, 1);
+
+      gl.drawArraysInstanced(gl.TRIANGLES, 0, 36, n);
+
+      if (frames === 0) document.getElementById("loading").classList.add("hidden");
+      frames++;
+      requestAnimationFrame(frame);
+    }
+
+    wireExtra(rebuild);
+    rebuild(false);
+    requestAnimationFrame(frame);
+  }
+
+  requestAnimationFrame(() => setTimeout(() => {
+    try { main(); }
+    catch (err) {
+      console.error(err);
+      document.getElementById("loading").classList.add("hidden");
+      const d = document.createElement("div");
+      d.className = "err";
+      d.textContent = "Could not start the voxel viewer:\n" + (err && err.message ? err.message : err);
+      document.body.appendChild(d);
+    }
+  }, 30));
+})();
+</script>
+</body>
+</html>

@@ -105,7 +105,8 @@ Cataclysm/
 └── 02. Ancient Factory.md
 
 Draconic Evolution/
-└── 01. Draconic Evolution.md
+├── 01. Draconic Evolution.md
+└── Fusion Crafting.html
 
 Mekanism/
 ├── 01. Mekanism.md
@@ -365,7 +366,7 @@ Mob notes are filed by behaviour first and by mod second. `Bestiary/` holds the 
 | Tools | 1 index, 11 category pages | Written |
 | Ancient Factory (L_Ender's Cataclysm) | 1 structure | Written |
 | Ancient Remnant (L_Ender's Cataclysm) | 1 boss | Written |
-| Draconic Evolution | 1 mod page | Started |
+| Draconic Evolution | 1 mod page, 1 interactive HTML render | Started |
 | Applied Energistics 2 | 1 mod page, 1 subnet guide, 1 Extended Pattern Provider guide, 1 drive and bulk storage guide, 1 channel and large-network guide, 1 Wormhole guide, 1 NeoECOAE storage guide, 1 Tianshu router guide, 1 Matter Fabrication Well queue guide, 1 Wireless Crafting Terminal guide | Started |
 | Potion Brewer (Industrial Foregoing) | 1 block + AE2 automation guide | Written |
 | Start Here (quest log) | 1 guide | Written |

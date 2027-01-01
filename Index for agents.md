@@ -252,6 +252,8 @@ This note is for an agent (or a person in a hurry) starting from a question. For
 | What is Draconic Evolution and how do I start it? | [[01. Draconic Evolution#The progression ladder\|Draconic Evolution#The progression ladder]] |
 | Where does Draconium Ore generate, and what does it drop? | [[01. Draconic Evolution#Where Draconium comes from\|Draconic Evolution#Where Draconium comes from]] |
 | How does Fusion Crafting work? | [[01. Draconic Evolution#Fusion Crafting\|Draconic Evolution#Fusion Crafting]] |
+| How do I use a Fusion Crafting Core? | [[01. Draconic Evolution#Setting it up\|Draconic Evolution#Setting it up]] — then [[01. Draconic Evolution#Charging, crafting and collecting\|Draconic Evolution#Charging, crafting and collecting]] |
+| Is there a visual of the Fusion Crafting setup? | [[Fusion Crafting.html\|Fusion Crafting]] — the interactive diagram (distance slider 2 → 17, injector tiers, live status) |
 | How much does each Energy Core tier store? | [[01. Draconic Evolution#Energy storage and the reactor\|Draconic Evolution#Energy storage and the reactor]] |
 | What did the pack change in Draconic Evolution? | [[01. Draconic Evolution#Project Infinity changes\|Draconic Evolution#Project Infinity changes]] |
 
