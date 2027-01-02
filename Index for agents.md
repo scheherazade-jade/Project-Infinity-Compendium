@@ -46,6 +46,7 @@ This note is for an agent (or a person in a hurry) starting from a question. For
 | How do I make Ether Gas, and is Woot's Laser Drill Upgrade required? | [[03. Ether Gas#At a glance\|Ether Gas#At a glance]] |
 | Where are Botania or Mystical Agriculture flowers planted? | [[01. Flowers#Where Botania flowers can be planted\|Flowers#Where Botania flowers can be planted]] |
 | What are the basic controls and operation of a mod's blocks, and where do I start with a mod? | The `<Mod>.md` overview at the top of each mod folder — e.g. [[01. Botania\|Botania]], [[01. Cataclysm\|Cataclysm]], [[01. Ex Deorum\|Ex Deorum]], [[01. Extended Crafting\|Extended Crafting]], [[01. Industrial Foregoing\|Industrial Foregoing]], [[01. PneumaticCraft\|PneumaticCraft]], [[01. RFTools Utility\|RFTools Utility]]; every mod is listed in [[Home#Mods]] |
+| What is the Draconium Chest for? | [[01. Draconic Evolution#Draconium Chest\|Draconic Evolution#Draconium Chest]] |
 
 ### Mobs, bosses, gates and XP
 
